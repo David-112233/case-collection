@@ -4,6 +4,17 @@
   "tier": "T1",
   "rule_status": "DRAFT_PENDING_USER_REVIEW",
   "revision": "manual_v1",
+  "revision_history": [
+    {
+      "date": "2026-12-08",
+      "by": "duet（用户指示）",
+      "quote": "1. 屏幕窄边的意思是屏幕边框四周有窄边。这样来判 2. 不用留，这是废话",
+      "changes": [
+        "SR-05.C3 改按“显示区四周有一圈窄边框”判",
+        "删去常识条件 SR-01.C4（游戏机完整显示在视口内）"
+      ]
+    }
+  ],
   "input_sha256": "00731b9349e83b828d41edc9f64f31e069a9b5e883b476d87c2b39fe5b1ad929",
   "input_source": {
     "path": "input.json",
@@ -12,7 +23,7 @@
   "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
   "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
   "source_policy": {
-    "requirements": "input.json 加一条标明的 DEC-037 常识条件（SR-01.C4，待用户确认）；business_background 中“单个立体模型平放在地面上”“以固定视角静态呈现”是结果，分别写成 SR-02.C1 与 DR-01.C1。",
+    "requirements": "input.json only；没有常识条件（用户 2026-12-08 删去“游戏机完整显示在视口内”）；business_background 中“单个立体模型平放在地面上”“以固定视角静态呈现”是结果，分别写成 SR-02.C1 与 DR-01.C1。",
     "gt": "ground_truth.html = source.html 删去 CodePen 样板、拖动/平移/缩放脚本、.main 的 transition 与 cursor（review_20261124/source_to_gt.diff）。GT 只用于锚点绑定与自测，不作要求来源。",
     "model_outputs": "No model output exists or was read when drafting these rules."
   },
@@ -36,7 +47,7 @@
         900
       ]
     },
-    "note": "大多数条件只在 desktop 采证；wide 与 portrait 只用于 SR-01.C2–C4（居中、按短边缩放、完整可见）。",
+    "note": "大多数条件只在 desktop 采证；wide 与 portrait 只用于 SR-01.C2、C3（居中、按短边缩放）。",
     "resources": "页面无需外部资源；模型若引用外部资源且加载失败影响判定，记 UNRESOLVED。"
   },
   "member_policy": {
@@ -156,27 +167,6 @@
             "console"
           ],
           "note": "0.8 倍是两个视口短边之比（640/800），不是样式数值；程序报告比值，边界交 Judge。"
-        },
-        {
-          "id": "C4",
-          "mandatory": true,
-          "source": "common_sense",
-          "source_fields": [],
-          "source_quote": "（常识，DEC-037）游戏机完整显示在视口内",
-          "target": "console.visible",
-          "check": "游戏机整体（含两个肩键）完整显示在视口内，没有被视口边缘裁掉，也不需要滚动才能看全。",
-          "kind": "geometry_visual",
-          "decider": "program+judge",
-          "viewport": [
-            "desktop",
-            "portrait"
-          ],
-          "state": "default",
-          "required_objects": [
-            "console"
-          ],
-          "common_sense_reason": "input 要求游戏机位于视口正中并随视口缩放，展示用的插画应能看到完整的游戏机；不引入新内容或样式数值。",
-          "review_status": "待用户确认"
         }
       ]
     },
@@ -499,17 +489,17 @@
             "layout_constraints"
           ],
           "source_quote": "屏幕边框四周留窄边",
-          "target": "screen.margin",
-          "check": "屏幕连同边框占据主机顶面的大部分，边框外缘到主机顶面四边只留窄边。屏幕明显偏小、四周留出大片空白，或屏幕超出主机顶面，不满足。",
+          "target": "screen.frame.width",
+          "check": "显示区四周都围着一圈边框，边框是窄边：上下左右四边都有，宽度较窄，显示区占屏幕的大部分。有一边或几边没有边框、或边框宽到显示区只占屏幕一小部分的，不满足。",
           "kind": "geometry_visual",
           "decider": "program+judge",
           "viewport": "desktop",
           "state": "default",
           "required_objects": [
-            "screen",
-            "console.body"
+            "screen.frame",
+            "screen.display"
           ],
-          "note": "解读待用户确认：按“屏幕几乎铺满主机顶面、四周只留窄边”判，见 review.md 问题 1。"
+          "note": "用户 2026-12-08 确认解读：屏幕边框四周有窄边。程序报告四边边框宽度与显示区占比，边界交 Judge。"
         },
         {
           "id": "C4",
@@ -1086,5 +1076,5 @@
       "user acceptance"
     ]
   },
-  "evidence_count": 38
+  "evidence_count": 37
 }
