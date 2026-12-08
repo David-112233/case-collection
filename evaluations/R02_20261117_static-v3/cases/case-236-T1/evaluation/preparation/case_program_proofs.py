@@ -11,13 +11,13 @@ Program rows (4 of 37):
   saturation, value bands below). A non-uniform edge (gradient, texture, or
   content reaching the edge) stays with the Judge.
 - SR-01.C2 centring: core content box (shadow halo excluded) centre against the
-  viewport centre in desktop and portrait. A box touching a viewport edge is not
+  viewport centre in desktop and short. A box touching a viewport edge is not
   measurable and stays with the Judge.
 - SR-01.C3 short-side scaling: loose content box sizes across desktop, wide and
-  portrait. FAIL is taken only from viewports whose box touches no edge.
+  short. FAIL is taken only from viewports whose box touches no edge.
 - DR-01.C1 static view: changed-pixel share after 2 s idle, pointer move, drag
   and wheel, and core-box movement. A change without box movement (for example
-  a hover tint) stays with the Judge.
+  a hover tint), or a step whose background colour changed, stays with the Judge.
 Thresholds frozen 2026-12-08 before any case-236 model output exists; GT was used
 only to check that the probe measures what it should. Never adds conditions.
 """
@@ -52,11 +52,11 @@ STILL_MAX = 0.0005               # changed-pixel share treated as identical
 MOVING_MIN = 0.01                # changed-pixel share treated as a clear change
 BOX_SHIFT_PX, BOX_SHIFT_SHARE = 16, 0.08   # a box edge moving this far, together with a clear pixel change, is a view change
 
-PROGRAM_STATES = {"SR-01.C1": ("desktop",), "SR-01.C2": ("desktop", "portrait"),
-                  "SR-01.C3": ("desktop", "wide", "portrait"), "DR-01.C1": ("dynamic",)}
+PROGRAM_STATES = {"SR-01.C1": ("desktop",), "SR-01.C2": ("desktop", "short"),
+                  "SR-01.C3": ("desktop", "wide", "short"), "DR-01.C1": ("dynamic",)}
 PROGRAM_IDS = set(PROGRAM_STATES)
 VIEWPORTS = {"desktop": {"width": 1280, "height": 800}, "wide": {"width": 1600, "height": 800},
-             "portrait": {"width": 640, "height": 900}}
+             "short": {"width": 1280, "height": 640}}
 
 
 def _replace(row, verdict, reason, details, refs):
@@ -142,7 +142,7 @@ def centring(v):
 
 
 def scaling(vs):
-    boxes = {k: vs[k]["loose_box"] for k in ("desktop", "wide", "portrait")}
+    boxes = {k: vs[k]["loose_box"] for k in ("desktop", "wide", "short")}
     clear = {k: boxes[k] is not None and not _touching(vs[k]["loose_touches"]) for k in boxes}
     d = {"loose_boxes": boxes, "measurable": clear}
     if not clear["desktop"]:
@@ -159,16 +159,16 @@ def scaling(vs):
         elif da >= ASPECT_FAIL:
             fails.append("aspect ratio changes between 1280x800 and 1600x800")
         passes.append(abs(rw - 1) <= SAME_SIZE and abs(rh - 1) <= SAME_SIZE and da <= ASPECT_PASS)
-    if clear["portrait"]:
-        rw, rh = boxes["portrait"]["w"] / base["w"], boxes["portrait"]["h"] / base["h"]
-        da = abs(boxes["portrait"]["w"] / boxes["portrait"]["h"] / aspect - 1)
-        d["portrait_ratio"] = [round(rw, 3), round(rh, 3), round(da, 3)]
+    if clear["short"]:
+        rw, rh = boxes["short"]["w"] / base["w"], boxes["short"]["h"] / base["h"]
+        da = abs(boxes["short"]["w"] / boxes["short"]["h"] / aspect - 1)
+        d["short_ratio"] = [round(rw, 3), round(rh, 3), round(da, 3)]
         if min(rw, rh) >= SHORT_FAIL_FIXED:
             fails.append("size does not shrink for the 640 short side")
         elif max(rw, rh) <= SHORT_FAIL_SMALL:
             fails.append("size shrinks far more than the short side")
         elif da >= ASPECT_FAIL:
-            fails.append("aspect ratio changes at 640x900")
+            fails.append("aspect ratio changes at 1280x640")
         passes.append(SHORT_PASS[0] <= rw <= SHORT_PASS[1] and SHORT_PASS[0] <= rh <= SHORT_PASS[1]
                       and da <= ASPECT_PASS)
     if fails:

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nintendo Switch 风格立体插画</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #b2e6d8; /* 浅薄荷绿 */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    /* 场景容器：固定视角，轻微透视，斜上方俯视 */
+    .scene {
+      width: min(90vmin, 900px);
+      height: min(70vmin, 700px);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      perspective-origin: 50% 30%;
+      transform-style: preserve-3d;
+    }
+
+    /* 整个游戏机组合，平放在地面，长轴从左上到右下 */
+    .console-group {
+      position: relative;
+      width: 80%;
+      height: 45%;
+      transform-style: preserve-3d;
+      transform: rotateX(55deg) rotateZ(-28deg) rotateY(0deg);
+      /* 模拟从斜上方俯视，机身长轴斜向 */
+      transition: none;
+      filter: drop-shadow(0 25px 18px rgba(0, 0, 0, 0.25));
+    }
+
+    /* 机身三段：左、中、右，等厚扁平长条 */
+    .segment {
+      position: absolute;
+      height: 100%;
+      top: 0;
+      transform-style: preserve-3d;
+    }
+
+    /* 主机：直角长方体，带紫调灰色 */
+    .console-middle {
+      left: 20%;
+      width: 60%;
+      background: #8f8a9b; /* 带紫调的灰 */
+      border-radius: 0px; /* 直角 */
+      box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.15), inset 4px 4px 8px rgba(255, 255, 255, 0.2);
+      z-index: 2;
+    }
+
+    /* 左手柄：浅珊瑚粉，外侧大圆角 */
+    .console-left {
+      left: 0%;
+      width: 20%;
+      background: #f7a8a0; /* 浅珊瑚粉 */
+      border-radius: 0 0 0 0;
+      /* 外侧两个角大圆角：左上和左下（远侧外角） */
+      border-top-left-radius: 28% 35%;
+      border-bottom-left-radius: 28% 35%;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.1), inset 3px 3px 6px rgba(255, 255, 255, 0.25);
+      z-index: 3;
+    }
+
+    /* 右手柄：青蓝色，外侧大圆角 */
+    .console-right {
+      left: 80%;
+      width: 20%;
+      background: #5aa9c7; /* 青蓝色 */
+      border-radius: 0 0 0 0;
+      border-top-right-radius: 28% 35%;
+      border-bottom-right-radius: 28% 35%;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.1), inset 3px 3px 6px rgba(255, 255, 255, 0.25);
+      z-index: 3;
+    }
+
+    /* 主机顶面屏幕区域 */
+    .screen-area {
+      position: absolute;
+      top: 8%;
+      left: 8%;
+      width: 84%;
+      height: 70%;
+      background: #4a4a55; /* 深灰色屏幕 */
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 3px #6b6b78; /* 中灰色边框略微凸起 */
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 屏幕内部微光 */
+    .screen-area::after {
+      content: "";
+      position: absolute;
+      top: 6%;
+      left: 6%;
+      width: 88%;
+      height: 88%;
+      background: #2f2f3a;
+      border-radius: 4px;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 按键通用样式 */
+    .button {
+      position: absolute;
+      border-radius: 50%;
+      background: #2b2b2e; /* 近黑深灰 */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4), inset 0 -2px 3px rgba(255, 255, 255, 0.2);
+      z-index: 10;
+    }
+
+    /* 大按键：直径约为小按键两倍，且更高 */
+    .big-button {
+      width: 22%;
+      aspect-ratio: 1/1;
+      background: #1f1f22;
+      box-shadow: 0 8px 10px rgba(0, 0, 0, 0.5), inset 0 -3px 4px rgba(255, 255, 255, 0.25);
+      transform: translateZ(6px);
+    }
+
+    /* 小按键 */
+    .small-button {
+      width: 11%;
+      aspect-ratio: 1/1;
+      background: #2b2b2e;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.2);
+      transform: translateZ(3px);
+    }
+
+    /* 左手柄按键布局：大按键在上，小按键菱形在下 */
+    .left-big {
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%) translateZ(6px);
+    }
+
+    .left-diamond {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 40%;
+      height: 40%;
+      transform: translateX(-50%);
+      z-index: 11;
+    }
+
+    .left-diamond .small-button:nth-child(1) { top: 0%; left: 50%; transform: translateX(-50%) translateZ(3px); }
+    .left-diamond .small-button:nth-child(2) { top: 50%; left: 0%; transform: translateY(-50%) translateZ(3px); }
+    .left-diamond .small-button:nth-child(3) { top: 50%; left: 100%; transform: translate(-100%, -50%) translateZ(3px); }
+    .left-diamond .small-button:nth-child(4) { top: 100%; left: 50%; transform: translate(-50%, -100%) translateZ(3px); }
+
+    /* 右手柄按键布局：大按键在下，小按键菱形在上，单独小按键最下方 */
+    .right-big {
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%) translateZ(6px);
+    }
+
+    .right-diamond {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      width: 40%;
+      height: 40%;
+      transform: translateX(-50%);
+      z-index: 11;
+    }
+
+    .right-diamond .small-button:nth-child(1) { top: 0%; left: 50%; transform: translateX(-50%) translateZ(3px); }
+    .right-diamond .small-button:nth-child(2) { top: 50%; left: 0%; transform: translateY(-50%) translateZ(3px); }
+    .right-diamond .small-button:nth-child(3) { top: 50%; left: 100%; transform: translate(-100%, -50%) translateZ(3px); }
+    .right-diamond .small-button:nth-child(4) { top: 100%; left: 50%; transform: translate(-50%, -100%) translateZ(3px); }
+
+    /* 右手柄单独的小圆形按键，最下方 */
+    .right-extra-small {
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%) translateZ(3px);
+      width: 9%;
+      aspect-ratio: 1/1;
+      background: #2b2b2e;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 肩键：黑色突出，位于手柄远侧外角 */
+    .shoulder-button {
+      position: absolute;
+      background: #111;
+      border-radius: 4px;
+      z-index: 15;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+      transform: translateZ(8px);
+    }
+
+    /* 左手柄肩键：左上角外侧 */
+    .shoulder-left {
+      top: -6%;
+      left: -4%;
+      width: 22%;
+      height: 18%;
+      border-radius: 8px 2px 2px 2px;
+      transform: translateZ(8px) rotate(-5deg);
+    }
+
+    /* 右手柄肩键：右上角外侧 */
+    .shoulder-right {
+      top: -6%;
+      right: -4%;
+      width: 22%;
+      height: 18%;
+      border-radius: 2px 8px 2px 2px;
+      transform: translateZ(8px) rotate(5deg);
+    }
+
+    /* 主机朝向观者的长侧面：3个并排接口 */
+    .ports {
+      position: absolute;
+      bottom: -4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 12%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8%;
+      z-index: 20;
+      transform-style: preserve-3d;
+    }
+
+    .port-middle {
+      width: 30%;
+      height: 70%;
+      background: #111;
+      border-radius: 10px;
+      box-shadow: inset 0 0 4px #000;
+    }
+
+    .port-small {
+      width: 12%;
+      aspect-ratio: 1/1;
+      background: #111;
+      border-radius: 50%;
+      box-shadow: inset 0 0 3px #000;
+    }
+
+    /* 接触阴影：机身四周一圈深色 */
+    .contact-shadow {
+      position: absolute;
+      bottom: -8%;
+      left: -2%;
+      width: 104%;
+      height: 20%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 70%, transparent 90%);
+      border-radius: 50%;
+      z-index: 0;
+      transform: translateZ(-10px);
+      filter: blur(6px);
+    }
+
+    /* 光照效果：左侧光，右侧阴影 */
+    .console-group::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(105deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.2) 90%);
+      border-radius: inherit;
+      z-index: 30;
+      pointer-events: none;
+      mix-blend-mode: overlay;
+    }
+
+    /* 确保所有子元素在3D空间中 */
+    .segment, .screen-area, .button, .shoulder-button, .ports {
+      transform-style: preserve-3d;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="console-group">
+      <!-- 接触阴影 -->
+      <div class="contact-shadow"></div>
+
+      <!-- 左手柄 -->
+      <div class="segment console-left">
+        <!-- 大按键在上 -->
+        <div class="button big-button left-big"></div>
+        <!-- 菱形小按键 -->
+        <div class="left-diamond">
+          <div class="button small-button"></div>
+          <div class="button small-button"></div>
+          <div class="button small-button"></div>
+          <div class="button small-button"></div>
+        </div>
+        <!-- 肩键 -->
+        <div class="shoulder-button shoulder-left"></div>
+      </div>
+
+      <!-- 主机 -->
+      <div class="segment console-middle">
+        <!-- 屏幕区域 -->
+        <div class="screen-area"></div>
+        <!-- 侧面接口 -->
+        <div class="ports">
+          <div class="port-small"></div>
+          <div class="port-middle"></div>
+          <div class="port-small"></div>
+        </div>
+      </div>
+
+      <!-- 右手柄 -->
+      <div class="segment console-right">
+        <!-- 菱形小按键在上 -->
+        <div class="right-diamond">
+          <div class="button small-button"></div>
+          <div class="button small-button"></div>
+          <div class="button small-button"></div>
+          <div class="button small-button"></div>
+        </div>
+        <!-- 大按键在下 -->
+        <div class="button big-button right-big"></div>
+        <!-- 单独小按键最下方 -->
+        <div class="button small-button right-extra-small"></div>
+        <!-- 肩键 -->
+        <div class="shoulder-button shoulder-right"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

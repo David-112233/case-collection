@@ -3,7 +3,7 @@
 Adapted from case-230 (whole-page document_surface target, one full-document image
 per static state plus a case-local 2x content zoom, program proofs before the Judge).
 Case-236 differences: three static capture states from render_baseline (desktop
-1280x800, wide 1600x800, portrait 640x900; wide/portrait only for SR-01.C2/C3), and
+1280x800, wide 1600x800, short 1280x640; wide/short only for SR-01.C2/C3), and
 one action_sequence scenario for DR-01 (capture, idle 2 s, capture, pointer move and
 drag on the page centre, capture). The wheel part of DR-01 has no collector route on a
 page without a scroll range, so it is measured only by case_program_proofs.py (its own
@@ -41,8 +41,8 @@ B = {'page': {'kind': 'single', 'selector': 'body', 'semantic_parent': None,
               'role_projection': 'semantic_object', 'scope': 'Entire page painting surface'}}
 RC = {'page': {'mode': 'document_surface'}}
 
-VIEWPORTS = {'desktop': (1280, 800), 'wide': (1600, 800), 'portrait': (640, 900)}
-STATES_BY_VIEWPORT = {'desktop': ['desktop'], 'wide': ['wide'], 'portrait': ['portrait']}
+VIEWPORTS = {'desktop': (1280, 800), 'wide': (1600, 800), 'short': (1280, 640)}
+STATES_BY_VIEWPORT = {'desktop': ['desktop'], 'wide': ['wide'], 'short': ['short']}
 DR_STATES = ['dr_still_0', 'dr_still_2s', 'dr_after_pointer']
 states = {key: {'scenario': 'initial_' + key, 'phase': 'initial', 'iterate': 'none',
                 'allow_supplemental_views': False} for key in VIEWPORTS}
@@ -75,7 +75,7 @@ scenarios['dr_still_and_pointer'] = {
 DOCUMENT_CONTEXT = {'enabled': True, 'scenarios': ['initial_' + key for key in VIEWPORTS],
                     'max_width_css_px': 4096, 'max_height_css_px': 16384,
                     'max_pixels': 16777216, 'max_png_bytes': 33554432}
-STATE_TEXT = {'desktop': 'desktop (1280x800)', 'wide': 'wide (1600x800)', 'portrait': 'portrait (640x900)'}
+STATE_TEXT = {'desktop': 'desktop (1280x800)', 'wide': 'wide (1600x800)', 'short': 'short (1280x640)'}
 
 
 def state_list(condition):
@@ -114,7 +114,7 @@ design = {'case_id': CASE_ID, 'manual_rules_path': 'rules_drafts/manual_v1/eval_
     'state_templates': states, 'scenarios': scenarios,
     'sampling': {'layout_stability': {'consecutive_equal_samples': 3, 'sample_spacing_ms': 50, 'timeout_ms': 5000},
         'context_margin_px': 16, 'auxiliary_context_targets_by_evidence': {},
-        'sampling_gaps': ['Static states 1280x800, 1600x800, 640x900 (rules render_baseline); wide and portrait only feed SR-01.C2/C3.',
+        'sampling_gaps': ['Static states 1280x800, 1600x800, 1280x640 (rules render_baseline); wide and short only feed SR-01.C2/C3.',
                           'Each static state adds one full-document image plus one 2x zoom of its content area; supplemental scroll views disabled to avoid duplicate images.',
                           'DR-01: collector captures load, 2 s idle and after pointer move/drag; the wheel is only in the program probe (no scroll range to drive).']},
     'runtime_adapters': {'collector': 'policy-aware v2; JS and permitted external resources enabled', 'no_model_selectors': True},

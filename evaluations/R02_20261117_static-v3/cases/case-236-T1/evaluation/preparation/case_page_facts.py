@@ -5,7 +5,7 @@ Usage: python -I case_page_facts.py <request.json> <response.json>
 Adapted from case-230 (separate-process probe, pixels only). Measures only;
 verdicts are made in case_program_proofs.py. Nothing is located by the model's
 selectors, class names or DOM: every fact comes from viewport screenshots.
-- Static viewports (desktop 1280x800, wide 1600x800, portrait 640x900): the
+- Static viewports (desktop 1280x800, wide 1600x800, short 1280x640): the
   top-left background pixel, samples along all four viewport edges, and two
   content boxes of pixels that differ from the background (a loose one that
   includes faint ground shadow, a core one that drops faint shadow halos).

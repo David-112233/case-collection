@@ -6,8 +6,11 @@ Budget: the R02 per-case allocation the user set on 2026-11-17 (20 CNY per case,
 GT 4, each model 5.3); generation is accounted by its own ledgers.
 Model outputs are admitted as existing files (DEC-030 subject identity); their
 chronology and input hash are checked here against the generation status files.
-No case-236 generation batch exists yet, so only the GT subject can pass the
-preflight; set GENERATION once the batch is made.
+The generation batch is generation/case-236_3models_non_thinking_20261208_01
+(generate_batch.py, after the rules freeze).
+Budget (user 2026-12-08, "调用费用上限设为20元"): all calls of this run, generation
+included, stay under 20 CNY, so the Judge case cap is 20 minus the generation batch's
+settled and held cost, read from its budget.json at every check.
 """
 from __future__ import annotations
 
@@ -33,12 +36,21 @@ CASE = Path(__file__).resolve().parents[2]
 RUNS = CASE / "evaluation/paid_runs"
 SUBJECT_CAPS = {"GT": 4, "kimi-k3": 5.3, "deepseek-v4-pro-0813": 5.3, "qwen3.8-max": 5.3}
 ACTIVE_SUBJECTS = tuple(SUBJECT_CAPS)
-CASE_CAP = 20
-GENERATION = None                                  # no case-236 generation batch yet
+TOTAL_CAP = Decimal("20")                          # user 2026-12-08: generation and Judge together
+GENERATION = CASE.parents[1] / "generation/case-236_3models_non_thinking_20261208_01"
 GENERATION_BY_SUBJECT = {}
-RULES_WRITTEN_UTC = "2026-12-08T07:10:28+00:00"   # last manual_v1 change (commit c6f8abd, module caps); update if the rules change before freeze
+RULES_WRITTEN_UTC = "2026-12-08T07:49:19+00:00"   # last manual_v1 change before the freeze (viewport 1280x640 commit)
 CLARIFIED_UTC = None                               # no Judge-visible wording clarified so far
 # Chronology: rules never enter the generation prompt; the check below requires generation dispatch after the rules were written.
+
+
+def generation_cost():
+    budget = read(GENERATION / "budget.json")
+    return Decimal(budget["settled_cny"]) + Decimal(budget["held_unknown_cny"])
+
+
+def case_cap():
+    return float(TOTAL_CAP - generation_cost())
 
 
 def budget_summary(directory=RUNS):
@@ -65,9 +77,10 @@ def budget_summary(directory=RUNS):
                               "settled_cny": settled, "unknown_reserved_cny": unknown})
     settled = sum(s["settled_cny"] for s in subjects.values())
     unknown = sum(s["unknown_reserved_cny"] for s in subjects.values())
-    return {"subjects": subjects, "case_cap_cny": CASE_CAP, "settled_cny": settled,
+    return {"subjects": subjects, "case_cap_cny": case_cap(), "total_cap_cny": float(TOTAL_CAP),
+            "generation_cost_cny": float(generation_cost()), "settled_cny": settled,
             "unknown_reserved_cny": unknown, "occupied_cny": settled + unknown,
-            "generation_cost_included": False,
+            "generation_cost_included": "subtracted from the case cap (total cap covers generation and Judge)",
             "cost_basis": "Provider usage times repository local prices; not invoice. Unknown holds remain occupied."}
 
 
@@ -108,7 +121,7 @@ class SubjectCostClient(CostClient):
         occupied = subject.get("settled_cny", 0) + subject.get("unknown_reserved_cny", 0)
         if (Decimal(str(summary["unknown_reserved_cny"])) > self.unknown_baseline
                 or occupied + amount >= SUBJECT_CAPS[self.allocation_subject]
-                or summary["occupied_cny"] + amount >= CASE_CAP):
+                or summary["occupied_cny"] + amount >= case_cap()):
             self.halted = True
             raise BudgetExhausted()
         before = len(self.state["attempts"])
@@ -173,10 +186,10 @@ def preflight(release_path, subject):
     if subject != "GT":
         _, provenance = subject_output(subject)
     summary = budget_summary()
-    if summary["occupied_cny"] >= CASE_CAP:
+    if summary["occupied_cny"] >= case_cap():
         raise ValueError("Case budget exhausted")
     return {"status": "PREFLIGHT_VALID", "external_api_calls": 0, "subject": subject,
-            "subject_cap_cny": SUBJECT_CAPS[subject], "case_cap_cny": CASE_CAP,
+            "subject_cap_cny": SUBJECT_CAPS[subject], "case_cap_cny": case_cap(),
             "release_sha256": sha(release_path), "prompt_sha256": light.PROMPT_SHA256,
             "severity_prompt_sha256": severity.PROMPT_SHA256, "budget": summary,
             "subject_provenance": provenance, "unknown_baseline_cny": summary["unknown_reserved_cny"]}

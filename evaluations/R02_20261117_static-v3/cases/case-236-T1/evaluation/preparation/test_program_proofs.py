@@ -44,8 +44,8 @@ css_mutations = {
     "grey_background": ("body { background-color: #cccccc !important; }", {"SR-01.C1": "FAIL"}),
     "gradient_background": ("body { background: linear-gradient(#aed4c3, #5f9480) !important; }", {"SR-01.C1": "JUDGE"}),
     "off_centre": (".main { left: -20vmin !important; }", {"SR-01.C2": "FAIL"}),
-    "top_left_shift": (".main { left: 2vmin !important; top: 4vmin !important; }", {"SR-01.C2": "FAIL"}),
-    "moderate_shift": (".main { left: 3vmin !important; }", {"SR-01.C2": "JUDGE"}),
+    "top_shift": (".main { top: -22vmin !important; }", {"SR-01.C2": "FAIL"}),
+    "moderate_shift": (".main { margin-left: 28vmin !important; }", {"SR-01.C2": "JUDGE"}),
     "idle_spin": ("@keyframes c236spin { to { transform: perspective(2000vmin) rotateX(66deg) rotateZ(390deg) translateZ(-8vmin); } }"
                   " .main { animation: c236spin 8s linear infinite; }", {"DR-01.C1": "FAIL"}),
     # A tint within the 8-level change tolerance counts as the same picture.
@@ -64,7 +64,7 @@ text_mutations = {
     "width_scaling": (lambda t: t.replace(t[t.index("<style>"):t.index(STYLE_END)],
                                           VMIN.sub(r"calc(\1 * 0.625vw)", t[t.index("<style>"):t.index(STYLE_END)])),
                       {"SR-01.C3": "FAIL"}),
-    # Fixed pixel size, small enough to stay inside 640x900: no shrink for the 640 short side.
+    # Fixed pixel size, small enough to stay inside every viewport: no shrink for the 640 short side.
     "fixed_size": (lambda t: t.replace(t[t.index("<style>"):t.index(STYLE_END)],
                                        VMIN.sub(r"calc(\1 * 4px)", t[t.index("<style>"):t.index(STYLE_END)])),
                    {"SR-01.C3": "FAIL"}),
@@ -73,9 +73,8 @@ report = {}
 base_results, gt_facts = probe(gt)
 base = summary(base_results)
 report["GT"] = {"verdicts": base, "details": {k: (v[2] if v else None) for k, v in base_results.items()}}
-# GT: background and static view decided PASS; at 640x900 the GT console reaches the viewport edge,
-# so centring and scaling are not measurable there and keep the Judge route.
-assert base == {"SR-01.C1": "PASS", "SR-01.C2": "JUDGE", "SR-01.C3": "JUDGE", "DR-01.C1": "PASS"}, base
+# GT: every program row decided PASS (the console stays clear of the edges in all three viewports).
+assert base == {"SR-01.C1": "PASS", "SR-01.C2": "PASS", "SR-01.C3": "PASS", "DR-01.C1": "PASS"}, base
 cases = {n: (gt.replace(STYLE_END, css + STYLE_END, 1), exp) for n, (css, exp) in css_mutations.items()}
 cases.update({n: (gt.replace(BODY_END, js + BODY_END, 1), exp) for n, (js, exp) in script_mutations.items()})
 cases.update({n: (fn(gt), exp) for n, (fn, exp) in text_mutations.items()})
