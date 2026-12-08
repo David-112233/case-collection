@@ -1,6 +1,6 @@
 # 案例评测文件布局手册
 
-依据主仓库 `evaluations/R02_20261117_static-v3/` 的实际目录和 `ROUND.md` 整理。完整样板在本仓库 `evaluations/R02_20261117_static-v3/cases/case-230-T1/`（只省略了 PNG 截图，清单见同目录 `PNG_OMITTED.txt`）。**云端与主仓库路径相同，同路径的文件不要换位置、不要改名**，这样结果才能原样拷回。
+依据主仓库 `evaluations/R02_20261117_static-v3/` 的实际目录和 `ROUND.md` 整理。完整样板在本仓库 `evaluations/R02_20261117_static-v3/cases/case-230-T1/`（本仓库只有 R02 这一轮，样板取其最新批次）（只省略了 PNG 截图，清单见同目录 `PNG_OMITTED.txt`）。**云端与主仓库路径相同，同路径的文件不要换位置、不要改名**，这样结果才能原样拷回。
 
 ## 1. 一个案例从 GT 到出分，经过哪些步骤
 
@@ -34,7 +34,6 @@ evaluations/R02_20261117_static-v3/
 │  └─ case-230_3models_non_thinking_refresh_20261201_01/    一个生成批次（目录名：案例_模型组_日期_序号）
 │     ├─ input.json、prompt.txt           生成时实际使用的 input 与 Prompt
 │     ├─ plan.json、budget.json           计划与逐次记账（失败尝试也保留）
-│     ├─ prior_outputs/                   被本批次替换的旧输出备份
 │     └─ <模型>/attempt_00N/              每次请求、响应；成功后形成原始输出
 └─ cases/case-230-T1/
    ├─ input.json、ground_truth.html       从案例源原样固定，本轮不得改

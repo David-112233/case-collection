@@ -44,7 +44,7 @@
 
 云端要完成**从 GT 到出分**的整条自动化评测，所有文件、路径、命名和要求与主仓库 R02 一致。先读 [评测文件布局手册](reference/docs/EVALUATION_FILE_MAP.md)、[现行计分口径摘要](reference/docs/SCORING_SUMMARY.md)、[评测流程 v6](reference/docs/evaluation_pipeline_v6.md)；完整样板是 `evaluations/R02_20261117_static-v3/cases/case-230-T1/`。
 
-- **轮次：** 沿用 `evaluations/R02_20261117_static-v3/`。你只写 `cases/<案例>/` 下属于自己案例的目录和 `generation/<案例>_…/`；`round.json`、`ROUND.md`、`config/`、轮次级提示词是只读快照，由 Claude 同步时更新，不要改。
+- **轮次：** 只有 `evaluations/R02_20261117_static-v3/` 这一轮，所有案例都在其中评测；云端没有其他轮次或批次的材料，不要新建轮次（不要运行 `make_round.py`）。你只写 `cases/<案例>/` 下属于自己案例的目录和 `generation/<案例>_…/`；`round.json`、`ROUND.md`、`config/`、轮次级提示词是只读快照，由 Claude 同步时更新，不要改。
 - **冻结全部由用户做**：规则冻结、语义冻结、执行冻结。台账阶段到 `frozen`（需用户指示）之前，不做生成与评测；看到输出后不得改规则条件、不得调模块上限、不得为调分改任何冻结文件。
 - **顺序：** 复制相近样板的 `preparation/` 与 `runtime/` 并改写 → 程序判定的单测通过 → 生成三个模型输出（`generated`）→ GT 自检全 PASS → 对每个模型评分（`evaluated`）→ 写 `评测报告.md`、`round_final_score.json`（`reported`）。每步由 `registry.py set-stage` 记录，`generated` 及之后不能越过 `frozen`。
 - **API：** 密钥只存在你的本地 `scripts/.env*`，**绝不提交、不打印、不写进任何文件**。付费调用前必须先通过 `python scripts/check_api_config.py` 和预算预检；`git config core.hooksPath .githooks` 会在提交前拒绝带密钥的内容。模板与说明见 `scripts/config_templates/README.md`。
