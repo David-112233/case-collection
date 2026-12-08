@@ -1,0 +1,787 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-241",
+  "tier": "T1",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "revision": "manual_v1",
+  "revision_history": [],
+  "input_sha256": "fdf3e1d8af225b8abdfacd3570c2a1bfe6fb4d1887b36d45d8d7e3a3f094aa02",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_draft",
+    "note": "2026-11-24 duet 由 GT 写出的草稿，尚未经用户审核；本草稿按当前 input 写。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json only；没有常识条件。business_background 的“配色从灰蓝逐级过渡到亮青色”并入 SR-03.C4。functional“静态信息图”写成 DR-01 准静态。forbidden 为空，不另立禁令。",
+    "gt": "ground_truth.html = source.html 只删 CodePen 样板（README“GT 相对来源的改动”）。GT 只用于理解措辞与锚点绑定，不作要求来源。",
+    "model_outputs": "No model output exists or was read when drafting these rules."
+  },
+  "render_baseline": {
+    "status": "NOT_FROZEN",
+    "states": [
+      "default",
+      "idle"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ]
+    },
+    "note": "input 只写“面向桌面宽屏”，所有条件只在 1280×800 采证。页面比视口高（下方文字块在首屏之外），采整页截图。",
+    "resources": "页面无需外部资源；模型若引用外部资源且加载失败影响判定，记 UNRESOLVED。"
+  },
+  "member_policy": {
+    "circles": "六个编号圆圈：圆环 1、3、5、6 与实心圆 2、4。按显示的编号与位置识别，不依赖 DOM 结构或类名。",
+    "blocks": "六个文字块，每块含箭头形标题、小标题和正文；按与哪个圆圈相连识别。",
+    "dots": "装饰小圆点：圆圈、文字块和连线以外的实心小圆。"
+  },
+  "granularity_policy": {
+    "members": "六个圆圈、六个文字块、九个小圆点分别判法相同的，合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "facts": "每个圆圈、文字块按事实分条（编号、类型外观、内阴影、颜色、编号颜色、编号字形；内容、宽度、字体层级、上下位置、对齐），不按圆圈分条。",
+    "same_fact": "功能与布局对同一事实各说一次的合为一条：圆环与实心圆（SR-03.C2）、箭头标签（SR-05.C1）、连线（SR-05.C2）、小圆点（SR-06.C1）；背景与布局的配色过渡合为 SR-03.C4。"
+  },
+  "measure_policy": {
+    "program_first": "背景与各部件颜色、圆圈的位置与直径、文字块宽度与对齐、文字内容、小圆点数量与是否与圆圈重叠由程序测；程序不确定时交 Judge，不判 FAIL。",
+    "judge": "内阴影的凹面效果、箭头标签的尖角、连线形状、斜体与字号层级是定性视觉条件，交 Judge；规则写最低判定标准，不预设数值阈值。",
+    "qualitative_words": "“约 200 像素”“约十分之一”“略向左偏”“略小于”“明显较大”只按明显偏离判不满足；色名只判色系。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "description": "页面背景、位置与内容",
+      "target": "page",
+      "source_fields": [
+        "layout_constraints",
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "背景为浅灰色",
+          "target": "page.background",
+          "check": "页面背景是浅灰色（明度高的中性灰）。白色、深灰、彩色，或带渐变、纹理、图案的背景不满足。圆环的白色圆面不算背景。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page.background"
+          ],
+          "note": "程序读 html、body 与最外层容器的背景计算值并在远离圆圈处采样；色名只判色系。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "六个圆圈整体在页面中水平居中",
+          "target": "circles.position",
+          "check": "在 1280×800 视口下，六个圆圈合起来的包围盒在页面中水平居中，左右留白基本相等（文字块、连线和小圆点不计入）。明显偏左或偏右的不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "程序报告左右留白差，边界交 Judge。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "包含六个编号圆圈、六个文字块和若干装饰小圆点，没有其他内容",
+          "target": "page.content",
+          "check": "页面上只有六个编号圆圈、六个文字块（含连线）和装饰小圆点，没有页面标题、说明、导航、按钮、图片或署名等其他可见内容。多出任何其他内容的不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "note": "程序列出圆圈、文字块、小圆点以外的可见文字与元素，可疑处看截图。"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "description": "圆圈的排列与大小",
+      "target": "circles.layout",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "第一列是圆圈 1；第二列上为圆圈 3、下为圆圈 2；第三列上为圆圈 4、下为圆圈 5；第四列是圆圈 6",
+          "target": "circles.columns",
+          "check": "圆圈从左到右按列排开：最左一列只有圆圈 1；第二列上方是圆圈 3、下方是圆圈 2；第三列上方是圆圈 4、下方是圆圈 5；最右一列只有圆圈 6。任一圆圈所在的列或上下位置不对，不满足，按位置不对的圆圈数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "input 写“分成五列”，但列出的只有四列；本条按列出的排法判，不按“五列”判（见待用户定）。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "圆圈 1 与圆圈 6 在垂直方向居中",
+          "target": "circles.ends",
+          "check": "圆圈 1 和圆圈 6 的圆心在竖直方向上位于整组圆圈的中部，大致在第二、三列上下两个圆圈之间的高度。明显靠上或靠下（与某一排圆圈同高）的不满足，按出错的圆圈数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "圆圈 1、6 判法相同，合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "第二、三列的上下两个圆圈互相错开：实心圆略向左偏，圆环略向右偏",
+          "target": "circles.stagger",
+          "check": "第二列和第三列各自上下两个圆圈不在同一竖直线上，而是左右错开：其中的实心圆（圆圈 2、4）比同列的圆环（圆圈 3、5）略靠左。两列中任一列没有错开、或方向相反（实心圆靠右）的，不满足，按出错的列数在档内取值。只判明显偏离，错开幅度不设数值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "两列判法相同，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "圆环直径约 200 像素，实心圆直径约 130 像素",
+          "target": "circles.size",
+          "check": "在 1280×800 视口下，四个圆环（圆圈 1、3、5、6）的外径约为 200 像素，两个实心圆（圆圈 2、4）的直径约为 130 像素；实心圆明显小于圆环。只判明显偏离（与所说直径相差悬殊，或实心圆与圆环一样大），按出错的圆圈数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "同一句并列的两种圆合为一条；“约”只判明显偏离，不设数值阈值；程序报告实测值，边界交 Judge。"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "description": "圆圈的样式、编号与颜色",
+      "target": "circles.look",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints",
+        "business_background"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "圆圈依次编号 1 至 6，其中 1、3、5、6 是圆环，2、4 是实心圆，编号写在圆圈正中",
+          "target": "circles.numbers",
+          "check": "六个圆圈各写着一个编号，依次为 1 至 6（与 SR-02.C1 的位置对应），编号在圆圈正中。缺编号、编号重复或错位、编号明显不在圆心的，不满足，按出错的圆圈数在档内取值。",
+          "kind": "text",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "六个圆圈判法相同，合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "圆环为白色圆面，外圈是一道较粗的该色色环（约为直径的十分之一）",
+          "target": "circles.kind",
+          "check": "圆圈 1、3、5、6 是圆环：白色圆面，外圈一道较粗的彩色色环，色环宽约为直径的十分之一；圆圈 2、4 是实心圆：整块填充彩色，没有白色圆面。任一圆圈的类型不对、圆环没有白面、色环细如描边或粗到占去大半圆面的，不满足，按出错的圆圈数在档内取值。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "功能“1、3、5、6 是圆环，2、4 是实心圆”与布局对圆环、实心圆外观的描述合为一条；色环宽度只判明显偏离。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "色环内侧有一圈柔和的灰色内阴影，使白色圆面像凹进去的圆盘",
+          "target": "circles.inset",
+          "check": "每个圆环的色环内侧有一圈柔和的灰色内阴影，让白色圆面看起来像凹进去的圆盘。没有内阴影、阴影在圆环外侧、或是生硬的灰色实线圈的，不满足，按出错的圆环数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "四个圆环判法相同，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background",
+            "layout_constraints"
+          ],
+          "source_quote": "六个圆圈各用一种颜色，从 1 到 6 依次为灰蓝、灰绿、灰青、青、亮青、鲜亮的青色，逐级由灰变亮",
+          "target": "circles.color",
+          "check": "六个圆圈的颜色（圆环看色环，实心圆看填充）从 1 到 6 依次是灰蓝、灰绿、灰青、青、亮青、鲜亮的青色：前几个偏灰、越往后越鲜亮，整体由灰蓝过渡到亮青。任一圆圈的色系明显不对、或顺序上明显不是由灰变亮的，不满足，按出错的圆圈数在档内取值。相邻两色差别小是正常的，只判色系与整体趋势。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "背景“配色从灰蓝逐级过渡到亮青色”与布局同一事实，合为一条；色名只判色系。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "圆环中央的编号为黑色……中央编号为白色",
+          "target": "circles.number_color",
+          "check": "圆环（1、3、5、6）中央的编号是黑色（或近黑），实心圆（2、4）中央的编号是白色。任一编号颜色不对的，不满足，按出错的编号数在档内取值。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "两种圆的编号颜色判法相同（读文字颜色），合为一条；字形与大小见 C6。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "斜体大号数字……白色斜体数字，略小于圆环中的编号",
+          "target": "circles.number_font",
+          "check": "六个编号都是斜体数字；圆环里的编号是大号字，实心圆里的编号略小于圆环里的编号。直体、编号很小（远小于圆面）或实心圆编号比圆环编号还大的，不满足，按出错的编号数在档内取值。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "circles"
+          ],
+          "note": "程序读 font-style 与字号，字形与大小关系边界交 Judge。"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "description": "文字块",
+      "target": "blocks",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "内容从上到下为：标题“N Location”（N 为该圆圈的编号）、小标题“option infographic”、一段正文“Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!”",
+          "target": "blocks.text",
+          "check": "每个圆圈各对应一个文字块，共六个；每块从上到下是：标题“N Location”（N 与对应圆圈的编号相同）、小标题“option infographic”、正文“Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!”。缺块、缺行、文字不对、N 与圆圈编号不符或三行顺序不对的，不满足，按出错的文字块数在档内取值。大小写和标点写法不计。",
+          "kind": "text",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks"
+          ],
+          "note": "六个文字块判法相同，合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "文字块宽约 200 像素",
+          "target": "blocks.width",
+          "check": "在 1280×800 视口下，每个文字块宽约 200 像素，正文因此折成多行。明显偏离（如宽到正文只占一两行、或窄到每行只有一两个词）的不满足，按出错的文字块数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks"
+          ],
+          "note": "“约”只判明显偏离；程序报告各块宽度。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "标题为粗体大字，小标题为粗体中号字，正文为小号字，均为无衬线字体",
+          "target": "blocks.type",
+          "check": "每个文字块里：标题是粗体、字号最大；小标题是粗体、字号居中；正文字号最小；三者都是无衬线字体。字号层级不对、标题或小标题不是粗体、用了衬线或手写等字体的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks"
+          ],
+          "note": "同一句描述三级文字的样式，合为一条；六块判法相同。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "圆圈 1、2、5 的文字块位于各自圆圈的下方……圆圈 3、4、6 的文字块位于各自圆圈的上方",
+          "target": "blocks.position",
+          "check": "圆圈 1、2、5 的文字块在各自圆圈的下方，圆圈 3、4、6 的文字块在各自圆圈的上方。任一文字块上下位置不对的，不满足，按出错的文字块数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks",
+            "circles"
+          ],
+          "note": "六个文字块的位置合为一条；对齐方式见 C5。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "文字左对齐……文字右对齐",
+          "target": "blocks.align",
+          "check": "圆圈 1、2、5 的文字块文字左对齐，圆圈 3、4、6 的文字块文字右对齐。任一文字块对齐方式不对（含居中）的，不满足，按出错的文字块数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks"
+          ],
+          "note": "程序读 text-align 并比较各行左右端，边界交 Judge。"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "description": "箭头标签与连线",
+      "target": "links",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "各标题的上下边缘各有一条该圆圈颜色的细线，靠连线的一端由两根斜线收成尖角：下方文字块的尖角在左端、朝左，上方文字块的尖角在右端、朝右",
+          "target": "links.label",
+          "check": "每个文字块的标题做成箭头形标签：标题上下边缘各有一条细横线，靠连线的一端由两根斜线收成一个尖角。圆圈 1、2、5（文字块在圆圈下方）的尖角在标题左端、朝左；圆圈 3、4、6（文字块在圆圈上方）的尖角在右端、朝右。缺上下细线、没有尖角、尖角方向或所在端不对的，不满足，按出错的标签数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks"
+          ],
+          "note": "功能“每个标题做成箭头形标签”与布局同一事实合为一条；细线颜色见 C3。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "主体是一条竖向细线：下方文字块的竖线在文字块左侧之外，上方文字块的竖线在文字块右侧之外；竖线一端以短横线接到标题的尖角，另一端伸到圆圈旁",
+          "target": "links.line",
+          "check": "每个圆圈与自己的文字块之间有一条细折线：主体是一条竖向细线，文字块在圆圈下方的（1、2、5），竖线在文字块左侧之外；文字块在圆圈上方的（3、4、6），竖线在文字块右侧之外；竖线一端用一小段短横线接到标题的尖角，另一端伸到圆圈旁边。缺连线、竖线在文字块错误的一侧、没有接到尖角或够不到圆圈的，不满足，按出错的连线数在档内取值。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks",
+            "circles"
+          ],
+          "note": "功能“细折线相连”与布局的连线形状、位置合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "该圆圈颜色的细线……连线与对应圆圈同色",
+          "target": "links.color",
+          "check": "每个标题上下边缘的细横线、以及每条连线（竖线和短横线），颜色都与对应圆圈的颜色同色系。尖角处两根斜线的颜色不判。任一标签或连线的颜色明显是别的圆圈的颜色或别的色系的，不满足，按出错的文字块数在档内取值。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "blocks"
+          ],
+          "note": "标签细线与连线都是“与对应圆圈同色”，判法相同，合为一条（跨两个分句，属于偏宽的合并，见待用户定）。"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "description": "装饰小圆点",
+      "target": "dots",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "散落在圆圈周围和圆圈之间的空隙里，不与圆圈重叠",
+          "target": "dots.scatter",
+          "check": "页面上有 9 个实心小圆点，大小不一，散落在圆圈周围和圆圈之间的空隙里，任何一个都不与圆圈重叠。数量不是 9、大小全部一样、是空心圈、或有圆点压在圆圈上的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "dots",
+            "circles"
+          ],
+          "note": "功能“圆圈之间散落 9 个大小不一的实心小圆点”与布局的散落位置合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "9 个装饰小圆点分三组，每组 3 个，颜色分别与圆圈 1、圆圈 4、圆圈 6 相同",
+          "target": "dots.color",
+          "check": "9 个小圆点按颜色分三组、每组 3 个：一组与圆圈 1 同色，一组与圆圈 4 同色，一组与圆圈 6 同色。分组数、每组个数或颜色不对的，不满足，按出错的圆点数在档内取值。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "dots",
+            "circles"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "圆圈 6 的颜色组里有一个明显较大的圆点，位于圆圈 4 与圆圈 6 之间",
+          "target": "dots.big",
+          "check": "与圆圈 6 同色的三个圆点里，有一个明显比其他小圆点大，它位于圆圈 4 与圆圈 6 之间。没有明显较大的圆点、大圆点颜色不对、或不在圆圈 4 与 6 之间的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "dots",
+            "circles"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "description": "准静态",
+      "target": "page.static",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "页面是一张静态信息图",
+          "target": "page.static",
+          "check": "页面加载 1 秒后静置 2 秒，前后两张截图相同：画面里没有持续、循环或自动播放的动画。任何可见变化都不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "note": "input 只写“静态信息图”，没写悬停、点击，所以只做静置对比，不做悬停点击（见待用户定）。"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-03.C1",
+        "downstream": [
+          "SR-02.C1",
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-04.C1",
+          "SR-04.C4",
+          "SR-04.C5"
+        ],
+        "when": "确认圆圈没有编号、无法认出哪个是几号时，按编号定义的排列与文字块对应无法成立。"
+      },
+      {
+        "upstream": "SR-03.C2",
+        "downstream": [
+          "SR-03.C3",
+          "SR-03.C5",
+          "SR-03.C6"
+        ],
+        "when": "确认没有圆环（或没有实心圆）时，只阻断涉及缺失类型的条件。"
+      },
+      {
+        "upstream": "SR-04.C1",
+        "downstream": [
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3"
+        ],
+        "when": "确认缺文字块时，只阻断涉及缺失文字块的条件。"
+      },
+      {
+        "upstream": "SR-06.C1",
+        "downstream": [
+          "SR-06.C2",
+          "SR-06.C3"
+        ],
+        "when": "确认没有小圆点时，颜色分组与大圆点无法成立。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "duet 2026-12-08 提议，待用户定；冻结时确认",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与准静态",
+        "cap": 1,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "圆圈（排列、样式、编号与颜色）",
+        "cap": 4,
+        "requirements": [
+          "SR-02",
+          "SR-03"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "文字块、箭头标签与连线",
+        "cap": 3.5,
+        "requirements": [
+          "SR-04",
+          "SR-05"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "装饰小圆点",
+        "cap": 1.5,
+        "requirements": [
+          "SR-06"
+        ]
+      }
+    ],
+    "cap_basis": "圆圈的错落排列与样式是作品主体，给 4；文字块、箭头标签和连线 3.5；小圆点是点缀，1.5；页面背景、居中、无多余内容与准静态合计 1。参照 236/237 的“页面 1、主体 7、其他 2”，主体 7.5 拆成圆圈 4 与文字连线 3.5；准静态只有一条，不单列 2 分。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-08",
+    "checked": [
+      "source quotes are exact substrings of input",
+      "parallel-member merging",
+      "same-fact ownership",
+      "module caps sum to 10",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "target registry / binding",
+      "GT self-test against rules",
+      "Judge run",
+      "release freeze",
+      "API calls for rules",
+      "model generation or scoring",
+      "user acceptance"
+    ]
+  },
+  "evidence_count": 25
+}
