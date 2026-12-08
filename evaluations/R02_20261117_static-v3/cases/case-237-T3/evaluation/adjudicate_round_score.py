@@ -9,7 +9,7 @@ Scoring (rules eval_rules.json score_modules):
 - DUPLICATE: the reason is the same fact as another condition; it is charged once, on that condition.
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01) cap 1, M2 (SR-02..SR-10) cap 7,
   M3 (DR-01..DR-03) cap 2; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
-- Status PENDING_USER_CONFIRMATION until Rong confirms the adjudications.
+- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed all 10 adjudications on 2026-12-08 14:44Z ("确认，修改后提交到云端仓库").
 """
 import json
 from pathlib import Path
@@ -141,7 +141,8 @@ def main():
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
             'note': NOTES[model],
-            'status': 'PENDING_USER_CONFIRMATION'}
+            'status': 'USER_CONFIRMED_ADJUDICATIONS',
+            'confirmed': {'by': 'Rong', 'at': '2026-12-08T14:44:52Z', 'words': '确认，修改后提交到云端仓库'}}
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for m, s in out['subjects'].items():
         print(m, [(x['id'], x['score']) for x in s['modules']], 'D', s['D'], 'gates', s['pipeline']['failed_gates'],

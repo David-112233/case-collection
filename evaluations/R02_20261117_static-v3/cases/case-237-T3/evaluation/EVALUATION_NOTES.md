@@ -1,6 +1,6 @@
 # case-237 R02 评测记录
 
-执行：Claude。2026-12-08 完成规则冻结、GT 自测、三模型评测与复核，得分待用户确认。
+执行：Claude。2026-12-08 完成规则冻结、GT 自测、三模型评测与复核；10 处改判与得分用户 12-08 14:44 UTC 确认。
 
 ## 现状（2026-12-08）
 
@@ -8,7 +8,7 @@
 - 模块上限（用户 12-08 指定）：页面与视角 1，唱机部件 7，交互与准静态 2。
 - 本目录里的 input.json、ground_truth.html、rules_drafts 都是案例目录的原样副本。
 - 发布包：`runtime/release_candidate_02.json`（RUNNABLE_CANDIDATE）。GT 在它上面 39 条全过。validation_01、release_ready_01 没有写：三个模型已经跑完，补写与 case-230 的顺序不同，留给用户决定。
-- 本轮得分在 `round_final_score.json`，报告在 `../评测报告.md`，状态 PENDING_USER_CONFIRMATION。台账停在 generated，等用户确认改判后再记 evaluated、reported（同 case-236）。
+- 本轮得分在 `round_final_score.json`，报告在 `../评测报告.md`，状态 USER_CONFIRMED_ADJUDICATIONS（用户 14:44 UTC：“确认，修改后提交到云端仓库”）。台账记 evaluated、reported。
 
 ### 时间顺序（UTC，2026-12-08）
 
