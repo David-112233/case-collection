@@ -1,0 +1,1389 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-247",
+  "tier": "T3",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "revision": "manual_v1",
+  "revision_history": [],
+  "input_sha256": "51941311f83d51896015abb36060982252b503234a60ee5373695590cff9b20a",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_draft",
+    "note": "2026-11-24 duet 由 GT 写出的草稿，尚未经用户审核；duet 未改动。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json only；没有常识条件。business_background 的部件清单由各部件条件体现，“右下角有两个圆形图标按钮”并入 SR-07.C1；“除点击切换外，画面静止……也没有声音”写成 DR-04.C1。",
+    "gt": "ground_truth.html = source.html 删去 CodePen 样板、背景音乐与声音开关、椅子旋转开关与动画、夜灯循环变色、显示器里的外站 iframe，过渡时长改为 0（README“GT 相对来源的改动”）。GT 只用于锚点绑定与自测，不作要求来源。",
+    "model_outputs": "No model output exists or was read when drafting these rules."
+  },
+  "render_baseline": {
+    "status": "NOT_FROZEN",
+    "states": [
+      "default",
+      "night",
+      "night_off",
+      "night_instant",
+      "zoom",
+      "zoom_off",
+      "night_zoom",
+      "night_zoom_out",
+      "idle_default_night_zoom"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ],
+      "wide": [
+        1600,
+        800
+      ],
+      "short": [
+        1280,
+        640
+      ]
+    },
+    "note": "大多数条件只在 desktop 采证；wide 与 short 只用于 SR-01.C3（居中，desktop+short）、C4（按短边缩放，三个视口）、C5（滚动条，三个视口）和 SR-07.C1（按钮固定在右下角，desktop+short）。交互后等待 1 秒再截图（night_instant 另在点击后约 0.1 秒截一张）。各交互状态从新加载的默认页面开始：night=点灯光；night_off=点灯光两次；zoom=点缩放；zoom_off=点缩放两次；night_zoom=点灯光再点缩放；night_zoom_out=night_zoom 后再点缩放。",
+    "resources": "模型若引用外部图片（如窗外、木纹、地毯照片）或字体且加载失败影响判定，记 UNRESOLVED。"
+  },
+  "member_policy": {
+    "buttons": "灯光开关指右下角下面那个按钮（白天显示月亮），缩放开关指上面那个（显示带加号的放大镜）；按位置识别，不依赖类名。",
+    "room": "房间模型指地板、两面墙及其上的装饰、家具和地毯，不含下方投影和两个按钮。",
+    "night_members": "夜间“变暗”的成员按 input 的两句分组：墙面、地板、踢脚线、窗台（变成深灰和深棕，DR-01.C2）；桌面、显示器、地毯、绿植、海报（明显变暗，DR-01.C6）。"
+  },
+  "granularity_policy": {
+    "members": "同一句里并列、谓语相同的成员合为一条，任一成员不满足即不满足，按出错的成员数在档内取值：夜间变暗成深灰深棕的四项（DR-01.C2）、夜间明显变暗的五项（DR-01.C6）、桌面三件物品（SR-05.C3）、两个按钮的图标（SR-07.C2）、缩放时隐藏的椅子与灯光开关（DR-02.C3）、缩放开关的白底与减号图标（DR-02.C4）、回到白天的各项恢复（DR-01.C9）、退出缩放的各项恢复（DR-02.C5）。",
+    "facts": "部件的外观与位置分开（标牌、窗户、搁板与海报、书桌、显示器、补光灯、椅子、地毯各分外观与位置）；夜间的背景、墙地变暗、百叶帘、扇形亮光、粉色光晕、物体变暗、文字变色、图标变化各一条，因为看的部位和判法不同；“切换瞬时完成”单列。",
+    "same_fact": "功能与布局对同一部件各说一次的合为一条：木地板、两面墙与墙厚、搁板与海报的位置、书桌靠左墙、两台显示器的左右、补光灯的位置、地毯位置、右下角两个按钮。JFDI 标牌的投影、补光灯灯板的朝向分别并入各自的外观条。"
+  },
+  "measure_policy": {
+    "program_first": "背景与墙面采样、可见文字与控件、包围盒中心与大小、三视口缩放与滚动条、按钮位置、部件之间的相对位置、点击前后的颜色亮度变化、元素可见性、静置截图对比、媒体元素播放状态由程序测；程序不确定时交 Judge，不判 FAIL。",
+    "judge": "视角朝向、木纹、墙厚、各部件外观、百叶帘、扇形亮光、粉色光晕、图标形状、正面视角是定性视觉条件，交 Judge；规则写最低判定标准，不预设数值阈值。",
+    "qualitative_words": "“约 45°”“靠左”“中部偏前”“明显变暗”“柔和”“细高”只按明显偏离判不满足；色名只判色系。",
+    "visibility": "被其他部件挡住、看不清的成员，在判定文字里按看得见的部分判，看不见的不因此判不满足。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "description": "页面、位置与大小",
+      "target": "page",
+      "source_fields": [
+        "layout_constraints",
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "页面背景为浅天蓝色",
+          "target": "page.background",
+          "check": "默认（白天）状态下，页面背景是浅天蓝色。白色、灰色、深蓝或其他色相的不满足。房间下方的投影不算背景。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page.background"
+          ],
+          "note": "程序读 html、body 与最外层容器的背景计算值并在远离房间处采样；色名只判色系，不给色号。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "页面展示一个立体房间模型和两个图标按钮，没有其他文字或界面元素",
+          "target": "page.content",
+          "check": "页面上只有一个立体房间模型和右下角两个图标按钮。出现标题、说明、署名、其他按钮或控件的，不满足。房间里 JFDI 标牌上的字不算其他文字。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "note": "程序列出房间与两个按钮之外的可见文字与控件，可疑处看截图。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "房间模型位于视口正中",
+          "target": "room.position",
+          "check": "房间模型（含地板厚度，不含下方投影）可见包围盒的中心与视口中心基本重合，水平和竖直都没有明显偏移。透视带来的少量偏差不算偏离；明显靠向一侧或一角的不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": [
+            "desktop",
+            "short"
+          ],
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "两个视口都测，合为一条判定；程序报告中心偏移占视口的比例，边界交 Judge。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "整体尺寸随视口较短的一边等比缩放",
+          "target": "room.scale",
+          "check": "在 1280×800、1600×800、1280×640 三个视口下测房间模型可见包围盒：短边同为 800 的前两个视口下大小基本相同；短边为 640 时约为 1280×800 下的 0.8 倍；三者宽高比不变。大小固定不变、随视口宽度而不是短边缩放、缩放时变形的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": [
+            "desktop",
+            "wide",
+            "short"
+          ],
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "0.8 倍是两个视口短边之比（640/800），不是样式数值；程序报告比值，边界交 Judge。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "页面不出现滚动条",
+          "target": "page.scroll",
+          "check": "在 1280×800、1600×800、1280×640 三个视口下，页面都没有横向或纵向滚动条，文档宽高不超过视口。任一视口出现滚动条即不满足。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": [
+            "desktop",
+            "wide",
+            "short"
+          ],
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "note": "程序比较 scrollWidth/scrollHeight 与视口，并看 overflow 计算值。"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "description": "默认视角",
+      "target": "room.view",
+      "source_fields": [
+        "business_background",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background",
+            "layout_constraints"
+          ],
+          "source_quote": "默认视角从房间前方斜上方俯视",
+          "target": "room.angle",
+          "check": "默认状态下，房间是一个有厚度的立体模型，视线从房间前方的斜上方向下望：能同时看到地板的上表面和两面墙的内侧。正俯视的平面图、平视或仰视的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "背景“立体工作室房间插画”与布局的视角合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "房间绕竖直轴转了约 45°：两面墙的交角在画面上方正中、离观者最远，左墙向左前方展开，右墙向右前方展开，地板的前角朝下、离观者最近，没有墙的两侧敞开",
+          "target": "room.orientation",
+          "check": "房间转了约 45°：两面墙相交的墙角在画面上方正中、离观者最远；左墙向左前方展开，右墙向右前方展开；地板的一个角朝下、离观者最近；房间前方两侧没有墙，是敞开的（像切开两面墙的模型）。墙角不在上方正中、只看到一面墙、墙对着观者挡住房间内部、地板一条边而不是一个角朝向观者的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "同一句描述同一个摆放朝向，合为一条；“约 45°”只按明显偏离判。"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "description": "地板、墙与投影",
+      "target": "room.shell",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "地板为浅灰白色的木地板纹理，前沿露出一条棕色的地板厚度",
+          "target": "floor",
+          "check": "房间底部是一块有厚度的木地板：上表面是浅灰白色、带木地板纹理（看得出一条条木板）；前沿露出一条棕色的地板厚度。没有厚度、没有木纹、上表面不是浅灰白、厚度边不是棕色的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.floor"
+          ],
+          "note": "功能“一块有厚度的木地板”与布局的颜色、纹理、厚度合为一条（部件与同处说明的颜色合为一条，参照 237）。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "地板后方相交成直角的左墙和右墙，墙有可见的厚度，墙脚有踢脚线",
+          "target": "walls",
+          "check": "地板后方有左墙和右墙，两墙相交成直角；墙有可见的厚度（墙顶露出墙的厚度）；墙脚有踢脚线。缺一面墙、两墙不相交、看不出墙的厚度、没有踢脚线的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.walls"
+          ],
+          "note": "功能的墙与布局“墙顶露出墙的厚度”同一事实合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "墙面为白色和浅灰色，左墙更亮",
+          "target": "walls.color",
+          "check": "白天状态下，墙面是白色和浅灰色，左墙比右墙更亮。墙面是彩色或深色、右墙比左墙亮或两墙一样亮的，不满足，按出错的项数在档内取值。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.walls"
+          ],
+          "note": "程序在两面墙远离装饰处采样比较亮度；色名只判色系。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "房间下方一片柔和的投影",
+          "target": "room.shadow",
+          "check": "房间模型下方的背景上有一片柔和的投影（颜色比背景深、边缘渐隐）。没有投影、投影是硬边的深色块的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "description": "墙面装饰",
+      "target": "room.wall_decor",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "左墙上一块黑色长方形标牌，上面是白色粗体字“JFDI”",
+          "target": "sign.look",
+          "check": "左墙上有一块黑色的长方形标牌，上面是白色粗体字“JFDI”；标牌带一片柔和的投影。缺标牌、不是黑色长方形、文字不对、文字不是白色粗体、没有投影的，不满足，按出错的项数在档内取值。大小写不计。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "sign"
+          ],
+          "note": "布局“带一片柔和的投影”同属标牌外观，并入本条；位置由 C2 判。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "JFDI 标牌挂在左墙书桌上方",
+          "target": "sign.position",
+          "check": "JFDI 标牌挂在左墙上、书桌的上方。挂在右墙、或不在书桌上方的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "sign",
+            "desk"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "右墙上一扇带白色窗框、中间有一根横档的窗户，窗外是浅蓝色天空，窗下有一条木质窗台",
+          "target": "window.look",
+          "check": "右墙上有一扇窗户：白色窗框，中间有一根横档；窗外是浅蓝色的天空；窗下有一条木质窗台。缺窗户、窗框不是白色、没有横档、窗外不是浅蓝天空、缺木质窗台的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "窗户在右墙靠左的位置",
+          "target": "window.position",
+          "check": "窗户在右墙上靠左（靠近两墙交角）的位置。在右墙中部偏右或靠右端的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "窗户右侧墙上一块白色悬空搁板，搁板上放着一个白色小方块灯和一盆种在陶土色花盆里的绿植",
+          "target": "shelf.look",
+          "check": "墙上有一块白色的悬空搁板，搁板上放着一个白色小方块灯和一盆绿植，花盆是陶土色。缺搁板、搁板不是白色或落在地上、缺小方块灯、缺绿植或花盆颜色不对的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "shelf"
+          ],
+          "note": "位置由 C7 判。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "搁板下方墙上一幅白底海报，画着戴墨镜的灰色卡通熊头",
+          "target": "poster.look",
+          "check": "墙上有一幅白底海报，画着一个戴墨镜的灰色卡通熊头。缺海报、不是白底、画的不是戴墨镜的熊头的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "poster"
+          ],
+          "note": "位置由 C7 判。"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "搁板和海报在窗户右侧上下排列",
+          "target": "shelf_poster.position",
+          "check": "搁板和海报都在右墙上、窗户的右侧，上下排列：搁板在上，海报在搁板下方。在窗户左侧、左右并排或海报在搁板上方的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "shelf",
+            "poster",
+            "window"
+          ],
+          "note": "功能“窗户右侧”“搁板下方”与布局同一位置关系合为一条。"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "description": "书桌与桌上物品",
+      "target": "room.desk",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "沿左墙摆放的一张升降书桌，黑色带白色斑点的石纹桌面，两条黑色 T 形桌腿，桌面下挂着一个浅色小抽屉",
+          "target": "desk.look",
+          "check": "房间里有一张书桌：桌面是黑色带白色斑点的石纹；两条黑色 T 形桌腿；桌面下挂着一个浅色小抽屉。缺书桌、桌面不是黑底白斑、桌腿不是两条黑色 T 形、缺小抽屉的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "desk"
+          ],
+          "note": "位置由 C2 判。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "书桌靠左墙摆放，长边与左墙平行",
+          "target": "desk.position",
+          "check": "书桌靠着左墙摆放，长边与左墙平行。书桌在房间中央、靠右墙或长边垂直于左墙的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "desk"
+          ],
+          "note": "功能“沿左墙摆放”与布局同一事实合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "桌面上的黑色桌垫、浅灰色键盘和一个深色小盒子",
+          "target": "desk.items",
+          "check": "桌面上有一块黑色桌垫、一个浅灰色键盘和一个深色小盒子。任一缺失或颜色不对即不满足，按出错的成员数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "desk"
+          ],
+          "note": "同一句里并列的三个桌面物品判法相同，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "桌面后部两台装在支臂上的显示器，左边一台为横向宽屏，右边一台为竖向，屏幕都是素灰色，不显示内容",
+          "target": "monitors.look",
+          "check": "桌面后部有两台装在支臂上的显示器：一台横向宽屏、一台竖向；两块屏幕都是素灰色，不显示任何内容（文字、网页、图片）。缺显示器、两台同向、缺支臂、屏幕有内容或不是灰色的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "monitors"
+          ],
+          "note": "左右顺序由 C5 判。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "横屏显示器在书桌中部、竖屏显示器在其右侧",
+          "target": "monitors.position",
+          "check": "横屏显示器在书桌的中部，竖屏显示器在它的右侧。顺序颠倒、横屏明显偏向书桌一端的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "monitors",
+            "desk"
+          ],
+          "note": "功能“左边一台为横向宽屏，右边一台为竖向”与布局同一事实合为一条。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "书桌左端一根细高的黑色灯杆，顶端是一块倾斜的长方形灯板",
+          "target": "lamp.look",
+          "check": "有一盏补光灯：一根细高的黑色灯杆，顶端是一块倾斜的长方形灯板，灯板斜向朝着左墙上方。缺灯杆或灯板、灯杆不是细高黑色、灯板不是长方形、灯板不倾斜或朝向别处的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "lamp"
+          ],
+          "note": "布局“灯板斜向朝着左墙上方”同属补光灯的样子，并入本条；位置由 C7 判。"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "补光灯在书桌左端",
+          "target": "lamp.position",
+          "check": "补光灯立在书桌的左端。在书桌中部、右端或离书桌很远的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "lamp",
+            "desk"
+          ],
+          "note": "功能“书桌左端”与布局同一位置合为一条。"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "description": "电竞椅与地毯",
+      "target": "room.chair_rug",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "一把黑色电竞椅，带红色包边、扶手和头枕，椅背上有一个小头像标志，底部是五爪星形的浅灰色椅脚",
+          "target": "chair.look",
+          "check": "房间里有一把黑色电竞椅：带红色包边、扶手和头枕；椅背上有一个小头像标志；底部是五爪星形的浅灰色椅脚。缺椅子、主色不是黑色、缺红色包边、缺扶手或头枕、缺头像标志、椅脚不是五爪星形或不是浅灰色的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "chair"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "电竞椅在书桌右前方，座位朝向书桌",
+          "target": "chair.position",
+          "check": "电竞椅在书桌的右前方，座位朝向书桌。椅子在书桌左侧或后方、座位背对书桌的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "chair",
+            "desk"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "地板中央一块深藏青色的长毛地毯",
+          "target": "rug.look",
+          "check": "地板上有一块深藏青色的长毛地毯（表面看得出毛绒质感）。缺地毯、颜色不是深藏青、表面完全平滑看不出长毛的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rug"
+          ],
+          "note": "位置由 C4 判。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "地毯在房间中部偏前，椅子立在地毯上",
+          "target": "rug.position",
+          "check": "地毯在房间地板的中部偏前（靠近地板朝向观者的那个角），电竞椅立在地毯上。地毯贴着墙角、在房间后部，或椅子不在地毯上的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rug",
+            "chair"
+          ],
+          "note": "功能“地板中央”与布局“中部偏前”说同一位置，按布局判，合为一条。"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "description": "两个图标按钮（默认状态）",
+      "target": "buttons",
+      "source_fields": [
+        "business_background",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background",
+            "layout_constraints"
+          ],
+          "source_quote": "两个图标按钮固定在视口右下角，上下排列",
+          "target": "buttons.position",
+          "check": "视口右下角有两个圆形图标按钮，上下排列，在 1280×800 和 1280×640 两个视口下都贴近视口右下角。缺按钮、不是两个、左右排列、不在右下角的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": [
+            "desktop",
+            "short"
+          ],
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "note": "背景“右下角有两个圆形图标按钮”与布局同一事实合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "下面的是灯光开关（白天显示月亮图标），上面的是缩放开关（显示带加号的放大镜图标）",
+          "target": "buttons.icons",
+          "check": "默认状态下，下面的按钮图标是月亮，上面的按钮图标是带加号的放大镜。任一图标不对、上下顺序颠倒的，不满足，按出错的按钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "note": "同一句里两个按钮的图标判法相同，合为一条；按钮作用由 DR-01、DR-02 判。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "图标为中蓝色，按钮平时没有底色，只显示图标",
+          "target": "buttons.look",
+          "check": "默认状态下，两个按钮的图标都是中蓝色（中等明度的蓝），按钮没有底色、边框或底板，只显示图标本身。图标不是蓝色、或按钮带明显的底色圆盘的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "description": "灯光开关：夜间模式",
+      "target": "night",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "页面背景变为深海军蓝",
+          "target": "night.background",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：页面背景变为深海军蓝。背景不变、变成黑色或其他色相的，不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "page.background",
+            "buttons"
+          ],
+          "note": "程序在远离房间处采样。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "墙面、地板、踢脚线和窗台都变暗成深灰和深棕",
+          "target": "night.shell",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：墙面、地板、踢脚线和窗台都变暗，呈深灰和深棕。任一成员没有变暗或变成其他色相即不满足，按出错的成员数在档内取值。被扇形亮光、粉色光晕照到的局部较亮不算没变暗。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "room.walls",
+            "room.floor",
+            "window"
+          ],
+          "note": "同一句里并列的四个成员判法相同，合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "窗户被一幅木色横条百叶帘完全遮住",
+          "target": "night.blinds",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：窗户被一幅木色的横条百叶帘完全遮住，看不到窗外的天空。没有百叶帘、只遮住一部分、帘子不是木色横条的，不满足，按出错的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "window"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "补光灯在左墙上投出一片暖白色的扇形亮光，照亮 JFDI 标牌周围",
+          "target": "night.lamp_light",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：补光灯在左墙上投出一片暖白色的扇形亮光，亮光覆盖 JFDI 标牌周围的墙面。没有亮光、亮光不在左墙、不是扇形、颜色是冷白或彩色、没照到 JFDI 标牌周围的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "interaction_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "lamp",
+            "sign"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "搁板上的小方块灯变为粉色并在搁板周围的墙面上映出一片粉色光晕",
+          "target": "night.shelf_light",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：搁板上的小方块灯变为粉色，搁板周围的墙面上映出一片粉色光晕。方块灯不变色、变成其他颜色、或没有粉色光晕的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "interaction_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "shelf"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "桌面、显示器、地毯、绿植和海报都明显变暗",
+          "target": "night.objects",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：桌面、显示器、地毯、绿植和海报都明显变暗。任一成员亮度没有明显降低即不满足，按出错的成员数在档内取值。被亮光照到的局部较亮不算没变暗。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "desk",
+            "monitors",
+            "rug",
+            "shelf",
+            "poster"
+          ],
+          "note": "同一句里并列的五个成员判法相同，合为一条；与 C2 分开，因为 C2 要求变成深灰和深棕两种色系，本条只要求比白天明显暗。"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "JFDI 文字变为浅灰色",
+          "target": "night.sign_text",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：JFDI 标牌上的文字由白色变为浅灰色（仍清楚可读）。文字仍是纯白、变成深色或彩色的，不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "sign"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "灯光开关的图标从月亮变为太阳",
+          "target": "night.icon",
+          "check": "点击灯光开关（右下角下面的按钮），等待 1 秒后，与点击前的白天截图对比：灯光开关的图标从月亮变为太阳。图标不变或变成其他图形的，不满足。",
+          "kind": "interaction_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "night",
+          "required_objects": [
+            "buttons"
+          ]
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "再次点击回到白天",
+          "target": "night.off",
+          "check": "在夜间模式下再点击一次灯光开关，等待 1 秒后：画面回到白天，与默认截图一致——背景浅天蓝、墙面地板恢复浅色、百叶帘消失露出窗外天空、扇形亮光和粉色光晕消失、各物体恢复亮度、JFDI 文字变回白色、图标变回月亮。任一项没恢复即不满足，按没恢复的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night_off",
+          "required_objects": [
+            "room",
+            "buttons"
+          ],
+          "note": "并列的各项恢复合为一条。"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "切换瞬时完成",
+          "target": "night.instant",
+          "check": "点击灯光开关进入夜间、再点击回到白天，两次都在点击后约 0.1 秒截一张、1 秒截一张：两张基本相同，即切换在点击后立即完成，没有可见的渐变过程。约 0.1 秒时仍处在明显的中间状态（颜色正在渐变、百叶帘正在翻转）的，不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night_instant",
+          "required_objects": [
+            "room"
+          ],
+          "note": "是否保留“瞬时”见待用户定（input_problem 已提出）。"
+        }
+      ]
+    },
+    {
+      "id": "DR-02",
+      "dimension": "dynamic",
+      "description": "缩放开关：正对书桌的近景",
+      "target": "zoom",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "点击缩放开关后镜头拉近并转到正对书桌的正面视角",
+          "target": "zoom.view",
+          "check": "白天状态下点击缩放开关（右下角上面的按钮），等待 1 秒后：镜头拉近，画面转成正对书桌的正面视角（书桌的长边与画面底边基本平行，看到的是书桌正面）。画面不变、只放大不转向、转到其他角度的，不满足，按出错的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "zoom",
+          "required_objects": [
+            "desk"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "书桌与两台显示器横向铺满视口，补光灯在左侧",
+          "target": "zoom.frame",
+          "check": "缩放状态下，书桌与两台显示器在水平方向铺满视口（左右基本到达视口边缘），补光灯在画面左侧。书桌只占画面中间一小块、显示器不在画面内、补光灯在右侧或看不到的，不满足，按出错的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "zoom",
+          "required_objects": [
+            "desk",
+            "monitors",
+            "lamp"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "电竞椅和灯光开关隐藏",
+          "target": "zoom.hidden",
+          "check": "缩放状态下，电竞椅和灯光开关都不可见。任一仍可见即不满足，按仍可见的成员数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "zoom",
+          "required_objects": [
+            "chair",
+            "buttons"
+          ],
+          "note": "同一句里并列的两个成员判法相同，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "缩放开关变为白色圆底，图标变为带减号的放大镜",
+          "target": "zoom.button",
+          "check": "缩放状态下，缩放开关变成白色圆形底，图标变为带减号的放大镜。没有白色圆底、图标不变或不是带减号的放大镜的，不满足，按出错的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "zoom",
+          "required_objects": [
+            "buttons"
+          ],
+          "note": "同一句描述同一按钮的两处变化，合为一条。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "再次点击回到默认视角，椅子和灯光开关重新出现",
+          "target": "zoom.off",
+          "check": "在缩放状态下再点击一次缩放开关，等待 1 秒后：回到默认的斜俯视视角（与默认截图一致），电竞椅和灯光开关重新出现，缩放开关恢复无底色的带加号放大镜。任一项没恢复即不满足，按没恢复的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "zoom_off",
+          "required_objects": [
+            "room",
+            "chair",
+            "buttons"
+          ],
+          "note": "并列的恢复项合为一条。"
+        }
+      ]
+    },
+    {
+      "id": "DR-03",
+      "dimension": "dynamic",
+      "description": "夜间与缩放的组合",
+      "target": "night_zoom",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "夜间模式下也可以缩放，缩放后的画面同样保持夜间配色",
+          "target": "night_zoom.view",
+          "check": "先点击灯光开关进入夜间，等待 1 秒，再点击缩放开关，等待 1 秒：画面拉近到正对书桌的正面视角，同时保持夜间配色（深海军蓝背景、变暗的墙面与书桌、左墙的暖白色扇形亮光）。不能缩放、或缩放后恢复成白天配色的，不满足，按出错的项数在档内取值。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night_zoom",
+          "required_objects": [
+            "room",
+            "buttons"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "两种开关的状态都保持到下次点击",
+          "target": "night_zoom.hold",
+          "check": "在夜间缩放状态下再点击缩放开关，等待 1 秒：回到默认视角，仍是夜间配色，灯光开关重新出现且显示太阳图标。也就是说一个开关的切换不改变另一个开关的状态。回到默认视角时变回白天、或灯光开关显示月亮的，不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "night_zoom_out",
+          "required_objects": [
+            "room",
+            "buttons"
+          ],
+          "note": "“保持到下次点击”的静置部分由 DR-04 判，本条只判两个开关互不干扰。"
+        }
+      ]
+    },
+    {
+      "id": "DR-04",
+      "dimension": "dynamic",
+      "description": "准静态",
+      "target": "page.static",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "除点击切换外，画面静止，没有持续或循环播放的动画，也没有声音",
+          "target": "page.static",
+          "check": "默认、夜间、缩放三种状态下各静置 2 秒，前后两张截图相同：没有持续或循环的动画（如椅子转动、灯光变色），各开关的状态保持不变。程序同时检查页面上没有正在播放的 audio、video 元素；用其他方式发出的声音无法从截图判，不因此判不满足。任一状态有可见变化或有正在播放的媒体元素即不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "idle_default_night_zoom",
+          "required_objects": [
+            "room",
+            "buttons"
+          ],
+          "note": "“画面静止、没有循环动画、没有声音”合为一条准静态证据。"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-07.C1",
+        "downstream": [
+          "SR-07.C2",
+          "SR-07.C3",
+          "DR-01.*",
+          "DR-02.*",
+          "DR-03.*"
+        ],
+        "when": "确认没有可点击的灯光开关或缩放开关时，只阻断涉及缺失按钮的条件。"
+      },
+      {
+        "upstream": "SR-04.C1",
+        "downstream": [
+          "SR-04.C2",
+          "DR-01.C7"
+        ],
+        "when": "确认没有 JFDI 标牌时，标牌位置与夜间文字变色无法成立；DR-01.C4 只阻断“照亮 JFDI 标牌周围”一项。"
+      },
+      {
+        "upstream": "SR-04.C3",
+        "downstream": [
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C7",
+          "DR-01.C3"
+        ],
+        "when": "确认没有窗户时，窗户位置、以窗户为参照的搁板海报位置与百叶帘无法成立；DR-01.C2 只阻断窗台一项。"
+      },
+      {
+        "upstream": "SR-04.C5",
+        "downstream": [
+          "SR-04.C7",
+          "DR-01.C5"
+        ],
+        "when": "确认没有搁板或小方块灯时，搁板位置与夜间粉色灯光无法成立。"
+      },
+      {
+        "upstream": "SR-05.C1",
+        "downstream": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C5",
+          "SR-05.C7",
+          "SR-04.C2",
+          "SR-06.C2",
+          "DR-02.C1",
+          "DR-02.C2"
+        ],
+        "when": "确认没有书桌时，书桌位置、桌上物品与以书桌为参照的条件、正对书桌的缩放无法成立。"
+      },
+      {
+        "upstream": "SR-05.C6",
+        "downstream": [
+          "SR-05.C7",
+          "DR-01.C4"
+        ],
+        "when": "确认没有补光灯时，补光灯位置与夜间扇形亮光无法成立；DR-02.C2 只阻断“补光灯在左侧”一项。"
+      },
+      {
+        "upstream": "SR-06.C1",
+        "downstream": [
+          "SR-06.C2",
+          "SR-06.C4",
+          "DR-02.C3"
+        ],
+        "when": "确认没有电竞椅时，椅子位置、椅子立在地毯上与缩放时隐藏椅子无法成立；DR-02.C3 只阻断椅子一项。"
+      },
+      {
+        "upstream": "DR-01.C1",
+        "downstream": [
+          "DR-01.C9",
+          "DR-01.C10",
+          "DR-03.*"
+        ],
+        "when": "确认点击灯光开关后完全没有进入夜间时，回到白天、瞬时切换与夜间缩放无法成立。"
+      },
+      {
+        "upstream": "DR-02.C1",
+        "downstream": [
+          "DR-02.C5",
+          "DR-03.*"
+        ],
+        "when": "确认点击缩放开关后视角完全不变时，退出缩放与夜间缩放无法成立。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "duet 2026-12-08 提议，待用户定；冻结时确认",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与视角",
+        "cap": 1,
+        "requirements": [
+          "SR-01",
+          "SR-02"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "房间部件（地板墙面、墙面装饰、书桌与桌上物品、电竞椅与地毯）",
+        "cap": 5,
+        "requirements": [
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "开关按钮、夜间与缩放交互、准静态",
+        "cap": 4,
+        "requirements": [
+          "SR-07",
+          "DR-01",
+          "DR-02",
+          "DR-03",
+          "DR-04"
+        ]
+      }
+    ],
+    "cap_basis": "参照 236/237 的“页面 1、主体 7、交互与准静态 2”：本题是 T3，夜间模式与缩放两个开关的效果条目多、是主要看点，按钮外观与交互、准静态合为一个模块给 4；房间部件给 5；页面与视角 1。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-08",
+    "checked": [
+      "source quotes are exact substrings of input",
+      "parallel-member merging",
+      "same-fact ownership",
+      "module caps sum to 10",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "target registry / binding",
+      "GT self-test against rules",
+      "Judge run",
+      "release freeze",
+      "API calls for rules",
+      "model generation or scoring",
+      "user acceptance"
+    ]
+  },
+  "evidence_count": 50
+}
