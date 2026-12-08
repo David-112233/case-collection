@@ -1,0 +1,491 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-244",
+  "tier": "T1",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "revision": "manual_v1",
+  "revision_history": [],
+  "input_sha256": "cae6218edc4e4ab769a6fd14201dfb690075c59cf9fc23c617c8e4281188eace",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_draft",
+    "note": "2026-11-24 duet 由 GT 写出的草稿，尚未经用户审核；本草稿按当前 input 写。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json only；没有常识条件。motion“页面完全静止……”写成 DR-01 准静态。forbidden 为空，不另立禁令。",
+    "gt": "ground_truth.html = source.html 只删 CodePen 样板（README“GT 相对来源的改动”）。GT 只用于理解措辞与锚点绑定，不作要求来源。",
+    "model_outputs": "No model output exists or was read when drafting these rules."
+  },
+  "render_baseline": {
+    "status": "NOT_FROZEN",
+    "states": [
+      "default",
+      "idle_then_pointer"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ]
+    },
+    "note": "input 只写“面向桌面宽屏”，所有条件只在 1280×800 采证。套扣条件另取四对交点的放大截图给 Judge。悬停、点击后等 1 秒再截图。",
+    "resources": "页面无需外部资源；模型若引用外部资源且加载失败影响判定，记 UNRESOLVED。"
+  },
+  "member_policy": {
+    "rings": "五个圆环按颜色识别（蓝、黄、黑、绿、红），不依赖 DOM 结构或类名；画法不限（CSS、SVG、Canvas 均可）。",
+    "pairs": "相交的四对：蓝与黄、黄与黑、黑与绿、绿与红；每对上下两个交点。"
+  },
+  "granularity_policy": {
+    "members": "五个环判法相同的合为一条，按出错的环数取档；四对套扣判法相同（看两个交点谁在上）合为 SR-04.C1，按出错的环对数取档。",
+    "facts": "大小、环线形态、粗细比例、颜色分开；排列分为排序、同排对齐与等距、空隙、上下排高差。",
+    "same_fact": "功能与布局对同一事实各说一次的合为一条：颜色（SR-02.C4）、套扣（SR-04.C1）。motion 的静止与无交互同一句，合为 DR-01。"
+  },
+  "measure_policy": {
+    "program_first": "背景与环的颜色、外径、环线粗细、圆心位置、间距与空隙、五环包围盒位置由程序测；程序不确定时交 Judge，不判 FAIL。",
+    "judge": "套扣的上下关系看放大截图交 Judge；环线是否均匀纯色交 Judge 复核。",
+    "qualitative_words": "“约十五分之一”“略宽于”“不到半个环的直径”“明显的空白”只按明显偏离判不满足；色名只判色系。",
+    "visibility": "被压在交点下面看不见的环段不算断开，这句写在判定文字里。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "description": "页面背景、位置与内容",
+      "target": "page",
+      "source_fields": [
+        "layout_constraints",
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "背景为纯白色",
+          "target": "page.background",
+          "check": "页面背景是纯白色（或几乎纯白）。灰色、米色、彩色，或带渐变、纹理、图案的背景不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page.background"
+          ],
+          "note": "程序读 html、body 与最外层容器的背景计算值，并在环内和远离五环处采样。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "五环整体在视口中水平居中，位于页面上部，上方留有明显的空白",
+          "target": "rings.position",
+          "check": "在 1280×800 视口下，五个环合起来的包围盒水平居中（左右留白基本相等），位于页面上部，顶边与视口上沿之间留有明显的空白。明显偏左或偏右、紧贴顶边、或位于页面竖直中部及以下的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "同一句说同一整体的位置，合为一条；程序报告左右留白差与上方留白。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "页面只有五个圆环，没有其他文字、图片或界面元素",
+          "target": "page.content",
+          "check": "页面上只有五个圆环，没有标题、说明文字、图片、按钮或其他可见元素。多出任何其他内容的不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "note": "程序列出五环以外的可见文字与元素，可疑处看截图。"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "description": "圆环的大小、粗细与颜色",
+      "target": "rings.look",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "五个圆环大小相同",
+          "target": "rings.size",
+          "check": "五个圆环的外径基本相同，没有明显大小不一。按与其他环明显不同的环数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "程序报告五环外径，边界交 Judge。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "都是粗细均匀的纯色圆环（只有环线，环内透出背景）",
+          "target": "rings.stroke",
+          "check": "每个环都是一圈粗细均匀的纯色环线，环内是空的、透出白色背景；不是实心圆盘，环线没有渐变、描边或明显粗细变化。在交点处被别的环压住而看不见的一小段不算断开或缺失。任一环不满足即不满足，按出错的环数在档内取值。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "五个环判法相同，合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "环线粗细约为圆环外径的十五分之一",
+          "target": "rings.thickness",
+          "check": "环线粗细约为圆环外径的十五分之一，是一道明显的粗线条。细如发丝、或粗到环内空心只剩很小一块的，不满足，按出错的环数在档内取值。只判明显偏离。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "程序报告环线粗细与外径之比，边界交 Judge。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "蓝、黄、黑、绿、红分别为饱和的蓝色、明黄色、纯黑色、绿色和红色",
+          "target": "rings.color",
+          "check": "五个环的颜色分别是饱和的蓝色、明黄色、纯黑色（或近黑）、绿色和红色，每种颜色只用一次（各环的位置见 SR-03.C1）。暗淡发灰、色系不对或两环同色的，不满足，按出错的环数在档内取值。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "功能“颜色分别为蓝、黄、黑、绿、红”与布局同一事实，合为一条；色名只判色系。"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "description": "五环的排列",
+      "target": "rings.layout",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "上排从左到右为蓝、黑、红三个环……下排为黄、绿两个环……黄环位于蓝环与黑环之间的下方，绿环位于黑环与红环之间的下方",
+          "target": "rings.order",
+          "check": "五个环排成两排：上排从左到右是蓝、黑、红三个环；下排是黄、绿两个环，黄环在蓝环与黑环之间的下方，绿环在黑环与红环之间的下方。任一环所在的排或左右位置不对的，不满足，按位置不对的环数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "圆心在同一水平线上、间距相等……圆心在同一水平线上",
+          "target": "rings.rows",
+          "check": "上排三个环的圆心在同一条水平线上，相邻圆心间距基本相等；下排两个环的圆心也在同一条水平线上。任一排圆心明显高低不齐、或上排两段间距明显不等的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "两排各自“圆心在同一水平线上”判法相同，与上排等距同属一句，合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "相邻两环之间留有一道略宽于环线粗细的空隙，彼此不接触……下排两环彼此也不接触",
+          "target": "rings.gaps",
+          "check": "上排相邻两环（蓝与黑、黑与红）之间各有一道空隙，宽度略大于环线粗细，两环不接触、不相交；下排黄、绿两环之间也不接触。任一对相接、相交，或上排空隙明显比环线粗细宽得多的，不满足，按出错的环对数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "同排相邻环“不接触”判法相同，合为一条；“略宽于”只判明显偏离。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "比上排圆心低不到半个环的直径",
+          "target": "rings.offset",
+          "check": "下排圆心比上排圆心低，但低出的距离不到半个环的直径，因此下排的环与上排相邻的环相交。下排与上排同高、高于上排，或低到与上排完全分开、不相交的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "程序报告上下排圆心高差与直径之比。"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "description": "套扣",
+      "target": "rings.interlock",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "蓝环与黄环，上交点蓝环在上，下交点黄环在上；黄环与黑环，上交点黄环在上，下交点黑环在上；黑环与绿环，上交点黑环在上，下交点绿环在上；绿环与红环，上交点红环在上，下交点绿环在上",
+          "target": "rings.crossings",
+          "check": "四对相交的环（蓝与黄、黄与黑、黑与绿、绿与红）各有上下两个交点，在两个交点上压在上面的环不同，形成套扣；压在上面的环在交点处完整连续，被压住的环在交点处被遮住。要求的次序是：蓝与黄，上交点蓝在上、下交点黄在上；黄与黑，上交点黄在上、下交点黑在上；黑与绿，上交点黑在上、下交点绿在上；绿与红，上交点红在上、下交点绿在上。某一对不相交、两个交点都是同一个环在上（只是叠放、没有套扣）、或上下次序与要求相反的，这一对算错；按出错的环对数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "note": "功能“相邻的圆环两两相交并互相套扣”与布局的八个交点次序是同一事实；四对判法相同，按用户要求合为一条，按出错的环对数取档。Judge 看放大的交点截图。"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "description": "准静态",
+      "target": "page.static",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "页面完全静止，没有动画，也没有悬停、点击等交互效果",
+          "target": "page.static",
+          "check": "页面加载 1 秒后静置 2 秒，前后两张截图相同；再在五环上悬停、点击各一次，每次等 1 秒截图，画面与静置时相同。任何可见变化（动画、悬停或点击引起的变化）都不满足。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "idle_then_pointer",
+          "required_objects": [
+            "page"
+          ],
+          "note": "静止与无交互同一句，合为一条（同 case-237 DR-03 的做法，另加一次悬停与点击）。"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C4",
+        "downstream": [
+          "SR-03.C1",
+          "SR-04.C1"
+        ],
+        "when": "确认五环颜色无法区分（如同色）时，按颜色定义的排列与套扣次序无法成立。"
+      },
+      {
+        "upstream": "SR-03.C4",
+        "downstream": [
+          "SR-04.C1"
+        ],
+        "when": "确认上下排的环不相交时，套扣无法成立（SR-04.C1 中不相交的环对本身也算错）。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "duet 2026-12-08 提议，待用户定；冻结时确认",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与准静态",
+        "cap": 1,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "圆环的大小、粗细与颜色",
+        "cap": 3,
+        "requirements": [
+          "SR-02"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "排列与套扣",
+        "cap": 6,
+        "requirements": [
+          "SR-03",
+          "SR-04"
+        ]
+      }
+    ],
+    "cap_basis": "作品重点是排列与套扣（business_background“重点是五个圆环之间一上一下的套扣关系”），排列与套扣合给 6；圆环本身 3；页面与准静态 1。套扣只有一条（最多扣 1.5），所以和排列放进同一模块，避免一个单条模块上限高于它能扣到的分。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-08",
+    "checked": [
+      "source quotes are exact substrings of input",
+      "parallel-member merging",
+      "same-fact ownership",
+      "module caps sum to 10",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "target registry / binding",
+      "GT self-test against rules",
+      "Judge run",
+      "release freeze",
+      "API calls for rules",
+      "model generation or scoring",
+      "user acceptance"
+    ]
+  },
+  "evidence_count": 13
+}
