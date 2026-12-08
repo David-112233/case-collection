@@ -18,7 +18,7 @@
 | | dot | duet |
 |---|---|---|
 | 主要职责 | 采集：搜索、认领、抓取、筛选、整理审核清单、执行入库 | **优先加工 `cases/` 里归属自己的案例**；队列空了再采集 |
-| 可以写 | `data_intake/`；入库时新建 `cases/case-NNN-TX/` 并追加 `cases/registry.csv` | `cases/` 下归属 duet 的案例目录；采集时写自己的批次目录与 `data_intake/ledger/` |
+| 可以写 | `data_intake/`；入库时新建 `cases/case-NNN-TX/` 并追加 `cases/registry.csv` | `cases/` 下归属 duet 的案例目录；`evaluations/R02…/cases/<自己的案例>/` 与 `evaluations/R02…/generation/<自己的案例>_…/`；采集时写自己的批次目录与 `data_intake/ledger/` |
 | 不可以写 | 案例内容（input、GT、规则） | `user_review` 字段、入库、`reference/` |
 
 两者共同禁止：改 `reference/`；改对方的案例目录或批次文件；重判对方认领的作品。认领规则见 [data_intake/README.md](data_intake/README.md)：先认领并推送，成功后才抓取和判断，先到先得。工具都在 `data_intake/tools/`（`claim.py`、`decide.py`、`peek.py`、`triage.py`、`shot.py`、`registry.py`、`admit_case.py`）。
@@ -36,11 +36,24 @@
 3. **`input.json`**：由 GT 写出，只写 GT 里确实有的、可判定的效果；只写结果，不写实现手段；部件清单进 `functional_requirements`，视角、位置、外观进 `layout_constraints`。
 4. **停下**：把阶段设为 `input_draft`，等用户审核 GT 与 input。用户通过后由用户指示；阶段 `input_approved` 只能在用户原话下设置。
 5. **规则草稿**（用户通过 input 之后才做）：`rules_drafts/manual_v1/eval_rules.json` 与生成 Prompt，格式见 `reference/examples_finished/`，写完运行 `python scripts/case_tools/check_rules.py cases/case-NNN-TX` 自检。规则的来源是 `input.json` 加基本常识（DEC-037），常识条目标 `source: common_sense` 和理由，不得引入新的业务内容或具体样式数值；**规则不得直接以 GT 为来源**，GT 只用于锚点绑定与自测。完成后阶段设为 `ready_for_review`，停下等用户。
-6. 此后的冻结、生成模型输出、评分都不在云端做。
+6. 之后进入第 4.5 节的评测流程；冻结由用户做。
 
 方法可参考 [input-sharpening](reference/skills/input-sharpening/SKILL.md)、[eval-rules-refinement](reference/skills/eval-rules-refinement/SKILL.md)，但前者写的是“改写已有 input”的流程，**新案例的顺序以本节为准**。
 
-**duet 不做：** 写 `FREEZE_v*.json`、宣布 accepted、生成模型输出、评分、调用付费 API、改他人案例目录、改 `reference/`、改 `user_review`。
+## 4.5 评测（duet，用户冻结之后）
+
+云端要完成**从 GT 到出分**的整条自动化评测，所有文件、路径、命名和要求与主仓库 R02 一致。先读 [评测文件布局手册](reference/docs/EVALUATION_FILE_MAP.md)、[现行计分口径摘要](reference/docs/SCORING_SUMMARY.md)、[评测流程 v6](reference/docs/evaluation_pipeline_v6.md)；完整样板是 `evaluations/R02_20261117_static-v3/cases/case-230-T1/`。
+
+- **轮次：** 沿用 `evaluations/R02_20261117_static-v3/`。你只写 `cases/<案例>/` 下属于自己案例的目录和 `generation/<案例>_…/`；`round.json`、`ROUND.md`、`config/`、轮次级提示词是只读快照，由 Claude 同步时更新，不要改。
+- **冻结全部由用户做**：规则冻结、语义冻结、执行冻结。台账阶段到 `frozen`（需用户指示）之前，不做生成与评测；看到输出后不得改规则条件、不得调模块上限、不得为调分改任何冻结文件。
+- **顺序：** 复制相近样板的 `preparation/` 与 `runtime/` 并改写 → 程序判定的单测通过 → 生成三个模型输出（`generated`）→ GT 自检全 PASS → 对每个模型评分（`evaluated`）→ 写 `评测报告.md`、`round_final_score.json`（`reported`）。每步由 `registry.py set-stage` 记录，`generated` 及之后不能越过 `frozen`。
+- **API：** 密钥只存在你的本地 `scripts/.env*`，**绝不提交、不打印、不写进任何文件**。付费调用前必须先通过 `python scripts/check_api_config.py` 和预算预检；`git config core.hooksPath .githooks` 会在提交前拒绝带密钥的内容。模板与说明见 `scripts/config_templates/README.md`。
+- **预算与授权（用户 2026-12-07 授权，沿用主仓库 R02 的口径）：** 允许调用 Kimi-K3、Qwen3.8-max、DeepSeek-V4-Pro-0813 生成，允许把规则、截图、证据发送到 Judge 接口。额度沿用本地 R02：单案例 20 元，GT 与各模型的单对象上限按样板里 `run_paid_evaluation.py` 的常量；请求前预留、记录 usage，出现未知计费时保留占用并停止。**超过上限或需要更改额度，停下问用户。**
+- **云端环境：** 与本地不同（系统、浏览器版本、字体），用户已说明不要求一致，评分有出入由用户在本地复核。如实把云端实际环境记进 `environment_check.json`，不要伪造成与本地相同。
+- **共享代码不改：** `scripts/eval_rules_generation/`、`scripts/model_output_generation/`、`scripts/evaluation_rounds/` 与主仓库逐字节一致，发布包会记录它们的指纹。发现缺陷时记进 `EVALUATION_NOTES.md` 并告诉用户。你可以新增案例自己的 `evaluation/preparation/` 脚本。测试说明见 [scripts/CLOUD_TESTS.md](scripts/CLOUD_TESTS.md)。
+- **不要：** 人工修补模型 HTML 后当原始输出；在冻结后改 input、GT、规则；把 GT 的外观当成新要求；失败的生成尝试要保留，不要删；GT 被 Judge 误判时先查提示词，无误则记为 Judge 问题，不反复重跑。
+
+**duet 不做：** 写冻结记录（`FREEZE_v*.json`、发布包的冻结动作）、宣布 accepted、改 `reference/`、改 `user_review`、改他人案例目录、超出预算的付费调用。
 
 ## 5. 硬规则（摘自主项目，不得改口径）
 

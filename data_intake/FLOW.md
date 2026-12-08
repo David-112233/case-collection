@@ -2,7 +2,7 @@
 
 从找到候选作品，到案例入库、做准静态 GT、写 input、两次用户审核、规则、同步回主仓库。图在 GitHub 上会直接渲染；各步骤的命令和规则见 [data_intake/README.md](README.md)（采集）与 [cases/README.md](../cases/README.md)（入库后的加工）。
 
-颜色：绿色是 dot、duet 在云端做的，橙色是用户做的，紫色是 Claude 在本地做的，灰色是结果。
+颜色：绿色是 dot、duet 在云端做的，橙色是用户做的，紫色是 Claude 在本地做的，灰色是结果。云端评测的文件布局见 [评测文件布局手册](../reference/docs/EVALUATION_FILE_MAP.md)。
 
 ## 一、从发现到用户标注（步骤 1–6）
 
@@ -24,7 +24,7 @@ flowchart TD
     class G result
 ```
 
-## 二、从入库到同步回主仓库（步骤 7–14）
+## 二、从入库到评测、同步回主仓库（步骤 7–16）
 
 加工顺序是：**来源源码 → 准静态 GT → 由 GT 写出 input → 用户审核 → 规则 → 用户审核 → 本地冻结**。有两个审核关卡，每个关卡 duet 都停下等用户。
 
@@ -39,15 +39,17 @@ flowchart TD
     M --> N["12 用户审核规则<br/>关卡二"]
     N -->|有意见| O["duet 修改规则<br/>再提交"]
     O --> M
-    N -->|通过| P["13 本地冻结<br/>Claude 在本地做"]
-    P --> Q["14 同步主仓库<br/>案例目录原样拷回"]
+    N -->|通过| P["13 用户冻结<br/>规则与评测包，用户做"]
+    P --> R["14 生成并评测（duet）<br/>三个模型输出、GT 自检、逐个评分"]
+    R --> T["15 写报告并复核<br/>评测报告，用户本地复核"]
+    T --> Q["16 同步主仓库<br/>Claude 在本地做"]
 
     classDef cloud fill:#E1F5EE,stroke:#0F6E56,color:#085041
     classDef user fill:#FAEEDA,stroke:#854F0B,color:#633806
     classDef local fill:#EEEDFE,stroke:#534AB7,color:#3C3489
-    class H,I,J,L,M,O cloud
-    class K,N user
-    class P,Q local
+    class H,I,J,L,M,O,R cloud
+    class K,N,P,T user
+    class Q local
 ```
 
 ## 每一步对应的位置
@@ -66,5 +68,7 @@ flowchart TD
 | 10 审核关卡一 | 用户 | `registry.py set-stage … input_approved --by-user` | 用户通过后阶段 `input_approved` |
 | 11 写规则 | duet | `scripts/case_tools/check_rules.py` | `rules_drafts/manual_v1/`；阶段 `ready_for_review` |
 | 12 审核关卡二 | 用户 | — | 用户审核规则 |
-| 13 冻结 | Claude（本地） | `registry.py set-stage … frozen --local` | `FREEZE_v*.json` |
-| 14 同步 | Claude（本地） | `registry.py set-stage … synced --local` | 主仓库 `cases/` |
+| 13 冻结 | **用户** | `registry.py set-stage … frozen --local` | 规则、语义、执行三次冻结；`FREEZE_v*.json`、`release_ready_NN.json` |
+| 14 生成并评测 | duet | `generate_*_output.py`、`run_paid_evaluation.py`；先过 `scripts/check_api_config.py` | `evaluations/R02…/cases/<案例>/` 与 `generation/<案例>_…/`；阶段 `generated`、`evaluated` |
+| 15 报告 | duet，用户复核 | `adjudicate_round_score.py` | `round_final_score.json`、`评测报告.md`；阶段 `reported` |
+| 16 同步 | Claude（本地） | `registry.py set-stage … synced --local` | 主仓库 `cases/` 与 `evaluations/` 对应目录 |

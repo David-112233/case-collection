@@ -26,9 +26,6 @@ from pathlib import Path
 from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
-
-from collect_codepen import css_features, js_features  # noqa: E402
 
 REPO_ROOT = SCRIPT_DIR.parents[1]
 CASES_DIR = REPO_ROOT / "cases"
@@ -59,6 +56,27 @@ EXTRA_CSS_FEATURES = {
     "css_counter": r"counter-(?:reset|increment|set)\s*:",
     "media_query": r"@media\b",
 }
+
+
+def css_features(css: str) -> dict[str, Any]:
+    return {
+        "has_animation_timeline": bool(re.search(r"\banimation-timeline\s*:", css, re.I)),
+        "has_animation_range": bool(re.search(r"\banimation-range(?:-start|-end)?\s*:", css, re.I)),
+        "has_view_timeline": bool(re.search(r"\bview-timeline(?:-name|-axis)?\s*:", css, re.I)),
+        "has_scroll_timeline": bool(re.search(r"\bscroll-timeline(?:-name|-axis)?\s*:", css, re.I)),
+        "has_scroll_function": bool(re.search(r"\bscroll\s*\(", css, re.I)),
+        "has_view_function": bool(re.search(r"\bview\s*\(", css, re.I)),
+        "has_sticky": bool(re.search(r"\bposition\s*:\s*sticky\b", css, re.I)),
+        "keyframes_count": len(re.findall(r"@(?:-webkit-)?keyframes\b", css, re.I)),
+    }
+
+
+def js_features(js: str) -> dict[str, bool]:
+    return {
+        "has_gsap": bool(re.search(r"\bgsap\b", js, re.I)),
+        "has_scroll_trigger": bool(re.search(r"\bScrollTrigger\b", js)),
+        "has_intersection_observer": bool(re.search(r"\bIntersectionObserver\b", js)),
+    }
 
 
 def pen_key(url: str) -> tuple[str, str] | None:

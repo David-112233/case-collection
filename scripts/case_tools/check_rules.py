@@ -4,7 +4,7 @@
 
 Checks: files exist and parse; input_sha256 equals the sha256 of input.json; case_id matches the directory;
 requirement / evidence ids are unique and every mandatory evidence has check, kind and source; for evidence with
-source=input the source_quote occurs verbatim in the named input fields; common_sense evidence states a reason (common_sense_reason);
+source=input the source_quote occurs in the named input fields (parts joined by …… must each occur, in order); common_sense evidence states a reason (common_sense_reason);
 dependency references point to existing evidence. Exit code 0 only when nothing failed (warnings do not fail).
 """
 import hashlib
@@ -18,6 +18,17 @@ INPUT_FIELDS = ["business_background", "functional_requirements", "layout_constr
 
 def norm(text: str) -> str:
     return re.sub(r"\s+", "", text or "")
+
+
+def all_parts_in_order(quote: str, text: str) -> bool:
+    """A quote may elide the middle with the Chinese ellipsis; every part must occur, in order."""
+    pos = 0
+    for part in [x for x in re.split(r"……|\.\.\.|…", quote) if x]:
+        i = text.find(part, pos)
+        if i < 0:
+            return False
+        pos = i + len(part)
+    return True
 
 
 def main() -> int:
@@ -84,7 +95,7 @@ def main() -> int:
                     quote, fields = norm(ev.get("source_quote", "")), ev.get("source_fields") or []
                     if not quote:
                         problems.append(f"{full}: source=input but no source_quote")
-                    elif not any(quote in field_text.get(f, "") for f in (fields or INPUT_FIELDS)):
+                    elif not any(all_parts_in_order(quote, field_text.get(f, "")) for f in (fields or INPUT_FIELDS)):
                         problems.append(f"{full}: source_quote not found verbatim in {fields or 'input'}")
                 elif src == "common_sense":
                     if not (ev.get("common_sense_reason") or ev.get("reason") or ev.get("note")):

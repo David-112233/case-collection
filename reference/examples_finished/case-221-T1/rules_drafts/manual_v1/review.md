@@ -13,6 +13,7 @@
 - 依据：当前 [input.json](../../input.json)（sha256 记录在规则里）加一条 DEC-037 常识条件。GT 只用来核对每条都能被满足（数据见 [review_20261121](../../review_20261121/review.md)），不从 GT 反推要求。
 - 起草时**没有读取任何模型输出**，包括案例目录里的 `case-221-duet.html`。
 - **12 条 Requirement，95 条 mandatory Evidence**：宽窄屏要求相同、合并计分 47 条，只看宽屏 39 条，只看窄屏 9 条。只有 D1 静态维度，没有 D2。
+- **2026-12-01 修订（用户要求，看过 R02 输出之后）：** 并列条件合为一条，95 → 79 条（宽+窄 40、宽 30、窄 9），原编号留空。合并的 7 组：SR-05.C1–C6、SR-05.C7–C9、SR-07.C5+C6、SR-07.C7–C12、SR-07.C15+C16、SR-07.C17+SR-08.C7、SR-09.C2+C3。严重度按出错对象数在档内取值。另加 6 个计分模块（`score_modules`）。下文“拆分原则”是 11-24 的写法，第 1 条与第 3 条第 1–3 项已由这次修订取代；文末清单是修订后的。
 - 采证视口：宽 1440×900、窄 375×812，都取整页截图。700–1023px 的中间宽度不计分（你已确认）。
 - 门禁 G1–G5 与 case-213 相同（契约 v2）；`forbidden` 为空，不另设禁令。
 
@@ -103,19 +104,12 @@
 | C3 | 宽 | 位于下排卡片下方偏右 | 图例整体位于下排三张卡片（Food Wars、Kakegurui、Inheritors）的下方，水平方向偏向页面主体的右侧（图例中心在主体内容水平中线右边）。 | geometry |
 | C4 | 窄 | 图例紧接在标题下方 | 图例在主标题下方、第一张卡片上方，两者之间没有其他内容。 | geometry |
 
-### SR-05 按剧集类型着色（卡片与图例色块）（10 条）
+### SR-05 按剧集类型着色（卡片与图例色块）（3 条）
 
 | ID | 视口 | 来源原文 | 判定 | 方式 |
 |---|---|---|---|---|
-| C1 | 宽+窄 | Korean Drama 为柠檬黄色底、深青绿色字 | Crash Landing on You 卡片（Korean Drama）：底色为柠檬黄色系（色相为黄，浅或中等明度；不按饱和度深浅扣分），卡片内文字（剧名与统计文字）为深青绿色。 | screenshot_visual |
-| C2 | 宽+窄 | Korean Drama 为柠檬黄色底、深青绿色字 | Inheritors 卡片（Korean Drama）：底色为柠檬黄色系（色相为黄，浅或中等明度；不按饱和度深浅扣分），卡片内文字（剧名与统计文字）为深青绿色。 | screenshot_visual |
-| C3 | 宽+窄 | Anime 为亮青绿色底、近白色字 | Food Wars 卡片（Anime）：底色为明亮的青绿色系（介于绿与青之间、明度高），卡片内文字为白色或近白色。 | screenshot_visual |
-| C4 | 宽+窄 | Korean Drama 为柠檬黄色底、深青绿色字 | The King 卡片（Korean Drama）：底色为柠檬黄色系（色相为黄，浅或中等明度；不按饱和度深浅扣分），卡片内文字（剧名与统计文字）为深青绿色。 | screenshot_visual |
-| C5 | 宽+窄 | Western Series 为天蓝色底、近白色字 | Mindhunter 卡片（Western Series）：底色为天蓝色系（明亮的蓝，偏青），卡片内文字为白色或近白色。 | screenshot_visual |
-| C6 | 宽+窄 | Anime 为亮青绿色底、近白色字 | Kakegurui 卡片（Anime）：底色为明亮的青绿色系（介于绿与青之间、明度高），卡片内文字为白色或近白色。 | screenshot_visual |
-| C7 | 宽+窄 | 卡片色底按图例色块着色 | 图例中 Korean Drama 的色块为柠檬黄色，与 Korean Drama 卡片的底色相同（目视为同一颜色）。 | screenshot_visual |
-| C8 | 宽+窄 | 卡片色底按图例色块着色 | 图例中 Anime 的色块为亮青绿色，与 Anime 卡片的底色相同（目视为同一颜色）。 | screenshot_visual |
-| C9 | 宽+窄 | 卡片色底按图例色块着色 | 图例中 Western Series 的色块为天蓝色，与 Western Series 卡片的底色相同（目视为同一颜色）。 | screenshot_visual |
+| C1 | 宽+窄 | Korean Drama 为柠檬黄色底、深青绿色字，Anime 为亮青绿色底、近白色字，Western Series 为天蓝色底、近白色字 | 六张卡片都按所属剧集类型着色，逐张核对：Korean Drama（Crash Landing on You、Inheritors、The King）底色为柠檬黄色系（色相为黄，浅或中等明度；不按饱和度深浅扣分），卡片内文字（剧名与统计文字）为深青绿色；Anime（Food Wars、Kakegurui）底色为明亮的青绿色系（介于绿与青之间、明度高），卡片内文字为白色或近白色；Western Series（Mindhunter）底色为天蓝色系（明亮的蓝，偏青），卡片内文字为白色或近白色。任一张不符即不满足。严重度按配色不符的卡片数在档内取值：1–2 张取档内低段，3–4 张取中段，5–6 张取高段。 | screenshot_visual |
+| C7 | 宽+窄 | 卡片色底按图例色块着色 | 图例三个色块分别与同类型卡片的底色相同（目视为同一颜色）：Korean Drama 色块为柠檬黄色，Anime 色块为亮青绿色，Western Series 色块为天蓝色。严重度按不符的色块数在档内取值：1 个取档内低段，2 个取中段，3 个取高段。 | screenshot_visual |
 | C10 | 宽+窄 | 卡片色底按图例色块着色 | 三种类型的卡片底色彼此可明显区分，尤其 Anime 的亮青绿与 Western Series 的天蓝不能混成同一颜色。 | screenshot_visual |
 
 ### SR-06 卡片内容与文字样式（15 条）
@@ -138,7 +132,7 @@
 | C14 | 宽+窄 | 剧名全大写、粗体 | 六张卡片的剧名都显示为全大写且为粗体。 | font_rendering |
 | C15 | 宽+窄 | 明显大于统计文字 | 六张卡片的剧名字号都明显大于同卡统计文字。 | geometry |
 
-### SR-07 宽屏卡片拼贴（17 条）
+### SR-07 宽屏卡片拼贴（10 条）
 
 | ID | 视口 | 来源原文 | 判定 | 方式 |
 |---|---|---|---|---|
@@ -146,21 +140,14 @@
 | C2 | 宽 | 上排从左到右为 Crash Landing on You、The King、Mindhunter | 上排三张卡片从左到右依次为 Crash Landing on You、The King、Mindhunter（按卡片左边缘或中心的水平顺序）。 | geometry |
 | C3 | 宽 | 下排从左到右为 Food Wars、Kakegurui、Inheritors | 下排三张卡片从左到右依次为 Food Wars、Kakegurui、Inheritors。 | geometry |
 | C4 | 宽 | 大致分上下两排 | 上排三张卡片的中心都高于下排三张卡片的中心，形成上下两排；同排卡片高低可以错落，不要求对齐。 | geometry |
-| C5 | 宽 | 其中 The King 最靠上 | The King 的上边缘高于 Crash Landing on You 和 Mindhunter 的上边缘，差距清楚可见。 | geometry |
-| C6 | 宽 | 其中 Kakegurui 位置偏高 | Kakegurui 的上边缘高于 Food Wars 和 Inheritors 的上边缘，差距清楚可见。 | geometry |
-| C7 | 宽 | 每张卡片都是正方形 | Crash Landing on You 卡片的宽和高相等（只允许取整造成的微小差异）。 | geometry |
-| C8 | 宽 | 每张卡片都是正方形 | Inheritors 卡片的宽和高相等（只允许取整造成的微小差异）。 | geometry |
-| C9 | 宽 | 每张卡片都是正方形 | Food Wars 卡片的宽和高相等（只允许取整造成的微小差异）。 | geometry |
-| C10 | 宽 | 每张卡片都是正方形 | The King 卡片的宽和高相等（只允许取整造成的微小差异）。 | geometry |
-| C11 | 宽 | 每张卡片都是正方形 | Mindhunter 卡片的宽和高相等（只允许取整造成的微小差异）。 | geometry |
-| C12 | 宽 | 每张卡片都是正方形 | Kakegurui 卡片的宽和高相等（只允许取整造成的微小差异）。 | geometry |
+| C5 | 宽 | 其中 The King 最靠上；下排从左到右为 Food Wars、Kakegurui、Inheritors，其中 Kakegurui 位置偏高 | 两排各有一张卡片偏高：上排 The King 的上边缘高于 Crash Landing on You 和 Mindhunter 的上边缘；下排 Kakegurui 的上边缘高于 Food Wars 和 Inheritors 的上边缘；两处差距都清楚可见。严重度按不符的处数在档内取值：一处取档内低段，两处取高段。 | geometry |
+| C7 | 宽 | 每张卡片都是正方形 | 六张卡片都是正方形：每张卡片的宽和高相等（只允许取整造成的微小差异）。严重度按不是正方形的卡片数在档内取值：1–2 张取档内低段，3–4 张取中段，5–6 张取高段。 | geometry |
 | C13 | 宽 | 大小略有差别，Crash Landing on You 最大 | Crash Landing on You 卡片边长严格大于其他五张；六张卡片尺寸属同一量级，没有某张远大于或远小于其余卡片。 | geometry |
 | C14 | 宽 | 卡片文字靠卡片底部排列 | 六张卡片的文字（剧名和统计文字）都贴近卡片底部，空白集中在文字上方。 | geometry |
-| C15 | 宽 | Kakegurui 盖住 Crash Landing on You 的右下角 | Kakegurui 与 Crash Landing on You 卡片的右下角区域重叠，重叠处 Kakegurui 在上；只压住角部，不覆盖 Crash Landing on You 的大部分。 | geometry_and_visual |
-| C16 | 宽 | Mindhunter 盖住 The King 的右下角 | Mindhunter 与 The King 卡片的右下角区域重叠，重叠处 Mindhunter 在上；只压住角部，不覆盖 The King 的大部分。 | geometry_and_visual |
-| C17 | 宽 | 卡片和 Mindhunter 的剧照都带柔和的投影 | 六张卡片都带柔和的投影（边缘虚化、颜色浅，不是实线描边或生硬的深色阴影）。 | screenshot_visual |
+| C15 | 宽 | Kakegurui 盖住 Crash Landing on You 的右下角，Mindhunter 盖住 The King 的右下角 | 两处压角都成立：Kakegurui 与 Crash Landing on You 卡片的右下角区域重叠，重叠处 Kakegurui 在上；Mindhunter 与 The King 卡片的右下角区域重叠，重叠处 Mindhunter 在上；每处都只压住角部，不覆盖下层卡片的大部分。严重度按不符的处数在档内取值：一处取档内低段，两处取高段。 | geometry_and_visual |
+| C17 | 宽 | 卡片和 Mindhunter 的剧照都带柔和的投影 | 六张卡片和 Mindhunter 的剧照都带柔和的投影（边缘虚化、颜色浅，不是实线描边或生硬的深色阴影）。严重度按缺少柔和投影的对象数在档内取值：1–2 个取档内低段，3–5 个取中段，6–7 个取高段。 | screenshot_visual |
 
-### SR-08 剧照（8 条）
+### SR-08 剧照（7 条）
 
 | ID | 视口 | 来源原文 | 判定 | 方式 |
 |---|---|---|---|---|
@@ -170,16 +157,14 @@
 | C4 | 宽 | Mindhunter 用 https://assets.codepen.io/567707/show-mindhunter.png | Mindhunter 的剧照使用 https://assets.codepen.io/567707/show-mindhunter.png 并实际显示出来（图片请求失败而地址正确时为 UNRESOLVED）。 | dom_url |
 | C5 | 宽 | Mindhunter 的剧照与卡片一样大 | 该剧照与 Mindhunter 卡片宽高相同（只允许取整造成的微小差异）。 | geometry |
 | C6 | 宽 | 并排紧贴在卡片右侧 | 该剧照位于 Mindhunter 卡片右侧，左边缘与卡片右边缘相接（无明显缝隙、不重叠），上下边缘与卡片对齐。 | geometry |
-| C7 | 宽 | 卡片和 Mindhunter 的剧照都带柔和的投影 | Mindhunter 剧照带柔和的投影。 | screenshot_visual |
 | C8 | 窄 | 不显示剧照 | 手机窄屏下两张剧照都不可见。 | screenshot_visual |
 
-### SR-09 爆米花装饰背景（3 条）
+### SR-09 爆米花装饰背景（2 条）
 
 | ID | 视口 | 来源原文 | 判定 | 方式 |
 |---|---|---|---|---|
 | C1 | 宽+窄 | 页面内容区的左下角用爆米花图片 https://assets.codepen.io/567707/bg-popcorn.png 作装饰背景 | 页面使用 https://assets.codepen.io/567707/bg-popcorn.png 并实际显示，位置在页面主体内容区的左下角（说明栏之上）（图片请求失败而地址正确时为 UNRESOLVED）。 | dom_url |
-| C2 | 宽 | 爆米花图在卡片下层，Food Wars | Food Wars 卡片与爆米花图局部重叠，重叠处卡片在上；其他卡片若与爆米花图重叠，也都在其上层。 | geometry_and_visual |
-| C3 | 宽 | 和主标题局部压在它上面 | 主标题与爆米花图局部重叠，重叠处主标题文字在上、可见。 | geometry_and_visual |
+| C2 | 宽 | 爆米花图在卡片下层，Food Wars 和主标题局部压在它上面 | Food Wars 卡片和主标题都与爆米花图局部重叠：重叠处 Food Wars 卡片在上（其他卡片若与爆米花图重叠，也都在其上层）；重叠处主标题文字在上、可见。严重度按不符的处数在档内取值：一处取档内低段，两处取高段。 | geometry_and_visual |
 
 ### SR-10 底部说明栏（11 条）
 

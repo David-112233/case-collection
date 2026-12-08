@@ -27,7 +27,7 @@
 
 ## 阶段与审核关卡
 
-`admitted` → `gt_ready` → `input_draft`（**duet 停下，等用户审核 GT 与 input**）→ `input_approved`（只有用户能设置）→ `rules_draft` → `ready_for_review`（**duet 再停下，等用户审核规则**）→ `frozen`（本地）→ `synced`（已拷回主仓库）。只前进不回退；回退须在 `note` 写明原因；没到 `input_approved` 不能进入 `rules_draft`；`frozen`、`synced` 由用户或 Claude 在本地设置。
+`admitted` → `gt_ready` → `input_draft`（**duet 停下，等用户审核 GT 与 input**）→ `input_approved`（只有用户能设置）→ `rules_draft` → `ready_for_review`（**duet 再停下，等用户审核规则**）→ `frozen`（用户冻结规则与评测包）→ `generated`（三个模型输出已保存）→ `evaluated`（全部受测对象已评分）→ `reported`（评测报告已写）→ `synced`（已拷回主仓库）。只前进不回退；回退须在 `note` 写明原因；没到 `input_approved` 不能进入 `rules_draft`；没到 `frozen` 不能进入 `generated` 及之后；`frozen`、`synced` 由用户或 Claude 在本地设置（加 `--local`）。评测的文件布局见 [评测文件布局手册](../reference/docs/EVALUATION_FILE_MAP.md)。
 
 ## 档位在 GT 之后复核
 

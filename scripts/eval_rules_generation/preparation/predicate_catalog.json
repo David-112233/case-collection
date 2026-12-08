@@ -1,0 +1,283 @@
+{
+  "contract_version": "preparation-predicates/1.0",
+  "scope": "Finite fact predicates; implementation does not imply Collector integration or formal readiness.",
+  "predicates": [
+    {
+      "predicate": "object_exists",
+      "implementation": "planned",
+      "requires": [
+        "certified_presence"
+      ],
+      "definition": "True/False only after reliable semantic resolution; not_found alone is UNRESOLVED."
+    },
+    {
+      "predicate": "control_available",
+      "implementation": "planned",
+      "requires": [
+        "role",
+        "open_action",
+        "options_scope"
+      ],
+      "definition": "Control role plus real open operation and options belonging to that control; static copied labels are insufficient."
+    },
+    {
+      "predicate": "count_equal",
+      "implementation": "implemented",
+      "requires": [
+        "complete_group_count"
+      ],
+      "definition": "actual == expected; enumerate complete scoped semantic group including extra/duplicate members."
+    },
+    {
+      "predicate": "multiset_equal",
+      "implementation": "implemented",
+      "requires": [
+        "complete_group_texts"
+      ],
+      "definition": "Counter(actual) == Counter(expected); preserves duplicates and extras, ignores order."
+    },
+    {
+      "predicate": "sequence_equal",
+      "implementation": "implemented",
+      "requires": [
+        "observed_sequence"
+      ],
+      "definition": "actual == expected; the actual sequence must not be constructed in expected order."
+    },
+    {
+      "predicate": "text_exact",
+      "implementation": "implemented",
+      "requires": [
+        "visible_text"
+      ],
+      "definition": "Exact normalized captured text; preserve source case, punctuation and brand spelling."
+    },
+    {
+      "predicate": "selection_equal",
+      "implementation": "implemented",
+      "requires": [
+        "initial_selected_text"
+      ],
+      "definition": "Initial actual selected text == source default; selecting it during reset cannot prove the initial default."
+    },
+    {
+      "predicate": "font_stack_prefix",
+      "implementation": "implemented",
+      "requires": [
+        "computed_font_family_stack"
+      ],
+      "definition": "Captured priority list begins with source list; unavailable named fonts may legally fall back."
+    },
+    {
+      "predicate": "number_close",
+      "implementation": "implemented",
+      "requires": [
+        "numeric_property_px"
+      ],
+      "definition": "abs(actual-expected) <= max(policy.absolute_px, policy.relative_fraction*abs(expected))."
+    },
+    {
+      "predicate": "ratio_close",
+      "implementation": "implemented",
+      "requires": [
+        "extent_px",
+        "reference_extent_px"
+      ],
+      "definition": "Compare actual pixels with expected_ratio*captured reference extent using approved pixel tolerance.",
+      "required_roles": [
+        "subject",
+        "reference"
+      ]
+    },
+    {
+      "predicate": "rem_close",
+      "implementation": "implemented",
+      "requires": [
+        "font_size_px",
+        "root_font_px"
+      ],
+      "definition": "Compare captured font-size pixels with source rem value times captured root font, using approved pixel tolerance."
+    },
+    {
+      "predicate": "zero_sides",
+      "implementation": "implemented",
+      "requires": [
+        "four_border_widths_px"
+      ],
+      "definition": "All four captured border widths are zero; visual equivalents/overlays require separate painted-border evidence."
+    },
+    {
+      "predicate": "color_close",
+      "implementation": "implemented",
+      "requires": [
+        "reliable_opaque_color"
+      ],
+      "definition": "sRGB to Lab, CIEDE2000 <= approved delta; layered/alpha-dependent colors require Judge or measured compositing evidence."
+    },
+    {
+      "predicate": "border_visible",
+      "implementation": "planned",
+      "requires": [
+        "outer_edge_style",
+        "geometry",
+        "screenshot"
+      ],
+      "definition": "Continuous visible outer edge; evaluate specified thickness separately; CSS representation is not fixed."
+    },
+    {
+      "predicate": "same_row",
+      "implementation": "planned",
+      "requires": [
+        "member_rects"
+      ],
+      "definition": "Compare member vertical centers using approved measurement tolerance; do not impose an unspecified left/right order."
+    },
+    {
+      "predicate": "vertical_center",
+      "implementation": "planned",
+      "requires": [
+        "member_rects",
+        "container_rect"
+      ],
+      "definition": "abs(member.centerY-container.centerY) <= approved measurement tolerance referenced to container height.",
+      "required_roles": [
+        "members",
+        "container"
+      ]
+    },
+    {
+      "predicate": "leftmost",
+      "implementation": "planned",
+      "requires": [
+        "rects",
+        "container_rect"
+      ],
+      "definition": "Target is the leftmost required component in the specified container; compare observed positions.",
+      "required_roles": [
+        "subject",
+        "peers",
+        "container"
+      ]
+    },
+    {
+      "predicate": "rightmost",
+      "implementation": "planned",
+      "requires": [
+        "rects",
+        "container_rect"
+      ],
+      "definition": "Target is the rightmost required component in the specified container; compare observed positions.",
+      "required_roles": [
+        "subject",
+        "peers",
+        "container"
+      ]
+    },
+    {
+      "predicate": "between",
+      "implementation": "planned",
+      "requires": [
+        "left_rect",
+        "middle_rect",
+        "right_rect"
+      ],
+      "definition": "Observed middle component lies between the two specified components along x.",
+      "required_roles": [
+        "left",
+        "subject",
+        "right"
+      ]
+    },
+    {
+      "predicate": "fills_remaining",
+      "implementation": "planned",
+      "requires": [
+        "content_rect",
+        "peer_rects",
+        "padding",
+        "gaps"
+      ],
+      "definition": "Compare target extent against actual remaining container content extent; use observed padding/gaps, not GT constants.",
+      "required_roles": [
+        "subject",
+        "container"
+      ]
+    },
+    {
+      "predicate": "grid_shape",
+      "implementation": "planned",
+      "requires": [
+        "complete_member_rects"
+      ],
+      "definition": "Source rows/columns; cluster actual rendered rows using approved geometric error; missing members handled by source dependencies."
+    },
+    {
+      "predicate": "equal_columns",
+      "implementation": "planned",
+      "requires": [
+        "column_rects"
+      ],
+      "definition": "Column widths agree within approved measurement tolerance; do not require a CSS Grid/Flex implementation."
+    },
+    {
+      "predicate": "gap_close",
+      "implementation": "planned",
+      "requires": [
+        "neighbor_rects"
+      ],
+      "definition": "Measure actual horizontal/vertical neighbor gaps against source numeric gap; row and column pairs both covered."
+    },
+    {
+      "predicate": "above",
+      "implementation": "planned",
+      "requires": [
+        "upper_rect",
+        "lower_rect"
+      ],
+      "definition": "The specified upper object's visual extent precedes lower object's extent along y; dependencies are per member.",
+      "required_roles": [
+        "upper",
+        "lower"
+      ]
+    },
+    {
+      "predicate": "visual_order",
+      "implementation": "planned",
+      "requires": [
+        "semantic_member_identity",
+        "rects"
+      ],
+      "definition": "Compare semantic identities in actual rendered order; CSS order and DOM order may differ; preserve unmatched members."
+    },
+    {
+      "predicate": "width_changes",
+      "implementation": "planned",
+      "requires": [
+        "closed_selection_states",
+        "widths",
+        "measurement_error"
+      ],
+      "definition": "At least one valid source longer-label state has a reliably different closed-control width from initial All; do not prescribe per-option width."
+    },
+    {
+      "predicate": "api_judge",
+      "implementation": "planned",
+      "requires": [
+        "declared_structured_facts",
+        "context_crops",
+        "state_images"
+      ],
+      "definition": "Judge only the explicit qualitative scope and cite supplied evidence; insufficient evidence is UNRESOLVED."
+    },
+    {
+      "predicate": "member_texts_equal",
+      "implementation": "planned",
+      "requires": [
+        "semantic_member_identity",
+        "visible_text_per_applicable_member",
+        "dependency_or_blockage_record"
+      ],
+      "definition": "Compare each identifiable applicable source member with its own expected text; missing whole cards belong to card-presence Evidence, not an automatic second title-count failure. Preserve per-member blockage for RQ-01."
+    }
+  ]
+}

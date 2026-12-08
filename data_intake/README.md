@@ -1,6 +1,6 @@
 # 数据收集路径（供云端智能体执行）
 
-更新：2026-11-24。整理者：Claude。本页是采集区（`data_intake/`）的执行说明。统一规则和角色边界见 [AGENTS.md](../AGENTS.md)；决策原文见 [DECISIONS](../reference/docs/DECISIONS.md)（DEC-031—036 是选题标准，**DEC-048 放开了 JavaScript、外部字体和图片**）；采集初期的旧方案在 [reference/history/](../reference/history/)，口径已过期，只供追溯。
+更新：2026-11-24。整理者：Claude。本页是采集区（`data_intake/`）的执行说明。统一规则和角色边界见 [AGENTS.md](../AGENTS.md)；决策原文见 [DECISIONS](../reference/docs/DECISIONS.md)（DEC-031—036 是选题标准，**DEC-048 放开了 JavaScript、外部字体和图片**）。
 
 ## 0. 先读这些
 
@@ -8,11 +8,11 @@
 |---|---|---|
 | 1 | [项目背景](../reference/docs/PROJECT_BACKGROUND.md) | 明白基准测什么、为什么只要难题、什么作品能改成案例 |
 | 2 | 本页 | 步骤、标准、协作规则 |
-| 3 | [reference/examples/](../reference/examples/) | 看 13 个已入库案例的题目和难点说明（先读其中的 README），知道成品长什么样；完成态样板见 [reference/examples_finished/](../reference/examples_finished/) |
+| 3 | [reference/examples/](../reference/examples/) | 看 4 个 input 写法样例；完成态样板（GT、input、规则一起）见 [reference/examples_finished/](../reference/examples_finished/) |
 | 4 | [archive/screening.csv](archive/screening.csv) | 看 265 条早期判断的写法，尤其是 7 条 accept 和被用户否掉的 U1、U2 |
 | 5 | [reference/dedupe_index.csv](../reference/dedupe_index.csv) | 主仓库全部 227 例的档位、来源链接和一句话背景，避免题材重复（链接级去重由脚本自动完成） |
 
-需要查原文时再看：[输出契约 v2](../reference/docs/output_contract_v2.md)（输出限制以它为准）、[任务定义 v5.2](../reference/docs/TASK_DEFINITION_v5_2_synced.md)（其中“禁止 JavaScript”已被取代）、[类型与难度模型 v2.1](../reference/docs/difficulty_model_v2_1.md)、[扩量方案](../reference/history/DATA-001-expansion-plan-20260928.md)。
+需要查原文时再看：[输出契约 v2](../reference/docs/output_contract_v2.md)（输出限制以它为准）、[任务定义 v5.2](../reference/docs/TASK_DEFINITION_v5_2_synced.md)（其中“禁止 JavaScript”已被取代）、[类型与难度模型 v2.1](../reference/docs/difficulty_model_v2_1.md)。
 
 ## 1. 一句话任务
 
@@ -69,7 +69,7 @@ git commit -m "认领：dot 第01轮" && git push origin main          # 4 立�
 
 ## 3. 当前进度
 
-- 实时进度看 [cases/INDEX.md](../cases/INDEX.md)（已入库案例）、候选状态表 [ledger/review.csv](ledger/review.csv) 和认领表 `ledger/claims.csv`。早期进度见 [archive/STATUS.md](archive/STATUS.md)，只供追溯。
+- 实时进度看 [cases/INDEX.md](../cases/INDEX.md)（已入库案例）、候选状态表 [ledger/review.csv](ledger/review.csv) 和认领表 `ledger/claims.csv`。早期的旧筛选表保留在 `archive/screening.csv`（去重用）。
 - 主仓库已有案例 `case-001`—`227`。dot 已收集约 300 个“空间关系”候选，审核清单在 [review_lists/20261121_dot/](review_lists/20261121_dot/)，**用户正在审核，任何人不得移动、改名、删除或覆盖其中的文件**。
 - 已入库案例 `case-228`—`254`（27 个，来自 dot 的空间关系首轮与追加审核）；其余候选的状态见 `ledger/review.csv`（pending/reserve/hold/rejected 等）。
 - 库内现有数量（名义值，部分旧案例不合格）：T1 11、T2 43、T3 55、T4 12、T5 49、T6 50。目标各 75，共 450；T4 不设硬目标。

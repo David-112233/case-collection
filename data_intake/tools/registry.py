@@ -9,9 +9,10 @@
 Order of work: source.html -> quasi-static ground_truth.html -> input.json (written from the GT) -> user reviews GT and input
 -> eval rules -> user reviews rules -> freeze -> sync. Stages (they only move forward):
   admitted -> gt_ready -> input_draft (duet stops, waits for the user) -> input_approved (user only) -> rules_draft
-  -> ready_for_review (duet stops, waits for the user) -> frozen -> synced (both local).
+  -> ready_for_review (duet stops, waits for the user) -> frozen (the user freezes rules and the evaluation package)
+  -> generated (three model outputs saved) -> evaluated (all subjects scored) -> reported (评测报告 written) -> synced.
 Moving backward requires --note with the reason. input_approved needs --by-user "<the user's words>"; frozen and synced need
---local; rules_draft and later cannot be reached before input_approved. user_review may only be changed on the user's
+--local; rules_draft and later cannot be reached before input_approved; generated and later cannot be reached before frozen. user_review may only be changed on the user's
 explicit instruction. The tier in the directory name is provisional until the GT exists: retier renames the case directory
 and is allowed only while the stage is admitted, gt_ready or input_draft (dry run unless --apply).
 """
@@ -25,7 +26,8 @@ REPO = Path(__file__).resolve().parents[2]
 CASES = REPO / "cases"
 REGISTRY = CASES / "registry.csv"
 FIELDS = ["case_id", "source_key", "tier", "owner", "stage", "updated", "note", "user_review"]
-STAGES = ["admitted", "gt_ready", "input_draft", "input_approved", "rules_draft", "ready_for_review", "frozen", "synced"]
+STAGES = ["admitted", "gt_ready", "input_draft", "input_approved", "rules_draft", "ready_for_review", "frozen",
+          "generated", "evaluated", "reported", "synced"]
 LOCAL_ONLY = {"frozen", "synced"}
 RETIER_OK = {"admitted", "gt_ready", "input_draft"}
 OWNERS = {"duet", "dot", "claude", "codex"}
@@ -145,6 +147,8 @@ def main() -> int:
             note = (note + " | " if note else "") + "用户通过 GT 与 input：" + args[args.index("--by-user") + 1].strip()
         if new_i > gate and cur_i < gate:
             sys.exit("refused: the user has not approved the GT and input yet (stage input_approved comes first)")
+        if new_i > STAGES.index("frozen") and cur_i < STAGES.index("frozen"):
+            sys.exit("refused: the user has not frozen the rules and evaluation package yet (stage frozen comes first)")
         if new in LOCAL_ONLY and "--local" not in args:
             sys.exit(f"{new} is done locally by the user or Claude: pass --local")
         row.update(stage=new, updated=today())

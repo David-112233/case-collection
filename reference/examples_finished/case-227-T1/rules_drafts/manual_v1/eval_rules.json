@@ -32,17 +32,17 @@
   },
   "member_policy": {
     "group_identity": "两组按可见位置区分：上方正面平铺的四张为悬浮组，下方墙角场景中的四张为斜靠组；不依赖 DOM 顺序或类名。",
-    "member_order": "组内第 N 张按可见位置从左到右确定；哪张图在哪个位置只由 SR-02/SR-03 的地址条件负责，其余条件只按位置判断。",
-    "pairs": "相邻关系按三对（1-2、2-3、3-4）逐对计。"
+    "member_order": "组内第 N 张按可见位置从左到右确定；哪张图在哪个位置只由 SR-02.C2 / SR-03.C2 负责，其余条件只按位置判断。",
+    "pairs": "相邻关系三对（1-2、2-3、3-4）合在一条条件内判。"
   },
   "granularity_policy": {
-    "members": "并列成员逐个成条：每张海报的地址、替代文字、比例、正面展示、无投影、立地面、靠墙、厚度、投影、表面光影各一条；相邻关系三对各一条。",
-    "aggregate": "数量、整组居中、同宽、等距、两组大小比较、两组空白是整组性质，各一条。",
-    "same_fact": "同一事实只放一条：顺序错误由位置-地址条件负责，替代文字按图片身份核对；“正面展示”与“不倾斜”合为一条。",
-    "scoring_merge": "计分沿用 R02 case-213 的并列失败合并裁定（用户 2026-11-17 确认用于 case-227）：同一检查模板在并列成员上、由同一处实现造成的失败合为一组，按整组影响只判一档；流水线逐条分留档。"
+    "members": "并列成员合为一条（用户 2026-12-01）：四张海报的地址、替代文字、比例、正面展示、无投影、立地面、靠墙、厚度、投影、表面光影各合为一条；相邻三对的窄缝、逐张升高、逐张变小各合为一条。任一成员不满足即判不满足，严重程度在判定时同步给出（DEC-052），按不满足的成员数和偏差程度取值。",
+    "aggregate": "数量、整组居中、一行、同宽、等距是整组性质，各一条；两组大小比较、两组空白和悬浮组与墙地的关系属于整体构图，放在 SR-01。",
+    "same_fact": "同一事实只放一条：顺序错误由地址条件负责，替代文字按图片身份核对；“正面展示”与“不倾斜”合为一条。",
+    "scoring_merge": "条件内已合并并列成员；不同条件由同一处实现造成的失败，只在同一模块内合为一组，扣组内最大值（与 case-217 相同）。"
   },
   "measure_policy": {
-    "program_first": "DOM、URL、几何事实由程序判；程序不确定时交回 Judge，不判 FAIL。",
+    "program_first": "DOM、URL、几何事实由程序判；合并条件中任一成员程序确定不满足即判 FAIL，全部成员确定满足才判 PASS，有成员测不准时交回 Judge，不判 FAIL。逐成员容差沿用 2026-11-17 冻结值。",
     "judge": "墙角、靠墙姿态、厚度、投影、表面光影是定性视觉条件，交 Judge；规则写出最低判定标准，不预设数值阈值。",
     "qualitative_words": "“略大”“大致居中”“窄缝”“明显空白”不设数值上下限；程序只给测量值，边界情况由 Judge 判断。"
   },
@@ -77,7 +77,7 @@
     {
       "id": "SR-01",
       "dimension": "static",
-      "description": "墙角场景",
+      "description": "墙角场景与整体构图",
       "target": "corner_scene",
       "source_fields": [
         "functional_requirements"
@@ -154,6 +154,70 @@
             "float",
             "lean"
           ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "与墙体和地面没有空间关联",
+          "target": "float.position",
+          "check": "悬浮组位于页面中上部、墙角场景上方，与墙面和地面没有摆放关系：不立在地面、不靠墙、不与墙角线重叠。",
+          "kind": "geometry_visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "required_objects": [
+            "float",
+            "corner_scene"
+          ],
+          "merged_from": [
+            "SR-04.C1"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "整体比悬浮的一组略大",
+          "target": "lean_vs_float.size",
+          "check": "斜靠组海报整体尺寸比悬浮组略大：平均渲染宽度和高度都大于悬浮组，但不是成倍放大。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "required_objects": [
+            "lean",
+            "float"
+          ],
+          "note": "程序比较平均宽高；“略”的上限不预设数值，接近成倍时交 Judge。",
+          "merged_from": [
+            "SR-05.C14"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "两组之间留有明显空白",
+          "target": "groups.gap",
+          "check": "悬浮组下边缘与斜靠组最高点之间有明显的竖直空白，两组不相接、不重叠。",
+          "kind": "geometry_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "required_objects": [
+            "lean",
+            "float"
+          ],
+          "merged_from": [
+            "SR-05.C15"
+          ]
         }
       ]
     },
@@ -192,14 +256,20 @@
           ],
           "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
           "target": "float.1.src",
-          "check": "悬浮组按可见位置从左到右第1张显示 https://assets.codepen.io/1025350/tahani.jpg（Tahani）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
+          "check": "悬浮组按可见位置从左到右依次显示 tahani.jpg（Tahani）、jason.jpg（Jason）、chidi.jpg（Chidi）、eleanor.jpg（Eleanor），地址前缀均为 https://assets.codepen.io/1025350/；每个位置的地址完全一致，且图片实际加载成功。任一位置不对即判不满足；判档时看错位的张数。评测网络导致加载失败记 UNRESOLVED。",
           "kind": "dom_url",
           "decider": "program",
           "viewport": "desktop",
           "required_objects": [
             "float.1.src"
           ],
-          "member": "float.1"
+          "member": "float.1",
+          "merged_from": [
+            "SR-02.C2",
+            "SR-02.C3",
+            "SR-02.C4",
+            "SR-02.C5"
+          ]
         },
         {
           "id": "C3",
@@ -208,124 +278,22 @@
           "source_fields": [
             "functional_requirements"
           ],
-          "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
-          "target": "float.2.src",
-          "check": "悬浮组按可见位置从左到右第2张显示 https://assets.codepen.io/1025350/jason.jpg（Jason）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
-          "kind": "dom_url",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.2.src"
-          ],
-          "member": "float.2"
-        },
-        {
-          "id": "C4",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
-          "target": "float.3.src",
-          "check": "悬浮组按可见位置从左到右第3张显示 https://assets.codepen.io/1025350/chidi.jpg（Chidi）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
-          "kind": "dom_url",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.3.src"
-          ],
-          "member": "float.3"
-        },
-        {
-          "id": "C5",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
-          "target": "float.4.src",
-          "check": "悬浮组按可见位置从左到右第4张显示 https://assets.codepen.io/1025350/eleanor.jpg（Eleanor）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
-          "kind": "dom_url",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.4.src"
-          ],
-          "member": "float.4"
-        },
-        {
-          "id": "C6",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
           "source_quote": "替代文字依次为",
           "target": "float.tahani.alt",
-          "check": "悬浮组中使用 tahani.jpg 的那张海报，替代文字为 Tahani from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
+          "check": "悬浮组四张海报的替代文字按图片身份对应：tahani.jpg 为 Tahani from The Good Place、jason.jpg 为 Jason from The Good Place、chidi.jpg 为 Chidi from The Good Place、eleanor.jpg 为 Eleanor from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。任一张不符即判不满足；判档时看不符的张数。",
           "kind": "dom_accessibility",
           "decider": "program",
           "viewport": "desktop",
           "required_objects": [
             "float.tahani.alt"
           ],
-          "member": "float.tahani"
-        },
-        {
-          "id": "C7",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "替代文字依次为",
-          "target": "float.jason.alt",
-          "check": "悬浮组中使用 jason.jpg 的那张海报，替代文字为 Jason from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
-          "kind": "dom_accessibility",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.jason.alt"
-          ],
-          "member": "float.jason"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "替代文字依次为",
-          "target": "float.chidi.alt",
-          "check": "悬浮组中使用 chidi.jpg 的那张海报，替代文字为 Chidi from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
-          "kind": "dom_accessibility",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.chidi.alt"
-          ],
-          "member": "float.chidi"
-        },
-        {
-          "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "替代文字依次为",
-          "target": "float.eleanor.alt",
-          "check": "悬浮组中使用 eleanor.jpg 的那张海报，替代文字为 Eleanor from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
-          "kind": "dom_accessibility",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.eleanor.alt"
-          ],
-          "member": "float.eleanor"
+          "member": "float.tahani",
+          "merged_from": [
+            "SR-02.C6",
+            "SR-02.C7",
+            "SR-02.C8",
+            "SR-02.C9"
+          ]
         }
       ]
     },
@@ -364,14 +332,20 @@
           ],
           "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
           "target": "lean.1.src",
-          "check": "斜靠组按可见位置从左到右第1张显示 https://assets.codepen.io/1025350/tahani.jpg（Tahani）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
+          "check": "斜靠组按可见位置从左到右依次显示 tahani.jpg（Tahani）、jason.jpg（Jason）、chidi.jpg（Chidi）、eleanor.jpg（Eleanor），地址前缀均为 https://assets.codepen.io/1025350/；每个位置的地址完全一致，且图片实际加载成功。任一位置不对即判不满足；判档时看错位的张数。评测网络导致加载失败记 UNRESOLVED。",
           "kind": "dom_url",
           "decider": "program",
           "viewport": "desktop",
           "required_objects": [
             "lean.1.src"
           ],
-          "member": "lean.1"
+          "member": "lean.1",
+          "merged_from": [
+            "SR-03.C2",
+            "SR-03.C3",
+            "SR-03.C4",
+            "SR-03.C5"
+          ]
         },
         {
           "id": "C3",
@@ -380,131 +354,29 @@
           "source_fields": [
             "functional_requirements"
           ],
-          "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
-          "target": "lean.2.src",
-          "check": "斜靠组按可见位置从左到右第2张显示 https://assets.codepen.io/1025350/jason.jpg（Jason）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
-          "kind": "dom_url",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2.src"
-          ],
-          "member": "lean.2"
-        },
-        {
-          "id": "C4",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
-          "target": "lean.3.src",
-          "check": "斜靠组按可见位置从左到右第3张显示 https://assets.codepen.io/1025350/chidi.jpg（Chidi）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
-          "kind": "dom_url",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3.src"
-          ],
-          "member": "lean.3"
-        },
-        {
-          "id": "C5",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "两组从左到右的顺序都是 Tahani、Jason、Chidi、Eleanor",
-          "target": "lean.4.src",
-          "check": "斜靠组按可见位置从左到右第4张显示 https://assets.codepen.io/1025350/eleanor.jpg（Eleanor）；地址完全一致，且图片实际加载成功。评测网络导致加载失败记 UNRESOLVED。",
-          "kind": "dom_url",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.4.src"
-          ],
-          "member": "lean.4"
-        },
-        {
-          "id": "C6",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
           "source_quote": "替代文字依次为",
           "target": "lean.tahani.alt",
-          "check": "斜靠组中使用 tahani.jpg 的那张海报，替代文字为 Tahani from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
+          "check": "斜靠组四张海报的替代文字按图片身份对应：tahani.jpg 为 Tahani from The Good Place、jason.jpg 为 Jason from The Good Place、chidi.jpg 为 Chidi from The Good Place、eleanor.jpg 为 Eleanor from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。任一张不符即判不满足；判档时看不符的张数。",
           "kind": "dom_accessibility",
           "decider": "program",
           "viewport": "desktop",
           "required_objects": [
             "lean.tahani.alt"
           ],
-          "member": "lean.tahani"
-        },
-        {
-          "id": "C7",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "替代文字依次为",
-          "target": "lean.jason.alt",
-          "check": "斜靠组中使用 jason.jpg 的那张海报，替代文字为 Jason from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
-          "kind": "dom_accessibility",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.jason.alt"
-          ],
-          "member": "lean.jason"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "替代文字依次为",
-          "target": "lean.chidi.alt",
-          "check": "斜靠组中使用 chidi.jpg 的那张海报，替代文字为 Chidi from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
-          "kind": "dom_accessibility",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.chidi.alt"
-          ],
-          "member": "lean.chidi"
-        },
-        {
-          "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "替代文字依次为",
-          "target": "lean.eleanor.alt",
-          "check": "斜靠组中使用 eleanor.jpg 的那张海报，替代文字为 Eleanor from The Good Place（img 的 alt，或等效的 aria-label + role=\"img\" 无障碍名称）；按图片身份核对，不因位置顺序错误重复扣分。",
-          "kind": "dom_accessibility",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.eleanor.alt"
-          ],
-          "member": "lean.eleanor"
+          "member": "lean.tahani",
+          "merged_from": [
+            "SR-03.C6",
+            "SR-03.C7",
+            "SR-03.C8",
+            "SR-03.C9"
+          ]
         }
       ]
     },
     {
       "id": "SR-04",
       "dimension": "static",
-      "description": "悬浮组的位置与排布",
+      "description": "悬浮组的排布",
       "target": "float",
       "source_fields": [
         "layout_constraints"
@@ -512,24 +384,6 @@
       "mandatory_evidence": [
         {
           "id": "C1",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "与墙体和地面没有空间关联",
-          "target": "float.position",
-          "check": "悬浮组位于页面中上部、墙角场景上方，与墙面和地面没有摆放关系：不立在地面、不靠墙、不与墙角线重叠。",
-          "kind": "geometry_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "float",
-            "corner_scene"
-          ]
-        },
-        {
-          "id": "C2",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -543,10 +397,13 @@
           "viewport": "desktop",
           "required_objects": [
             "float.center"
+          ],
+          "merged_from": [
+            "SR-04.C2"
           ]
         },
         {
-          "id": "C3",
+          "id": "C2",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -560,10 +417,13 @@
           "viewport": "desktop",
           "required_objects": [
             "float.row"
+          ],
+          "merged_from": [
+            "SR-04.C3"
           ]
         },
         {
-          "id": "C4",
+          "id": "C3",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -577,10 +437,13 @@
           "viewport": "desktop",
           "required_objects": [
             "float.width"
+          ],
+          "merged_from": [
+            "SR-04.C4"
           ]
         },
         {
-          "id": "C5",
+          "id": "C4",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -595,7 +458,34 @@
           "required_objects": [
             "float.gap"
           ],
-          "note": "等距是三个间距放在一起比较才有的整组性质，按一条计。"
+          "note": "等距是三个间距放在一起比较才有的整组性质，按一条计。",
+          "merged_from": [
+            "SR-04.C5"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "保持原图比例",
+          "target": "float.1.ratio",
+          "check": "悬浮组四张海报的渲染宽高比都与各自原图一致，不拉伸、不裁切。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "desktop",
+          "required_objects": [
+            "float.1.ratio"
+          ],
+          "member": "float.1",
+          "merged_from": [
+            "SR-04.C6",
+            "SR-04.C7",
+            "SR-04.C8",
+            "SR-04.C9"
+          ]
         },
         {
           "id": "C6",
@@ -604,16 +494,23 @@
           "source_fields": [
             "layout_constraints"
           ],
-          "source_quote": "保持原图比例",
-          "target": "float.1.ratio",
-          "check": "悬浮组第1张（Tahani）渲染宽高比与原图一致，不拉伸、不裁切。",
+          "source_quote": "正面展示",
+          "target": "float.1.flat",
+          "check": "悬浮组四张海报都正面展示，不旋转、不斜切、无透视变形。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
           "kind": "geometry",
           "decider": "program",
           "viewport": "desktop",
           "required_objects": [
-            "float.1.ratio"
+            "float.1.flat"
           ],
-          "member": "float.1"
+          "member": "float.1",
+          "note": "input“正面展示”与“不倾斜”是同一事实，合为一条。",
+          "merged_from": [
+            "SR-04.C10",
+            "SR-04.C11",
+            "SR-04.C12",
+            "SR-04.C13"
+          ]
         },
         {
           "id": "C7",
@@ -622,139 +519,9 @@
           "source_fields": [
             "layout_constraints"
           ],
-          "source_quote": "保持原图比例",
-          "target": "float.2.ratio",
-          "check": "悬浮组第2张（Jason）渲染宽高比与原图一致，不拉伸、不裁切。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.2.ratio"
-          ],
-          "member": "float.2"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "保持原图比例",
-          "target": "float.3.ratio",
-          "check": "悬浮组第3张（Chidi）渲染宽高比与原图一致，不拉伸、不裁切。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.3.ratio"
-          ],
-          "member": "float.3"
-        },
-        {
-          "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "保持原图比例",
-          "target": "float.4.ratio",
-          "check": "悬浮组第4张（Eleanor）渲染宽高比与原图一致，不拉伸、不裁切。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.4.ratio"
-          ],
-          "member": "float.4"
-        },
-        {
-          "id": "C10",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "正面展示",
-          "target": "float.1.flat",
-          "check": "悬浮组第1张（Tahani）正面展示，不旋转、不斜切、无透视变形。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.1.flat"
-          ],
-          "member": "float.1",
-          "note": "input“正面展示”与“不倾斜”是同一事实，合为一条。"
-        },
-        {
-          "id": "C11",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "正面展示",
-          "target": "float.2.flat",
-          "check": "悬浮组第2张（Jason）正面展示，不旋转、不斜切、无透视变形。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.2.flat"
-          ],
-          "member": "float.2",
-          "note": "input“正面展示”与“不倾斜”是同一事实，合为一条。"
-        },
-        {
-          "id": "C12",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "正面展示",
-          "target": "float.3.flat",
-          "check": "悬浮组第3张（Chidi）正面展示，不旋转、不斜切、无透视变形。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.3.flat"
-          ],
-          "member": "float.3",
-          "note": "input“正面展示”与“不倾斜”是同一事实，合为一条。"
-        },
-        {
-          "id": "C13",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "正面展示",
-          "target": "float.4.flat",
-          "check": "悬浮组第4张（Eleanor）正面展示，不旋转、不斜切、无透视变形。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.4.flat"
-          ],
-          "member": "float.4",
-          "note": "input“正面展示”与“不倾斜”是同一事实，合为一条。"
-        },
-        {
-          "id": "C14",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
           "source_quote": "无投影",
           "target": "float.1.shadow",
-          "check": "悬浮组第1张（Tahani）周围没有可见投影。",
+          "check": "悬浮组四张海报周围都没有可见投影。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
           "kind": "screenshot_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -762,64 +529,13 @@
             "float.1.shadow"
           ],
           "member": "float.1",
-          "note": "程序先查 box-shadow / drop-shadow；没查到也要看截图，因为影子可能由伪元素或背景画出。"
-        },
-        {
-          "id": "C15",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "无投影",
-          "target": "float.2.shadow",
-          "check": "悬浮组第2张（Jason）周围没有可见投影。",
-          "kind": "screenshot_visual",
-          "decider": "program+judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.2.shadow"
-          ],
-          "member": "float.2",
-          "note": "程序先查 box-shadow / drop-shadow；没查到也要看截图，因为影子可能由伪元素或背景画出。"
-        },
-        {
-          "id": "C16",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "无投影",
-          "target": "float.3.shadow",
-          "check": "悬浮组第3张（Chidi）周围没有可见投影。",
-          "kind": "screenshot_visual",
-          "decider": "program+judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.3.shadow"
-          ],
-          "member": "float.3",
-          "note": "程序先查 box-shadow / drop-shadow；没查到也要看截图，因为影子可能由伪元素或背景画出。"
-        },
-        {
-          "id": "C17",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "无投影",
-          "target": "float.4.shadow",
-          "check": "悬浮组第4张（Eleanor）周围没有可见投影。",
-          "kind": "screenshot_visual",
-          "decider": "program+judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "float.4.shadow"
-          ],
-          "member": "float.4",
-          "note": "程序先查 box-shadow / drop-shadow；没查到也要看截图，因为影子可能由伪元素或背景画出。"
+          "note": "程序先查 box-shadow / drop-shadow；没查到也要看截图，因为影子可能由伪元素或背景画出。",
+          "merged_from": [
+            "SR-04.C14",
+            "SR-04.C15",
+            "SR-04.C16",
+            "SR-04.C17"
+          ]
         }
       ]
     },
@@ -876,7 +592,7 @@
           ],
           "source_quote": "相邻海报之间留有窄缝、互不重叠",
           "target": "lean.pair12.gap",
-          "check": "斜靠组第1张（Tahani）与第2张（Jason）之间互不重叠，并留有可见的窄缝；紧贴无缝、重叠，或间距大到不像同一排的不满足。",
+          "check": "斜靠组相邻海报（第1-2、2-3、3-4 张，共三对）之间都互不重叠，并留有可见的窄缝；紧贴无缝、重叠，或间距大到不像同一排的不满足。任一对不满足即判不满足；判档时看不满足的对数和偏差程度。",
           "kind": "geometry_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -884,7 +600,12 @@
             "lean.1",
             "lean.2"
           ],
-          "member": "lean.pair12"
+          "member": "lean.pair12",
+          "merged_from": [
+            "SR-05.C3",
+            "SR-05.C4",
+            "SR-05.C5"
+          ]
         },
         {
           "id": "C4",
@@ -893,17 +614,23 @@
           "source_fields": [
             "layout_constraints"
           ],
-          "source_quote": "相邻海报之间留有窄缝、互不重叠",
-          "target": "lean.pair23.gap",
-          "check": "斜靠组第2张（Jason）与第3张（Chidi）之间互不重叠，并留有可见的窄缝；紧贴无缝、重叠，或间距大到不像同一排的不满足。",
-          "kind": "geometry_visual",
-          "decider": "program+judge",
+          "source_quote": "斜靠的一组底边立在地面上",
+          "target": "lean.1.floor",
+          "check": "斜靠组四张海报的底边都落在墙角线下方的地面区域。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
           "viewport": "desktop",
           "required_objects": [
-            "lean.2",
-            "lean.3"
+            "lean.1",
+            "corner_scene"
           ],
-          "member": "lean.pair23"
+          "member": "lean.1",
+          "merged_from": [
+            "SR-05.C6",
+            "SR-05.C7",
+            "SR-05.C8",
+            "SR-05.C9"
+          ]
         },
         {
           "id": "C5",
@@ -912,104 +639,9 @@
           "source_fields": [
             "layout_constraints"
           ],
-          "source_quote": "相邻海报之间留有窄缝、互不重叠",
-          "target": "lean.pair34.gap",
-          "check": "斜靠组第3张（Chidi）与第4张（Eleanor）之间互不重叠，并留有可见的窄缝；紧贴无缝、重叠，或间距大到不像同一排的不满足。",
-          "kind": "geometry_visual",
-          "decider": "program+judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3",
-            "lean.4"
-          ],
-          "member": "lean.pair34"
-        },
-        {
-          "id": "C6",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "斜靠的一组底边立在地面上",
-          "target": "lean.1.floor",
-          "check": "斜靠组第1张（Tahani）底边落在墙角线下方的地面区域。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.1",
-            "corner_scene"
-          ],
-          "member": "lean.1"
-        },
-        {
-          "id": "C7",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "斜靠的一组底边立在地面上",
-          "target": "lean.2.floor",
-          "check": "斜靠组第2张（Jason）底边落在墙角线下方的地面区域。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2",
-            "corner_scene"
-          ],
-          "member": "lean.2"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "斜靠的一组底边立在地面上",
-          "target": "lean.3.floor",
-          "check": "斜靠组第3张（Chidi）底边落在墙角线下方的地面区域。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3",
-            "corner_scene"
-          ],
-          "member": "lean.3"
-        },
-        {
-          "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "斜靠的一组底边立在地面上",
-          "target": "lean.4.floor",
-          "check": "斜靠组第4张（Eleanor）底边落在墙角线下方的地面区域。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.4",
-            "corner_scene"
-          ],
-          "member": "lean.4"
-        },
-        {
-          "id": "C10",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
           "source_quote": "上端靠着墙面",
           "target": "lean.1.wall",
-          "check": "斜靠组第1张（Tahani）上端位于墙角线上方的墙面区域，整张呈倾斜靠墙的姿态；正立平贴或完全平放的不满足。",
+          "check": "斜靠组四张海报的上端都位于墙角线上方的墙面区域，整张呈倾斜靠墙的姿态；正立平贴或完全平放的不满足。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "desktop",
@@ -1017,100 +649,12 @@
             "lean.1",
             "corner_scene"
           ],
-          "member": "lean.1"
-        },
-        {
-          "id": "C11",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "上端靠着墙面",
-          "target": "lean.2.wall",
-          "check": "斜靠组第2张（Jason）上端位于墙角线上方的墙面区域，整张呈倾斜靠墙的姿态；正立平贴或完全平放的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2",
-            "corner_scene"
-          ],
-          "member": "lean.2"
-        },
-        {
-          "id": "C12",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "上端靠着墙面",
-          "target": "lean.3.wall",
-          "check": "斜靠组第3张（Chidi）上端位于墙角线上方的墙面区域，整张呈倾斜靠墙的姿态；正立平贴或完全平放的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3",
-            "corner_scene"
-          ],
-          "member": "lean.3"
-        },
-        {
-          "id": "C13",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "上端靠着墙面",
-          "target": "lean.4.wall",
-          "check": "斜靠组第4张（Eleanor）上端位于墙角线上方的墙面区域，整张呈倾斜靠墙的姿态；正立平贴或完全平放的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.4",
-            "corner_scene"
-          ],
-          "member": "lean.4"
-        },
-        {
-          "id": "C14",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "整体比悬浮的一组略大",
-          "target": "lean_vs_float.size",
-          "check": "斜靠组海报整体尺寸比悬浮组略大：平均渲染宽度和高度都大于悬浮组，但不是成倍放大。",
-          "kind": "geometry",
-          "decider": "program+judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean",
-            "float"
-          ],
-          "note": "程序比较平均宽高；“略”的上限不预设数值，接近成倍时交 Judge。"
-        },
-        {
-          "id": "C15",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "两组之间留有明显空白",
-          "target": "groups.gap",
-          "check": "悬浮组下边缘与斜靠组最高点之间有明显的竖直空白，两组不相接、不重叠。",
-          "kind": "geometry_visual",
-          "decider": "program+judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean",
-            "float"
+          "member": "lean.1",
+          "merged_from": [
+            "SR-05.C10",
+            "SR-05.C11",
+            "SR-05.C12",
+            "SR-05.C13"
           ]
         }
       ]
@@ -1133,7 +677,7 @@
           ],
           "source_quote": "大小和高低符合近大远小的透视",
           "target": "lean.pair12.height",
-          "check": "斜靠组第2张（Jason）在地面上的位置比第1张（Tahani）更高，体现沿墙向右后方延伸。",
+          "check": "斜靠组从左到右，每一张在地面上的位置都比左边相邻的一张更高（第2比第1、第3比第2、第4比第3），体现沿墙向右后方延伸。任一对不满足即判不满足；判档时看不满足的对数和偏差程度。",
           "kind": "geometry",
           "decider": "program",
           "viewport": "desktop",
@@ -1142,7 +686,12 @@
             "lean.2"
           ],
           "member": "lean.pair12",
-          "note": "比较两张海报可见下边缘的最低点。"
+          "note": "比较两张海报可见下边缘的最低点。",
+          "merged_from": [
+            "SR-06.C1",
+            "SR-06.C2",
+            "SR-06.C3"
+          ]
         },
         {
           "id": "C2",
@@ -1152,48 +701,8 @@
             "layout_constraints"
           ],
           "source_quote": "大小和高低符合近大远小的透视",
-          "target": "lean.pair23.height",
-          "check": "斜靠组第3张（Chidi）在地面上的位置比第2张（Jason）更高，体现沿墙向右后方延伸。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2",
-            "lean.3"
-          ],
-          "member": "lean.pair23",
-          "note": "比较两张海报可见下边缘的最低点。"
-        },
-        {
-          "id": "C3",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "大小和高低符合近大远小的透视",
-          "target": "lean.pair34.height",
-          "check": "斜靠组第4张（Eleanor）在地面上的位置比第3张（Chidi）更高，体现沿墙向右后方延伸。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3",
-            "lean.4"
-          ],
-          "member": "lean.pair34",
-          "note": "比较两张海报可见下边缘的最低点。"
-        },
-        {
-          "id": "C4",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "大小和高低符合近大远小的透视",
           "target": "lean.pair12.size",
-          "check": "斜靠组第2张（Jason）渲染尺寸比第1张（Tahani）更小（近大远小）。",
+          "check": "斜靠组从左到右，每一张的渲染尺寸都比左边相邻的一张更小（近大远小）。任一对不满足即判不满足；判档时看不满足的对数和偏差程度。",
           "kind": "geometry",
           "decider": "program",
           "viewport": "desktop",
@@ -1202,50 +711,15 @@
             "lean.2"
           ],
           "member": "lean.pair12",
-          "note": "比较可见区域的高度；宽度受倾斜影响，只作辅助。"
+          "note": "比较可见区域的高度；宽度受倾斜影响，只作辅助。",
+          "merged_from": [
+            "SR-06.C4",
+            "SR-06.C5",
+            "SR-06.C6"
+          ]
         },
         {
-          "id": "C5",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "大小和高低符合近大远小的透视",
-          "target": "lean.pair23.size",
-          "check": "斜靠组第3张（Chidi）渲染尺寸比第2张（Jason）更小（近大远小）。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2",
-            "lean.3"
-          ],
-          "member": "lean.pair23",
-          "note": "比较可见区域的高度；宽度受倾斜影响，只作辅助。"
-        },
-        {
-          "id": "C6",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "大小和高低符合近大远小的透视",
-          "target": "lean.pair34.size",
-          "check": "斜靠组第4张（Eleanor）渲染尺寸比第3张（Chidi）更小（近大远小）。",
-          "kind": "geometry",
-          "decider": "program",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3",
-            "lean.4"
-          ],
-          "member": "lean.pair34",
-          "note": "比较可见区域的高度；宽度受倾斜影响，只作辅助。"
-        },
-        {
-          "id": "C7",
+          "id": "C3",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -1253,7 +727,7 @@
           ],
           "source_quote": "海报是有一定厚度的卡片",
           "target": "lean.1.thickness",
-          "check": "斜靠组第1张（Tahani）可见卡片厚度：至少一侧边缘有与画面不同的窄边，表现卡片的侧面。",
+          "check": "斜靠组四张海报都可见卡片厚度：至少一侧边缘有与画面不同的窄边，表现卡片的侧面。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "desktop",
@@ -1261,64 +735,13 @@
             "lean.1.thickness"
           ],
           "member": "lean.1",
-          "note": "该句紧接斜靠组的描述，只适用于斜靠组；悬浮组不要求厚度。"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "海报是有一定厚度的卡片",
-          "target": "lean.2.thickness",
-          "check": "斜靠组第2张（Jason）可见卡片厚度：至少一侧边缘有与画面不同的窄边，表现卡片的侧面。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2.thickness"
-          ],
-          "member": "lean.2",
-          "note": "该句紧接斜靠组的描述，只适用于斜靠组；悬浮组不要求厚度。"
-        },
-        {
-          "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "海报是有一定厚度的卡片",
-          "target": "lean.3.thickness",
-          "check": "斜靠组第3张（Chidi）可见卡片厚度：至少一侧边缘有与画面不同的窄边，表现卡片的侧面。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3.thickness"
-          ],
-          "member": "lean.3",
-          "note": "该句紧接斜靠组的描述，只适用于斜靠组；悬浮组不要求厚度。"
-        },
-        {
-          "id": "C10",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "海报是有一定厚度的卡片",
-          "target": "lean.4.thickness",
-          "check": "斜靠组第4张（Eleanor）可见卡片厚度：至少一侧边缘有与画面不同的窄边，表现卡片的侧面。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.4.thickness"
-          ],
-          "member": "lean.4",
-          "note": "该句紧接斜靠组的描述，只适用于斜靠组；悬浮组不要求厚度。"
+          "note": "该句紧接斜靠组的描述，只适用于斜靠组；悬浮组不要求厚度。",
+          "merged_from": [
+            "SR-06.C7",
+            "SR-06.C8",
+            "SR-06.C9",
+            "SR-06.C10"
+          ]
         }
       ]
     },
@@ -1340,14 +763,20 @@
           ],
           "source_quote": "光线从右上方照来，斜靠的海报在墙面和地面上投下自然的影子",
           "target": "lean.1.cast_shadow",
-          "check": "斜靠组第1张（Tahani）有可见投影：投影在海报背光的左侧或左下方，与海报相连，同时落在墙面和地面上，并有深浅过渡；没有投影、投影朝右或朝上，或只是与海报同形的平移色块的不满足。",
+          "check": "斜靠组四张海报都有可见投影：投影在海报背光的左侧或左下方，与海报相连，同时落在墙面和地面上，并有深浅过渡；没有投影、投影朝右或朝上，或只是与海报同形的平移色块的不满足。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "desktop",
           "required_objects": [
             "lean.1.cast_shadow"
           ],
-          "member": "lean.1"
+          "member": "lean.1",
+          "merged_from": [
+            "SR-07.C1",
+            "SR-07.C2",
+            "SR-07.C3",
+            "SR-07.C4"
+          ]
         },
         {
           "id": "C2",
@@ -1356,124 +785,22 @@
           "source_fields": [
             "layout_constraints"
           ],
-          "source_quote": "光线从右上方照来，斜靠的海报在墙面和地面上投下自然的影子",
-          "target": "lean.2.cast_shadow",
-          "check": "斜靠组第2张（Jason）有可见投影：投影在海报背光的左侧或左下方，与海报相连，同时落在墙面和地面上，并有深浅过渡；没有投影、投影朝右或朝上，或只是与海报同形的平移色块的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2.cast_shadow"
-          ],
-          "member": "lean.2"
-        },
-        {
-          "id": "C3",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "光线从右上方照来，斜靠的海报在墙面和地面上投下自然的影子",
-          "target": "lean.3.cast_shadow",
-          "check": "斜靠组第3张（Chidi）有可见投影：投影在海报背光的左侧或左下方，与海报相连，同时落在墙面和地面上，并有深浅过渡；没有投影、投影朝右或朝上，或只是与海报同形的平移色块的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3.cast_shadow"
-          ],
-          "member": "lean.3"
-        },
-        {
-          "id": "C4",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "光线从右上方照来，斜靠的海报在墙面和地面上投下自然的影子",
-          "target": "lean.4.cast_shadow",
-          "check": "斜靠组第4张（Eleanor）有可见投影：投影在海报背光的左侧或左下方，与海报相连，同时落在墙面和地面上，并有深浅过渡；没有投影、投影朝右或朝上，或只是与海报同形的平移色块的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.4.cast_shadow"
-          ],
-          "member": "lean.4"
-        },
-        {
-          "id": "C5",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
           "source_quote": "表面带有与光照方向一致的明暗和反光",
           "target": "lean.1.surface_light",
-          "check": "斜靠组第1张（Tahani）表面有可见的明暗与反光，朝向光源的右上部分更亮或带反光，背光的左下部分更暗；完全没有表面光影，或亮暗方向与右上光源相反的不满足。",
+          "check": "斜靠组四张海报表面都有可见的明暗与反光，朝向光源的右上部分更亮或带反光，背光的左下部分更暗；完全没有表面光影，或亮暗方向与右上光源相反的不满足。任一张不满足即判不满足；判档时看不满足的张数和偏差程度。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "desktop",
           "required_objects": [
             "lean.1.surface_light"
           ],
-          "member": "lean.1"
-        },
-        {
-          "id": "C6",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "表面带有与光照方向一致的明暗和反光",
-          "target": "lean.2.surface_light",
-          "check": "斜靠组第2张（Jason）表面有可见的明暗与反光，朝向光源的右上部分更亮或带反光，背光的左下部分更暗；完全没有表面光影，或亮暗方向与右上光源相反的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.2.surface_light"
-          ],
-          "member": "lean.2"
-        },
-        {
-          "id": "C7",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "表面带有与光照方向一致的明暗和反光",
-          "target": "lean.3.surface_light",
-          "check": "斜靠组第3张（Chidi）表面有可见的明暗与反光，朝向光源的右上部分更亮或带反光，背光的左下部分更暗；完全没有表面光影，或亮暗方向与右上光源相反的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.3.surface_light"
-          ],
-          "member": "lean.3"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "表面带有与光照方向一致的明暗和反光",
-          "target": "lean.4.surface_light",
-          "check": "斜靠组第4张（Eleanor）表面有可见的明暗与反光，朝向光源的右上部分更亮或带反光，背光的左下部分更暗；完全没有表面光影，或亮暗方向与右上光源相反的不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "desktop",
-          "required_objects": [
-            "lean.4.surface_light"
-          ],
-          "member": "lean.4"
+          "member": "lean.1",
+          "merged_from": [
+            "SR-07.C5",
+            "SR-07.C6",
+            "SR-07.C7",
+            "SR-07.C8"
+          ]
         }
       ]
     }
@@ -1491,14 +818,8 @@
       {
         "upstream": "SR-01.C1",
         "downstream": [
-          "SR-05.C6",
-          "SR-05.C7",
-          "SR-05.C8",
-          "SR-05.C9",
-          "SR-05.C10",
-          "SR-05.C11",
-          "SR-05.C12",
-          "SR-05.C13"
+          "SR-05.C4",
+          "SR-05.C5"
         ],
         "when": "确认画面中分辨不出墙面和地面时，立地面、靠墙条件无法成立。"
       },
@@ -1507,16 +828,21 @@
         "downstream": [
           "SR-05.*",
           "SR-06.*",
-          "SR-07.*"
+          "SR-07.*",
+          "SR-01.C6",
+          "SR-01.C7"
         ],
-        "when": "确认斜靠组缺少某张海报时，只阻断涉及该成员的条件。"
+        "when": "确认斜靠组缺少海报时，只阻断涉及缺失成员的判断。"
       },
       {
         "upstream": "SR-02.C1",
         "downstream": [
-          "SR-04.*"
+          "SR-04.*",
+          "SR-01.C5",
+          "SR-01.C6",
+          "SR-01.C7"
         ],
-        "when": "确认悬浮组缺少某张海报时，只阻断涉及该成员的条件。"
+        "when": "确认悬浮组缺少海报时，只阻断涉及缺失成员的判断。"
       }
     ]
   },
@@ -1565,5 +891,65 @@
       "采证视口：只用 1280×900",
       "SR-07.C1–C4 投影最低标准：采用"
     ]
-  }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-01 指定（四模块方案；SR-05.C14、C15 并入整体模块）",
+    "formula": "D1 = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；各模块上限之和为 10。Final = max(0, D1 − 2 × 独立普通门禁违规数)；致命门禁计 0。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "墙角场景与整体构图",
+        "cap": 1.5,
+        "requirements": [
+          "SR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "悬浮组",
+        "cap": 2,
+        "requirements": [
+          "SR-02",
+          "SR-04"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "斜靠组",
+        "cap": 4.5,
+        "requirements": [
+          "SR-03",
+          "SR-05",
+          "SR-06"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "光影",
+        "cap": 2,
+        "requirements": [
+          "SR-07"
+        ]
+      }
+    ],
+    "cap_basis": "Claude 2026-12-01 提议、用户确认：斜靠组的立体陈列是本题重点，上限最高；光线在 input 单独成句，单列；整体模块收纳场景与两组之间的关系。",
+    "timing": "在看过 R02 四份输出之后设定（DEC-050 试行做法），记录于此。"
+  },
+  "revision_history": [
+    {
+      "date": "2026-12-01",
+      "by": "Claude（用户指示）",
+      "quote": "按四模块方案写入，SR-05.C14 和 C15 这两条件加入M1……将并列的条件合并为一条，同时进行判档和严重程度判定。直接覆盖已有文件，就在原先的批次中改",
+      "changes": [
+        "72 条 → 30 条：并列成员合为一条，正文写明“任一成员不满足即不满足，判档看不满足的成员数与偏差程度”；每条用 merged_from 记来源条件。",
+        "SR-04.C1（悬浮组与墙地无关联）、SR-05.C14（斜靠组略大）、SR-05.C15（两组空白）移入 SR-01，SR-01 改名“墙角场景与整体构图”；其余条件按新顺序重新编号。",
+        "新增 score_modules（M1 1.5 / M2 2 / M3 4.5 / M4 2）；判档改为判定时同步判档（DEC-052）。",
+        "时序：在看过 R02 输出之后修改。"
+      ],
+      "not_changed": [
+        "input、GT、单视口 1280×900、各条件的判定标准与程序容差"
+      ]
+    }
+  ]
 }

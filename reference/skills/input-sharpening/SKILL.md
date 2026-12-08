@@ -106,7 +106,7 @@ description: 复审并改造本仓库案例的 input.json：删去实现说明�
 
 **13. 生成输出，按需要估分。**
 
-- 生成命令见 模型生成 README。输出命名为 `case-XXX-v<N>-<model>.html`，不得覆盖旧输出。
+- 生成命令见 [模型生成 README](../../../scripts/model_output_generation/README.md)。输出命名为 `case-XXX-v<N>-<model>.html`，不得覆盖旧输出。
 - 估分时按规则逐条判断，失败的条件写依据和严重度（轻 0.5、中 1、重 1.5）。按 DEC-029，上游失败实际阻断的下游条件也判 FAIL。
 - 结果写成 `score_estimate_v<N>_<model>.md`，注明“非正式估分”。
 - 可以用改过的诊断副本来观察模型的其他能力，但只能放在暂存目录，并且注明不计分。

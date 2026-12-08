@@ -1,0 +1,102 @@
+{
+  "contract_version": "evaluation-preparation-policy/1.0",
+  "policy_id": "preparation-v1-dec024-dec028",
+  "source_decisions": [
+    "DEC-024",
+    "DEC-028",
+    "DEC-029"
+  ],
+  "scope": "Shared preparation defaults; DEC-024 environment approved for case-004. Other cases must check applicability.",
+  "environment": {
+    "host_platform": "Windows-11-10.0.26200-SP0",
+    "playwright_version": "1.62.0",
+    "browser_channel": "chromium",
+    "browser_version": "151.0.7922.34",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "device_scale_factor": 1,
+    "reduced_motion": "no-preference",
+    "locale": "zh-CN",
+    "timezone_id": "America/New_York",
+    "screenshot_scale": "css",
+    "page_javascript": "disabled; browser inspection and automation remain available"
+  },
+  "static_state": {
+    "scroll": "top unless the Evidence requires another position; below-fold objects are not absent",
+    "pointer": "outside evaluated targets",
+    "focus": "none unless the Evidence requires focus",
+    "animation": "freeze or exclude from static measurements",
+    "stability": "wait for fonts and verify relevant layout/style stability; fixed delay alone is not proof",
+    "failure": "UNRESOLVED"
+  },
+  "dynamic_state": {
+    "driver": "real browser action declared by the Evidence",
+    "settling": "bounded stability wait; record actual times and timeout",
+    "recovery": "mandatory only when the source Requirement requires it",
+    "missing_target": "resolution failure alone is not proof of model absence",
+    "failure": "UNRESOLVED; retain acquisition gap"
+  },
+  "measurement": {
+    "pixel_tolerance": {
+      "absolute_px": 2.0,
+      "relative_fraction": 0.02,
+      "combination": "max"
+    },
+    "pixel_formula": "abs(actual - expected) <= max(absolute_px, relative_fraction * abs(expected))",
+    "color": {
+      "space": "srgb",
+      "difference": "ciede2000",
+      "maximum_delta_e00": 2.0
+    },
+    "color_alpha": "do not ignore alpha or layered appearance; use reliable painted-color evidence or Judge",
+    "rem": "convert using captured root font size; do not assume 16px",
+    "ratios": "compare measured pixels against ratio * captured reference extent using pixel tolerance",
+    "precision": "retain exact versus approximate source wording even when using the same measurement error policy",
+    "qualitative": "Judge or unsupported; no thresholds inferred from GT",
+    "individual_overrides": "none active; DEC-025 proposed thresholds are not adopted"
+  },
+  "font_policy": {
+    "default": "generic families",
+    "named_local_families": "allowed only when input explicitly specifies them; preserve generic fallback",
+    "external_font_download": "blocked",
+    "unavailable_named_family": "use the declared fallback chain; not itself model FAIL"
+  },
+  "resource_policy": {
+    "external_resources": "restricted by input and project output constraints",
+    "external_fonts": "blocked",
+    "ordinary_hyperlinks": "not resource loads",
+    "permitted_resource_unavailable": "UNRESOLVED; environment failure is not model FAIL"
+  },
+  "scoring_policy": {
+    "mode": "evidence_severity",
+    "version": "evidence-severity/1.0",
+    "decision": "DEC-038",
+    "unit": "one mandatory Evidence (compiled condition)",
+    "dimension_base": 10,
+    "severity_deductions": {"light": 0.5, "medium": 1.0, "severe": 1.5},
+    "severity_definitions": {
+      "light": "局部偏差；主要内容仍可识别，主要操作仍能完成",
+      "medium": "明显偏差；影响部分内容呈现、布局关系或操作体验",
+      "severe": "条件整体缺失、关键内容不可辨认，或要求的交互无法完成"
+    },
+    "same_requirement": "sum the deductions of distinct failed Evidence",
+    "dimension_floor": 0,
+    "final_floor": 0,
+    "static_weight": 0.5,
+    "dynamic_weight": 0.5,
+    "missing_dimension": "the other applicable dimension has weight 1",
+    "ordinary_independent_gate_penalty": 2,
+    "fatal_gate": "terminate with zero and reason",
+    "single_attribution": "One direct fact, one deduction: Gate/Evidence and Evidence/Evidence duplicates keep their verdicts, deduct 0 and name the owner.",
+    "unresolved": "no deduction; mandatory UNRESOLVED blocks the formal score",
+    "severity_unresolved": "a FAIL without a validated severity is never imputed and blocks the formal score",
+    "judge_source": "record the Judge and severity source; use one Judge type for all models in a batch",
+    "dependency_policy_version": "model-dependency-fail/1.0",
+    "confirmed_model_dependency_failure": "FAIL each affected mandatory condition; each failed Evidence deducts its own severity; no root-cause deduplication",
+    "missing_mandatory_evidence": "Evaluator failure or unknown cause: UNRESOLVED; no formal score. Confirmed model dependency failure: FAIL under DEC-029.",
+    "legacy_requirement_formula": "retired by DEC-038 (2026-10-18); historical results only, never recomputed or reported for new runs",
+    "out_of_scope": ["Judge/human agreement validation", "appearance score (Codex 0-10 and human 1-5) - not part of the score"]
+  }
+}

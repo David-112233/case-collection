@@ -13,7 +13,7 @@
 | 故障 | 评测网络、环境、采证故障或原因不明为 UNRESOLVED；不可一律算模型 FAIL |
 | 计分 | DEC-038 不变：mandatory Evidence 按严重度扣分，未决不发布正式分 |
 
-机器可读契约：[output_contract_v2.json](../schemas/output_contract_v2.json)。新准备政策：[evaluation_policy_v2.json](../schemas/evaluation_policy_v2.json)。生成模板：output_prompt_v2.txt。旧政策和旧模板保留为历史文件。2026-11-17 已完成 v2 执行器接入及定向测试；每个案例仍须完成执行冻结与完整 GT 自测，不能把通用接入测试当作正式发布资格。
+机器可读契约：[output_contract_v2.json](../../scripts/eval_rules_generation/preparation/output_contract_v2.json)。新准备政策：[evaluation_policy_v2.json](../../scripts/eval_rules_generation/preparation/evaluation_policy_v2.json)。生成模板：[output_prompt_v2.txt](../../scripts/model_output_generation/output_prompt_v2.txt)。旧政策和旧模板保留为历史文件。2026-11-17 已完成 v2 执行器接入及定向测试；每个案例仍须完成执行冻结与完整 GT 自测，不能把通用接入测试当作正式发布资格。
 
 ## 文件责任边界
 
@@ -30,6 +30,6 @@
 
 准备配置通过 `policy_path`、`output_contract_path` 显式绑定本轮快照，执行 release 保存路径与哈希；GT、采证与门禁使用相同政策。旧契约保留旧限制，v2 开启 JS 与允许的资源。页面外链 CSS 依据完整样式表内容分类，不能只凭字体服务域名放行；资源或分类证据不足记 UNRESOLVED。HTML style 属性及 favicon 图片均在允许范围。正式发布仍要求合成测试与当前案例完整 GT 自测通过。
 
-允许并行准备与生成时，先冻结 input、规则、生成模板、输出契约及 Judge 提示词；生成保存独立语义冻结、原始响应和逐次费用账本。执行材料完成后再冻结 release，以 `semantic-first-generation/1.0` 来源链绑定输出，不伪称生成前已有完整执行包。案例示例见 R02 结构与执行记录。
+允许并行准备与生成时，先冻结 input、规则、生成模板、输出契约及 Judge 提示词；生成保存独立语义冻结、原始响应和逐次费用账本。执行材料完成后再冻结 release，以 `semantic-first-generation/1.0` 来源链绑定输出，不伪称生成前已有完整执行包。案例示例见 [R02 结构与执行记录](../../evaluations/R02_20261117_static-v3/ROUND.md)。
 
 外部字体/图片需要保存请求及加载结果、实际字形与页面稳定性证据；不因网络失败把模型扣分，也不通过删掉 input 文字或改 GT 来适配环境。审核、冻结、生成、评分仍是不同阶段。

@@ -49,7 +49,7 @@ Judge 的来源（程序谓词、API 模型名、或 Claude 判定）必须写�
 | 12. 目标映射 | 枚举模型页面候选，与 GT 参考特征匹配，必要时 API 消歧 | `target_bindings.json` | 区分真实缺失和定位失败；定位失败是 UNRESOLVED |
 | 13. 独立采证 | 按采样计划做静态测量、交互、时间采样 | `collection-NN/evidence_package.json`、PNG | 只采证据、不下结论；补采用新目录，保留前次记录 |
 | 14. Evidence 判定 | 程序谓词判明确事实；Judge 判定性条件 | `evidence_verdicts.json`、`judge/` | Judge 只判当前条件，不新增要求、不改容差、不用推测补事实 |
-| 14b. 严重度判档 | 对每条已确认 FAIL 的 Evidence 判轻 / 中 / 重 | `severity/severity_results.json` | 只依据该条的失败事实；材料不足记 UNRESOLVED，不默认中档；不改 PASS/FAIL；文字截断类按评分细则 §6.2.1 锚点（DEC-046） |
+| 14b. 严重度判档 | 对每条已确认 FAIL 的 Evidence 判轻 / 中 / 重 | `severity/severity_results.json` | 只依据该条的失败事实；材料不足记 UNRESOLVED，不默认中档；不改 PASS/FAIL；文字截断类按评分细则 §6.2.1 锚点（DEC-046）；judge_config 开启 `light_inline_severity` 时（DEC-052），Judge 在第 14 步判 FAIL 的同一回答里看截图定档并在档内下/中/上段取值，程序 FAIL 条件另发只判档任务，本步只处理仍未定档的 FAIL |
 | 15. 聚合与归因 | 合并依赖阻断、门禁去重、Evidence 之间去重、Requirement 小计 | `requirement_results.json`、`attribution.json` | 未决与已确认 FAIL 分别保留，不互相掩盖 |
 | 16. 计分与发布 | 按第一节公式算 D1、D2、Final，判断能否正式发布 | `score_result.json` | 条件齐备才有 `formal_score`；否则只有诊断分，并列出未决清单 |
 
@@ -105,7 +105,7 @@ GT通过记录由 `runtime.validation_record` 从实际运行生成，并复核�
 
 ## 七、按轮次组织（2026-11-03 起）
 
-每轮评测一个文件夹 `evaluations/<轮次>/`，本轮的输入、生成记录、模型输出、准备产物、发布包、运行记录和汇总都放在里面；`cases/` 只存数据源。目录结构和规则见 evaluations/README。2026-10-20 的 48×8 批次已整体移入 R01_20261020_48x8。
+每轮评测一个文件夹 `evaluations/<轮次>/`，本轮的输入、生成记录、模型输出、准备产物、发布包、运行记录和汇总都放在里面；`cases/` 只存数据源。目录结构和规则见 [evaluations/README](../../evaluations/README.md)。2026-10-20 的 48×8 批次已整体移入 R01_20261020_48x8。
 
 一轮的步骤（仓库根目录，PowerShell，先设 `$env:PYTHONUTF8='1'`）：
 

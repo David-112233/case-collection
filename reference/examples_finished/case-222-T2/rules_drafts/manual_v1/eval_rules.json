@@ -59,7 +59,7 @@
     "aggregate": "input 一句话统一规定的性质只写一条：屏幕通用外观、App 内页框架、四个按钮样式、分组小标题细线、三屏居中、宽窄屏构图。",
     "facts": "一句话里有几个独立事实就拆开（如“+”按钮的形状、配色、阴影、位置）；同一事实在 FR 与 LC 中重复出现时合为一条（导航高亮、步骤圆点、预算圆点、照片叠放、启动页标题居中）。",
     "lists": "同质数据行（预算 6 行、宾客 10 行、清单每个月份组、汇总 3 行）每个列表写一条内容条件，严重度按受影响项数判；不逐行成条。",
-    "scoring_merge": "沿用 case-213/217/221 的并列失败合并约定：同一检查模板在并列成员上、同一处实现造成的失败合为一组，只判一档。"
+    "scoring_merge": "用户 2026-12-01：并列条件在条件层面合为一条（同一检查模板作用在并列成员上、成员通常是同一处实现），只判一次、定一档，严重度按出错成员数在档内取值；计分时不再另做并列失败合并。各屏内容不同的文字（标题、按钮文字、顺序）不算并列。"
   },
   "quality_gate": [
     {
@@ -859,10 +859,11 @@
       "id": "SR-05",
       "dimension": "static",
       "type": "element",
-      "description": "通用控件样式（按钮、链接、输入框、分组小标题）",
+      "description": "通用控件与列表样式（按钮、链接、输入框、分组小标题、数据列表）",
       "target": "controls",
       "source_fields": [
-        "layout_constraints"
+        "layout_constraints",
+        "functional_requirements"
       ],
       "mandatory_evidence": [
         {
@@ -1027,6 +1028,75 @@
           "sample_viewports": [
             "narrow"
           ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "按钮下方居中显示两行：Already have an account? 和链接 Log in here",
+          "target": "links",
+          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
+          "check": "① 注册页与 ④ 启动页的按钮下方都有两行登录提示：第一行 Already have an account?，第二行 Log in here；两屏的 Log in here 都是可点击的链接元素（带 href 的 a 元素）。严重度按出错的屏数判：一屏出错取档内低段，两屏都错取高段。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "narrow",
+          "required_objects": [
+            "link.login.1",
+            "link.login.4"
+          ],
+          "sample_viewports": [
+            "narrow"
+          ],
+          "note": "由原 SR-06.C8 与 SR-09.C9 合并（用户 2026-12-01：并列条件合为一条）。文字与链接元素由程序判。"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "预算明细和宾客名单逐行用浅灰细线分隔",
+          "target": "data_lists",
+          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
+          "check": "② 预算明细与 ⑦ 宾客列表的各行之间都用浅灰色细线分隔。严重度按出错的屏数判：一屏出错取档内低段，两屏都错取高段。",
+          "kind": "screenshot_visual",
+          "decider": "program+judge",
+          "viewport": "narrow",
+          "required_objects": [
+            "budget.list",
+            "guest.list"
+          ],
+          "sample_viewports": [
+            "narrow"
+          ],
+          "note": "由原 SR-07.C13 与 SR-12.C8 合并。"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "预算明细的美元图标和宾客名单的状态图标均为浅灰色",
+          "target": "data_lists.icons",
+          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
+          "check": "② 预算明细行末的美元图标与 ⑦ 宾客行的状态图标都为浅灰色（图标形状分别由 SR-07.C12、SR-12.C7 判）。严重度按出错的屏数判：一屏出错取档内低段，两屏都错取高段。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "narrow",
+          "required_objects": [
+            "budget.list",
+            "guest.list"
+          ],
+          "sample_viewports": [
+            "narrow"
+          ],
+          "note": "由原 SR-07.C14 与 SR-12.C9 合并。"
         }
       ]
     },
@@ -1189,27 +1259,6 @@
           ]
         },
         {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "按钮下方居中显示两行：Already have an account? 和链接 Log in here",
-          "target": "link.login.1",
-          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
-          "check": "Sign up 按钮下方有两行文字：第一行 Already have an account?，第二行为链接 Log in here（可点击的链接元素）。",
-          "kind": "dom_text",
-          "decider": "program",
-          "viewport": "narrow",
-          "required_objects": [
-            "link.login.1"
-          ],
-          "sample_viewports": [
-            "narrow"
-          ]
-        },
-        {
           "id": "C9",
           "mandatory": true,
           "source": "input",
@@ -1250,6 +1299,12 @@
           "sample_viewports": [
             "narrow"
           ]
+        }
+      ],
+      "removed_evidence": [
+        {
+          "id": "C8",
+          "reason": "并入 SR-05.C8（① 与 ④ 登录提示与链接元素合为一条）"
         }
       ]
     },
@@ -1520,48 +1575,6 @@
           ]
         },
         {
-          "id": "C13",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "预算明细和宾客名单逐行用浅灰细线分隔",
-          "target": "budget.list",
-          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
-          "check": "预算明细各行之间用浅灰色细线分隔。",
-          "kind": "screenshot_visual",
-          "decider": "program+judge",
-          "viewport": "narrow",
-          "required_objects": [
-            "budget.list"
-          ],
-          "sample_viewports": [
-            "narrow"
-          ]
-        },
-        {
-          "id": "C14",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "预算明细的美元图标和宾客名单的状态图标均为浅灰色",
-          "target": "budget.list.icon",
-          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
-          "check": "预算明细行末的美元图标为浅灰色。",
-          "kind": "computed_color",
-          "decider": "program+judge",
-          "viewport": "narrow",
-          "required_objects": [
-            "budget.list"
-          ],
-          "sample_viewports": [
-            "narrow"
-          ]
-        },
-        {
           "id": "C15",
           "mandatory": true,
           "source": "input",
@@ -1582,6 +1595,16 @@
           "sample_viewports": [
             "narrow"
           ]
+        }
+      ],
+      "removed_evidence": [
+        {
+          "id": "C13",
+          "reason": "并入 SR-05.C9（② 与 ⑦ 行间分隔线合为一条）"
+        },
+        {
+          "id": "C14",
+          "reason": "并入 SR-05.C10（② 与 ⑦ 行末图标浅灰合为一条）"
         }
       ]
     },
@@ -1948,27 +1971,6 @@
           ]
         },
         {
-          "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_quote": "文字与注册页相同：Already have an account? 换行后是链接 Log in here",
-          "target": "link.login.4",
-          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
-          "check": "按钮下方有 Already have an account?，换行后是链接 Log in here（可点击的链接元素）。",
-          "kind": "dom_text",
-          "decider": "program",
-          "viewport": "narrow",
-          "required_objects": [
-            "link.login.4"
-          ],
-          "sample_viewports": [
-            "narrow"
-          ]
-        },
-        {
           "id": "C10",
           "mandatory": true,
           "source": "input",
@@ -1988,6 +1990,12 @@
           "sample_viewports": [
             "narrow"
           ]
+        }
+      ],
+      "removed_evidence": [
+        {
+          "id": "C9",
+          "reason": "并入 SR-05.C8（① 与 ④ 登录提示与链接元素合为一条）"
         }
       ]
     },
@@ -2555,48 +2563,16 @@
           "sample_viewports": [
             "narrow"
           ]
-        },
+        }
+      ],
+      "removed_evidence": [
         {
           "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "预算明细和宾客名单逐行用浅灰细线分隔",
-          "target": "guest.list",
-          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
-          "check": "宾客各行之间用浅灰色细线分隔。",
-          "kind": "screenshot_visual",
-          "decider": "program+judge",
-          "viewport": "narrow",
-          "required_objects": [
-            "guest.list"
-          ],
-          "sample_viewports": [
-            "narrow"
-          ]
+          "reason": "并入 SR-05.C9（② 与 ⑦ 行间分隔线合为一条）"
         },
         {
           "id": "C9",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "layout_constraints"
-          ],
-          "source_quote": "预算明细的美元图标和宾客名单的状态图标均为浅灰色",
-          "target": "guest.list.icon",
-          "applies_when": "手机窄屏稳定状态（资源加载完成后）；允许滚动至目标，整页截图。宽屏下屏幕被视口裁切、倾斜，屏幕内容统一在窄屏核对。",
-          "check": "宾客行的状态图标为浅灰色。",
-          "kind": "computed_color",
-          "decider": "program+judge",
-          "viewport": "narrow",
-          "required_objects": [
-            "guest.list"
-          ],
-          "sample_viewports": [
-            "narrow"
-          ]
+          "reason": "并入 SR-05.C10（② 与 ⑦ 行末图标浅灰合为一条）"
         }
       ]
     },
@@ -3520,14 +3496,119 @@
     }
   ],
   "dimension_policy": {
-    "D1": 0.5,
-    "D2": 0.5,
-    "reason": "input 含 motion_constraints（链接悬停、输入框聚焦），按 DEC-038 两维各占 50%。"
+    "dimensions": [
+      "D"
+    ],
+    "reason": "用户 2026-12-01：取消动态维度 D2。悬停、聚焦条件属于链接与输入框，直接在所属模块（M2）计分；只算一个总分 D。dynamic_requirements 与 dimension: dynamic 只表示这些条件需要驱动交互采证，不再是计分维度。流水线自带的 D1/D2 分只作诊断，本轮得分按 score_modules 计算。",
+    "superseded": {
+      "D1": 0.5,
+      "D2": 0.5,
+      "until": "2026-12-01"
+    }
   },
+  "score_modules": {
+    "status": "用户 2026-12-01 确认模块划分（D2 并入 M2）；在看过 R02 输出后设定，见 revisions",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与屏幕外观",
+        "cap": 1,
+        "requirements": [
+          "SR-01",
+          "SR-02",
+          "SR-03"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "公共框架、通用控件与交互",
+        "cap": 2.5,
+        "requirements": [
+          "SR-04",
+          "SR-05",
+          "DR-01",
+          "DR-02"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "入口与引导屏",
+        "cap": 2,
+        "requirements": [
+          "SR-06",
+          "SR-09",
+          "SR-11",
+          "SR-13",
+          "SR-14"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "数据内页",
+        "cap": 2,
+        "requirements": [
+          "SR-07",
+          "SR-08",
+          "SR-10",
+          "SR-12"
+        ]
+      },
+      {
+        "id": "M5",
+        "name": "展示构图与信息栏",
+        "cap": 2.5,
+        "requirements": [
+          "SR-15",
+          "SR-16",
+          "SR-17"
+        ]
+      }
+    ],
+    "cap_basis": "按 input 中各部分的分量定：倾斜错落的多屏构图是本案难点（2.5）；公共框架与通用控件被五到八块屏共用，加上悬停、聚焦两项交互（2.5）；八块屏的内容分两组各 2；页面底色、字体与屏幕外壳为基础外观（1）。原提议中交互单列 M6（1），用户 2026-12-01 取消 D2 后并入 M2。",
+    "timing": "在看过 R02 模型输出后设定（DEC-050，同 case-217 先例）；上限按重要程度定，未按各模型得分调整。"
+  },
+  "revisions": [
+    {
+      "date": "2026-12-01",
+      "by": "Claude，用户确认方案",
+      "after_outputs_seen": true,
+      "changes": [
+        "并列条件合为一条：SR-06.C8 + SR-09.C9 → SR-05.C8；SR-07.C13 + SR-12.C8 → SR-05.C9；SR-07.C14 + SR-12.C9 → SR-05.C10。原编号留空，其余编号不变；140 → 137 条。",
+        "取消 D2：DR-01、DR-02 与其他条件一起按模块计分，只算一个总分。",
+        "新增 score_modules（DEC-050）。"
+      ],
+      "unchanged": "其余条件文字与判定方式不变。"
+    }
+  ],
   "dependency_policy": {
     "version": "model-dependency-fail/1.0",
     "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
     "prerequisites": [
+      {
+        "upstream": "SR-05.C8",
+        "object": "link.login.1",
+        "viewport": "narrow",
+        "downstream": [
+          "DR-01.C1",
+          "DR-01.C2",
+          "SR-05.C5",
+          "SR-06.C9"
+        ],
+        "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
+      },
+      {
+        "upstream": "SR-05.C8",
+        "object": "link.login.4",
+        "viewport": "narrow",
+        "downstream": [
+          "DR-01.C1",
+          "DR-01.C2",
+          "SR-05.C5"
+        ],
+        "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
+      },
       {
         "upstream": "SR-06.C5",
         "object": "input.email",
@@ -3553,26 +3634,14 @@
         "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
       },
       {
-        "upstream": "SR-06.C8",
-        "object": "link.login.1",
-        "viewport": "narrow",
-        "downstream": [
-          "DR-01.C1",
-          "DR-01.C2",
-          "SR-05.C5",
-          "SR-06.C9"
-        ],
-        "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
-      },
-      {
         "upstream": "SR-07.C10",
         "object": "budget.list",
         "viewport": "narrow",
         "downstream": [
+          "SR-05.C10",
+          "SR-05.C9",
           "SR-07.C11",
           "SR-07.C12",
-          "SR-07.C13",
-          "SR-07.C14",
           "SR-07.C15"
         ],
         "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
@@ -3615,17 +3684,6 @@
         "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
       },
       {
-        "upstream": "SR-09.C9",
-        "object": "link.login.4",
-        "viewport": "narrow",
-        "downstream": [
-          "DR-01.C1",
-          "DR-01.C2",
-          "SR-05.C5"
-        ],
-        "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
-      },
-      {
         "upstream": "SR-11.C3",
         "object": "demo_card",
         "viewport": "narrow",
@@ -3653,10 +3711,10 @@
         "object": "guest.list",
         "viewport": "narrow",
         "downstream": [
+          "SR-05.C10",
+          "SR-05.C9",
           "SR-12.C6",
-          "SR-12.C7",
-          "SR-12.C8",
-          "SR-12.C9"
+          "SR-12.C7"
         ],
         "when": "仅当该对象本体被确认缺失并实际阻断下游事实；文案、颜色、尺寸错误本身不阻断。只作用于所记视口。"
       },
@@ -3710,12 +3768,12 @@
   "attribution_policy": {
     "direct_duplicates": "同一事实只扣一次：FR 与 LC 重复描述的事实合为一条；门禁与 Evidence 不重复。",
     "shared_quotes": {
-      "SR-07.C13 / SR-12.C8": "“逐行用浅灰细线分隔”分属预算明细与宾客名单两个对象。",
-      "SR-07.C14 / SR-12.C9": "“图标均为浅灰色”分属美元图标与状态图标两个对象。",
+      "SR-05.C9 / SR-05.C10": "“逐行用浅灰细线分隔”“图标均为浅灰色”各为一条，同时覆盖预算明细与宾客名单（2026-12-01 合并）。",
       "SR-04.C2-C5": "“紧贴顶（底）部、横贯”与“下（上）方带阴影”分属顶部栏与底部导航两个对象。",
       "SR-05.C5 / SR-15.C4": "屏内链接棕色由 SR-05.C5 判；信息栏链接颜色由 SR-15.C4 的“浅色文字”判。",
-      "SR-05.C5 / DR-01": "静态棕色在 D1；悬停变橙与移开恢复在 D2，是不同状态。",
-      "SR-05.C6 / DR-02": "静态单一深色底线在 D1；聚焦加粗与失焦恢复在 D2。"
+      "SR-05.C5 / DR-01": "静态棕色由 SR-05.C5 判；悬停变橙与移开恢复由 DR-01 判，是不同状态。",
+      "SR-05.C6 / DR-02": "静态单一深色底线由 SR-05.C6 判；聚焦加粗与失焦恢复由 DR-02 判。",
+      "SR-05.C8 / DR-01": "“是链接元素”由 SR-05.C8 判；DR-01 只判颜色变化，不重复扣分。"
     },
     "owner_index": [
       {
@@ -3894,6 +3952,21 @@
         "viewport": "narrow"
       },
       {
+        "evidence_id": "SR-05.C8",
+        "target": "links",
+        "viewport": "narrow"
+      },
+      {
+        "evidence_id": "SR-05.C9",
+        "target": "data_lists",
+        "viewport": "narrow"
+      },
+      {
+        "evidence_id": "SR-05.C10",
+        "target": "data_lists.icons",
+        "viewport": "narrow"
+      },
+      {
         "evidence_id": "SR-06.C1",
         "target": "screen.1",
         "viewport": "narrow"
@@ -3926,11 +3999,6 @@
       {
         "evidence_id": "SR-06.C7",
         "target": "button.signup",
-        "viewport": "narrow"
-      },
-      {
-        "evidence_id": "SR-06.C8",
-        "target": "link.login.1",
         "viewport": "narrow"
       },
       {
@@ -4000,16 +4068,6 @@
       },
       {
         "evidence_id": "SR-07.C12",
-        "target": "budget.list.icon",
-        "viewport": "narrow"
-      },
-      {
-        "evidence_id": "SR-07.C13",
-        "target": "budget.list",
-        "viewport": "narrow"
-      },
-      {
-        "evidence_id": "SR-07.C14",
         "target": "budget.list.icon",
         "viewport": "narrow"
       },
@@ -4096,11 +4154,6 @@
       {
         "evidence_id": "SR-09.C8",
         "target": "button.signup_free",
-        "viewport": "narrow"
-      },
-      {
-        "evidence_id": "SR-09.C9",
-        "target": "link.login.4",
         "viewport": "narrow"
       },
       {
@@ -4230,16 +4283,6 @@
       },
       {
         "evidence_id": "SR-12.C7",
-        "target": "guest.list.icon",
-        "viewport": "narrow"
-      },
-      {
-        "evidence_id": "SR-12.C8",
-        "target": "guest.list",
-        "viewport": "narrow"
-      },
-      {
-        "evidence_id": "SR-12.C9",
         "target": "guest.list.icon",
         "viewport": "narrow"
       },
@@ -4463,8 +4506,8 @@
     ]
   },
   "evidence_count": {
-    "static": 135,
+    "static": 132,
     "dynamic": 5,
-    "total": 140
+    "total": 137
   }
 }

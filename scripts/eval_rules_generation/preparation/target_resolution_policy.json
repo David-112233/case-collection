@@ -1,0 +1,47 @@
+{
+  "contract_version": "target-resolution-policy/1.0",
+  "policy_id": "rubric-v5.2-target-resolution-preparation-v1",
+  "status": "DECLARED_NOT_RUNTIME_IMPLEMENTED",
+  "source": "docs/scoring_rubric_v5_2.md §4.4",
+  "reference_use": "GT observations identify objects; never supply new expectations, tolerances, required class names, DOM nesting or assets.",
+  "assignment": {
+    "baseline": "GT and subject use the same frozen environment and compatible recorded state",
+    "candidates": "actual rendered objects with text, geometry, tag and semantic attributes; preserve all candidates and unmatched objects",
+    "method": "global bipartite assignment; Hungarian or Jonker-Volgenant",
+    "cost": "1 - (0.7 * text_similarity + 0.3 * geometry_similarity)",
+    "text_similarity": "normalized character-level Sorensen-Dice",
+    "geometry_similarity": "center, width and height differences; detailed normalization awaits implementation/calibration",
+    "no_text": "transfer text weight to geometry",
+    "maximum_cost": 0.5,
+    "threshold_status": "rubric default; calibration NOT_TESTED",
+    "implementation": "NOT_IMPLEMENTED"
+  },
+  "fallbacks": [
+    "semantic role and region/relationship candidates",
+    "accessible attributes, text and control/image characteristics as identity hints",
+    "optional API-assisted candidate interpretation with program-validated candidate ids and explicit ambiguity"
+  ],
+  "constraints": [
+    "GT selectors are reference-only, never model selectors or scoring requirements",
+    "class/id equality is not a primary cross-model identity criterion",
+    "expected text, count, order, size, color, font and asset correctness must not be hard candidate filters",
+    "soft text/geometry mismatch must not itself prove absence; retain alternative semantic candidates",
+    "all group members, extras, duplicates, observed DOM order and geometric order remain auditable",
+    "do not impose the GT DOM hierarchy; parent relations describe semantic ownership",
+    "one DOM node may carry multiple semantic roles through explicit text/glyph projections",
+    "below-fold objects require scrolling; native option contents require expanded-state acquisition",
+    "native and custom controls need equivalent semantic scopes; DOM option enumeration alone does not prove painted popup evidence",
+    "reference screenshots are not subject Evidence or proof of GT compliance"
+  ],
+  "api_assistance": {
+    "enabled_in_C": false,
+    "role": "candidate identity assistance, separate from condition Judge",
+    "runtime_contract": "D or later must specify inputs, schema, validation, retry and failure policy before enabling"
+  },
+  "failure": {
+    "ambiguous_or_unresolved": "EVAL-ASSIGN-FAIL / UNRESOLVED; no automatic model FAIL",
+    "absence": "requires separately sufficient scope/absence evidence, not merely failed assignment",
+    "model_caused_dependency_blockage": "DEC-029 / model-dependency-fail/1.0: downstream FAIL only from confirmed upstream model failure and explicit actual causal blockage; classification/aggregation is separate from resolution and acquisition; evaluator failures and unknown causes remain UNRESOLVED"
+  },
+  "formal_final_score": null
+}

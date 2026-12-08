@@ -1,0 +1,1849 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-232",
+  "tier": "T2",
+  "rule_status": "USER_CONFIRMED_FROZEN",
+  "freeze": {
+    "confirmed_by": "user",
+    "confirmed_on": "2026-11-24",
+    "frozen_utc": "2026-11-24T16:43:37Z",
+    "draft_sha256": "f8cab055bbf137028b00f6d6226d741c9db46804e3dd0e876933d3e38a25067d",
+    "user_answer": "按建议来。然后可以开始按照自动化评测流程进行下一步了。",
+    "decisions": [
+      "SR-03 每张卡片标题一条、分类与日期一条（第 1 问）",
+      "保留常识条件 SR-05.C8（第 2 问）",
+      "保留列表语义 SR-02.C1（第 3 问）",
+      "SR-04.C2 按计算样式判（第 4 问）",
+      "input 缺句号不改（第 5 问）"
+    ],
+    "change_at_freeze": "Only rule_status, this freeze block and SR-05.C8 review_status; every Evidence check text identical to the draft.",
+    "chronology": "Frozen before any case-232 generation directory existed under evaluations/R02_20261117_static-v3/generation; rules never enter the generation prompt."
+  },
+  "input_sha256": "0651957372d8fd00331bc01ba4ae1dcd592108a159cabe9876f138e25a96e6ba",
+  "input_source": {
+    "path": "input.json",
+    "note": "用户 2026-11-24 审核通过的版本。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json 加一条明确标注的 DEC-037 常识条件（SR-05.C8，用户已确认）；business_background 只提供背景。",
+    "gt": "ground_truth.html = source.html 删去 CodePen 样板、无效入场动画声明和三处悬停 transition（review_20261124/source_to_gt.diff）。GT 只用于锚点绑定与自测，不作要求来源。来源中 input 未要求的行为（375 宽横向溢出、Bebas Neue/Righteous 未用字体、<a> 无 href 不可聚焦、悬停过渡时长）不检查。",
+    "model_outputs": "No model output exists or was read when drafting these rules."
+  },
+  "render_baseline": {
+    "status": "NOT_FROZEN",
+    "states": [
+      "desktop_default",
+      "desktop_hover_each_card",
+      "desktop_idle"
+    ],
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "note": "input 写明“页面面向桌面宽屏”，只在 1280×900 一个视口采证，不考窄屏。"
+    },
+    "resources": "JS 启用，外部字体按 v2 契约允许。记录资源与字体加载；评测网络或采证失败一律 UNRESOLVED。"
+  },
+  "measure_policy": {
+    "program_first": "DOM 文本、列表结构、计算样式、几何、悬停前后像素对比由程序判；程序不确定时交 Judge，不判 FAIL。",
+    "qualitative": "颜色只按色名判色系，不给色号；“一小段”“窄缝”“细”“大致居中”按截图中清楚可辨的差别判，不设数值阈值。唯一的数值“宽约为高的三倍”只按“明显接近 3 倍”判。",
+    "card_identity": "卡片按标题识别，不按 DOM 顺序；为实现翻折而复制的左右两层、重复文字层算同一张卡片。",
+    "hover_driver": "逐张卡片 hover_then_leave：指针落在卡片左四分之一、竖直居中处（避开翻折面，防止翻折改变命中区域引起抖动），等待过渡稳定后采证，再移到页面空白处等待稳定后采证。input 未规定过渡时长，加不加过渡都合规。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "granularity_policy": {
+    "members": "input 逐张点名的属性逐张成条：每张卡片的标题一条、分类与日期一条（SR-03）。",
+    "aggregate": "input 一句话统一规定、三张卡片共有的性质只写一条，只判一次、定一档，不满足的卡片数只决定档内取值：卡片外观、文字排版、背板各项、悬停翻折各项。",
+    "facts": "一句话里有几个独立事实就拆开（如“白色、白色细边框、直角、无阴影”；箭头的出现、颜色、位置）；同一事实在 FR 与 LC 中重复出现时合为一条（卡片顺序、背板在下层、斜线条纹）。",
+    "scoring_merge": "用户 2026-12-01：并列条件在条件层面合为一条（同一检查模板作用在并列成员上），只判一次、定一档，严重度按出错成员数在档内取值；计分时不再另做并列失败合并。各卡内容不同的文字不算并列。"
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; font-loading stylesheets allowed; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面整体：背景与字体",
+      "target": "page",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "整页背景为纯色浅绿",
+          "target": "page",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "整页主背景（卡片与背板以外露出的底色）为单一纯色的浅绿色：浅、明显偏绿；渐变、图片、花纹背景或白、灰、蓝、深绿都不满足。不指定色号。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "程序读 body/html 背景并采样卡片以外的像素（GT rgb(135,201,147)），报告 HSL 与是否单色；色名边界交 Judge。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "文字使用 Bitter 字体",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "卡片内的标题、分类和日期实际以 Bitter 渲染：计算字体族首选为 Bitter 且该字体实际加载；声明了但回退为其他字体不算。字体服务加载失败若由评测网络导致记 UNRESOLVED。",
+          "kind": "font_rendering",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "region",
+      "description": "文章列表的结构与卡片排列",
+      "target": "cards",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "页面是一个按顺序排列的文章列表",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片在页面结构上是同一个列表的三个列表项（ol/ul 下的 li，或 role=\"list\" / role=\"listitem\"），列表项顺序与卡片顺序一致。只用 div 堆叠、没有列表语义的不满足。",
+          "kind": "dom_structure",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "共三张文章卡片",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "页面上共有 3 张文章卡片，不多不少。按看得见的卡片计数：同一张卡片为实现翻折而分成的左右两层、重复的文字层只算一张。",
+          "kind": "dom_count",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "从第一张到第三张依次为",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片从左到右依次是 Sweet roll…、Bar cupcake…、Powder tootsie… 三篇（按标题识别卡片）。只判已出现卡片的相对顺序；文字写错由 SR-03 负责，不在此重复扣分。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "FR 的“从第一张到第三张依次为”与 LC 的“从左到右”共同确定顺序，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "三张卡片大小相同",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片的宽、高都相同（只允许取整误差）。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "为横向的矩形（宽约为高的三倍）",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "卡片为横向矩形，宽约为高的三倍。程序报告宽高比；明显接近 3 的（GT 360×120 = 3.0）通过，接近正方形、竖长或明显超过 4 倍的不满足；边界情况交 Judge 看截图。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "在页面上部从左到右排成一行",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片在同一行（顶边对齐，只允许取整误差），从左到右横向排开，不换行、不竖排。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "在页面上部",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "这一行卡片位于页面首屏的上部：整行在视口上半部分以内，不是竖直居中或靠底。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "GT 卡片顶边约 y=96、底边 216（视口高 900）。"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "整组大致水平居中",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片作为整体在视口中大致水平居中（左右留白大致对称）；整组明显偏向一侧的不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "程序报告整组外接框中心与视口中心的水平偏移（GT 约偏右 20px，视口 1280）；不设数值阈值，边界交 Judge。背板不计入外接框。"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "相邻卡片之间留有窄缝",
+          "target": "cards",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "相邻两张卡片之间有可见的窄缝：卡片本身不相接、不重叠，缝宽明显小于卡片宽度。缝中露出的是下一张卡片的背板还是页面底色都可以。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "GT 卡片间距 16px，正好被下一张卡片向左上偏移的背板填上；按卡片本体（不含背板）测量。"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "三张卡片的文字内容",
+      "target": "cards.text",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "1. 标题“Sweet roll gingerbread sweet roll jelly”",
+          "target": "card.1.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "第 1 张卡片的标题为 Sweet roll gingerbread sweet roll jelly。文字比较前去除首尾空白，连续空白视为一个空格；大小写、标点、数字须一致。标题因换行分成多行不影响。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "分类“Cakes”，日期“1 Jan 2020”",
+          "target": "card.1.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "第 1 张卡片的分类为 Cakes、日期为 1 Jan 2020。文字比较前去除首尾空白，连续空白视为一个空格；大小写、标点、数字须一致。两项任一缺失或写错即 FAIL。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "2. 标题“Bar cupcake chocolate topping brownie”",
+          "target": "card.2.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "第 2 张卡片的标题为 Bar cupcake chocolate topping brownie。文字比较前去除首尾空白，连续空白视为一个空格；大小写、标点、数字须一致。标题因换行分成多行不影响。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.2"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "分类“Chocolates”，日期“2 Feb 2020”",
+          "target": "card.2.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "第 2 张卡片的分类为 Chocolates、日期为 2 Feb 2020。文字比较前去除首尾空白，连续空白视为一个空格；大小写、标点、数字须一致。两项任一缺失或写错即 FAIL。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.2"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "3. 标题“Powder tootsie roll chocolate sugar”",
+          "target": "card.3.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "第 3 张卡片的标题为 Powder tootsie roll chocolate sugar。文字比较前去除首尾空白，连续空白视为一个空格；大小写、标点、数字须一致。标题因换行分成多行不影响。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "分类“Puddings”，日期“3 Mar 2020”",
+          "target": "card.3.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "第 3 张卡片的分类为 Puddings、日期为 3 Mar 2020。文字比较前去除首尾空白，连续空白视为一个空格；大小写、标点、数字须一致。两项任一缺失或写错即 FAIL。",
+          "kind": "dom_text",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "卡片外观与静止时的箭头",
+      "target": "cards.appearance",
+      "source_fields": [
+        "layout_constraints",
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "卡片为白色",
+          "target": "cards.appearance",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片的卡面底色为白色。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "带白色细边框",
+          "target": "cards.appearance",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片外缘有一圈白色细边框（border、outline 或等效的内描边均可；粗边框、非白色边框或没有边框不满足）。白色边框与白色卡面在静止截图里可能看不出分界，以计算样式为准。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_style",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "程序读卡片外层及卡面的 border / outline / box-shadow，报告颜色与宽度（GT 2px #fff）；读不出时记 UNRESOLVED，不判 FAIL。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "四角为直角",
+          "target": "cards.appearance",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片四角为直角，没有圆角（border-radius 为 0，或截图中角为尖角）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_style",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "无阴影",
+          "target": "cards.appearance",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "三张卡片没有投影（box-shadow、filter: drop-shadow 均无，截图中卡片周围没有阴影）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_style",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "只在悬停时出现",
+          "target": "cards.appearance",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "不悬停时三张卡片上都看不到箭头（完全透明、隐藏或不存在于画面上）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "screenshot_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "悬停时箭头是否出现由 DR-01 负责；本条只判静止态不可见。"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "卡片内的文字排版",
+      "target": "cards.typography",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "卡片内标题位于左上方",
+          "target": "cards.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "每张卡片的标题位于卡片的左上部：左对齐、贴近卡片上部，不居中、不在底部。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "为深色粗体",
+          "target": "cards.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "标题文字为深色（接近黑的深灰或黑色）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "为深色粗体",
+          "target": "cards.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "标题为粗体（字重明显粗于分类与日期；计算字重 ≥ 600 或渲染明显加粗）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "font_rendering",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "分类和日期位于卡片底部同一行",
+          "target": "cards.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "每张卡片的分类和日期在同一行（竖直位置重叠），且这一行位于卡片底部（在标题下方、贴近卡片下边）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "分类靠左、日期靠右",
+          "target": "cards.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "这一行里分类在左端、日期在右端（分别靠近卡片左右内边缘，中间留空）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "与标题同色",
+          "target": "cards.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "分类和日期的文字颜色与标题相同（只允许取整误差）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_color",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "不加粗",
+          "target": "cards.meta",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "分类和日期为常规字重，不加粗（计算字重 ≤ 500，且明显细于标题）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "font_rendering",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "common_sense",
+          "source_fields": [],
+          "source_quote": "（常识，DEC-037）卡片标题完整可读",
+          "target": "cards.title",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "静止状态下三张卡片的标题完整显示：不被省略号、截断、溢出隐藏或卡片边缘裁掉；放不下时换行显示。悬停翻折时标题被折线分开不在此判。截断类 FAIL 按 DEC-046 锚点判档。",
+          "kind": "screenshot_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "程序比较标题的 scrollWidth/clientWidth、text-overflow、line-clamp 与 overflow；截图交 Judge 复核。",
+          "common_sense_reason": "input 已要求的标题文字应有的基本可读性；input 写明标题“可换行”，即放不下时应换行而不是被截掉。不引入新内容或样式数值。",
+          "review_status": "用户 2026-11-24 确认保留（第 2 问）"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "斜线纹背板",
+      "target": "backplates",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "每张卡片背后有一块斜线纹背板",
+          "target": "backplates",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "每张卡片背后都有一块背板，位于卡片下层：与卡片重叠处被卡片盖住，只露出偏移出来的一条。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "screenshot_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1.backplate",
+            "card.2.backplate",
+            "card.3.backplate"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "FR“每张卡片背后有一块背板”与 LC“位于卡片下层”是同一事实，合为一条。斜线纹由 C5 判。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "背板与卡片同样大小",
+          "target": "backplates",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "背板的宽、高与卡片相同（只允许取整误差）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1.backplate",
+            "card.2.backplate",
+            "card.3.backplate"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "背板常是伪元素，程序读伪元素的计算宽高（GT 360×120）；读不出时按截图中露出部分推断，交 Judge。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "相对卡片向左上方偏移一小段距离",
+          "target": "backplates",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "背板相对卡片同时向左、向上偏移一小段距离（偏移量明显小于卡片高度，露出的是窄带）；只向一个方向偏移、向右或向下偏移、偏移很大的都不满足。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1.backplate",
+            "card.2.backplate",
+            "card.3.backplate"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "GT 向左、向上各 16px。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "背板为白色虚线边框",
+          "target": "backplates",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "背板的边框是白色虚线（截图中可见断续的白线；实线、非白色或没有边框不满足）。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "computed_style",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1.backplate",
+            "card.2.backplate",
+            "card.3.backplate"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "内部为半透明白色的细斜线条纹",
+          "target": "backplates",
+          "applies_when": "桌面宽屏稳定状态（资源与字体加载完成后，指针不在任何卡片上）；首屏截图。",
+          "check": "背板露出部分的内部是半透明白色的细斜线条纹：倾斜的细线（不是横线、竖线或网格），颜色为白色且能透出下面的浅绿底色。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "screenshot_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "card.1.backplate",
+            "card.2.backplate",
+            "card.3.backplate"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "FR 的“斜线纹”与 LC 的“半透明白色的细斜线条纹”是同一事实，合为一条。程序可报告 background-image；是否斜线、是否半透明看截图。"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "悬停翻折",
+      "target": "cards",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "只有这张卡片变化",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "悬停某张卡片时，另外两张卡片（含其背板与箭头）与悬停前相同，没有变化。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "程序比较另两张卡片区域悬停前后的截图像素。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "卡片以自身的竖直中线为折线",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "悬停时卡片以自身的竖直中线为折线：左半边保持原样不动，变化从中线开始，只有右半边翻折。整张卡片一起转动、从左边缘或右边缘折起的不满足。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "程序比较左半边区域悬停前后的像素是否不变，并报告翻折层的 transform-origin / 变换矩阵（GT 右半边 rotateY(-50deg)，绕卡片中线）；截图交 Judge。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "右半边向观者方向翻折",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "右半边以三维方式向观者方向翻起：在画面上，右半边外侧边缘比折线处更高（上下凸出卡片原高度）、整体变窄，呈外侧较高的梯形；外侧边缘变矮（向远离观者方向折）、只是平面缩放或二维旋转的不满足。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "程序报告右半边投影后外缘的高度与位置（GT 外缘高约 139px、在中线右侧约 134px，原高 120px）；方向判断交 Judge 看悬停截图。这是本题核心考点。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "翻折的右半边底色变为浅灰",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "翻折起来的右半边底色为浅灰（比白色略暗的浅灰）；仍为纯白或变成深灰、其他颜色的不满足。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "右半边原来位置露出卡片下方的浅绿色底面",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "右半边翻起后，它原来所在位置中没有被翻折面挡住的部分露出浅绿色底面（与页面底色同类的浅绿）；露出白色、灰色或透出背板条纹的不满足。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "GT 翻折面外缘右侧露出约 46px 宽的浅绿区域。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "右侧竖直居中处出现一个白色的向右箭头",
+          "target": "cards.arrow",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "悬停时卡片右侧出现一个指向右方的箭头，完整可见、没有被翻折面盖住。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1.arrow",
+            "card.2.arrow",
+            "card.3.arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "程序报告箭头元素/伪元素的透明度与位置；形状与方向交 Judge 看截图。"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "白色的向右箭头",
+          "target": "cards.arrow",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "悬停时出现的箭头为白色。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1.arrow",
+            "card.2.arrow",
+            "card.3.arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "右侧竖直居中处",
+          "target": "cards.arrow",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "箭头位于卡片右侧（卡片右边缘附近的露出区域内）、竖直方向居中。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1.arrow",
+            "card.2.arrow",
+            "card.3.arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "GT 箭头在距卡片左缘约 332–348px、竖直居中（卡片宽 360）。"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "卡片原有的白色外框仍留在原位",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "悬停时卡片原来轮廓位置上仍有白色外框：露出的浅绿区域上、右、下三边沿着卡片原轮廓有白色细框，外框没有随右半边一起翻起或消失。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "若 SR-04.C2 已确认卡片没有任何白色外框，按 DEC-029 本条同判 FAIL（见 dependency_policy）。"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "指针离开即恢复原样",
+          "target": "cards",
+          "applies_when": "桌面宽屏；资源加载完成后，把指针逐张移到卡片上（卡片左四分之一、竖直居中处，避开翻折的右半边），等待过渡稳定后采证，再把指针移到页面空白处、等待稳定后再采证。三张卡片分别采证，合为一个计分条件。",
+          "check": "指针离开卡片并等待稳定后，卡片恢复为悬停前的样子：右半边回到原位、恢复白色，箭头重新不可见。按字面判：悬停本身没有产生变化时，离开后仍与悬停前相同，本条 PASS，不与上面各条重复扣分。三张卡片一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档；不满足的卡片数只决定档内取值，一张取低段，两张取中段，三张取高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "card.1",
+            "card.2",
+            "card.3"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "note": "程序比较离开后与悬停前的卡片区域截图（等待过渡结束；input 未规定过渡时长，加不加过渡都合规）。"
+        }
+      ]
+    },
+    {
+      "id": "DR-02",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "不悬停时页面静止",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "不悬停时页面静止，没有持续或循环播放的动画",
+          "target": "page",
+          "applies_when": "桌面宽屏；资源加载完成并等待 3 秒后，指针停在页面空白处不动，间隔 2 秒连续采证。",
+          "check": "页面加载稳定后，指针不在卡片上时页面静止：间隔 2 秒的两张截图相同，且没有无限循环或仍在播放的动画（document.getAnimations 中无 running 状态的持续动画）。只播放一次且已结束的入场动画不在此判。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "用户 2026-12-01（DEC-053）：取消动态维度 D2。悬停翻折与静止条件属于卡片翻折这一部分，直接在所属模块（M4）计分，只算一个总分 D。dynamic_requirements 与 dimension: dynamic 只表示这些条件要驱动悬停/静置采证，不再是计分维度。流水线自带的 D1/D2 分只作诊断，本轮得分按 score_modules 计算。",
+    "superseded": {
+      "D1": 0.5,
+      "D2": 0.5,
+      "until": "2026-12-01"
+    }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-01 确认模块划分（按 Claude 提议）；在看过 R02 输出后设定，见 revisions",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与列表布局",
+        "cap": 1.5,
+        "requirements": [
+          "SR-01",
+          "SR-02"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "卡片内容与排版",
+        "cap": 2,
+        "requirements": [
+          "SR-03",
+          "SR-05"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "卡片外观与背板",
+        "cap": 2,
+        "requirements": [
+          "SR-04",
+          "SR-06"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "悬停翻折",
+        "cap": 4.5,
+        "requirements": [
+          "DR-01",
+          "DR-02"
+        ]
+      }
+    ],
+    "cap_basis": "business_background 的核心是“卡片右半边像折起的书页一样翻折并出现箭头”，也是 T2 机制所在，悬停翻折 4.5；卡片文字要全对但不是难点，2；白卡、白框、直角、无阴影与斜线纹背板是静止态的主要视觉，2；页面底色、字体与三卡一行的列表布局为基础框架，1.5。DR-02（不悬停时页面静止）检查翻折动效没有在空闲时乱动，归 M4。",
+    "timing": "在看过 R02 模型输出后设定（DEC-050，同 case-217、case-222 先例）；上限按重要程度定，未按各模型得分调整。"
+  },
+  "revisions": [
+    {
+      "date": "2026-12-01",
+      "by": "Claude，用户确认方案",
+      "after_outputs_seen": true,
+      "changes": [
+        "25 条“三张卡片一条”的判档措辞：由“一张轻、两张中、三张重，再按 §6 复核”改为“先按 §6 定档，不满足的卡片数只决定档内低/中/高段”（DEC-052/053 并列条件口径）。条件的判定标准不变。",
+        "并列条件：三张卡片共有的性质冻结时已各合为一条，本次无需再合并；SR-03 各卡文字内容不同、箭头出现/颜色/位置检查内容不同、白框静止/悬停状态不同，均不算并列。条件数仍 46，编号不变。",
+        "取消 D2：DR-01、DR-02 与其他条件一起按模块计分，只算一个总分（DEC-053）。",
+        "新增 score_modules（DEC-050）：M1 1.5 / M2 2 / M3 2 / M4 4.5。"
+      ],
+      "unchanged": "其余条件文字与判定方式不变。"
+    }
+  ],
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C2",
+        "object": "card.1",
+        "viewport": "wide",
+        "downstream": [
+          "DR-01.C1",
+          "DR-01.C10",
+          "DR-01.C2",
+          "DR-01.C3",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-01.C7",
+          "DR-01.C8",
+          "DR-01.C9",
+          "SR-01.C2",
+          "SR-02.C1",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-02.C9",
+          "SR-03.C1",
+          "SR-03.C2",
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5"
+        ],
+        "when": "仅当第 1 张卡片本体被确认缺失并实际阻断下游事实；只阻断该卡片这一个成员，其余卡片照常判。文字、颜色、尺寸错误本身不阻断。"
+      },
+      {
+        "upstream": "SR-02.C2",
+        "object": "card.2",
+        "viewport": "wide",
+        "downstream": [
+          "DR-01.C1",
+          "DR-01.C10",
+          "DR-01.C2",
+          "DR-01.C3",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-01.C7",
+          "DR-01.C8",
+          "DR-01.C9",
+          "SR-01.C2",
+          "SR-02.C1",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-02.C9",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5"
+        ],
+        "when": "仅当第 2 张卡片本体被确认缺失并实际阻断下游事实；只阻断该卡片这一个成员，其余卡片照常判。文字、颜色、尺寸错误本身不阻断。"
+      },
+      {
+        "upstream": "SR-02.C2",
+        "object": "card.3",
+        "viewport": "wide",
+        "downstream": [
+          "DR-01.C1",
+          "DR-01.C10",
+          "DR-01.C2",
+          "DR-01.C3",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-01.C7",
+          "DR-01.C8",
+          "DR-01.C9",
+          "SR-01.C2",
+          "SR-02.C1",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-02.C9",
+          "SR-03.C5",
+          "SR-03.C6",
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5"
+        ],
+        "when": "仅当第 3 张卡片本体被确认缺失并实际阻断下游事实；只阻断该卡片这一个成员，其余卡片照常判。文字、颜色、尺寸错误本身不阻断。"
+      },
+      {
+        "upstream": "SR-06.C1",
+        "object": "backplates",
+        "viewport": "wide",
+        "downstream": [
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5"
+        ],
+        "when": "仅对确认没有背板的卡片成员"
+      },
+      {
+        "upstream": "SR-04.C2",
+        "object": "cards.frame",
+        "viewport": "wide",
+        "downstream": [
+          "DR-01.C9"
+        ],
+        "when": "确认卡片没有任何白色外框"
+      },
+      {
+        "upstream": "DR-01.C6",
+        "object": "cards.arrow",
+        "viewport": "wide",
+        "downstream": [
+          "DR-01.C7",
+          "DR-01.C8"
+        ],
+        "when": "仅对确认悬停时没有出现箭头的卡片成员"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次：FR 与 LC 重复描述的事实合为一条；门禁与 Evidence 不重复。",
+    "shared_quotes": {
+      "SR-05.C2 / SR-05.C3": "“为深色粗体”拆为颜色与字重两个独立事实。",
+      "DR-01.C6 / C7 / C8": "箭头的出现与方向、白色、位置是三个独立事实；“只在悬停时出现”的静止态部分归 SR-04.C5。",
+      "SR-02.C3 / SR-03": "顺序只由 SR-02.C3 判；文字错误只由 SR-03 判。",
+      "SR-04.C1 / DR-01.C4": "静止卡面白色归 SR-04；翻折面变浅灰归 DR-01，是不同状态。",
+      "SR-04.C2 / DR-01.C9": "静止时有白色细边框归 SR-04；悬停时外框留在原位归 DR-01。",
+      "SR-04.C5 / DR-01.C10": "静止态箭头不可见归 SR-04；悬停后离开时箭头恢复不可见归 DR-01 的“恢复原样”。",
+      "SR-05.C8 / DR-01": "常识可读性只判静止态；翻折时标题被折线分开是 input 要求的效果，不扣分。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C7",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C8",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C9",
+        "target": "cards",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "card.1.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "card.1.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "card.2.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "card.2.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "card.3.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "card.3.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "cards.appearance",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "cards.appearance",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "cards.appearance",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "cards.appearance",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "cards.appearance",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "cards.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "cards.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "cards.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "cards.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "cards.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "cards.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "cards.meta",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C8",
+        "target": "cards.title",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "backplates",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "backplates",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "backplates",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "backplates",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "backplates",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C2",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C3",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C4",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C5",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C6",
+        "target": "cards.arrow",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C7",
+        "target": "cards.arrow",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C8",
+        "target": "cards.arrow",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C9",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C10",
+        "target": "cards",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-02.C1",
+        "target": "page",
+        "state": "idle"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; formula and deductions come exclusively from the shared scoring policy.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "Claude implementer self-review",
+    "independent_review": false,
+    "date": "2026-11-24",
+    "checked": [
+      "source quotes are literal substrings of input",
+      "granularity per case-213/217/221/222/227 conventions",
+      "GT program self-check (gt_selfcheck.py)"
+    ],
+    "not_performed": [
+      "independent review",
+      "user acceptance of scores"
+    ]
+  },
+  "evidence_count": {
+    "static": 35,
+    "dynamic": 11,
+    "total": 46
+  }
+}

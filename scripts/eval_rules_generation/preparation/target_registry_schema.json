@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["contract_version", "case_id", "status", "sources", "targets", "formal_final_score"],
+  "properties": {
+    "contract_version": {"const": "target-registry/1.0"},
+    "status": {"const": "PREPARATION_ONLY"},
+    "sources": {"type": "object", "required": ["gt_sha256", "compiled_sha256", "gt_binding_spec_sha256"]},
+    "targets": {"type": "object", "minProperties": 1, "additionalProperties": {
+      "type": "object", "required": ["description", "cardinality", "gt_binding", "model_identity_plan"],
+      "properties": {
+        "cardinality": {"enum": ["single", "group", "per_card"]},
+        "gt_binding": {"type": "object", "required": ["status", "members"], "properties": {
+          "status": {"enum": ["BOUND", "UNRESOLVED"]},
+          "members": {"type": "array", "items": {"type": "object", "required": ["ref", "observed_index"],
+            "properties": {"ref": {"type": "string", "minLength": 1}, "observed_index": {"type": "integer", "minimum": 0}}}
+          }
+        }},
+        "model_identity_plan": {"type": "object", "required": ["semantic_role", "reference_selector_use", "runtime_resolution"],
+          "properties": {"reference_selector_use": {"const": "GT_ONLY"}, "runtime_resolution": {"const": "NOT_IMPLEMENTED"}}}
+      }
+    }},
+    "formal_final_score": {"type": "null"}
+  }
+}

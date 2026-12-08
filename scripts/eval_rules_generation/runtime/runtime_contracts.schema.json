@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "frontend-benchmark-runtime/1.0",
+  "$defs": {
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNRESOLVED"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "subject_manifest": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "subject_kind",
+        "output_path",
+        "output_sha256",
+        "input_sha256",
+        "model_id",
+        "generation_prompt_sha256",
+        "generation_prompt_path",
+        "generated_at"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_kind": {
+          "const": "model_output"
+        },
+        "output_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation_prompt_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "generation_prompt_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rules_bundle_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evaluation_bundle_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "generation_provenance": {
+          "type": "object",
+          "required": [
+            "mode",
+            "sources"
+          ],
+          "properties": {
+            "mode": {
+              "enum": ["frozen-sources-existing-output/1.0", "semantic-first-generation/1.0"]
+            },
+            "sources": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "rules_bundle_id"
+          ],
+          "not": {
+            "required": [
+              "generation_provenance"
+            ]
+          }
+        },
+        {
+          "required": [
+            "evaluation_bundle_id",
+            "generation_provenance",
+            "response_model",
+            "generation_response_id"
+          ],
+          "not": {
+            "required": [
+              "rules_bundle_id"
+            ]
+          }
+        }
+      ]
+    },
+    "condition_result": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "requirement_id",
+        "condition_id",
+        "mandatory",
+        "verdict",
+        "atoms",
+        "evidence_refs"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "requirement_id": {
+          "type": "string"
+        },
+        "condition_id": {
+          "type": "string"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "verdict": {
+          "$ref": "#/$defs/verdict"
+        },
+        "atoms": {
+          "type": "array"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "judge_response": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "verdict",
+        "reason",
+        "member_results",
+        "sample_reviews"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/verdict"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "target",
+              "candidate_id",
+              "verdict",
+              "reason",
+              "sample_ids",
+              "asset_ids"
+            ],
+            "properties": {
+              "verdict": {
+                "$ref": "#/$defs/verdict"
+              }
+            }
+          }
+        },
+        "sample_reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sample_id",
+              "sufficient",
+              "reason",
+              "asset_ids"
+            ],
+            "properties": {
+              "sufficient": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-declaration/1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "case_id",
+    "input_sha256",
+    "manual_sha256",
+    "logical_targets",
+    "declarations"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "evidence-declaration/1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "manual_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "logical_targets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "description",
+          "cardinality"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cardinality": {
+            "enum": [
+              "single",
+              "group",
+              "per_card",
+              "relation"
+            ]
+          }
+        }
+      }
+    },
+    "declarations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/declaration"
+      }
+    },
+    "manual_path": {
+      "type": "string",
+      "pattern": "^rules_drafts/[A-Za-z0-9_./-]+\\.json$",
+      "description": "Optional case-relative reviewed rules file; default rules_drafts/manual_v1/eval_rules.json."
+    }
+  },
+  "$defs": {
+    "atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "predicate",
+        "targets",
+        "property",
+        "expected",
+        "expected_kind",
+        "states",
+        "quantifier",
+        "tolerance",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "property": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {},
+        "expected_kind": {
+          "enum": [
+            "exact",
+            "approximate",
+            "structural",
+            "qualitative"
+          ]
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "quantifier": {
+          "enum": [
+            "single",
+            "all_members",
+            "complete_group",
+            "per_member_relation"
+          ]
+        },
+        "tolerance": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "source_fields",
+            "quote"
+          ],
+          "properties": {
+            "source_fields": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "target_roles": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "condition_id",
+        "targets",
+        "assertions",
+        "judge",
+        "evidence_requirements",
+        "coverage_note"
+      ],
+      "properties": {
+        "requirement_id": {
+          "type": "string"
+        },
+        "condition_id": {
+          "type": "string"
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/atom"
+          }
+        },
+        "judge": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "predicate": {
+              "const": "api_judge"
+            },
+            "property": {
+              "type": "string"
+            },
+            "expected": {
+              "type": "string",
+              "minLength": 1
+            },
+            "states": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "quantifier": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "enum": [
+                "mandatory",
+                "fallback"
+              ]
+            },
+            "targets": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "predicate",
+            "property",
+            "expected",
+            "states",
+            "quantifier",
+            "scope",
+            "mode",
+            "targets"
+          ]
+        },
+        "evidence_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "coverage_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
