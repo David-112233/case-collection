@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUSTIN'S RECORD PLAYERS</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #3a3542;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ============ PANEL ============ */
+  .panel {
+    position: relative;
+    width: min(78vmin, 640px);
+    height: min(78vmin, 640px);
+    background: #0d0d0f;
+    border-radius: 4.5%;
+    box-shadow:
+      0 0 0 1.5px rgba(255,255,255,0.16),
+      0 18px 45px rgba(0,0,0,0.65),
+      0 40px 90px rgba(0,0,0,0.45);
+  }
+
+  /* ============ BRAND ============ */
+  .brand {
+    position: absolute;
+    top: 5.5%;
+    left: 6%;
+    display: flex;
+    align-items: flex-start;
+    gap: 3.2%;
+    width: 40%;
+  }
+  .brand-icon {
+    width: 22%;
+    flex-shrink: 0;
+    margin-top: 1%;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1; }
+  .brand-name {
+    font-family: 'Anton', sans-serif;
+    font-size: calc(min(78vmin, 640px) * 0.052);
+    color: #e8e6e3;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-family: 'Anton', sans-serif;
+    font-size: calc(min(78vmin, 640px) * 0.021);
+    color: #e8e6e3;
+    letter-spacing: 0.32em;
+    margin-top: 0.5em;
+    white-space: nowrap;
+  }
+
+  /* ============ VINYL ============ */
+  .vinyl {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 80%; height: 80%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #0a0a0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 6px 18px rgba(0,0,0,0.6);
+  }
+  .vinyl svg { width: 100%; height: 100%; display: block; }
+
+  /* ============ TONEARM ============ */
+  .tonearm {
+    position: absolute;
+    top: 9.5%;
+    right: 9.5%;
+    width: 15%;
+    height: 62%;
+    transform-origin: 50% calc(100% * 0.5 / 6.2 * 0 + 7.5%);
+    transform-origin: 50% 12.1%;
+    transition: transform 1.4s cubic-bezier(0.45, 0.05, 0.35, 1);
+    z-index: 5;
+  }
+  .tonearm.playing { transform: rotate(38deg); }
+  .tonearm svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  /* ============ VOLUME ============ */
+  .volume {
+    position: absolute;
+    left: 7%;
+    bottom: 7%;
+    width: 26%;
+    height: 26%;
+    z-index: 4;
+  }
+  .volume svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tick { cursor: pointer; }
+  .tick line { pointer-events: none; }
+  .tick text { pointer-events: none; }
+  .knob-indicator {
+    transform-origin: 80px 80px;
+    transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.5, 1);
+  }
+
+  /* ============ POWER ============ */
+  .power-area {
+    position: absolute;
+    right: 7.5%;
+    bottom: 8.5%;
+    display: flex;
+    align-items: center;
+    gap: calc(min(78vmin, 640px) * 0.018);
+    z-index: 4;
+  }
+  .power-label-group {
+    display: flex;
+    align-items: center;
+    gap: calc(min(78vmin, 640px) * 0.014);
+  }
+  .power-text {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: calc(min(78vmin, 640px) * 0.02);
+    color: #d8d5d0;
+    letter-spacing: 0.22em;
+  }
+  .led {
+    width: calc(min(78vmin, 640px) * 0.022);
+    height: calc(min(78vmin, 640px) * 0.022);
+    border-radius: 50%;
+    background: rgba(230, 228, 224, 0.45);
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  .led.on {
+    background: #e5322d;
+    box-shadow: 0 0 8px 3px rgba(229, 50, 45, 0.55), 0 0 20px 8px rgba(229, 50, 45, 0.25);
+  }
+  .power-btn {
+    width: calc(min(78vmin, 640px) * 0.075);
+    height: calc(min(78vmin, 640px) * 0.075);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2e2e33, #17171a 70%);
+    border: none;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.08);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+    padding: 0;
+  }
+  .power-btn:active { transform: scale(0.93); }
+  .power-btn svg { width: 52%; height: 52%; }
+
+  /* ============ HINT ============ */
+  .hint {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    margin-top: calc(min(78vmin, 640px) * 0.028);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    transition: opacity 0.5s;
+    pointer-events: none;
+  }
+  .hint.hidden { opacity: 0; }
+  .hint .arrow {
+    color: #ffffff;
+    font-size: calc(min(78vmin, 640px) * 0.038);
+    line-height: 1;
+    font-family: 'Oswald', sans-serif;
+  }
+  .hint .click-text {
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: calc(min(78vmin, 640px) * 0.024);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="panel" id="panel">
+
+    <!-- BRAND -->
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 60 60">
+        <!-- mirrored bold D -->
+        <path d="M 44 6 L 24 6 C 12 6 6 16 6 30 C 6 44 12 54 24 54 L 44 54 L 44 42 L 27 42 C 21 42 18 37 18 30 C 18 23 21 18 27 18 L 44 18 Z" fill="#e8e6e3"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">DUSTIN'S</div>
+        <div class="brand-sub">RECORD PLAYERS</div>
+      </div>
+    </div>
+
+    <!-- VINYL -->
+    <div class="vinyl">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="vinylSheen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#101013"/>
+            <stop offset="100%" stop-color="#08080a"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="199" fill="url(#vinylSheen)"/>
+        <!-- grooves -->
+        <g fill="none" stroke="#2a2a2e" stroke-width="0.8" opacity="0.85">
+          <circle cx="200" cy="200" r="192"/><circle cx="200" cy="200" r="186"/>
+          <circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="174"/>
+          <circle cx="200" cy="200" r="168"/><circle cx="200" cy="200" r="162"/>
+          <circle cx="200" cy="200" r="156"/><circle cx="200" cy="200" r="150"/>
+          <circle cx="200" cy="200" r="144"/><circle cx="200" cy="200" r="138"/>
+          <circle cx="200" cy="200" r="132"/><circle cx="200" cy="200" r="126"/>
+          <circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="114"/>
+          <circle cx="200" cy="200" r="108"/><circle cx="200" cy="200" r="102"/>
+          <circle cx="200" cy="200" r="96"/><circle cx="200" cy="200" r="90"/>
+          <circle cx="200" cy="200" r="84"/><circle cx="200" cy="200" r="78"/>
+          <circle cx="200" cy="200" r="72"/>
+        </g>
+        <!-- radial light reflections (fan shapes) -->
+        <g fill="#ffffff" opacity="0.045">
+          <path d="M 200 200 L 200 2 A 198 198 0 0 1 310 32 Z"/>
+          <path d="M 200 200 L 368 310 A 198 198 0 0 1 330 360 Z"/>
+          <path d="M 200 200 L 60 350 A 198 198 0 0 1 30 300 Z"/>
+        </g>
+        <g fill="#ffffff" opacity="0.03">
+          <path d="M 200 200 L 340 90 A 198 198 0 0 1 380 160 Z"/>
+          <path d="M 200 200 L 20 140 A 198 198 0 0 1 50 80 Z"/>
+        </g>
+        <!-- label -->
+        <circle cx="200" cy="200" r="66" fill="#e01f8e"/>
+        <circle cx="200" cy="200" r="60" fill="none" stroke="#7a8ba8" stroke-width="1.6"/>
+        <!-- circular text -->
+        <defs>
+          <path id="labelCircle" d="M 200 200 m -46 0 a 46 46 0 1 1 92 0 a 46 46 0 1 1 -92 0"/>
+        </defs>
+        <text font-family="'Oswald', sans-serif" font-weight="500" font-size="12.5" fill="#ffffff" letter-spacing="2.5">
+          <textPath href="#labelCircle" startOffset="0%">COOL BAND ALBUM &#8226; COOL BAND ALBUM &#8226;</textPath>
+        </text>
+        <!-- center hole -->
+        <circle cx="200" cy="200" r="7" fill="#c0c4cc"/>
+        <circle cx="200" cy="200" r="7" fill="none" stroke="#8a8e96" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- TONEARM -->
+    <div class="tonearm" id="tonearm">
+      <svg viewBox="0 0 100 420">
+        <!-- base -->
+        <circle cx="50" cy="51" r="46" fill="#1a1a1e"/>
+        <circle cx="50" cy="51" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+        <circle cx="50" cy="51" r="30" fill="#232328"/>
+        <circle cx="50" cy="51" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <circle cx="50" cy="51" r="12" fill="#2e2e34"/>
+        <!-- arm shaft -->
+        <rect x="45" y="60" width="10" height="300" rx="5" fill="#c9ccd2"/>
+        <rect x="45" y="60" width="10" height="300" rx="5" fill="none" stroke="#9a9ea6" stroke-width="1"/>
+        <rect x="47" y="64" width="2.5" height="292" rx="1.2" fill="#e8eaee" opacity="0.7"/>
+        <!-- headshell (small square) -->
+        <rect x="34" y="352" width="32" height="30" rx="3" fill="#1c1c20"/>
+        <rect x="34" y="352" width="32" height="30" rx="3" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+        <rect x="46" y="382" width="8" height="10" fill="#3a3a40"/>
+      </svg>
+    </div>
+
+    <!-- VOLUME -->
+    <div class="volume">
+      <svg viewBox="0 0 160 160" id="volSvg">
+        <!-- ticks & numbers generated by JS -->
+        <g id="ticks"></g>
+        <!-- knob -->
+        <circle cx="80" cy="80" r="34" fill="#1a1a1e"/>
+        <circle cx="80" cy="80" r="34" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="27" fill="#222227"/>
+        <circle cx="80" cy="80" r="27" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="80" y="86" text-anchor="middle" font-family="'Oswald', sans-serif" font-weight="600" font-size="13" fill="#d8d5d0" letter-spacing="2">VOL</text>
+        <!-- indicator line -->
+        <g class="knob-indicator" id="knobIndicator">
+          <line x1="80" y1="80" x2="80" y2="52" stroke="#f0eee9" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- POWER -->
+    <div class="power-area">
+      <div class="power-label-group">
+        <span class="power-text">POWER</span>
+        <span class="led" id="led"></span>
+      </div>
+      <button class="power-btn" id="powerBtn" aria-label="Power">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9c7c2" stroke-width="2.4" stroke-linecap="round">
+          <path d="M 12 3 L 12 11"/>
+          <path d="M 6.3 6.5 A 8 8 0 1 0 17.7 6.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- HINT -->
+    <div class="hint" id="hint">
+      <div class="arrow">&#8593;</div>
+      <div class="click-text">CLICK ME</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---------- Volume ticks ----------
+  var ticksGroup = document.getElementById('ticks');
+  var indicator = document.getElementById('knobIndicator');
+  var NS = 'http://www.w3.org/2000/svg';
+  var cx = 80, cy = 80;
+  // 9 ticks from lower-left to right: angles 150deg -> 30deg (SVG coords, 0 = up, clockwise)
+  var startAngle = 150, endAngle = 30;
+
+  function polar(angleDeg, r) {
+    var a = angleDeg * Math.PI / 180;
+    return { x: cx + r * Math.sin(a), y: cy - r * Math.cos(a) };
+  }
+
+  for (var i = 0; i < 9; i++) {
+    var angle = startAngle + (endAngle - startAngle) * (i / 8);
+    var len = 6 + i * 1.6; // progressively longer
+    var rOuter = 52;
+    var p1 = polar(angle, rOuter - len);
+    var p2 = polar(angle, rOuter);
+    var pn = polar(angle, rOuter + 11);
+
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'tick');
+    g.setAttribute('data-angle', angle);
+
+    var line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
+    line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
+    line.setAttribute('stroke', '#d8d5d0');
+    line.setAttribute('stroke-width', '2');
+    line.setAttribute('stroke-linecap', 'round');
+
+    var txt = document.createElementNS(NS, 'text');
+    txt.setAttribute('x', pn.x); txt.setAttribute('y', pn.y);
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('dominant-baseline', 'central');
+    txt.setAttribute('font-family', "'Oswald', sans-serif");
+    txt.setAttribute('font-weight', '500');
+    txt.setAttribute('font-size', '10');
+    txt.setAttribute('fill', '#d8d5d0');
+    txt.textContent = (i + 1);
+
+    // invisible wider hit area
+    var hit = document.createElementNS(NS, 'line');
+    hit.setAttribute('x1', p1.x); hit.setAttribute('y1', p1.y);
+    hit.setAttribute('x2', p2.x); hit.setAttribute('y2', p2.y);
+    hit.setAttribute('stroke', 'rgba(0,0,0,0)');
+    hit.setAttribute('stroke-width', '14');
+    hit.setAttribute('stroke-linecap', 'round');
+
+    g.appendChild(hit);
+    g.appendChild(line);
+    g.appendChild(txt);
+    ticksGroup.appendChild(g);
+
+    g.addEventListener('click', function () {
+      var a = parseFloat(this.getAttribute('data-angle'));
+      indicator.style.transform = 'rotate(' + a + 'deg)';
+    });
+  }
+
+  // default: indicator points near tick 1
+  indicator.style.transform = 'rotate(' + startAngle + 'deg)';
+
+  // ---------- Power toggle ----------
+  var powerBtn = document.getElementById('powerBtn');
+  var tonearm = document.getElementById('tonearm');
+  var led = document.getElementById('led');
+  var hint = document.getElementById('hint');
+  var playing = false;
+
+  powerBtn.addEventListener('click', function () {
+    playing = !playing;
+    if (playing) {
+      tonearm.classList.add('playing');
+      led.classList.add('on');
+      hint.classList.add('hidden');
+    } else {
+      tonearm.classList.remove('playing');
+      led.classList.remove('on');
+      hint.classList.remove('hidden');
+    }
+  });
+})();
+</script>
+</body>
+</html>

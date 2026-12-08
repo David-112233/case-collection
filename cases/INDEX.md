@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 26，generated 1
+阶段分布：input_draft 25，ready_for_review 1，generated 1
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@
 | [case-234-T1](case-234-T1/) | T1 | [fossheim__xxboBzO](https://codepen.io/fossheim/pen/xxboBzO) | 拍立得、凹面取景器 | input_draft | duet | 2026-11-24 | pending | input 已由 GT 写出并经云端渲染核对（改四处外观描述），等用户审核；/script.js 已核实不存在，T1 成立 |
 | [case-235-T1](case-235-T1/) | T1 | [ricardoolivaalonso__NWJeBPE](https://codepen.io/ricardoolivaalonso/pen/NWJeBPE) | 立体办公室、家具分层 | input_draft | duet | 2026-11-24 | pending | input 已由 GT 写出，等用户审核；外观依据目标图与模型投影，待本地渲染核对；交互全删（T1）、屏幕黑底、竖屏裁切待用户确认 |
 | [case-236-T1](case-236-T1/) | T1 | [ricardoolivaalonso__QWJxYXE](https://codepen.io/ricardoolivaalonso/pen/QWJxYXE) | Switch机身、按键凹凸 | generated | duet | 2026-12-08 | pending | 2026-12-08 三模型生成完成（kimi-k3、qwen3.8-max、deepseek-v4-pro-0813，关推理，共 0.57 元）；Judge 评测已跑，GT SR-07.C1 待用户决定，得分待确认 |
-| [case-237-T3](case-237-T3/) | T3 | [dustindwayne__bGyYoar](https://codepen.io/dustindwayne/pen/bGyYoar) | 唱片机、正面浮雕 | input_draft | duet | 2026-12-08 | pending | input 采用用户改写稿（versions/v1/input.json）并按用户确认补 3 处颜色，等用户审核 |
+| [case-237-T3](case-237-T3/) | T3 | [dustindwayne__bGyYoar](https://codepen.io/dustindwayne/pen/bGyYoar) | 唱片机、正面浮雕 | ready_for_review | duet | 2026-12-08 | pending | 规则草稿待用户审核；三模型输出按用户指示同步生成（kimi、deepseek 完成，qwen 连接错误待重试） |
 | [case-238-T1](case-238-T1/) | T1 | [MadeByArne__bGWwRoX](https://codepen.io/MadeByArne/pen/bGWwRoX) | 磁带窗口、带芯叠层 | input_draft | duet | 2026-12-08 | pending | input v2 用 input-creator 改写，原 input 归档 versions/v1，等用户审核 |
 | [case-239-T2](case-239-T2/) | T2 | [RaduBratan__MWyKrRZ](https://codepen.io/RaduBratan/pen/MWyKrRZ) | 立体磁带、卷轴与投影 | input_draft | duet | 2026-12-08 | pending | input v2 用 input-creator 改写，原 input 归档 versions/v1，等用户审核 |
 | [case-240-T1](case-240-T1/) | T1 | [shunyadezain__QWyVwep](https://codepen.io/shunyadezain/pen/QWyVwep) | 合成器面板、旋钮浮雕 | input_draft | duet | 2026-12-08 | pending | input v2 用 input-creator 改写，原 input 归档 versions/v1，等用户审核 |

@@ -41,3 +41,7 @@
 ## input 草稿（2026-11-24，duet）
 
 [input.json](input.json) 由 GT 写出，等用户审核 GT 与 input。写与不写的取舍和待定问题见 [input_problem.md](input_problem.md)。
+
+## 规则草稿与生成（2026-12-08，duet）
+
+input 已由用户通过（补 3 处颜色、删刻度“白色”）。规则草稿见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)，生成 Prompt 为 [generation_prompt.txt](generation_prompt.txt)。按用户指示，三个被测模型的输出与写规则同步生成，批次 `evaluations/R02_20261117_static-v3/generation/case-237_3models_non_thinking_20261208_01/`，起草规则时未读输出。
