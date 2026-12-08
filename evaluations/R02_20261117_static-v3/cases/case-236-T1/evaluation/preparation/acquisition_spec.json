@@ -1,0 +1,211 @@
+{
+  "case_id": "case-236",
+  "state_templates": {
+    "desktop": {
+      "scenario": "initial_desktop",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "wide": {
+      "scenario": "initial_wide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "short": {
+      "scenario": "initial_short",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_0": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_still_0",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_2s": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_still_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_after_pointer": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_after_pointer",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_desktop": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_wide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1600,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_short": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 640
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_still_and_pointer": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_still_0",
+        "dr_still_2s",
+        "dr_after_pointer"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_0"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_2s"
+          ],
+          "observation_label": "after 2 s idle"
+        },
+        {
+          "action": "hover",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "x_fraction": 0.5,
+            "y_fraction": 0.5
+          }
+        },
+        {
+          "action": "hover",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "x_fraction": 0.62,
+            "y_fraction": 0.56
+          }
+        },
+        {
+          "action": "press",
+          "value": "pointer_down",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "x_fraction": 0.5,
+            "y_fraction": 0.5
+          }
+        },
+        {
+          "action": "hover",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "x_fraction": 0.7,
+            "y_fraction": 0.6
+          }
+        },
+        {
+          "action": "hover",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "x_fraction": 0.35,
+            "y_fraction": 0.42
+          }
+        },
+        {
+          "action": "press",
+          "value": "pointer_up"
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 500
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_after_pointer"
+          ],
+          "observation_label": "after pointer move and drag"
+        }
+      ],
+      "restore": "isolated page; pointer released and moved outside; disposed afterwards",
+      "wheel_note": "Wheel has no collector route on a page without a scroll range; the program probe performs it."
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x800, 1600x800, 1280x640 (rules render_baseline); wide and short only feed SR-01.C2/C3.",
+      "Each static state adds one full-document image plus one 2x zoom of its content area; supplemental scroll views disabled to avoid duplicate images.",
+      "DR-01: collector captures load, 2 s idle and after pointer move/drag; the wheel is only in the program probe (no scroll range to drive)."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "af37c15a6122abbee30a5d1593e005b97b812b32808e10be88da91940712fbab",
+  "auxiliary_states": []
+}

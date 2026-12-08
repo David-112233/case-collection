@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nintendo Switch Style Console</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#b5e8d5}
+canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+let W,H,dpr;
+function resize(){
+  dpr=window.devicePixelRatio||1;
+  W=window.innerWidth;H=window.innerHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  draw();
+}
+window.addEventListener('resize',resize);
+
+const cosA=Math.cos(Math.PI/6),sinA=Math.sin(Math.PI/6);
+const c30=Math.cos(Math.PI/6),s30=Math.sin(Math.PI/6);
+const c45=Math.cos(Math.PI/4),s45=Math.sin(Math.PI/4);
+
+function proj(x,y,z){
+  const rx=x*c30-y*s30;
+  const ry=(x*s30+y*c30)*c45-z*s45;
+  return[rx,ry];
+}
+
+function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function rgbHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
+function shade(hex,f){const[r,g,b]=hexRgb(hex);return rgbHex(r*f,g*f,b*f);}
+
+function drawPoly(pts,color){
+  if(!pts||pts.length<3)return;
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+}
+
+function drawEllipse(cx,cy,rx,ry,rot,color){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
+  ctx.beginPath();ctx.ellipse(0,0,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2);
+  ctx.fillStyle=color;ctx.fill();ctx.restore();
+}
+
+function drawRRect(x,y,w,h,r,color){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+}
+
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#b5e8d5';ctx.fillRect(0,0,W,H);
+
+  const S=Math.min(W,H)*0.0032;
+  const LW=40*S,LH=160*S,CH=80*S,D=12*S,R=20*S,BW=4*S;
+  const SW=LH-2*BW,SH=CH-2*BW;
+  const totalW=LW+CH+LW;
+
+  const col={
+    lTop:'#f4a0a0',lSide:'#d88585',lFront:'#c87575',
+    rTop:'#4db8c4',rSide:'#3a9aa6',rFront:'#2d808a',
+    cTop:'#8a7d95',cSide:'#706580',cFront:'#605570',
+    bTop:'#888888',bSide:'#666666',bFront:'#555555',
+    scr:'#2a2a2a',btn:'#2d2d2d',shd:'#111111',port:'#000000'
+  };
+
+  function buildFaces(){
+    const faces=[];
+    function addFace(type,pts3d,color,extra){
+      const pts2d=pts3d.map(p=>proj(p[0],p[1],p[2]));
+      let cx=0,cy=0;
+      for(const p of pts2d){cx+=p[0];cy+=p[1];}
+      cx/=pts2d.length;cy/=pts2d.length;
+      faces.push({type,pts2d,cx,cy,color,extra:extra||null});
+    }
+
+    // Left handle top face (rounded outer corners)
+    const segs=10;
+    let lPts=[];
+    lPts.push([0,0,D],[LW,0,D],[LW,LH,D]);
+    for(let i=0;i<=segs;i++){
+      const a=-Math.PI/2+i*(Math.PI/2)/segs;
+      lPts.push([LW-R+R*Math.cos(a),LH-R+R*Math.sin(a),D]);
+    }
+    for(let i=0;i<=segs;i++){
+      const a=i*(Math.PI/2)/segs;
+      lPts.push([R+R*Math.cos(a),R+R*Math.sin(a),D]);
+    }
+    addFace('poly',lPts,col.lTop);
+
+    // Right handle top face
+    const rx0=LW+CH;
+    let rPts=[];
+    rPts.push([rx0,0,D],[rx0+LW,0,D]);
+    for(let i=0;i<=segs;i++){
+      const a=-Math.PI/2+i*(Math.PI/2)/segs;
+      rPts.push([rx0+LW-R+R*Math.cos(a),R+R*Math.sin(a),D]);
+    }
+    for(let i=0;i<=segs;i++){
+      const a=i*(Math.PI/2)/segs;
+      rPts.push([rx0+R+R*Math.cos(a),LH-R+R*Math.sin(a),D]);
+    }
+    rPts.push([rx0,LH,D]);
+    addFace('poly',rPts,col.rTop);
+
+    // Center top face
+    addFace('poly',[[LW,0,D],[LW+CH,0,D],[LW+CH,LH,D],[LW,LH,D]],col.cTop);
+
+    // Screen bezel top
+    addFace('poly',[[LW+BW,BW,D+.5],[LW+CH-BW,BW,D+.5],[LW+CH-BW,LH-BW,D+.5],[LW+BW,LH-BW,D+.5]],col.bTop);
+    // Screen top
+    const si=3*S;
+    addFace('poly',[[LW+BW+si,BW+si,D+1],[LW+CH-BW-si,BW+si,D+1],[LW+CH-BW-si,LH-BW-si,D+1],[LW+BW+si,LH-BW-si,D+1]],col.scr);
+
+    // Bezel side faces (raised edges)
+    // Front bezel edge (y=BW side)
+    addFace('poly',[[LW+BW,BW,D+.5],[LW+CH-BW,BW,D+.5],[LW+CH-BW,BW,D],[LW+BW,BW,D]],col.bFront);
+    // Back bezel edge (y=LH-BW side)
+    addFace('poly',[[LW+CH-BW,LH-BW,D+.5],[LW+BW,LH-BW,D+.5],[LW+BW,LH-BW,D],[LW+CH-BW,LH-BW,D]],col.bSide);
+    // Left bezel edge
+    addFace('poly',[[LW+BW,LH-BW,D+.5],[LW+BW,BW,D+.5],[LW+BW,BW,D],[LW+BW,LH-BW,D]],col.bSide);
+    // Right bezel edge
+    addFace('poly',[[LW+CH-BW,BW,D+.5],[LW+CH-BW,LH-BW,D+.5],[LW+CH-BW,LH-BW,D],[LW+CH-BW,BW,D]],col.bFront);
+
+    // Front faces (y=0) - visible
+    // Left front
+    addFace('poly',[[0,0,0],[LW,0,0],[LW,0,D],[0,0,D]],col.lFront);
+    // Center front
+    addFace('poly',[[LW,0,0],[LW+CH,0,0],[LW+CH,0,D],[LW,0,D]],col.cFront);
+    // Right front
+    addFace('poly',[[LW+CH,0,0],[totalW,0,0],[totalW,0,D],[LW+CH,0,D]],col.rFront);
+
+    // Right side face (x=totalW) - visible
+    let rsPts=[[totalW,0,0]];
+    for(let i=0;i<=segs;i++){
+      const a=-Math.PI/2+i*(Math.PI/2)/segs;
+      rsPts.push([totalW-R+R*Math.cos(a),R+R*Math.sin(a),0]);
+    }
+    rsPts.push([totalW,LH,0]);
+    let rsTop=rsPts.map(p=>[p[0],p[1],D]);
+    addFace('poly',[...rsPts,...rsTop.reverse()],col.rSide);
+
+    // Left side face (x=0) - mostly hidden but include for completeness
+    let lsPts=[[0,LH,0]];
+    for(let i=0;i<=segs;i++){
+      const a=Math.PI+i*(Math.PI/2)/segs;
+      lsPts.push([R+R*Math.cos(a),LH-R+R*Math.sin(a),0]);
+    }
+    lsPts.push([0,0,0]);
+    let lsTop=lsPts.map(p=>[p[0],p[1],D]);
+    addFace('poly',[...lsPts,...lsTop.reverse()],col.lSide);
+
+    // Shoulder buttons
+    const shW=14*S,shD=4*S,shH=3*S;
+    // Left shoulder (outer corner near x=0, y=LH)
+    addFace('poly',[[0,LH-shW,D],[shD,LH-shW,D],[shD,LH,D],[0,LH,D]],col.shd);
+    addFace('poly',[[0,LH-shW,D+shH],[shD,LH-shW,D+shH],[shD,LH,D+shH],[0,LH,D+shH]],col.shd);
+    addFace('poly',[[0,LH-shW,D],[0,LH-shW,D+shH],[0,LH,D+shH],[0,LH,D]],shade(col.shd,.7));
+    addFace('poly',[[shD,LH-shW,D],[shD,LH-shW,D+shH],[shD,LH,D+shH],[shD,LH,D]],shade(col.shd,1.2));
+    addFace('poly',[[0,LH,D],[shD,LH,D],[shD,LH,D+shH],[0,LH,D+shH]],shade(col.shd,.9));
+
+    // Right shoulder (outer corner near x=totalW, y=0)
+    addFace('poly',[[totalW-shD,0,D],[totalW,0,D],[totalW,shW,D],[totalW-shD,shW,D]],col.shd);
+    addFace('poly',[[totalW-shD,0,D+shH],[totalW,0,D+shH],[totalW,shW,D+shH],[totalW-shD,shW,D+shH]],col.shd);
+    addFace('poly',[[totalW,0,D],[totalW,0,D+shH],[totalW,shW,D+shH],[totalW,shW,D]],shade(col.shd,1.2));
+    addFace('poly',[[totalW-shD,0,D],[totalW-shD,0,D+shH],[totalW-shD,shW,D+shH],[totalW-shD,shW,D]],shade(col.shd,.7));
+    addFace('poly',[[totalW-shD,0,D+shH],[totalW,0,D+shH],[totalW,0,D],[totalW-shD,0,D]],shade(col.shd,.9));
+
+    // Buttons on left handle
+    const lcx=LW/2,lBigY=LH*.3,lSmallY=LH*.68;
+    const bigR=8*S,smallR=4*S,bigH=3*S,smallH=1.5*S;
+    const smallOff=11*S;
+    // Big button (joystick)
+    addFace('button',null,col.btn,{cx:lcx,cy:lBigY,r:bigR,h:bigH,highlight:true});
+    // Small buttons diamond
+    const sPos=[[0,-smallOff],[smallOff,0],[0,smallOff],[-smallOff,0]];
+    for(const sp of sPos){
+      addFace('button',null,col.btn,{cx:lcx+sp[0],cy:lSmallY+sp[1],r:smallR,h:smallH,highlight:false});
+    }
+
+    // Buttons on right handle
+    const rcx=LW+CH+LW/2,rBigY=LH*.68,rSmallY=LH*.3;
+    addFace('button',null,col.btn,{cx:rcx,cy:rBigY,r:bigR,h:bigH,highlight:true});
+    for(const sp of sPos){
+      addFace('button',null,col.btn,{cx:rcx+sp[0],cy:rSmallY+sp[1],r:smallR,h:smallH,highlight:false});
+    }
+    // Extra small button
+    addFace('button',null,col.btn,{cx:rcx,cy:LH*.88,r:smallR,h:smallH,highlight:false});
+
+    // Ports on center front face
+    const portY=0,portZ=D/2;
+    const pcx=LW+CH/2;
+    addFace('port',null,col.port,{cx:pcx,cy:portY,cz:portZ,type:'slot'});
+    addFace('port',null,col.port,{cx:pcx-14*S,cy:portY,cz:portZ,type:'circle'});
+    addFace('port',null,col.port,{cx:pcx+14*S,cy:portY,cz:portZ,type:'circle'});
+
+    return faces;
+  }
+
+  const faces=buildFaces();
+
+  // Sort by depth (painter's algorithm)
+  faces.sort((a,b)=>b.cy-a.cy||(b.cx-a.cx));
+
+  // Transform to screen
+  ctx.save();
+  ctx.translate(W/2,H/2);
+
+  // Draw contact shadow
+  const shPts=[[-5*S,-5*S,0],[totalW+5*S,-5*S,0],[totalW+5*S,LH+5*S,0],[-5*S,LH+5*S,0]].map(p=>proj(p[0],p[1],p[2]));
+  ctx.save();
+  ctx.shadowColor='rgba(0,0,0,0.35)';
+  ctx.shadowBlur=18*S;
+  ctx.shadowOffsetX=4*S;
+  ctx.shadowOffsetY=4*S;
+  drawPoly(shPts,'rgba(0,0,0,0.18)');
+  ctx.restore();
+
+  // Draw faces
+  for(const f of faces){
+    if(f.type==='poly'){
+      drawPoly(f.pts2d,f.color);
+    }else if(f.type==='button'){
+      const e=f.extra;
+      const cp=proj(e.cx,e.cy,0);
+      const ct=proj(e.cx,e.cy,e.h);
+      // Compute projected radius
+      const pr1=proj(e.cx+e.r,e.cy,0);
+      const pr2=proj(e.cx-e.r,e.cy,0);
+      const rx=Math.sqrt((pr1[0]-pr2[0])**2+(pr1[1]-pr2[1])**2)/2;
+      const pr3=proj(e.cx,e.cy+e.r,0);
+      const pr4=proj(e.cx,e.cy-e.r,0);
+      const ry=Math.sqrt((pr3[0]-pr4[0])**2+(pr3[1]-pr4[1])**2)/2;
+      const rot=Math.atan2(pr1[1]-pr2[1],pr1[0]-pr2[0]);
+
+      // Side cylinder
+      if(e.h>0){
+        const steps=20;
+        for(let i=0;i<steps;i++){
+          const a1=i/steps*Math.PI*2,a2=(i+1)/steps*Math.PI*2;
+          const dx1=Math.cos(a1)*e.r,dy1=Math.sin(a1)*e.r;
+          const dx2=Math.cos(a2)*e.r,dy2=Math.sin(a2)*e.r;
+          const p1b=proj(e.cx+dx1,e.cy+dy1,0);
+          const p1t=proj(e.cx+dx1,e.cy+dy1,e.h);
+          const p2b=proj(e.cx+dx2,e.cy+dy2,0);
+          const p2t=proj(e.cx+dx2,e.cy+dy2,e.h);
+          // Light from left: shade based on angle
+          const lightFactor=0.7+0.3*Math.cos(a1-Math.PI*0.8);
+          drawPoly([p1b,p2b,p2t,p1t],shade(f.color,lightFactor));
+        }
+      }
+      // Top circle
+      const topShade=e.highlight?1.3:1.0;
+      drawEllipse(ct[0],ct[1],rx,ry,rot,shade(f.color,topShade));
+      // Highlight ring for big buttons
+      if(e.highlight){
+        ctx.save();ctx.translate(ct[0],ct[1]);ctx.rotate(rot);
+        ctx.beginPath();ctx.ellipse(0,0,rx*.7,ry*.7,0,0,Math.PI*2);
+        ctx.strokeStyle=shade(f.color,1.5);ctx.lineWidth=1.5*S;ctx.stroke();
+        ctx.restore();
+      }
+    }else if(f.type==='port'){
+      const e=f.extra;
+      const cp=proj(e.cx,e.cy,e.cz);
+      if(e.type==='slot'){
+        const sw=12*S,sh=3*S;
+        const p1=proj(e.cx-sw,e.cy,e.cz);
+        const p2=proj(e.cx+sw,e.cy,e.cz);
+        const len=Math.sqrt((p2[0]-p1[0])**2+(p2[1]-p1[1])**2);
+        const ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);
+        ctx.save();ctx.translate(cp[0],cp[1]);ctx.rotate(ang);
+        drawRRect(-len/2,-sh,len,sh*2,sh*.6,f.color);
+        ctx.restore();
+      }else{
+        const cr=2.5*S;
+        const p1=proj(e.cx+cr,e.cy,e.cz);
+        const rr=Math.sqrt((p1[0]-cp[0])**2+(p1[1]-cp[1])**2);
+        drawEllipse(cp[0],cp[1],rr,rr,0,f.color);
+      }
+    }
+  }
+
+  ctx.restore();
+}
+
+resize();
+</script>
+</body>
+</html>

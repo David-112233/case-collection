@@ -18,7 +18,7 @@
 
 2026-10-19 起两者改用百炼工作空间（主账号空间 `llm-c93i329isfnju6fv`，华北2 北京）的 OpenAI 兼容接口，被测模型按用户指定换为 `deepseek-v4-pro-0813` 与 `qwen3.8-max`（与此前 DeepSeek Flash / Qwen3.7 Plus 输出不可混用），OpenRouter 入口已删除。公共实现在 `bailian_generation.py`，两个入口只定义模型、配置、账本和计价规则。
 
-配置为本地文件 `scripts/.env.deepseek`、`scripts/.env.qwen`（.gitignore 忽略），字段：`LLM_BASE_URL`、`LLM_API_KEY`（百炼 key）、`LLM_MODEL_NAME`。
+配置文件为 `scripts/.env.deepseek_v4_pro_0813`、`scripts/.env.qwen`（2026-12-08 起由用户提交在私有仓库），字段：`LLM_BASE_URL`、`LLM_API_KEY`（百炼 key）、`LLM_MODEL_NAME`。
 
 计价（元/百万 tokens，百炼价格页原价，不含控制台限时折扣；缓存命中按输入价 20% 计）：
 
