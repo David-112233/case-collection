@@ -1,0 +1,830 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-242",
+  "tier": "T1",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "revision": "manual_v1",
+  "revision_history": [],
+  "input_sha256": "f19e2d4183d3c24836d66fd6b9aaec2fdaa3386886e4e168a53b8b0eaa863909",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_draft",
+    "note": "2026-11-24 duet 由 GT 写出的草稿，阶段 input_draft，尚未经用户审核；duet 未改动。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json only；没有常识条件。business_background 的“灰色墙面、木地板”“凹进墙里的窗”由 SR-02、SR-04 的条件体现，不另立条。forbidden 为空，不另设门禁。",
+    "gt": "ground_truth.html = source.html 删 CodePen 样板和吊扇动画（README“GT 相对来源的改动”）。GT 只用于锚点绑定与自测，不作要求来源。",
+    "model_outputs": "No model output exists or was read when drafting these rules."
+  },
+  "render_baseline": {
+    "status": "NOT_FROZEN",
+    "states": [
+      "default",
+      "idle"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ],
+      "small": [
+        1000,
+        700
+      ]
+    },
+    "note": "大多数条件只在 desktop 采证；small（1000×700）只用于 SR-01.C2、C4，确认房间随视口变化、后墙约为视口一半。DR-01 静置 2 秒对比。",
+    "resources": "GT 引用作者另一作品的外部 CSS/JS（codepen.io），云端未能加载；模型若引用外部资源且加载失败影响判定，记 UNRESOLVED。"
+  },
+  "member_policy": {
+    "room": "房间指左墙、右墙、后墙、天花板、地板五个面及其踢脚线；按画面位置识别，不依赖 DOM 结构或类名。",
+    "window": "窗指左墙上的窗洞、窗洞的墙厚侧面、窗框与窗外亮光。",
+    "fan": "吊扇指吸顶圆盘、吊杆、电机与三片扇叶；阴影单独由 SR-06.C4 判。"
+  },
+  "granularity_policy": {
+    "members": "同一句里并列、谓语相同的成员合为一条，任一成员不满足即不满足，按出错的成员数在档内取值：五个面（SR-02.C1）、三面墙颜色（SR-02.C2）与明暗（SR-02.C3）、三面墙的踢脚线（SR-03.C1/C2）、窗框四个成员（SR-04.C4）、窗洞宽高（SR-04.C2）、银灰三项（SR-06.C1）、三片扇叶（SR-05.C3、SR-06.C2）。",
+    "facts": "位置与大小分开（SR-05.C4/C5）；形状与颜色分开（踢脚线、地板、扇叶）。",
+    "same_fact": "功能与布局对同一部件各说一次的合为一条：房间占满视口（SR-01.C2）、视角（SR-01.C3，并入背景）、踢脚线（SR-03.C1）、窗洞位置（SR-04.C1）、墙厚侧面（SR-04.C3）、窗框（SR-04.C4）、电机（SR-05.C2）、扇叶（SR-05.C3）、吊扇位置（SR-05.C4）。"
+  },
+  "measure_policy": {
+    "program_first": "可见文字与界面元素、房间各面与视口的包围盒、后墙位置与比例、窗洞和吊扇的位置大小、颜色采样由程序测；程序不确定时交 Judge，不判 FAIL。",
+    "judge": "透视收拢、墙面明暗、木条与条缝、墙厚侧面、窗框、吊扇形状、扇叶遮叠、阴影是定性视觉条件，交 Judge；规则写最低判定标准，不预设数值阈值。",
+    "qualitative_words": "“一点透视”“约一半”“约六成”“偏上”“较小”“略浅”“淡淡”只按明显偏离判不满足；色名只判色系。",
+    "visibility": "被其他部件挡住、看不清的成员，在判定文字里按看得见的部分判，看不见的不因此判不满足。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "description": "页面、房间大小与视角",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints",
+        "business_background"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "没有文字、按钮或其他界面元素",
+          "target": "page.only_room",
+          "check": "页面上只有这个立体房间：看不到任何文字、按钮、标题、说明、署名或其他界面元素。出现任一可见的此类内容即不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "程序列出可见文字与表单、按钮元素，可疑处看截图。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "房间宽度和高度与视口一致",
+          "target": "room.size",
+          "check": "在 1280×800 和 1000×700 两个视口下，房间前端（左右墙、天花板、地板靠近观者的边缘）都正好贴着视口四边：房间占满整个视口，四周不露出房间以外的空白或背景，也没有被裁掉一大块。房间按固定像素尺寸画、换视口后不再贴边的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": [
+            "desktop",
+            "small"
+          ],
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "功能“占满视口的立体房间”与布局“房间宽度和高度与视口一致”是同一事实，合为一条；第二个视口用来确认房间随视口变化。程序在两个视口下比较房间各面包围盒与视口，边界交 Judge。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background",
+            "layout_constraints"
+          ],
+          "source_quote": "从房间前端中央向里看，带一点透视：左右两面墙、天花板和地板都向画面中央的后墙收拢",
+          "target": "room.view",
+          "check": "画面是站在房间前端正中、正面望进房间的单点透视：左墙在左、右墙在右、天花板在上、地板在下，四个面都从视口边缘向画面中央的后墙收拢，近大远小。看到的是房间外部、斜着看、没有透视（四个面画成平面色块）、或收拢点明显不在画面中央的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "背景“观者站在房间前端，从正面望进”与布局是同一事实，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "后墙显示为位于视口正中、宽高约为视口一半的矩形",
+          "target": "room.back_wall",
+          "check": "在 1280×800 和 1000×700 两个视口下，后墙都显示为一个矩形，中心与视口中心基本重合，宽和高各约为视口宽和高的一半。后墙明显偏离中央、明显大于或小于视口的一半（如只有四分之一、或接近整个视口）、或换视口后比例明显改变的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": [
+            "desktop",
+            "small"
+          ],
+          "state": "default",
+          "required_objects": [
+            "room.back_wall"
+          ],
+          "note": "位置与大小在同一句里描述后墙这一个矩形，合为一条；“约一半”只按明显偏离判。"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "description": "墙面、天花板与地板",
+      "target": "room.surfaces",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左墙、右墙、正对观者的后墙、天花板和地板",
+          "target": "room.surfaces.exist",
+          "check": "房间有五个面：左墙、右墙、正对观者的后墙、天花板和地板，彼此在墙角处相接，围成一个盒子。任一面缺失或明显没有接上的，不满足，按出错的面数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room"
+          ],
+          "note": "并列的五个面判法相同，合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "左、右、后三面墙为灰蓝色",
+          "target": "room.walls.color",
+          "check": "左、右、后三面墙的主色都是灰蓝色（偏蓝的灰，饱和度低）。纯灰、白色、鲜艳的蓝或其他色相的，不满足，按出错的墙数在档内取值。业务背景说的“灰色墙面”按灰蓝色判。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.walls"
+          ],
+          "note": "并列的三面墙合为一条；明暗变化由 C3 判，本条只判色系。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "中间较亮、四周较暗，墙角有暗色的阴影过渡",
+          "target": "room.walls.shading",
+          "check": "三面墙都不是均匀的平涂：每面墙中间较亮、靠近四周边缘较暗，墙与墙、墙与天花板和地板相接的墙角处有一道逐渐变暗的阴影过渡。墙面完全均匀、亮暗方向相反（中间暗四周亮）、或墙角是生硬的分界线没有过渡的，不满足，按出错的墙数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.walls"
+          ],
+          "note": "“中间亮四周暗”与“墙角阴影过渡”说的是同一种明暗分布，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "天花板为比墙面略浅的灰色",
+          "target": "room.ceiling.color",
+          "check": "天花板是灰色，比墙面略浅。比墙面更深、与墙面同样的灰蓝、明显偏白或带其他色相的，不满足。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.ceiling",
+            "room.walls"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "地板为深棕色木地板",
+          "target": "room.floor.color",
+          "check": "地板主色是深棕色的木色。浅色、灰色、红色或其他色相的不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.floor"
+          ],
+          "note": "背景“木地板”由本条与 C6 体现。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "木条沿房间纵深方向排列，条缝随透视向后墙汇聚",
+          "target": "room.floor.planks",
+          "check": "地板上能看出一条条木条：木条沿房间纵深方向（从观者向后墙）排列，木条之间的条缝随透视向后墙收拢汇聚。看不出木条、木条横向排列、或条缝互相平行不向后墙汇聚的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "description": "踢脚线",
+      "target": "room.skirting",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "踢脚线是一条比墙面浅的灰色窄条，贴着墙脚，上沿有一个窄的顶面",
+          "target": "room.skirting.shape",
+          "check": "左、右、后三面墙的底部都有一条踢脚线：一条贴着墙脚、沿墙脚走的窄条，上沿有一个窄的顶面（看得出一点厚度）。任一面墙缺踢脚线、不贴墙脚、很宽、或看不出上沿顶面的，不满足，按出错的墙数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.skirting"
+          ],
+          "note": "功能“左、右、后三面墙底部的踢脚线”与布局的形状描述合为一条；上沿的窄顶面属于同一窄条的形状，并入本条，颜色由 C2 判。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "比墙面浅的灰色",
+          "target": "room.skirting.color",
+          "check": "踢脚线是灰色，比所在的墙面浅。比墙面深、与墙面一样、或带明显色相的，不满足，按出错的墙数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "room.skirting",
+            "room.walls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "description": "窗洞与窗框",
+      "target": "window",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "窗洞位于左墙纵深方向的中段、偏上",
+          "target": "window.position",
+          "check": "左墙上有一个窗洞，位于左墙纵深方向的中段（不贴近观者一端，也不贴近后墙），高度上偏上（窗洞中心高于墙的半高）。没有窗洞、窗洞在其他墙上、明显靠前或靠后、或在墙的下半部的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window",
+            "room.left_wall"
+          ],
+          "note": "功能“左墙中部的一个窗洞”与布局的位置合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "宽约占左墙纵深的一半，高约占墙高的六成",
+          "target": "window.size",
+          "check": "窗洞沿纵深方向的宽度约为左墙纵深的一半，高度约为墙高的六成。宽或高明显偏离（如只有墙的四分之一，或几乎占满整面墙）的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window",
+            "room.left_wall"
+          ],
+          "note": "宽、高两个比例同一句描述窗洞大小，合为一条；只按明显偏离判。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "窗洞的上沿和下沿（窗台）可以看到墙体厚度形成的浅灰色侧面",
+          "target": "window.reveal",
+          "check": "窗洞不是贴在墙面上的一块色块，而是凹进墙里：窗洞上沿和下沿（窗台）能看到墙体厚度形成的侧面，颜色是浅灰色。看不出墙体厚度、窗洞像贴在墙上的平面、或侧面颜色明显不是浅灰的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window"
+          ],
+          "note": "功能“窗洞四周露出墙体的厚度”、背景“凹进墙里的窗”与布局同一事实，合为一条；侧面颜色并入。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "窗洞外侧装着一个窗框，窗框由上、下、右三边和中间一根竖梃组成，把窗分成左右两格",
+          "target": "window.frame",
+          "check": "窗洞靠外的一侧（离观者更远的墙外一面，而不是墙内表面）装着窗框：窗框有上边、下边、右边，中间一根竖梃，把窗分成左右两格。缺窗框、缺任一条边或竖梃、窗框装在墙内表面、或分格不是左右两格的，不满足，按出错的项数在档内取值。窗框被视口边缘或墙体挡住的部分不计。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window"
+          ],
+          "note": "布局“窗框在窗洞的外侧”与功能同一事实，合为一条；窗框四个成员判法相同。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "窗外是一片白色亮光",
+          "target": "window.outside",
+          "check": "透过窗洞看到的窗外是一片白色（或几乎白色）的亮光，看不到其他景物。窗外是墙面色、深色、彩色或画了景物的，不满足。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "window"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "description": "吊扇的组成、位置与大小",
+      "target": "fan",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "天花板正中的一台吊扇，自上而下依次为贴在天花板上的吸顶圆盘、一根细长的吊杆、由几层金属圆盘叠成的电机，以及电机周围均匀分布的三片扇叶",
+          "target": "fan.parts",
+          "check": "天花板下吊着一台吊扇，自上而下依次是：贴在天花板上的吸顶圆盘、一根细长的吊杆、电机，以及围在电机周围的扇叶。缺任一部分、顺序不对、吊杆很粗很短、或吸顶圆盘没有贴着天花板的，不满足，按出错的部分数在档内取值。电机形状由 C2 判，扇叶数量与分布由 C3 判。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "电机呈多层圆盘叠成的柱状",
+          "target": "fan.motor",
+          "check": "电机由几层圆盘上下叠成，整体呈柱状，看得出层次。电机是单个球体、方块、单片圆盘或看不出分层的，不满足。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan.motor"
+          ],
+          "note": "功能“由几层金属圆盘叠成的电机”与布局同一事实，合为一条；金属色由 SR-06.C1 判。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "形似长叶片，一端连在电机上，向外伸展，彼此间隔约 120°",
+          "target": "fan.blades",
+          "check": "电机周围有三片扇叶，形状像长叶片（细长、明显长于宽），每片一端连在电机上、向外伸展，三片在水平面内彼此间隔约 120°、均匀分布。扇叶数量不是三、不是长叶片形、没有连在电机上、或明显不均匀（如挤在一侧）的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan.blades"
+          ],
+          "note": "功能“电机周围均匀分布的三片扇叶”与布局的形状、间隔同一事实，合为一条；透视下的角度只按明显不均判。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "吊扇位于天花板的左右中线上、房间纵深的中部",
+          "target": "fan.position",
+          "check": "吊扇挂在天花板的左右中线上（不偏向左墙或右墙），纵深方向在房间中部（不贴近观者一端，也不贴近后墙）。明显偏左、偏右、靠前或靠后的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan",
+            "room.ceiling"
+          ],
+          "note": "功能“天花板正中”与布局的位置同一事实，合为一条。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "整体较小",
+          "target": "fan.size",
+          "check": "吊扇整体较小：扇叶伸展的范围只占天花板宽度的一小部分，不会接近两侧墙面，也不会遮住后墙的大部分。只按明显过大判不满足。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan",
+            "room.ceiling"
+          ],
+          "note": "位置与大小可各自出错，分两条；“较小”只按明显偏离判。"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "description": "吊扇外观",
+      "target": "fan.look",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "吸顶圆盘、吊杆和电机为带金属光泽的银灰色",
+          "target": "fan.metal",
+          "check": "吸顶圆盘、吊杆和电机都是银灰色，带金属光泽（有亮暗高光变化，不是单一平涂）。任一成员是黑色、白色、木色或其他彩色，或完全是没有光泽的平涂灰，即不满足，按出错的成员数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan"
+          ],
+          "note": "并列的三个成员合为一条。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "三片扇叶为木棕色",
+          "target": "fan.blades.color",
+          "check": "三片扇叶都是木棕色。灰色、银色、白色或其他色相的不满足，按出错的扇叶数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan.blades"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "扇叶略微倾斜，与电机和彼此之间有前后遮叠",
+          "target": "fan.blades.overlap",
+          "check": "扇叶略微倾斜（不是完全水平的平板），在画面上与电机、扇叶彼此之间有前后遮挡：近处的扇叶挡住电机或另一片扇叶的一部分，或被它们挡住。扇叶完全水平平铺、彼此毫无遮挡像平面图、或遮挡关系明显错乱（远处的挡住近处的）的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan.blades",
+            "fan.motor"
+          ],
+          "note": "倾斜与遮叠同一句描述扇叶的空间关系，合为一条。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "吊扇在天花板上投下一片向右侧延伸的淡淡阴影",
+          "target": "fan.shadow",
+          "check": "天花板上有一片吊扇投下的阴影，颜色淡、边缘柔和，从吊扇向画面右侧延伸。没有阴影、阴影很深很硬、或向其他方向延伸的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "fan",
+            "room.ceiling"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "description": "准静态",
+      "target": "page.static",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "画面静止，吊扇不转动",
+          "target": "page.static",
+          "check": "页面加载 1 秒后静置 2 秒，前后两张截图相同：吊扇不转动，扇叶位置和明暗不变，画面里没有任何持续或循环的动画。",
+          "kind": "interaction_visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "idle",
+          "required_objects": [
+            "room"
+          ],
+          "note": "input 只写静止，没有写交互，所以只做静置对比；dimension: dynamic 只表示要静置采证，计分并入 M1（DEC-053）。"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C1",
+        "downstream": [
+          "SR-01.C4",
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-03.*"
+        ],
+        "when": "确认缺某个面时，只阻断涉及该面的条件。"
+      },
+      {
+        "upstream": "SR-04.C1",
+        "downstream": [
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5"
+        ],
+        "when": "确认左墙没有窗洞时，窗洞的大小、侧面、窗框与窗外条件无法成立。"
+      },
+      {
+        "upstream": "SR-05.C1",
+        "downstream": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-06.*"
+        ],
+        "when": "确认没有吊扇时，吊扇的条件无法成立；只缺某个部分时只阻断涉及该部分的条件。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "duet 2026-12-08 提议，待用户定；冻结时确认",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面、视角与准静态",
+        "cap": 1.5,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "房间各面与踢脚线",
+        "cap": 2.5,
+        "requirements": [
+          "SR-02",
+          "SR-03"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "窗洞与窗框",
+        "cap": 2,
+        "requirements": [
+          "SR-04"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "吊扇（组成、位置与外观）",
+        "cap": 4,
+        "requirements": [
+          "SR-05",
+          "SR-06"
+        ]
+      }
+    ],
+    "cap_basis": "参照 236/237 的“页面与视角 1、主体 7、其他 2”：本案没有光影或交互模块，准静态只有一条，按 236 的做法并入页面与视角，给 1.5；主体 7.5 拆成房间各面与踢脚线 2.5、窗洞与窗框 2、吊扇 4（吊扇部件最多，也是作品特色“扇叶遮叠”所在）。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-08",
+    "checked": [
+      "source quotes are exact substrings of input",
+      "parallel-member merging",
+      "same-fact ownership",
+      "module caps sum to 10",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "target registry / binding",
+      "GT self-test against rules",
+      "Judge run",
+      "release freeze",
+      "API calls for rules",
+      "model generation or scoring",
+      "user acceptance"
+    ]
+  },
+  "evidence_count": 27
+}
