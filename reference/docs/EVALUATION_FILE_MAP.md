@@ -98,6 +98,7 @@ python evaluations/<轮次>/cases/<案例>/evaluation/preparation/run_paid_evalu
 python evaluations/<轮次>/cases/<案例>/evaluation/preparation/run_paid_evaluation.py --release <发布包> --subject <对象> --execute
 # 生成模型输出（按各生成入口的 README；用 --round 指向本轮目录）
 python scripts/model_output_generation/generate_kimi_k3_output.py <案例> --round evaluations/<轮次>
+# DeepSeek 要加 --env-file scripts/.env.deepseek_v4_pro_0813（旧的 .env.deepseek 已删除，见 scripts/config_templates/README.md）
 ```
 
 更详细的分步命令和旧入口说明见 `evaluation_pipeline_v6.md` 第五、七节。

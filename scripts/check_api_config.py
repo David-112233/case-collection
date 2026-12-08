@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {
     "judge": (".env", "qwen3.8-max"),
     "qwen": (".env.qwen", "qwen3.8-max"),
-    "deepseek": (".env.deepseek", "deepseek-v4-pro-0813"),
+    "deepseek": (".env.deepseek_v4_pro_0813", "deepseek-v4-pro-0813"),
     "kimi_k3": (".env.kimi_k3", "kimi-k3"),
 }
 FIELDS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL_NAME")

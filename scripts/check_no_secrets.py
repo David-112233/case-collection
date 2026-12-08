@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Exactly these four files may carry real keys (user decision 2026-12-08: private repo, keys rotated weekly).
-ALLOWED_KEY_FILES = {"scripts/.env", "scripts/.env.qwen", "scripts/.env.deepseek", "scripts/.env.kimi_k3"}
+ALLOWED_KEY_FILES = {"scripts/.env", "scripts/.env.qwen", "scripts/.env.deepseek_v4_pro_0813", "scripts/.env.kimi_k3"}
 SYNTHETIC = re.compile(r"^(synthetic|SYNTHETIC|fixture|test|placeholder|<)", re.I)
 KEY_ASSIGN = re.compile(r"LLM_API_KEY\s*=\s*['\"]?([^\s'\"]+)")
 PATTERNS = [re.compile(p) for p in (r"sk-[A-Za-z0-9]{20,}", r"ghp_[A-Za-z0-9]{30,}", r"AKIA[0-9A-Z]{16}", r"-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----")]
