@@ -1,0 +1,232 @@
+{
+  "case_id": "case-237",
+  "state_templates": {
+    "desktop": {
+      "scenario": "initial_desktop",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_default": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_default",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_default_2s": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_default_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_power_on": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_power_on",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_power_on_2s": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_power_on_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_power_off": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_power_off",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_tick5": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_tick5",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_tick9": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_tick9",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_desktop": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_power_and_ticks": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_default",
+        "dr_default_2s",
+        "dr_power_on",
+        "dr_power_on_2s",
+        "dr_power_off",
+        "dr_tick5",
+        "dr_tick9"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_default"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_default_2s"
+          ],
+          "observation_label": "default state after 2 s idle"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_power.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_power_on"
+          ],
+          "observation_label": "1 s after clicking the power key"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_power_on_2s"
+          ],
+          "observation_label": "playing state after 2 s more idle"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_power.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_power_off"
+          ],
+          "observation_label": "1 s after clicking the power key again"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_tick5.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_tick5"
+          ],
+          "observation_label": "1 s after clicking tick 5"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_tick9.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_tick9"
+          ],
+          "observation_label": "1 s after clicking tick 9"
+        }
+      ],
+      "restore": "isolated page; pointer moved outside after every click; disposed afterwards",
+      "locator_note": "Click points from case-frozen locators that read visible text and the pointer cursor only."
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static state 1280x800 only (rules render_baseline).",
+      "The static state adds one full-document image plus one 2x zoom of its content area; supplemental scroll views disabled.",
+      "DR-01..DR-03: one action sequence (load, idle, power on, idle, power off, tick 5, tick 9), 1 s after each click."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "0168fa0994331ebdb17456d6cb2ff1322dfae9fcdc254062fe51bc351fa27932",
+  "auxiliary_states": []
+}

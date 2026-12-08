@@ -1,0 +1,3979 @@
+{
+  "contract_version": "acquisition-plan/1.0",
+  "case_id": "case-237",
+  "status": "PREPARATION_ONLY",
+  "sources": {
+    "input_sha256": "a24d03592d359afcffbd988db8ec68421a548ccee426923f97319f42b473704f",
+    "manual_sha256": "50896cf2a64b93db49d5198f8d8d845f604a1c1a1e0ac86644120377e5612293",
+    "spec_sha256": "6d3d995c390bdfa2f402b950a31219c687519cc4cf01e542a52b2d76923699b0",
+    "config_sha256": "f8b7026273ac07d9e73a10f9b94c0e759e0c00efae771b648be6563ceeafe8ae",
+    "policy_sha256": "0d009d5c4a82dae5aae42ea819a3e90bb026c7f9659269c2422d7240088bdfda",
+    "catalog_sha256": "73b203e9f82419be81d3b2732e020f07be7a29bff61e390abbb738b9e808b7a8",
+    "gt_sha256": "d1ff1557841bdb88d687479ec246e8c2f80d8cb124be8683dce3cb8fcf258567",
+    "compiled_sha256": "0168fa0994331ebdb17456d6cb2ff1322dfae9fcdc254062fe51bc351fa27932",
+    "gt_binding_spec_sha256": "1106d04e43860a3a0283cd3a9f3c78c1a18f09d5dca4831e756c528230c92f6c",
+    "resolution_policy_sha256": "08c2cbed6bd3826128756bde315706afb4d84eba7bf7ccc6b482d78ed61e9630",
+    "reference_snapshot_script_sha256": "f551667c0212469c6208e57481a30470b385fa84098e504498eb28dcf8866c45",
+    "reference_binder_sha256": "08776ecb99b964831cb94567da098d28157ec2477cf8d0f87c16e6f08954f04a",
+    "target_registry_sha256": "b777921704e26722b1bc1a3475393fa1470d2bfb7662c6e2b740588963ea6a51",
+    "gt_reference_sha256": "bbeda98b9b6df0dc615d935cd4a19a7f490d4bff556405faf2b4f0c904d7421c",
+    "acquisition_spec_sha256": "1988662de781bdbf41a7e303b8dd7adee75b47a28c7ac3262de1bea28d128b61",
+    "capture_profiles_sha256": "50675c691433ae101a1158070c4b216d6d8e4fee0d768dc60454f39a1105b25b",
+    "plan_compiler_sha256": "76339ed99c4dca4beb3c0199d58481db9d72dbd6061f9a56e718fd8fe9700bfd"
+  },
+  "policy_id": "preparation-v2-dec048-cloud-20261208",
+  "state_templates": {
+    "desktop": {
+      "scenario": "initial_desktop",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_default": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_default",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_default_2s": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_default_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_power_on": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_power_on",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_power_on_2s": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_power_on_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_power_off": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_power_off",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_tick5": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_tick5",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_tick9": {
+      "scenario": "dr_power_and_ticks",
+      "phase": "dr_tick9",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_desktop": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_power_and_ticks": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_default",
+        "dr_default_2s",
+        "dr_power_on",
+        "dr_power_on_2s",
+        "dr_power_off",
+        "dr_tick5",
+        "dr_tick9"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_default"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_default_2s"
+          ],
+          "observation_label": "default state after 2 s idle"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_power.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_power_on"
+          ],
+          "observation_label": "1 s after clicking the power key"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_power_on_2s"
+          ],
+          "observation_label": "playing state after 2 s more idle"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_power.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_power_off"
+          ],
+          "observation_label": "1 s after clicking the power key again"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_tick5.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_tick5"
+          ],
+          "observation_label": "1 s after clicking tick 5"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-237-T3/evaluation/preparation/locators/locate_tick9.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_tick9"
+          ],
+          "observation_label": "1 s after clicking tick 9"
+        }
+      ],
+      "restore": "isolated page; pointer moved outside after every click; disposed afterwards",
+      "locator_note": "Click points from case-frozen locators that read visible text and the pointer cursor only."
+    }
+  },
+  "resolved_target_keys": [
+    "page"
+  ],
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static state 1280x800 only (rules render_baseline).",
+      "The static state adds one full-document image plus one 2x zoom of its content area; supplemental scroll views disabled.",
+      "DR-01..DR-03: one action sequence (load, idle, power on, idle, power off, tick 5, tick 9), 1 s after each click."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "target_resolution": {
+    "policy_file": "scripts/eval_rules_generation/preparation/target_resolution_policy.json",
+    "policy_sha256": "08c2cbed6bd3826128756bde315706afb4d84eba7bf7ccc6b482d78ed61e9630",
+    "sequence": [
+      "capture actual candidate inventory at matching baseline/state",
+      "global GT-feature assignment with rubric weights; retain alternatives/unmatched",
+      "semantic role/attributes/text and relationship fallback",
+      "optional API candidate-id/action assistance with program validation",
+      "certify full groups, projections and ownership, or preserve evaluator failure"
+    ],
+    "gate": "Collector needs a program-validated resolution certificate; no model use of GT selectors",
+    "output_contract": "resolved-probes/1.0; candidates, members, owners, projections, scope completeness, methods/costs/ambiguities and actor",
+    "implementation": "model assignment NOT_IMPLEMENTED; GT finite real-action rehearsal only"
+  },
+  "conditions": [
+    {
+      "evidence_id": "SR-01.C1",
+      "requirement_id": "SR-01",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "页面背景是单一纯色的暗紫灰色（偏紫的灰色，明度低、饱和度低）。白色、黑色、中性灰、鲜艳的紫色或其他色相，以及带渐变、纹理、图案的背景不满足。面板的外阴影不算背景。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "页面、视角与唱机位置",
+        "source_condition": "页面背景是单一纯色的暗紫灰色（偏紫的灰色，明度低、饱和度低）。白色、黑色、中性灰、鲜艳的紫色或其他色相，以及带渐变、纹理、图案的背景不满足。面板的外阴影不算背景。",
+        "judge_scope": "页面背景是单一纯色的暗紫灰色（偏紫的灰色，明度低、饱和度低）。白色、黑色、中性灰、鲜艳的紫色或其他色相，以及带渐变、纹理、图案的背景不满足。面板的外阴影不算背景。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-01.C2",
+      "requirement_id": "SR-01",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "唱机以正俯视呈现：面板是正对观者的正方形，看不到面板和部件的侧面厚度，没有透视汇聚或倾斜。斜视、侧视、带明显 3D 透视的不满足。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "页面、视角与唱机位置",
+        "source_condition": "唱机以正俯视呈现：面板是正对观者的正方形，看不到面板和部件的侧面厚度，没有透视汇聚或倾斜。斜视、侧视、带明显 3D 透视的不满足。",
+        "judge_scope": "唱机以正俯视呈现：面板是正对观者的正方形，看不到面板和部件的侧面厚度，没有透视汇聚或倾斜。斜视、侧视、带明显 3D 透视的不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-01.C3",
+      "requirement_id": "SR-01",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "唱机面板可见包围盒的中心与视口中心基本重合，水平和竖直都没有明显偏移。面板下方的提示不计入面板。明显靠向一侧或一角的不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "页面、视角与唱机位置",
+        "source_condition": "唱机面板可见包围盒的中心与视口中心基本重合，水平和竖直都没有明显偏移。面板下方的提示不计入面板。明显靠向一侧或一角的不满足。",
+        "judge_scope": "唱机面板可见包围盒的中心与视口中心基本重合，水平和竖直都没有明显偏移。面板下方的提示不计入面板。明显靠向一侧或一角的不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-01.C4",
+      "requirement_id": "SR-01",
+      "condition_id": "C4",
+      "dimension": "static",
+      "source_check": "在 1280×800 视口下，页面没有横向或纵向滚动条，文档宽高不超过视口。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "页面、视角与唱机位置",
+        "source_condition": "在 1280×800 视口下，页面没有横向或纵向滚动条，文档宽高不超过视口。",
+        "judge_scope": "在 1280×800 视口下，页面没有横向或纵向滚动条，文档宽高不超过视口。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-02.C1",
+      "requirement_id": "SR-02",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "面板是正方形（宽高基本相等），四个角都是圆角。长方形、圆形、直角或只有很小倒角的不满足。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "面板",
+        "source_condition": "面板是正方形（宽高基本相等），四个角都是圆角。长方形、圆形、直角或只有很小倒角的不满足。",
+        "judge_scope": "面板是正方形（宽高基本相等），四个角都是圆角。长方形、圆形、直角或只有很小倒角的不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-02.C2",
+      "requirement_id": "SR-02",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "面板主色为黑色或近黑色。明显的灰色、彩色不满足；明暗渐变可以有。",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "面板",
+        "source_condition": "面板主色为黑色或近黑色。明显的灰色、彩色不满足；明暗渐变可以有。",
+        "judge_scope": "面板主色为黑色或近黑色。明显的灰色、彩色不满足；明暗渐变可以有。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-02.C3",
+      "requirement_id": "SR-02",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "面板边缘有一圈细的浅色高光，面板四周有深色外阴影。两者任一缺失即不满足，按缺失的项数在档内取值。高光很粗或成了明显的边框、阴影只在一侧的，不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "面板",
+        "source_condition": "面板边缘有一圈细的浅色高光，面板四周有深色外阴影。两者任一缺失即不满足，按缺失的项数在档内取值。高光很粗或成了明显的边框、阴影只在一侧的，不满足。",
+        "judge_scope": "面板边缘有一圈细的浅色高光，面板四周有深色外阴影。两者任一缺失即不满足，按缺失的项数在档内取值。高光很粗或成了明显的边框、阴影只在一侧的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-03.C1",
+      "requirement_id": "SR-03",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "面板左上角有品牌标志：左边一个左右镜像（开口朝左）的粗体字母“D”图标；图标右侧上方是大号粗体文字“DUSTIN'S”，其下是一行小号粗体文字“RECORD PLAYERS”。缺图标、D 未镜像、文字不对、两行上下颠倒或大小关系相反、不在左上角的，不满足，按出错的项数在档内取值。文字大小写不计。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "品牌标志",
+        "source_condition": "面板左上角有品牌标志：左边一个左右镜像（开口朝左）的粗体字母“D”图标；图标右侧上方是大号粗体文字“DUSTIN'S”，其下是一行小号粗体文字“RECORD PLAYERS”。缺图标、D 未镜像、文字不对、两行上下颠倒或大小关系相反、不在左上角的，不满足，按出错的项数在档内取值。文字大小写不计。",
+        "judge_scope": "面板左上角有品牌标志：左边一个左右镜像（开口朝左）的粗体字母“D”图标；图标右侧上方是大号粗体文字“DUSTIN'S”，其下是一行小号粗体文字“RECORD PLAYERS”。缺图标、D 未镜像、文字不对、两行上下颠倒或大小关系相反、不在左上角的，不满足，按出错的项数在档内取值。文字大小写不计。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-04.C1",
+      "requirement_id": "SR-04",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "面板中央有一张圆形黑胶唱片，圆心与面板中心基本重合，没有明显偏移。",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片",
+        "source_condition": "面板中央有一张圆形黑胶唱片，圆心与面板中心基本重合，没有明显偏移。",
+        "judge_scope": "面板中央有一张圆形黑胶唱片，圆心与面板中心基本重合，没有明显偏移。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-04.C2",
+      "requirement_id": "SR-04",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "唱片直径约为面板边长的五分之四。明显偏离（如只有一半，或超出面板）的不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片",
+        "source_condition": "唱片直径约为面板边长的五分之四。明显偏离（如只有一半，或超出面板）的不满足。",
+        "judge_scope": "唱片直径约为面板边长的五分之四。明显偏离（如只有一半，或超出面板）的不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-04.C3",
+      "requirement_id": "SR-04",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "唱片主色为黑色或近黑色，上面有多圈同心的细环纹路，颜色是比唱片略浅的灰色。唱片不是黑色、没有纹路、纹路只有一两圈或颜色过亮过粗的，不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片",
+        "source_condition": "唱片主色为黑色或近黑色，上面有多圈同心的细环纹路，颜色是比唱片略浅的灰色。唱片不是黑色、没有纹路、纹路只有一两圈或颜色过亮过粗的，不满足。",
+        "judge_scope": "唱片主色为黑色或近黑色，上面有多圈同心的细环纹路，颜色是比唱片略浅的灰色。唱片不是黑色、没有纹路、纹路只有一两圈或颜色过亮过粗的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-04.C4",
+      "requirement_id": "SR-04",
+      "condition_id": "C4",
+      "dimension": "static",
+      "source_check": "唱片上有几道从圆心向外放射的扇形反光，反光淡、半透明，透过它仍能看到唱片和纹路。没有反光、反光不是从圆心放射的扇形、或反光很亮盖住唱片的，不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片",
+        "source_condition": "唱片上有几道从圆心向外放射的扇形反光，反光淡、半透明，透过它仍能看到唱片和纹路。没有反光、反光不是从圆心放射的扇形、或反光很亮盖住唱片的，不满足。",
+        "judge_scope": "唱片上有几道从圆心向外放射的扇形反光，反光淡、半透明，透过它仍能看到唱片和纹路。没有反光、反光不是从圆心放射的扇形、或反光很亮盖住唱片的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-05.C1",
+      "requirement_id": "SR-05",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "唱片中心有一枚圆形标签，与唱片同心，直径约为唱片直径的三分之一。没有标签、明显偏心或大小明显偏离的，不满足。",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片标签",
+        "source_condition": "唱片中心有一枚圆形标签，与唱片同心，直径约为唱片直径的三分之一。没有标签、明显偏心或大小明显偏离的，不满足。",
+        "judge_scope": "唱片中心有一枚圆形标签，与唱片同心，直径约为唱片直径的三分之一。没有标签、明显偏心或大小明显偏离的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-05.C2",
+      "requirement_id": "SR-05",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "标签主色为亮品红色（鲜艳的紫红色），靠近标签外缘有一圈灰蓝色细环。主色不是品红、或没有这圈细环、细环颜色不是灰蓝的，不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片标签",
+        "source_condition": "标签主色为亮品红色（鲜艳的紫红色），靠近标签外缘有一圈灰蓝色细环。主色不是品红、或没有这圈细环、细环颜色不是灰蓝的，不满足，按出错的项数在档内取值。",
+        "judge_scope": "标签主色为亮品红色（鲜艳的紫红色），靠近标签外缘有一圈灰蓝色细环。主色不是品红、或没有这圈细环、细环颜色不是灰蓝的，不满足，按出错的项数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-05.C3",
+      "requirement_id": "SR-05",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "标签上有白色大写文字“COOL BAND ALBUM”，各字母沿标签圆周排成弧形，按顺序读得出这三个词。文字排成直线、内容不对、不是白色的，不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片标签",
+        "source_condition": "标签上有白色大写文字“COOL BAND ALBUM”，各字母沿标签圆周排成弧形，按顺序读得出这三个词。文字排成直线、内容不对、不是白色的，不满足，按出错的项数在档内取值。",
+        "judge_scope": "标签上有白色大写文字“COOL BAND ALBUM”，各字母沿标签圆周排成弧形，按顺序读得出这三个词。文字排成直线、内容不对、不是白色的，不满足，按出错的项数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-05.C4",
+      "requirement_id": "SR-05",
+      "condition_id": "C4",
+      "dimension": "static",
+      "source_check": "标签正中有一个银色（浅灰金属色）的小圆孔，远小于标签。没有小孔、不在正中、不是银灰色的，不满足。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱片标签",
+        "source_condition": "标签正中有一个银色（浅灰金属色）的小圆孔，远小于标签。没有小孔、不在正中、不是银灰色的，不满足。",
+        "judge_scope": "标签正中有一个银色（浅灰金属色）的小圆孔，远小于标签。没有小孔、不在正中、不是银灰色的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-06.C1",
+      "requirement_id": "SR-06",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "面板右上方有一个圆形底座，从底座向下伸出一根细长的唱臂，臂端有一个小方块唱头。三部分任一缺失、底座不是圆形、不在面板右上方的，不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱臂（默认状态）",
+        "source_condition": "面板右上方有一个圆形底座，从底座向下伸出一根细长的唱臂，臂端有一个小方块唱头。三部分任一缺失、底座不是圆形、不在面板右上方的，不满足，按出错的项数在档内取值。",
+        "judge_scope": "面板右上方有一个圆形底座，从底座向下伸出一根细长的唱臂，臂端有一个小方块唱头。三部分任一缺失、底座不是圆形、不在面板右上方的，不满足，按出错的项数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-06.C2",
+      "requirement_id": "SR-06",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "默认状态下，唱臂竖直向下，在唱片右侧外紧挨唱片右边缘；唱头在唱片外、电源键的上方。唱臂斜搭在唱片上、离唱片明显有空隙或唱头不在电源键上方的，不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "唱臂（默认状态）",
+        "source_condition": "默认状态下，唱臂竖直向下，在唱片右侧外紧挨唱片右边缘；唱头在唱片外、电源键的上方。唱臂斜搭在唱片上、离唱片明显有空隙或唱头不在电源键上方的，不满足。",
+        "judge_scope": "默认状态下，唱臂竖直向下，在唱片右侧外紧挨唱片右边缘；唱头在唱片外、电源键的上方。唱臂斜搭在唱片上、离唱片明显有空隙或唱头不在电源键上方的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-07.C1",
+      "requirement_id": "SR-07",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "面板左下角有一个圆形旋钮，旋钮上有文字“VOL”和一条短指示线。缺旋钮、缺文字或缺指示线、不在左下角的，不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "音量旋钮与刻度（默认状态）",
+        "source_condition": "面板左下角有一个圆形旋钮，旋钮上有文字“VOL”和一条短指示线。缺旋钮、缺文字或缺指示线、不在左下角的，不满足，按出错的项数在档内取值。",
+        "judge_scope": "面板左下角有一个圆形旋钮，旋钮上有文字“VOL”和一条短指示线。缺旋钮、缺文字或缺指示线、不在左下角的，不满足，按出错的项数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-07.C2",
+      "requirement_id": "SR-07",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "旋钮周围沿弧线有 9 个刻度，每个刻度旁有一个数字，依次是 1 到 9。刻度数量不对、不沿弧线、缺数字或数字顺序不对的，不满足。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "音量旋钮与刻度（默认状态）",
+        "source_condition": "旋钮周围沿弧线有 9 个刻度，每个刻度旁有一个数字，依次是 1 到 9。刻度数量不对、不沿弧线、缺数字或数字顺序不对的，不满足。",
+        "judge_scope": "旋钮周围沿弧线有 9 个刻度，每个刻度旁有一个数字，依次是 1 到 9。刻度数量不对、不沿弧线、缺数字或数字顺序不对的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-07.C3",
+      "requirement_id": "SR-07",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "刻度 1 在旋钮左下方，沿旋钮上方依次排到右侧的刻度 9；刻度从 1 到 9 逐个变长。排列方向相反、起止位置明显不对、或刻度等长的，不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "音量旋钮与刻度（默认状态）",
+        "source_condition": "刻度 1 在旋钮左下方，沿旋钮上方依次排到右侧的刻度 9；刻度从 1 到 9 逐个变长。排列方向相反、起止位置明显不对、或刻度等长的，不满足，按出错的项数在档内取值。",
+        "judge_scope": "刻度 1 在旋钮左下方，沿旋钮上方依次排到右侧的刻度 9；刻度从 1 到 9 逐个变长。排列方向相反、起止位置明显不对、或刻度等长的，不满足，按出错的项数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-07.C4",
+      "requirement_id": "SR-07",
+      "condition_id": "C4",
+      "dimension": "static",
+      "source_check": "默认状态下，旋钮上的指示线指向刻度 1 一侧（与刻度 1 的方向基本一致）。指向其他刻度或中间的不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "音量旋钮与刻度（默认状态）",
+        "source_condition": "默认状态下，旋钮上的指示线指向刻度 1 一侧（与刻度 1 的方向基本一致）。指向其他刻度或中间的不满足。",
+        "judge_scope": "默认状态下，旋钮上的指示线指向刻度 1 一侧（与刻度 1 的方向基本一致）。指向其他刻度或中间的不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-08.C1",
+      "requirement_id": "SR-08",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "面板右下角有一个圆形按键，键上有电源图标（一个开口圆环加一条竖线）。缺按键、不是圆形、没有电源图标或不在右下角的，不满足。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键、指示灯与提示（默认状态）",
+        "source_condition": "面板右下角有一个圆形按键，键上有电源图标（一个开口圆环加一条竖线）。缺按键、不是圆形、没有电源图标或不在右下角的，不满足。",
+        "judge_scope": "面板右下角有一个圆形按键，键上有电源图标（一个开口圆环加一条竖线）。缺按键、不是圆形、没有电源图标或不在右下角的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-08.C2",
+      "requirement_id": "SR-08",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "电源键左侧有一个圆形小指示灯和文字“POWER”，三者在同一水平线上。缺指示灯或文字、不在电源键左侧、明显不在同一水平线的，不满足。",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键、指示灯与提示（默认状态）",
+        "source_condition": "电源键左侧有一个圆形小指示灯和文字“POWER”，三者在同一水平线上。缺指示灯或文字、不在电源键左侧、明显不在同一水平线的，不满足。",
+        "judge_scope": "电源键左侧有一个圆形小指示灯和文字“POWER”，三者在同一水平线上。缺指示灯或文字、不在电源键左侧、明显不在同一水平线的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-08.C3",
+      "requirement_id": "SR-08",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "默认状态下，指示灯是半透明的灰白色，不发红光。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键、指示灯与提示（默认状态）",
+        "source_condition": "默认状态下，指示灯是半透明的灰白色，不发红光。",
+        "judge_scope": "默认状态下，指示灯是半透明的灰白色，不发红光。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-08.C4",
+      "requirement_id": "SR-08",
+      "condition_id": "C4",
+      "dimension": "static",
+      "source_check": "面板外、电源键的正下方有一个向上的箭头“↑”，箭头下方是文字“CLICK ME”。缺箭头或文字、在面板内、明显不在电源键正下方、上下颠倒的，不满足。",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键、指示灯与提示（默认状态）",
+        "source_condition": "面板外、电源键的正下方有一个向上的箭头“↑”，箭头下方是文字“CLICK ME”。缺箭头或文字、在面板内、明显不在电源键正下方、上下颠倒的，不满足。",
+        "judge_scope": "面板外、电源键的正下方有一个向上的箭头“↑”，箭头下方是文字“CLICK ME”。缺箭头或文字、在面板内、明显不在电源键正下方、上下颠倒的，不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-09.C1",
+      "requirement_id": "SR-09",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "品牌标志（含 D 图标）、音量刻度、刻度数字、“POWER”、“VOL”都是浅灰白色（略暗于纯白的浅灰）。任一成员是深色或彩色即不满足，按出错的成员数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "文字颜色与字体",
+        "source_condition": "品牌标志（含 D 图标）、音量刻度、刻度数字、“POWER”、“VOL”都是浅灰白色（略暗于纯白的浅灰）。任一成员是深色或彩色即不满足，按出错的成员数在档内取值。",
+        "judge_scope": "品牌标志（含 D 图标）、音量刻度、刻度数字、“POWER”、“VOL”都是浅灰白色（略暗于纯白的浅灰）。任一成员是深色或彩色即不满足，按出错的成员数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-09.C2",
+      "requirement_id": "SR-09",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "“DUSTIN'S”和“RECORD PLAYERS”都用方正、粗壮的展示字体（字形方块感强，不是普通正文字体）。普通无衬线或衬线正文字体、细体的不满足，按出错的成员数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "文字颜色与字体",
+        "source_condition": "“DUSTIN'S”和“RECORD PLAYERS”都用方正、粗壮的展示字体（字形方块感强，不是普通正文字体）。普通无衬线或衬线正文字体、细体的不满足，按出错的成员数在档内取值。",
+        "judge_scope": "“DUSTIN'S”和“RECORD PLAYERS”都用方正、粗壮的展示字体（字形方块感强，不是普通正文字体）。普通无衬线或衬线正文字体、细体的不满足，按出错的成员数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-09.C3",
+      "requirement_id": "SR-09",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "“VOL”“CLICK ME”和标签上的文字都是窄长（字形瘦高）的无衬线字体。宽体、衬线字体或与品牌标志相同的方正粗体的，不满足，按出错的成员数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "文字颜色与字体",
+        "source_condition": "“VOL”“CLICK ME”和标签上的文字都是窄长（字形瘦高）的无衬线字体。宽体、衬线字体或与品牌标志相同的方正粗体的，不满足，按出错的成员数在档内取值。",
+        "judge_scope": "“VOL”“CLICK ME”和标签上的文字都是窄长（字形瘦高）的无衬线字体。宽体、衬线字体或与品牌标志相同的方正粗体的，不满足，按出错的成员数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-09.C4",
+      "requirement_id": "SR-09",
+      "condition_id": "C4",
+      "dimension": "static",
+      "source_check": "面板下方的提示箭头和文字“CLICK ME”都是白色。任一不是白色即不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "文字颜色与字体",
+        "source_condition": "面板下方的提示箭头和文字“CLICK ME”都是白色。任一不是白色即不满足。",
+        "judge_scope": "面板下方的提示箭头和文字“CLICK ME”都是白色。任一不是白色即不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-10.C1",
+      "requirement_id": "SR-10",
+      "condition_id": "C1",
+      "dimension": "static",
+      "source_check": "唱臂是银色（浅灰的金属色），明显区别于深色的底座和唱头。黑色、白色或彩色的不满足。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "部件颜色",
+        "source_condition": "唱臂是银色（浅灰的金属色），明显区别于深色的底座和唱头。黑色、白色或彩色的不满足。",
+        "judge_scope": "唱臂是银色（浅灰的金属色），明显区别于深色的底座和唱头。黑色、白色或彩色的不满足。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-10.C2",
+      "requirement_id": "SR-10",
+      "condition_id": "C2",
+      "dimension": "static",
+      "source_check": "唱臂底座、唱头、音量旋钮和电源键都是深色（深灰到近黑）。任一成员是浅色或彩色即不满足，按出错的成员数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "部件颜色",
+        "source_condition": "唱臂底座、唱头、音量旋钮和电源键都是深色（深灰到近黑）。任一成员是浅色或彩色即不满足，按出错的成员数在档内取值。",
+        "judge_scope": "唱臂底座、唱头、音量旋钮和电源键都是深色（深灰到近黑）。任一成员是浅色或彩色即不满足，按出错的成员数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "SR-10.C3",
+      "requirement_id": "SR-10",
+      "condition_id": "C3",
+      "dimension": "static",
+      "source_check": "电源键上的电源图标是浅灰色，旋钮上的指示线是淡白色（浅的、略透明的白）。两者都要在深色按键上清楚可见；任一是深色或彩色即不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "desktop"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "desktop"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "部件颜色",
+        "source_condition": "电源键上的电源图标是浅灰色，旋钮上的指示线是淡白色（浅的、略透明的白）。两者都要在深色按键上清楚可见；任一是深色或彩色即不满足，按出错的项数在档内取值。",
+        "judge_scope": "电源键上的电源图标是浅灰色，旋钮上的指示线是淡白色（浅的、略透明的白）。两者都要在深色按键上清楚可见；任一是深色或彩色即不满足，按出错的项数在档内取值。 Judge only this condition, on the full-page screenshot of the default desktop (1280x800) state and its zoom of the content area. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "DR-01.C1",
+      "requirement_id": "DR-01",
+      "condition_id": "C1",
+      "dimension": "dynamic",
+      "source_check": "点击电源键，等待 1 秒后：唱臂以底座为轴顺时针转过一个角度，唱头落在唱片外圈（纹路区靠外的部分）上；底座位置不变。唱臂不动、逆时针转、底座跟着移动、唱头落到标签附近或仍在唱片外的，不满足。",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "dr_default",
+        "dr_power_on"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "dr_default",
+            "dr_power_on"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键切换播放状态",
+        "source_condition": "点击电源键，等待 1 秒后：唱臂以底座为轴顺时针转过一个角度，唱头落在唱片外圈（纹路区靠外的部分）上；底座位置不变。唱臂不动、逆时针转、底座跟着移动、唱头落到标签附近或仍在唱片外的，不满足。",
+        "judge_scope": "点击电源键，等待 1 秒后：唱臂以底座为轴顺时针转过一个角度，唱头落在唱片外圈（纹路区靠外的部分）上；底座位置不变。唱臂不动、逆时针转、底座跟着移动、唱头落到标签附近或仍在唱片外的，不满足。 Judge only this condition, on the desktop (1280x800) screenshots taken, in this order, on load; 1 s after clicking the power key. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "DR-01.C2",
+      "requirement_id": "DR-01",
+      "condition_id": "C2",
+      "dimension": "dynamic",
+      "source_check": "点击电源键后，指示灯变为红色，周围有一圈柔和的红色光晕。没变色、变成其他颜色、或只有红点没有光晕的，不满足，按出错的项数在档内取值。",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "dr_default",
+        "dr_power_on"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "dr_default",
+            "dr_power_on"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键切换播放状态",
+        "source_condition": "点击电源键后，指示灯变为红色，周围有一圈柔和的红色光晕。没变色、变成其他颜色、或只有红点没有光晕的，不满足，按出错的项数在档内取值。",
+        "judge_scope": "点击电源键后，指示灯变为红色，周围有一圈柔和的红色光晕。没变色、变成其他颜色、或只有红点没有光晕的，不满足，按出错的项数在档内取值。 Judge only this condition, on the desktop (1280x800) screenshots taken, in this order, on load; 1 s after clicking the power key. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "DR-01.C3",
+      "requirement_id": "DR-01",
+      "condition_id": "C3",
+      "dimension": "dynamic",
+      "source_check": "点击电源键后，面板下方的箭头和“CLICK ME”都不再可见。任一仍可见即不满足。",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "dr_default",
+        "dr_power_on"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "dr_default",
+            "dr_power_on"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键切换播放状态",
+        "source_condition": "点击电源键后，面板下方的箭头和“CLICK ME”都不再可见。任一仍可见即不满足。",
+        "judge_scope": "点击电源键后，面板下方的箭头和“CLICK ME”都不再可见。任一仍可见即不满足。 Judge only this condition, on the desktop (1280x800) screenshots taken, in this order, on load; 1 s after clicking the power key. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "DR-01.C4",
+      "requirement_id": "DR-01",
+      "condition_id": "C4",
+      "dimension": "dynamic",
+      "source_check": "在播放状态下再次点击电源键，等待 1 秒后：唱臂转回竖直、紧贴唱片右缘的位置，指示灯恢复半透明灰白色且没有红色光晕，箭头和“CLICK ME”重新出现。三项任一没恢复即不满足，按没恢复的项数在档内取值。",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "dr_power_on",
+        "dr_power_off"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "dr_power_on",
+            "dr_power_off"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "电源键切换播放状态",
+        "source_condition": "在播放状态下再次点击电源键，等待 1 秒后：唱臂转回竖直、紧贴唱片右缘的位置，指示灯恢复半透明灰白色且没有红色光晕，箭头和“CLICK ME”重新出现。三项任一没恢复即不满足，按没恢复的项数在档内取值。",
+        "judge_scope": "在播放状态下再次点击电源键，等待 1 秒后：唱臂转回竖直、紧贴唱片右缘的位置，指示灯恢复半透明灰白色且没有红色光晕，箭头和“CLICK ME”重新出现。三项任一没恢复即不满足，按没恢复的项数在档内取值。 Judge only this condition, on the desktop (1280x800) screenshots taken, in this order, 1 s after clicking the power key; 1 s after clicking the power key again. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "DR-02.C1",
+      "requirement_id": "DR-02",
+      "condition_id": "C1",
+      "dimension": "dynamic",
+      "source_check": "依次点击刻度 5 和刻度 9（或其数字），每次等待 1 秒：指示线转到指向被点的刻度，并在下一次点击前保持不动。指示线不动、指向不对、或松开后弹回的，不满足。",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "dr_power_off",
+        "dr_tick5",
+        "dr_tick9"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "dr_power_off",
+            "dr_tick5",
+            "dr_tick9"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "点击刻度转动指示线",
+        "source_condition": "依次点击刻度 5 和刻度 9（或其数字），每次等待 1 秒：指示线转到指向被点的刻度，并在下一次点击前保持不动。指示线不动、指向不对、或松开后弹回的，不满足。",
+        "judge_scope": "依次点击刻度 5 和刻度 9（或其数字），每次等待 1 秒：指示线转到指向被点的刻度，并在下一次点击前保持不动。指示线不动、指向不对、或松开后弹回的，不满足。 Judge only this condition, on the desktop (1280x800) screenshots taken, in this order, 1 s after clicking the power key again; 1 s after then clicking tick 5; 1 s after then clicking tick 9. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    },
+    {
+      "evidence_id": "DR-03.C1",
+      "requirement_id": "DR-03",
+      "condition_id": "C1",
+      "dimension": "dynamic",
+      "source_check": "默认状态和点击电源键后的播放状态下，各静置 2 秒，前后两张截图相同：画面里没有持续或循环播放的动画。点击后 1 秒内完成的一次性过渡不算。",
+      "source_fields": [
+        "business_background"
+      ],
+      "applicability": {
+        "source": null,
+        "dependencies": [],
+        "interpretation": "per fact and member; not whole-Requirement PASS",
+        "blocked_aggregation": "confirmed_model_dependency_FAIL_per_Requirement",
+        "dependency_policy_version": "model-dependency-fail/1.0"
+      },
+      "targets": [
+        "page"
+      ],
+      "context_targets": [
+        "page"
+      ],
+      "route": "api_judge",
+      "combination": "api_judge",
+      "required_states": [
+        "dr_default",
+        "dr_default_2s",
+        "dr_power_on",
+        "dr_power_on_2s"
+      ],
+      "atoms": [
+        {
+          "atom_id": "JUDGE",
+          "predicate": "api_judge",
+          "predicate_implementation": "planned",
+          "targets": [
+            "page"
+          ],
+          "target_roles": {},
+          "quantifier": "single",
+          "states": [
+            "dr_default",
+            "dr_default_2s",
+            "dr_power_on",
+            "dr_power_on_2s"
+          ],
+          "capture_recipe": {
+            "profile": "visual",
+            "property": "source_condition_visual",
+            "facts": [
+              "target_and_owner_rects",
+              "actual_member_text",
+              "computed_style_as_hint",
+              "pseudo_style_as_hint",
+              "semantic_scope",
+              "member_ownership",
+              "visibility"
+            ],
+            "images": [
+              "all_member_contexts",
+              "relationship_context",
+              "viewport_context"
+            ],
+            "limits": "Judge only the frozen source condition; context and every applicable member/state must be present",
+            "extra_facts": [
+              "offset_width_height",
+              "pseudo_content",
+              "actual_action_hit_test",
+              "actual_elapsed_time"
+            ],
+            "condition_preservation": "the complete original Evidence is retained; no sentence splitting"
+          },
+          "collector_support": "DECLARED; current GT rehearsal is raw acquisition only",
+          "truth_assertion": "not performed by Collector"
+        }
+      ],
+      "group_capture": "all actual applicable members; extras/duplicates/unmatched and partial blockage retained",
+      "judge_request_plan": {
+        "source_requirement": "准静态",
+        "source_condition": "默认状态和点击电源键后的播放状态下，各静置 2 秒，前后两张截图相同：画面里没有持续或循环播放的动画。点击后 1 秒内完成的一次性过渡不算。",
+        "judge_scope": "默认状态和点击电源键后的播放状态下，各静置 2 秒，前后两张截图相同：画面里没有持续或循环播放的动画。点击后 1 秒内完成的一次性过渡不算。 Judge only this condition, on the desktop (1280x800) screenshots taken, in this order, on load; after 2 s idle in the default state; 1 s after clicking the power key; after 2 s more idle in the playing state. Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.",
+        "mode": "mandatory",
+        "input": [
+          "original input source fields",
+          "same-condition structured facts",
+          "all required state images and member/context crops",
+          "target resolution audit",
+          "capture gaps and causal/dependency records"
+        ],
+        "required_before_invocation": "verified member/state coverage; sufficient evidence; for fallback, direct measurement is unavailable, not reliable FAIL",
+        "excluded": [
+          "GT screenshot as visual-quality standard",
+          "unrelated requirement expectations",
+          "severity scoring",
+          "unverified inferred target absence"
+        ],
+        "response": "PASS/FAIL/UNRESOLVED, cited sample/asset ids and per-member reasons; separately validate citations/coverage"
+      }
+    }
+  ],
+  "gate_acquisition": [
+    {
+      "gate_id": "G1",
+      "source_check": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "facts": "immutable original submission, parse diagnostics, resource/request log and source locations",
+      "interface": "independent gate executor; mandatory unsupported checks UNRESOLVED; no score deduction in Collector"
+    },
+    {
+      "gate_id": "G2",
+      "source_check": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "facts": "immutable original submission, parse diagnostics, resource/request log and source locations",
+      "interface": "independent gate executor; mandatory unsupported checks UNRESOLVED; no score deduction in Collector"
+    },
+    {
+      "gate_id": "G3",
+      "source_check": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "facts": "immutable original submission, parse diagnostics, resource/request log and source locations",
+      "interface": "independent gate executor; mandatory unsupported checks UNRESOLVED; no score deduction in Collector"
+    },
+    {
+      "gate_id": "G4",
+      "source_check": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "facts": "immutable original submission, parse diagnostics, resource/request log and source locations",
+      "interface": "independent gate executor; mandatory unsupported checks UNRESOLVED; no score deduction in Collector"
+    },
+    {
+      "gate_id": "G5",
+      "source_check": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "facts": "immutable original submission, parse diagnostics, resource/request log and source locations",
+      "interface": "independent gate executor; mandatory unsupported checks UNRESOLVED; no score deduction in Collector"
+    }
+  ],
+  "packet_contract": "independent-evidence-packet/1.0",
+  "dependency_handling": {
+    "policy_version": "model-dependency-fail/1.0",
+    "source": "DEC-029 / scoring rubric 6.5.2",
+    "acquisition": "record actual missing states, reason, upstream fact/member references and causal evidence; never mark unsampled states captured",
+    "judgment": "confirmed upstream model failure plus actual explicit blockage permits downstream FAIL; evaluator/unknown causes remain UNRESOLVED; classification and scoring are outside Collector"
+  },
+  "handoff": "execution entry validates source identities and resolution certificate, invokes independent Collector, then supplies condition packets to deterministic predicates or API Judge; aggregation remains separate",
+  "coverage": {
+    "requirements": 13,
+    "conditions": 39,
+    "atoms_including_judge": 39,
+    "judge_envelopes": 39,
+    "state_templates": 8,
+    "scenarios": 2,
+    "capture_profiles": {
+      "visual": 39
+    }
+  },
+  "readiness": {
+    "declaration_coverage": "COMPLETE",
+    "GT_rehearsal": "SEPARATE_DIAGNOSTIC",
+    "formal_subject_assignment": false,
+    "complete_predicate_executor": false,
+    "api_judge_and_human_agreement": "NOT_VALIDATED",
+    "formal_evaluation": false
+  },
+  "formal_final_score": null
+}
