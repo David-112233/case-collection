@@ -53,7 +53,7 @@ GT 游戏机宽 96vmin。640×900 下宽度约占视口的 98%，右肩键被裁
 ## 调用 API 之前还差
 
 1. 用户冻结规则（stage frozen）。规则有改动就重建准备文件和发布包。
-2. 准备 Judge 凭据 `scripts/.env`，放在要运行的那台机器上，不经过对话。
+2. 让运行的机器能连上 Judge 接口。四个配置文件已在仓库里（12-08），`check_api_config.py judge` 为 OK。但云端代理不放行这四个文件共用的接口域名（403，"no rule or network setting allows this host"），所以云端现在调不通。两个办法：在这个云端环境的网络设置里放行该域名，或者在本机按 round policy 重建后运行。
 3. 运行 GT 自测：
    `python evaluations/R02_20261117_static-v3/cases/case-236-T1/evaluation/preparation/run_paid_evaluation.py --release evaluations/R02_20261117_static-v3/cases/case-236-T1/evaluation/runtime/release_candidate_01.json --subject GT --execute`
    不加 `--execute` 就是离线预检，当前结果是 PREFLIGHT_VALID。
