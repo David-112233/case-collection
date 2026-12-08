@@ -7,7 +7,7 @@
 - 规则：`rules_drafts/manual_v1`，13 条 Requirement、39 条 Evidence，用户 12-08 09:37 冻结（“冻结，开始GT自测和评分”）。
 - 模块上限（用户 12-08 指定）：页面与视角 1，唱机部件 7，交互与准静态 2。
 - 本目录里的 input.json、ground_truth.html、rules_drafts 都是案例目录的原样副本。
-- 发布包：`runtime/release_candidate_02.json`（RUNNABLE_CANDIDATE）。GT 在它上面 39 条全过。validation_01、release_ready_01 没有写：三个模型已经跑完，补写与 case-230 的顺序不同，留给用户决定。
+- 发布包：`runtime/release_candidate_02.json`（RUNNABLE_CANDIDATE）。GT 在它上面 39 条全过。validation_01、release_ready_01 没有写：GT 三次自测门禁 G4 都是 FAIL（GT 外链 normalize.css，被认作页面样式表），validation_record.py 不接受；用户 12-08 决定不补写。技术测试结果在 `preparation/technical_tests_01.json`。
 - 本轮得分在 `round_final_score.json`，报告在 `../评测报告.md`，状态 USER_CONFIRMED_ADJUDICATIONS（用户 14:44 UTC：“确认，修改后提交到云端仓库”）。台账记 evaluated、reported。
 
 ### 时间顺序（UTC，2026-12-08）
