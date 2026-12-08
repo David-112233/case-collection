@@ -19,7 +19,7 @@ def deepseek_price(timestamp: datetime, prompt_tokens: int) -> tuple[str, dict]:
 
 PROFILE = BailianProfile(
     label="deepseek-v4-pro-0813",
-    env_path=SCRIPTS_DIR / ".env.deepseek",
+    env_path=SCRIPTS_DIR / ".env.deepseek_v4_pro_0813",
     usage_dir_name="usage_records_deepseek_v4_pro_0813",
     default_output_name="case-{case_num}-deepseek-v4-pro-0813.html",
     price_rule=deepseek_price,
