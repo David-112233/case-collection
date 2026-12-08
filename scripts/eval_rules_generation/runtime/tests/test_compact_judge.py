@@ -156,7 +156,7 @@ class CompactTests(unittest.TestCase):
                     self.assertFalse(http.call_args.kwargs['follow_redirects']);self.assertFalse(http.call_args.kwargs['trust_env'])
                     kwargs=api.chat.completions.create.call_args.kwargs
                     self.assertEqual(kwargs['model'],'qwen3.8-max')
-                    self.assertEqual(kwargs['extra_body'],{'enable_thinking':True})
+                    self.assertEqual(kwargs['extra_body'],{'enable_thinking':False})
             finally:client.close()
 
 

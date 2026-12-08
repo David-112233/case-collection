@@ -194,7 +194,6 @@ def build_documents(acquisition, compiled, registry, input_data, destination,
 RUNTIME_KEYS = {
     "enabled": True, "status": "AUTHORIZED_RUN_WITH_SUBJECT_SPECIFIC_CAP", "budget_cny": 5.3,
     "credential_profile": "legacy",
-    "enable_thinking": True,
     "credential_source_authority": "Same Judge as the other R02 cases: qwen3.8-max via scripts/.env (user-selected legacy profile); generation uses its own profiles",
     "include_capture_pseudo": False, "light_output_token_multiplier": 2,
     # De-duplication switches (user 2026-11-24: avoid redundant Judge prompts).

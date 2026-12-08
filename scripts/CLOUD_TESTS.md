@@ -14,4 +14,6 @@ python -m unittest scripts.model_output_generation.test_<名字>
 
 不适用的模块：`runtime/tests/` 下的 `test_causal_bindings`、`test_context_roles`、`test_gates_scores`、`test_judge_answer_skeleton`、`test_judge_partitions`、`test_judge_release`、`test_light_judge_v1_2_2`、`test_native_dependencies`、`test_native_popup`、`test_optional_view_revalidation`、`test_raw_gate_intake`、`test_relation_partitions`、`test_semantic_font_scopes`、`test_semantic_policy_compatibility`、`test_target_resolver`、`test_target_roles`，以及 `preparation/multi_case/tests/test_contracts`。
 
+云端另需 `pillow`、`tinycss2`、`httpx`（已写进 `requirements.txt`），以及 `scripts/common/llm_client.py`（Judge 和生成都用它，发布包会校验它的哈希）。
+
 **不要改这些共享代码。** 它们要和主仓库保持字节一致，发布包会记录代码指纹。发现缺陷时，写进案例的 `EVALUATION_NOTES.md` 并告诉用户，由 Claude 在主仓库修改后同步。每个案例自己的 `preparation/test_program_proofs.py` 是案例专用测试，要通过。

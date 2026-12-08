@@ -1,6 +1,6 @@
 # 案例评测文件布局手册
 
-依据主仓库 `evaluations/R02_20261117_static-v3/` 的实际目录和 `ROUND.md` 整理。完整样板在本仓库 `evaluations/R02_20261117_static-v3/cases/case-230-T1/`（本仓库只有 R02 这一轮，样板取其最新批次）（只省略了 PNG 截图，清单见同目录 `PNG_OMITTED.txt`）。**云端与主仓库路径相同，同路径的文件不要换位置、不要改名**，这样结果才能原样拷回。
+依据主仓库 `evaluations/R02_20261117_static-v3/` 的实际目录和 `ROUND.md` 整理。完整样板在本仓库 `evaluations/R02_20261117_static-v3/cases/case-230-T1/`（本仓库只有 R02 这一轮，样板取其最新批次，含截图）。**云端与主仓库路径相同，同路径的文件不要换位置、不要改名**，这样结果才能原样拷回。
 
 ## 1. 一个案例从 GT 到出分，经过哪些步骤
 
@@ -111,3 +111,5 @@ python scripts/model_output_generation/generate_kimi_k3_output.py <案例> --rou
 - 运行政策 `evaluation_policy_runtime.json` 记录的是本地实测环境（Windows、Playwright 1.62.0、Chromium 151、1280×900、zh-CN）。**云端的环境不同，用户已说明不要求一致**：评分有出入由用户在本地复核。Duet 在云端运行时，把云端实际环境如实记在 `environment_check.json`，不要伪造成与本地相同。
 - 哈希按文件字节计算；本仓库对 `evaluations/`、`scripts/`、`cases/`、`reference/` 设了 `-text`，Git 不会改换行符，不要用会改换行符的编辑器另存这些文件。
 - `scripts/` 里各 README 中指向 `docs/…`（如 `docs/evaluation_pipeline_v6.md`）的链接，在本仓库对应 `reference/docs/…`；指向 `cases/case-004-T2/…`、`evaluations/R01…`、`自动化评测流程优化/…` 的链接指向历史材料，云端没有，属正常。这些 README 是主仓库逐字节副本，不要改。
+- **发布包校验会读取运行记录里的绝对路径。** GT 自检的 `run_manifest.json` 记着当时发布包的绝对路径，`release.validate` 要求它位于当前仓库根目录之下。所以：①样板 case-230 是主仓库（Windows）里跑出来的，在云端对它跑 `run_paid_evaluation.py` 的离线预检会报 `GT release record changed`，这是**预期的**，只用来看文件布局；②Duet 在云端为自己的案例新建的发布包与运行记录，路径是云端的，云端预检正常；③这些记录拷回本地后，本地**不能直接**拿它们再做预检或续跑，需要重建发布包——只做复核、读分数不受影响。
+- **Judge 已关闭思考模式**（2026-12-07，用户在本地改的）：`cost_control.py` 里 `enable_thinking` 默认 `False`，样板 `judge_config.json`、`build_light_plan.py` 和 `round.json` 已去掉 `enable_thinking: true`。新案例复制样板时沿用，不要再打开。关闭思考后每次 Judge 调用更便宜；预算常量（单案例 20 元、GT 4 元、各模型 5.3 元等）未变。

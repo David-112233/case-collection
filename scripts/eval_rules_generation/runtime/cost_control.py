@@ -154,8 +154,7 @@ class CostClient:
             with OpenAI(api_key=values['LLM_API_KEY'],base_url=base,max_retries=0,http_client=http) as api:
                 try:
                     self.dispatched=True
-                    default_thinking = (self.model == 'qwen3.8-max')
-                    extra_body = {'enable_thinking': self.config.get('enable_thinking', default_thinking)}
+                    extra_body = {'enable_thinking': self.config.get('enable_thinking', False)}
                     if 'thinking_budget' in self.config:
                         extra_body['thinking_budget'] = self.config['thinking_budget']
                     response = api.chat.completions.create(model=self.model,messages=[{'role':'user','content':content}],
