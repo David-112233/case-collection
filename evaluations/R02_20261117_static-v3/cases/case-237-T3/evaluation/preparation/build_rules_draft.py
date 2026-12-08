@@ -174,7 +174,7 @@ req("DR-03","dynamic","准静态","page.static",[
 
 rules = {
  "schema_version":"semantic-eval-rules/3.0","case_id":"case-237","tier":"T3",
- "rule_status":"DRAFT_PENDING_USER_REVIEW","revision":"manual_v1","revision_history":[],
+ "rule_status":"DRAFT_PENDING_USER_REVIEW","revision":"manual_v1","revision_history":[{"date":"2026-12-08","by":"duet（用户指示）","quote":"唱机部件这一模块给7分，交互与准静态这一模块给2分。","changes":["score_modules：M2 唱机部件 6→7，M3 交互与准静态 3→2，M1 页面与视角 1 不变"]}],
  "input_sha256":hashlib.sha256((CASE/'input.json').read_bytes()).hexdigest(),
  "input_source":{"path":"input.json","note":"用户 2026-12-08 改写稿（b2ed9f1）加用户确认的 3 处颜色与删刻度“白色”（2aa7d4f）"},
  "output_contract_ref":"scripts/eval_rules_generation/preparation/output_contract_v2.json",
@@ -217,14 +217,14 @@ rules = {
      {"upstream":"SR-08.C4","downstream":["SR-09.C4","DR-01.C3"],"when":"确认没有提示时，提示的颜色与消失无法成立。"}]},
  "scoring":None,
  "score_modules":{
-   "status":"duet 提议，待用户指定",
+   "status":"用户 2026-12-08 指定上限：“唱机部件这一模块给7分，交互与准静态这一模块给2分。”页面与视角保持 1 分；冻结时确认",
    "formula":"D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
    "assignment":"模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
    "modules":[
      {"id":"M1","name":"页面与视角","cap":1,"requirements":["SR-01"]},
-     {"id":"M2","name":"唱机部件（面板、品牌标志、唱片与标签、唱臂、旋钮与刻度、电源键与提示、颜色与字体）","cap":6,"requirements":["SR-02","SR-03","SR-04","SR-05","SR-06","SR-07","SR-08","SR-09","SR-10"]},
-     {"id":"M3","name":"交互与准静态","cap":3,"requirements":["DR-01","DR-02","DR-03"]}],
-   "cap_basis":"仿 case-236：页面与视角 1 分，部件合为一个模块；T3 的交互单独 3 分。",
+     {"id":"M2","name":"唱机部件（面板、品牌标志、唱片与标签、唱臂、旋钮与刻度、电源键与提示、颜色与字体）","cap":7,"requirements":["SR-02","SR-03","SR-04","SR-05","SR-06","SR-07","SR-08","SR-09","SR-10"]},
+     {"id":"M3","name":"交互与准静态","cap":2,"requirements":["DR-01","DR-02","DR-03"]}],
+   "cap_basis":"用户指定：唱机部件 7 分，交互与准静态 2 分；页面与视角 1 分。",
    "timing":"规则草稿阶段提议，尚无模型输出。"},
  "draft_review":{"reviewer":"duet (Claude) implementer self-review","independent_review":False,"date":"2026-12-08",
    "checked":["source quotes are exact substrings of input","parallel-member merging","same-fact ownership","module caps sum to 10","check_rules.py structural check"],
@@ -239,7 +239,7 @@ out = CASE/'rules_drafts/manual_v1'; out.mkdir(parents=True, exist_ok=True)
 lines=["# case-237 manual_v1 采分点审核稿","",
 f"2026-12-08，duet 起草，等用户审核。未冻结、未对 GT 跑规则自测、未调用 Judge、未评分。三个模型的输出按用户指示同步生成，起草时未读。","",
 f"**{len(S)+len(D)} 条 Requirement，{rules['evidence_count']} 条 mandatory Evidence。** 依据 [input.json](../../input.json)，没有常识条件。规则：[eval_rules.json](eval_rules.json)。","",
-"## 模块与上限（duet 提议，待用户指定）","","| 模块 | 上限 | Requirement |","|---|---:|---|"]
+"## 模块与上限（用户 2026-12-08 指定）","","| 模块 | 上限 | Requirement |","|---|---:|---|"]
 names={r["id"]:r["description"] for r in S+D}
 for m in rules["score_modules"]["modules"]:
     lines.append(f"| {m['id']} {m['name']} | {m['cap']} | " + "、".join(f"{x} {names[x]}" for x in m["requirements"]) + " |")
