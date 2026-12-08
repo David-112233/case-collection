@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/ricardoolivaalonso/pen/QWJxYXE>（作者 ricardoolivaalonso，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`input_draft`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`ready_for_review`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C011；档位：T1（入库时按来源源码暂定为 T3，GT 完成后复核改为 T1，见下文）。
 - 特色：Switch机身、按键凹凸
@@ -33,6 +33,6 @@
 - **档位复核：** GT 没有任何动态和交互，按难度模型 v2.1 为 T1，与入库暂定的 T3 不同，已用 `registry.py retier` 改为 T1（目录名随之改为 `case-236-T1`），`classification.json` 的 `tier_status`、`tier_basis`、`tier_note` 已手动同步。
 - **自检：** 已用云端浏览器经 raw.githack.com 在 1280、500 两个宽度截图核对，见 [review_20261124/static_check.md](review_20261124/static_check.md)；本地可运行 `review_20261124/gt_check.py` 补测量。
 
-## input 草稿（2026-11-24，duet）
+## input（2026-12-08 用户定稿）
 
-[input.json](input.json) 由 GT 写出，等用户审核 GT 与 input。写与不写的取舍和待定问题见 [input_problem.md](input_problem.md)。
+[input.json](input.json) 为用户 2026-12-08 改写的版本，用户已通过。规则草稿见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)。
