@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 26，ready_for_review 1
+阶段分布：input_draft 26，frozen 1
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@
 | [case-233-T3](case-233-T3/) | T3 | [bofengbu__JjvYZoJ](https://codepen.io/bofengbu/pen/JjvYZoJ) | 分层蛋糕、夹心切面 | input_draft | duet | 2026-11-24 | pending | 等用户审核 GT 与 input；已用云端浏览器渲染核对并按截图修正 input（盘子为多边形、只见一个切面、面板外观等），见 input_problem.md；说明面板留不留待定（删则改 T1） |
 | [case-234-T1](case-234-T1/) | T1 | [fossheim__xxboBzO](https://codepen.io/fossheim/pen/xxboBzO) | 拍立得、凹面取景器 | input_draft | duet | 2026-11-24 | pending | input 已由 GT 写出并经云端渲染核对（改四处外观描述），等用户审核；/script.js 已核实不存在，T1 成立 |
 | [case-235-T1](case-235-T1/) | T1 | [ricardoolivaalonso__NWJeBPE](https://codepen.io/ricardoolivaalonso/pen/NWJeBPE) | 立体办公室、家具分层 | input_draft | duet | 2026-11-24 | pending | input 已由 GT 写出，等用户审核；外观依据目标图与模型投影，待本地渲染核对；交互全删（T1）、屏幕黑底、竖屏裁切待用户确认 |
-| [case-236-T1](case-236-T1/) | T1 | [ricardoolivaalonso__QWJxYXE](https://codepen.io/ricardoolivaalonso/pen/QWJxYXE) | Switch机身、按键凹凸 | ready_for_review | duet | 2026-12-08 | pending | 规则草稿 rules_drafts/manual_v1 待用户审核（9 条 Requirement、37 条条件，check_rules PASS；已按用户 2026-12-08 答复改屏幕窄边、删常识条件）；input 为用户 2026-12-08 改写版（1963a6f，blob cc2b7eb）；用户通过 GT 与 input：能不能按你“用我改过的input代替你生成的”这句话，把 236 设成 input_approved，再设成 ready_for_review，然后推到 main；你确认用的是我最新改的那份input.json即可 |
+| [case-236-T1](case-236-T1/) | T1 | [ricardoolivaalonso__QWJxYXE](https://codepen.io/ricardoolivaalonso/pen/QWJxYXE) | Switch机身、按键凹凸 | frozen | duet | 2026-12-08 | pending | 用户 2026-12-08 原话：确认冻结。（规则 manual_v1，视口换为 1280×640 之后） |
 | [case-237-T3](case-237-T3/) | T3 | [dustindwayne__bGyYoar](https://codepen.io/dustindwayne/pen/bGyYoar) | 唱片机、正面浮雕 | input_draft | duet | 2026-12-08 | pending | input v2 用 input-creator 改写，原 input 归档 versions/v1，等用户审核 |
 | [case-238-T1](case-238-T1/) | T1 | [MadeByArne__bGWwRoX](https://codepen.io/MadeByArne/pen/bGWwRoX) | 磁带窗口、带芯叠层 | input_draft | duet | 2026-12-08 | pending | input v2 用 input-creator 改写，原 input 归档 versions/v1，等用户审核 |
 | [case-239-T2](case-239-T2/) | T2 | [RaduBratan__MWyKrRZ](https://codepen.io/RaduBratan/pen/MWyKrRZ) | 立体磁带、卷轴与投影 | input_draft | duet | 2026-12-08 | pending | input v2 用 input-creator 改写，原 input 归档 versions/v1，等用户审核 |
