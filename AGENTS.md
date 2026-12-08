@@ -33,7 +33,7 @@
    - 如果这个作品的价值主要在动画或复杂交互（拖拽、物理、游戏规则、实时或随机数据），**不要硬改**，在案例 README 报告并停下问用户。
    - 每处改动和原因写进案例 README 的“GT 相对来源的改动”；GT 自检（Playwright 双视口截图与测量）放 `review_<日期>/`。
 2. **复核档位**：入库时的档位是按来源源码暂定的。GT 完成后按 GT 的驱动方式重新判定（无动态 T1；悬停只改自身 T2；点击保持状态或悬停驱动其他元素 T3…）。与目录名不同就用 `registry.py retier`（只在用户通过 input 之前允许）。
-3. **`input.json`**：由 GT 写出，只写 GT 里确实有的、可判定的效果；只写结果，不写实现手段；部件清单进 `functional_requirements`，视角、位置、外观进 `layout_constraints`。
+3. **`input.json`**：由 GT 写出（方法和自检清单见 [input-creator](reference/skills/input-creator/SKILL.md)，参照案例 case-213、224、226 在 `reference/examples/`），只写 GT 里确实有的、可判定的效果；只写结果，不写实现手段；部件清单进 `functional_requirements`，视角、位置、外观进 `layout_constraints`。
 4. **停下**：把阶段设为 `input_draft`，等用户审核 GT 与 input。用户通过后由用户指示；阶段 `input_approved` 只能在用户原话下设置。
 5. **规则草稿**（用户通过 input 之后才做）：`rules_drafts/manual_v1/eval_rules.json` 与生成 Prompt，格式见 `reference/examples_finished/`，写完运行 `python scripts/case_tools/check_rules.py cases/case-NNN-TX` 自检。规则的来源是 `input.json` 加基本常识（DEC-037），常识条目标 `source: common_sense` 和理由，不得引入新的业务内容或具体样式数值；**规则不得直接以 GT 为来源**，GT 只用于锚点绑定与自测。完成后阶段设为 `ready_for_review`，停下等用户。
 6. 之后进入第 4.5 节的评测流程；冻结由用户做。

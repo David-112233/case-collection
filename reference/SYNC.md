@@ -13,6 +13,7 @@
 | `docs/repository_layout.md` | `reference/docs/repository_layout.md` | `ed294928ec7590fa` | 链接保留 4，主仓库专有文件的链接已改为纯文字 2 |
 | `TASK_DEFINITION_v5_2_synced.md` | `reference/docs/TASK_DEFINITION_v5_2_synced.md` | `cf3e0a54f68e138a` | 链接保留 4，主仓库专有文件的链接已改为纯文字 2 |
 | `project_state/DECISIONS.md` | `reference/docs/DECISIONS.md` | `fcdaf0ef62cde4c3` | 链接保留 2，主仓库专有文件的链接已改为纯文字 18 |
+| `.agents/skills/input-creator/SKILL.md` | `reference/skills/input-creator/SKILL.md` | `fdf6675e5977fe24` | 链接保留 3，主仓库专有文件的链接已改为纯文字 0 |
 | `.agents/skills/input-sharpening/SKILL.md` | `reference/skills/input-sharpening/SKILL.md` | `7d8010051729fe5a` | 链接保留 5，主仓库专有文件的链接已改为纯文字 5 |
 | `.agents/skills/input-sharpening/scroll_trace_probe.py` | `reference/skills/input-sharpening/scroll_trace_probe.py` | `49147f8a60de2886` | 原样复制 |
 | `.agents/skills/eval-rules-refinement/SKILL.md` | `reference/skills/eval-rules-refinement/SKILL.md` | `5d39290368b1a8e4` | 链接保留 6，主仓库专有文件的链接已改为纯文字 3 |
@@ -41,5 +42,29 @@
 | `cases/case-227-T1/rules_drafts/manual_v1/gt_selfcheck.py` | `reference/examples_finished/case-227-T1/rules_drafts/manual_v1/gt_selfcheck.py` | `76ebb9cf1bc0fcde` | 原样复制（完成态样板） |
 | `cases/case-222-T2/rules_drafts/manual_v1/gt_selfcheck.py` | `reference/examples_finished/case-222-T2/rules_drafts/manual_v1/gt_selfcheck.py` | `9525db5dcb41da5a` | 原样复制（完成态样板） |
 | `cases/case-222-T2/rules_drafts/manual_v1/gt_selfcheck_results.txt` | `reference/examples_finished/case-222-T2/rules_drafts/manual_v1/gt_selfcheck_results.txt` | `b5af395c9180a1cd` | 原样复制（完成态样板） |
+| `cases/case-213-T1/README.md` | `reference/examples/case-213-T1/README.md` | `0b52b842ded2b914` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/classification.json` | `reference/examples/case-213-T1/classification.json` | `07c1615fd94e97c3` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/input.json` | `reference/examples/case-213-T1/input.json` | `88250498294fbc3a` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/ground_truth.html` | `reference/examples/case-213-T1/ground_truth.html` | `35b57808ae08e065` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/source.html` | `reference/examples/case-213-T1/source.html` | `35b57808ae08e065` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/input_problem.md` | `reference/examples/case-213-T1/input_problem.md` | `4525329b05042315` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/input_revision_plan_v2.md` | `reference/examples/case-213-T1/input_revision_plan_v2.md` | `17a11ffe29036f7a` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/versions/v1/input.json` | `reference/examples/case-213-T1/versions/v1/input.json` | `e1419c0aa059d330` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/versions/v2/input.json` | `reference/examples/case-213-T1/versions/v2/input.json` | `235515813db13b0f` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/review_20261115_draft/review.md` | `reference/examples/case-213-T1/review_20261115_draft/review.md` | `f2e5be127a56846e` | 原样复制（input-creator 参照） |
+| `cases/case-213-T1/review_20261115_draft/input.json` | `reference/examples/case-213-T1/review_20261115_draft/input.json` | `2110d115cbb1bb0a` | 原样复制（input-creator 参照） |
+| `cases/case-224-T1/README.md` | `reference/examples/case-224-T1/README.md` | `e8080b34def2f125` | 原样复制（input-creator 参照） |
+| `cases/case-224-T1/classification.json` | `reference/examples/case-224-T1/classification.json` | `c489017adb90286b` | 原样复制（input-creator 参照） |
+| `cases/case-224-T1/input.json` | `reference/examples/case-224-T1/input.json` | `c93bf1fc16a68428` | 原样复制（input-creator 参照） |
+| `cases/case-224-T1/ground_truth.html` | `reference/examples/case-224-T1/ground_truth.html` | `f0fceee437d64920` | 原样复制（input-creator 参照） |
+| `cases/case-224-T1/source.html` | `reference/examples/case-224-T1/source.html` | `fae4bd0d0f72ca57` | 原样复制（input-creator 参照） |
+| `cases/case-224-T1/review_20261117_draft/review.md` | `reference/examples/case-224-T1/review_20261117_draft/review.md` | `33ad8d9a67e55c8f` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/README.md` | `reference/examples/case-226-T1/README.md` | `6501f42ac5f1eb2e` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/classification.json` | `reference/examples/case-226-T1/classification.json` | `14f8c75e0a06fe1f` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/input.json` | `reference/examples/case-226-T1/input.json` | `c6587e593ccaf14f` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/ground_truth.html` | `reference/examples/case-226-T1/ground_truth.html` | `5c875c75fb6214fb` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/source.html` | `reference/examples/case-226-T1/source.html` | `fd59c8a8736a3e19` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/case-226-input.md` | `reference/examples/case-226-T1/case-226-input.md` | `01239ca2e3fea2f8` | 原样复制（input-creator 参照） |
+| `cases/case-226-T1/review_20261117_draft/review.md` | `reference/examples/case-226-T1/review_20261117_draft/review.md` | `135cd57945e5d120` | 原样复制（input-creator 参照） |
 
-`dedupe_index.csv`：主仓库 `cases/` 全部 231 例的编号、档位、来源链接，供去重；其中 196 例有 CodePen 来源链接。
+`dedupe_index.csv`：主仓库 `cases/` 全部 235 例的编号、档位、来源链接，供去重；其中 200 例有 CodePen 来源链接。
