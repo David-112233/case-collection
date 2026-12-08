@@ -3903,7 +3903,6 @@ body {
   </div>
   <div class="clickme"></div>
 </div>
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/tone/15.1.2/Tone.js'></script>
     <script id="rendered-js" >
 const pwr = document.querySelector('.pbutton');
 const vol = document.querySelector('.knob');
@@ -3922,12 +3921,10 @@ pwr.addEventListener('click', () => {
     document.documentElement.style.setProperty('--pwlight', 'red');
     clickme.style.opacity = '0';
     playing = 1;
-    playRockLoop();
   } else {
     tb.style.transform = 'rotate(0deg)';
     document.documentElement.style.setProperty('--pwlight', 'rgba(255,255,255,.5)');
     playing = 0;
-    stopRockLoop();
     clickme.style.opacity = '1';
   }
 });
@@ -3940,111 +3937,6 @@ notch.forEach((n, index) => {
   });
 });
 
-
-let rockLoop;
-let startDelay = 1000; // 1 second delay
-
-function playRockLoop() {
-  // Create synths for bass, lead, pads, and melody
-  const bassSynth = new Tone.PolySynth(Tone.Synth).toDestination();
-  const leadSynth = new Tone.PolySynth(Tone.Synth, {
-    oscillator: { type: "square" },
-    envelope: { attack: 0.01, decay: 0.2, sustain: 0.5, release: 0.1 } }).
-  toDestination();
-  const padSynth = new Tone.PolySynth(Tone.FMSynth, {
-    harmonicity: 3.5,
-    modulationIndex: 10,
-    envelope: { attack: 0.5, release: 2, sustain: 1, decay: 0.5 } }).
-  toDestination();
-  const melodySynth = new Tone.PolySynth(Tone.Synth, {
-    oscillator: { type: "sawtooth" },
-    envelope: { attack: 0.1, decay: 0.2, sustain: 0.4, release: 0.8 } }).
-  toDestination();
-
-  // Create drums
-  const kick = new Tone.MembraneSynth({ pitchDecay: 0.05 }).toDestination();
-  const snare = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.2, sustain: 0.1, release: 0.03 } }).toDestination();
-  const hats = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.05, sustain: 0.1, release: 0.02 } }).toDestination();
-
-  // Set the tempo and time signature
-  Tone.Transport.bpm.value = 120;
-  Tone.Transport.timeSignature = [4, 4];
-
-  // Define the rock loop
-  rockLoop = new Tone.Loop(time => {
-    // Intro drum pattern
-    const introPattern = [
-    ["8n", "8n", "8n", "8n", "8n", "8n", "8n", "8n"], // Snare drum roll
-    ["4n", null, "4n", null, "4n", null, "4n", "4n"] // Kick kick snare, kick kick, snare, kick kick kick
-    ];
-
-    for (let i = 0; i < introPattern[0].length; i++) {
-      if (introPattern[0][i]) {
-        snare.triggerAttackRelease(introPattern[0][i], time + i * 0.125);
-      }
-      if (introPattern[1][i]) {
-        kick.triggerAttackRelease(introPattern[1][i], time + i * 0.125);
-      }
-      hats.triggerAttackRelease("16n", time + i * 0.125); // Add hi-hats
-    }
-
-    // Main loop
-    kick.triggerAttackRelease("C2", "4n", time + 2);
-    snare.triggerAttackRelease("8n", time + 2.5);
-    hats.triggerAttackRelease("8n", time + 2);
-    hats.triggerAttackRelease("8n", time + 2.25);
-    hats.triggerAttackRelease("8n", time + 2.5);
-    hats.triggerAttackRelease("8n", time + 2.75);
-
-    // Bass line
-    bassSynth.triggerAttackRelease("C2", "4n", time + 2);
-    bassSynth.triggerAttackRelease("F2", "4n", time + 2.5);
-    bassSynth.triggerAttackRelease("C2", "8n", time + 3);
-    bassSynth.triggerAttackRelease("G2", "8n", time + 3.25);
-
-    // Lead melody
-    leadSynth.triggerAttackRelease("C4", "4n", time + 2);
-    leadSynth.triggerAttackRelease("F3", "4n", time + 2.5);
-    leadSynth.triggerAttackRelease("G3", "8n", time + 3);
-    leadSynth.triggerAttackRelease("C4", "8n", time + 3.25);
-
-    // Pad chords
-    padSynth.triggerAttackRelease("C3", "4n", time + 2);
-    padSynth.triggerAttackRelease("F3", "4n", time + 2.5);
-    padSynth.triggerAttackRelease("G3", "8n", time + 3);
-    padSynth.triggerAttackRelease("C4", "8n", time + 3.25);
-
-    // Synth melody
-    melodySynth.triggerAttackRelease("E4", "16n", time + 2);
-    melodySynth.triggerAttackRelease("G4", "16n", time + 2.125);
-    melodySynth.triggerAttackRelease("C5", "16n", time + 2.25);
-    melodySynth.triggerAttackRelease("B4", "16n", time + 2.375);
-    melodySynth.triggerAttackRelease("A4", "16n", time + 2.5);
-    melodySynth.triggerAttackRelease("G4", "16n", time + 2.625);
-    melodySynth.triggerAttackRelease("E4", "16n", time + 2.75);
-    melodySynth.triggerAttackRelease("C4", "16n", time + 2.875);
-    melodySynth.triggerAttackRelease("G3", "16n", time + 3);
-    melodySynth.triggerAttackRelease("E4", "16n", time + 3.125);
-    melodySynth.triggerAttackRelease("C4", "16n", time + 3.25);
-    melodySynth.triggerAttackRelease("G4", "16n", time + 3.375);
-    melodySynth.triggerAttackRelease("C5", "16n", time + 3.5);
-    melodySynth.triggerAttackRelease("G4", "16n", time + 3.625);
-    melodySynth.triggerAttackRelease("E4", "16n", time + 3.75);
-    melodySynth.triggerAttackRelease("C4", "16n", time + 3.875);
-  }, "4m").start("+.5");
-
-  // Start the transport with the specified delay
-  Tone.Transport.start(`+${startDelay / 1000}`);
-}
-
-function stopRockLoop() {
-  // Stop the transport and cancel scheduled events
-  Tone.Transport.stop();
-  Tone.Transport.cancel();
-
-  // Dispose the loop
-  rockLoop.dispose();
-}
 
   </script>
 
