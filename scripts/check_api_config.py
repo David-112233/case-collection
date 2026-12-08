@@ -3,7 +3,7 @@
     python scripts/check_api_config.py [judge qwen deepseek kimi_k3]
 
 Checks, per profile: the local file exists; LLM_BASE_URL / LLM_API_KEY / LLM_MODEL_NAME are present and non-empty;
-the base URL is https; the model name equals the one the round expects; the file is ignored by Git and not tracked.
+the base URL is https; the model name equals the one the round expects; the file is tracked or ignored by Git, and no other .env* file is tracked.
 Exit code 0 only when every requested profile is OK. Run it before any paid call; a failing check means: do not call.
 """
 import subprocess
@@ -40,10 +40,13 @@ def check(name: str) -> list[str]:
         problems.append("LLM_BASE_URL must start with https://")
     if values.get("LLM_MODEL_NAME") and values["LLM_MODEL_NAME"] != model:
         problems.append(f"LLM_MODEL_NAME must be {model}")
-    if git("check-ignore", "-q", rel).returncode != 0:
-        problems.append(f"{rel} is NOT ignored by Git - fix .gitignore before anything else")
-    if git("ls-files", "--error-unmatch", rel).returncode == 0:
-        problems.append(f"{rel} is tracked by Git - remove it from the index (git rm --cached) and tell the user")
+    # Since 2026-12-08 these four files are deliberately tracked in the PRIVATE repo (keys rotated weekly by the user).
+    # They must be tracked, and no other .env* file may be tracked.
+    if git("ls-files", "--error-unmatch", rel).returncode != 0 and git("check-ignore", "-q", rel).returncode != 0:
+        problems.append(f"{rel} is neither tracked nor ignored - fix .gitignore")
+    extra = [f for f in git("ls-files").stdout.splitlines() if Path(f).name.startswith(".env") and not f.endswith(".example") and f not in {"scripts/" + v[0] for v in PROFILES.values()}]
+    if extra:
+        problems.append(f"unexpected tracked credential file(s): {extra} - tell the user")
     return problems
 
 
