@@ -1,6 +1,6 @@
 # case-246 确认 GT（2026-12-22，按 case-construction 准备步骤）
 
-以当前 `ground_truth.html` 的代码和渲染画面为准，未参考旧 input。GT 本次**未改**。
+以当前 `ground_truth.html` 的代码和渲染画面为准，未参考旧 input。核对后只删了外链 normalize.css 一行（用户 2026-12-22 原话“删掉”），其余未改。
 
 ## 方法
 
@@ -12,11 +12,11 @@
 
 | 检查 | 结果 |
 |---|---|
-| 与来源的差异 | 见 [source_to_gt.diff](source_to_gt.diff)：只删 CodePen 图标、canonical 链接和 `translate` 属性，作品的 HTML 与样式逐字未动 |
+| 与来源的差异 | 见 [source_to_gt.diff](source_to_gt.diff)：只删 CodePen 图标、canonical 链接、`translate` 属性和外链 normalize.css，作品的 HTML 与样式逐字未动 |
 | 动画、过渡、悬停、脚本 | 均无；`getAnimations()` 为 0，没有脚本 |
 | 结构 | 5 个格子各 24 本书，共 120 本；四条腿；后墙、右墙、地板 |
 | 重叠、居中、溢出 | 1280–1600 宽下书架完整可见、大致居中，墙和地板铺满画面，无滚动条；没有错误的穿插或遮挡 |
-| 外部资源 | **有 1 个**：normalize.css 5.0.0（public.codepenassets.com）外链样式表，会使 G4（页面 CSS 内嵌）不通过。删掉这行后，7 个视口的截图与原图**逐像素相同**。待用户定 |
+| 外部资源 | **有 1 个**：normalize.css 5.0.0（public.codepenassets.com）外链样式表，会使 G4（页面 CSS 内嵌）不通过。删掉这行后，7 个视口的截图与原图**逐像素相同**。**已按用户决定删除**，页面不再有外部请求 |
 | 场景尺寸 | 固定尺寸，不随视口缩放。约 1900 宽时页面左边缘露出一窄条藏青格纹底色；800 宽以下书架两端被裁。评测视口 1280×900 下正常 |
 
 ## 需要知道的渲染差异
