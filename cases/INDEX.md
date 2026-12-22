@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 1，full_draft 1，rules_draft 4，input_draft 1，consistency_review 3，frozen 1，generated 1，reported 7
+阶段分布：gt_ready 2，full_draft 3，rules_draft 4，input_draft 1，consistency_review 3，frozen 1，generated 1，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,8 @@
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（12 条 Requirement、104 条 Evidence），模块上限 2/1/7 由用户定，待用户审核规则 / 用户通过 full_draft：可以开始第二步 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | full_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（9 条 Requirement、103 条 Evidence），模块上限待用户定 / 第一步 input_full 用户审核通过（GT 已按“两处都改”修改）；下一步写规则，等用户指示 / 用户通过 gt_ready：通过 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（9 条 Requirement、83 条 Evidence），模块上限待用户定 / 用户通过 full_draft：可以进入第二步 / 用户通过 gt_ready：可以进入第二步（GT 已按“删掉”去掉外链脚本；窄屏一节按“留着”保留） |
+| [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对，按用户原话“删掉”删除外链 prefixfree 脚本（截图逐像素不变），旧流程文件已删，input_full 已写，待用户审核第一步 |
+| [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | full_draft | duet | 2026-12-22 | pending | 第一步 input_full 用户审核通过（GT 已按“两处都改”修改）；下一步写规则，等用户指示 / 用户通过 gt_ready：通过 |
+| [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | full_draft | duet | 2026-12-22 | pending | GT 已按用户原话“删掉”去掉外链脚本；input_full 窄屏一节按用户原话“留着”保留 / 用户通过 gt_ready：可以进入第二步 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1：10 条 Requirement、80 条 Evidence，按能独立失败的事实划分、并列对象合并；模块上限待用户定 / 用户通过 full_draft：可以开始第二步 |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（14 条 Requirement、188 条 Evidence），模块上限待用户定 / 用户通过 full_draft：可以，开始第二步 |
