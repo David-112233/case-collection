@@ -65,9 +65,90 @@ def ev(ref, quote, check, decider, vp='wide', target=None, members=None, note=No
         KEYS[key] = f"{r['id']}.{e['id']}"
 
 
+FINAL = [
+ ('F1+F2', '页面就是房间的一个墙角', '由“页面就是房间的一个墙角”和第 3–9 段推出：页面内容已逐一列出，页面级的标题、说明文字和按钮不在其中；input 按 skill 不写排除句，本条从宽判'),
+ ('F2', '摆在页面正中', None),
+ ('F2', '摆在页面正中', None),
+ ('F2', '整个场景的尺寸是固定的，不跟着页面缩放', None),
+ ('F2', '书架差不多占页面一半宽', None),
+ ('F2', '三分之二到四分之三高', None),
+ ('F1+F2', '铺满整个画面', None),
+ ('F2', '任何时候都不出现滚动条', None),
+ ('F5', '画面里没有任何影子', None),
+ ('F5', '墙、地板、书架和书的每个面都是干净的纯色，没有渐变和纹理', None),
+ ('F1+F3', '一面灰褐色的后墙', '由“一面灰褐色的后墙”“背面朝着后墙”推出：墙是竖直的，书架背面朝着它'),
+ ('F1', '左边和上方的大部分是一面灰褐色的后墙', None),
+ ('F1', '一面灰褐色的后墙', None),
+ ('F1', '右边大约三分之一宽是另一面墙', '“另一面墙”明确写出；与后墙垂直由“房间的一个墙角”推出（房间墙角的两面墙互相垂直）'),
+ ('F1', '右边大约三分之一宽是另一面墙', None),
+ ('F1', '颜色也是灰褐色', None),
+ ('F1', '但更暗一些', None),
+ ('F1', '大约在页面十分之七宽的位置', None),
+ ('F1+F3', '下方是浅粉褐色的地板', None),
+ ('F1', '从书架底下一直铺到页面左下、正下和右下的边缘', None),
+ ('F1', '浅粉褐色的地板', None),
+ ('F1', '比两面墙都亮', None),
+ ('F1', '后墙和地板的交线', '由“后墙和地板的交线”“右墙和地板的交线”推出：墙面和地板都是平面，两个平面相交必然是直线'),
+ ('F1', '后墙和地板的交线从页面左边缘靠下的地方斜着往右上方延伸，钻到书架后面', None),
+ ('F1', '右墙和地板的交线从书架靠页面右侧那一头的腿旁边斜着往右下方去，一直到页面右边缘的下部', None),
+ ('F3', '书架立在地板上', None),
+ ('F3', '书架立在地板上', None),
+ ('F3+F4', '背面朝着后墙', '由“背面朝着后墙”“我们从书架右前方的斜上方看过去”推出：背面朝后墙、从右前方看，正面朝页面右前方、右侧面朝页面左前方'),
+ ('F3', '和后墙之间空出将近一个书架厚的距离', None),
+ ('F3', '页面右侧那一头离右墙更近，只空出大约半个书架厚', None),
+ ('F4+F6', '这是一个没有门的开放式书架', None),
+ ('F4', '棱角分明的长方体', None),
+ ('F4', '宽大约是高的 1.4 倍', None),
+ ('F4', '进深只有宽的七分之一左右', None),
+ ('F4', '我们从书架右前方的斜上方看过去', None),
+ ('F4', '右侧面只是窄窄的一条', None),
+ ('F4', '顶面也只露出一窄条', None),
+ ('F4', '几乎看不出近大远小', '由“整体是个棱角分明的长方体”“几乎看不出近大远小”推出：立着的长方体在几乎没有近大远小时，竖棱在画面上是竖直的'),
+ ('F4', '正面的上下边沿从页面左往右微微向上斜，大约 15 度', None),
+ ('F4', '右侧面的上下边沿往右下斜得陡一些，大约 40 度', None),
+ ('F4', '几乎看不出近大远小', None),
+ ('F5', '书架整体是暖棕色', None),
+ ('F5', '书架和书都是朝前的面最亮，侧面稍暗，顶面最暗', None),
+ ('F5', '正面露出的板边是偏红的棕色', None),
+ ('F6', '分成上下五个一样高的格子', None),
+ ('F6', '分成上下五个一样高的格子', None),
+ ('F6', '各块板露在正面的边一样宽', None),
+ ('F6', '大约是格子高度的六分之一', None),
+ ('F6', '书顶上方能看到近黑的背板', None),
+ ('F6', '页面右侧那一头露出一条近黑的侧板内壁', None),
+ ('F6', '书的前面露出一窄条深棕色的板面', None),
+ ('F6', '左右两块侧板', '由“书架正面由顶板、底板、左右两块侧板和四块隔板分成上下五个一样高的格子”推出：侧板围住五个格子，必然从顶到底'),
+ ('F7', '从这个角度能看到其中三条：页面左侧前后各一条，页面右侧一条', None),
+ ('F7', '四条腿分别在书架底部四个角的正下方，外侧和书架外沿齐平', None),
+ ('F7', '小方柱', None),
+ ('F7', '露出地面的部分高和粗差不多', None),
+ ('F7', '比隔板略粗一点', None),
+ ('F7', '腿是近黑色的', None),
+ ('F7', '朝前那一面稍亮一些，是深棕色', None),
+ ('F8', '每排 24 本', None),
+ ('F8', '从格子这头排到那头', None),
+ ('F8', '书都是竖着放的薄长方块，棱角分明', None),
+ ('F8', '每本一样宽', None),
+ ('F8', '书脊宽大约是书高的五分之二', None),
+ ('F8', '书有高有低', None),
+ ('F8', '大约是格子高度的八九成，书顶和上面的板之间都留着一点空', None),
+ ('F8', '书都是竖着放的薄长方块，棱角分明，书脊朝外', None),
+ ('F8', '一本紧挨一本没有缝', None),
+ ('F8', '一排书脊前后错落', None),
+ ('F8', '最多缩进书架进深的六分之一左右', None),
+ ('F9', '每本书都是一种颜色', None),
+ ('F5+F8', '书架和书都是朝前的面最亮，侧面稍暗，顶面最暗', None),
+ ('F9', '颜色偏暗但很饱和，像深色的彩虹', None),
+ ('F9', '书上没有字和花纹', None),
+ ('F9', '一本接一本慢慢过渡', None),
+ ('F9', '最下格从暗红、橙过渡到暗黄（橄榄色）', None),
+ ('M', '画面一直是静止的', None),
+ ('M', '没有交互', None),
+]
+
 # ================================================================ static
 req('SR-01', '页面整体：组成、位置、大小、视口与光照', 'page', 'region')
-ev('1.2', '没有文字、按钮和其他元素', '页面上除房间（两面墙和地板）与摆满书的书架外，没有明显多出来的内容：标题、说明文字、按钮、图标或别的物体。', PJ)
+ev('1.2', '没有文字、按钮和其他元素', '页面上没有明显多出来的页面级内容：标题、说明文字、按钮或其他控件。书架、墙面和书上的小装饰不在本条判。', PJ)
 ev('1.3', '左右、上下都基本居中', '书架在页面中左右基本居中：书架左右两端到页面左右边缘的距离大致相等；明显偏到页面一侧不满足。', PJ)
 ev('1.3', '左右、上下都基本居中', '书架在页面中上下基本居中：书架顶端到页面上边、腿底到页面下边的距离大致相等；明显偏上或偏下不满足。', PJ)
 ev('1.4', '场景尺寸固定，不随页面宽高缩放', '三个视口下书架在画面上的宽度相同，没有随页面变窄而缩小、随页面变宽而放大。', P, 'three',
@@ -104,7 +185,7 @@ ev('1.2', '一个立在地板上、摆满书的书架', '画面中有一个书�
 ev('1.2', '立在地板上', '书架立在地板上：腿底落在地板上，没有悬空。', J)
 ev('1.3+2.1+3.1.2', '背面朝着后墙', '书架背面朝着后墙并与它平行，正面朝向页面右前方、右侧面朝向页面左前方；正面正对观者、侧对后墙或背面朝外不满足。', J,
    note='朝向只判一次：1.3 的“背面朝着后墙”、2.1 的“与书架背面平行”和 3.1.2 的朝向是同一事实。')
-ev('1.3', '与后墙之间隔着一段距离，约为书架厚度的八成', '书架背面与后墙之间隔着一段距离，约为书架厚度的八成；紧贴后墙或远离超过两个书架厚度不满足。', J)
+ev('1.3', '与后墙之间隔着一段距离，约为书架厚度的八成', '书架背面与后墙之间空出将近一个书架厚的距离；紧贴后墙或远离超过两个书架厚度不满足。', J)
 ev('1.3', '离右墙更近，约为书架厚度的一半', '书架左端（页面右侧那端）离右墙约为书架厚度的一半，比背面离后墙更近；贴住右墙、比离后墙还远或远离墙角不满足。', J)
 ev('3.1.1+3.3.2', '开放式的长方体书架，没有门', '书架是开放式的长方体，正面没有门或挡板，格子前面敞开。', J)
 ev('3.1.1', '棱角分明，没有圆角', '书架的棱角分明，没有圆角。', J)
@@ -112,8 +193,8 @@ ev('3.1.1', '宽约为高的 1.4 倍', '不算腿时书架宽约为高的 1.4 �
 ev('3.1.1', '厚度（前后深）约为宽度的七分之一', '书架厚度（前后深）约为宽度的七分之一，是比较浅的书架；厚度超过宽度的三分之一或薄得像一块板不满足。', J)
 ev('1.5+3.1.3', '能看到书架的顶面、正面和右侧面', '视线从斜上方俯视，能看到书架的顶面；平视或仰视、看不到顶面不满足。', J,
    note='能看到正面和右侧面、看不到左侧面由 C3 的朝向必然带来，不另设条件。')
-ev('3.1.3', '右侧面很窄，宽度约为正面宽度的十二分之一', '右侧面在画面上很窄，宽度约为正面宽度的十二分之一；宽到超过正面宽度的四分之一不满足。', PJ)
-ev('3.1.3', '顶面露出窄窄一条，约为正面高度的十分之一', '顶面在画面上露出窄窄一条，约为正面高度的十分之一；看不到或宽到超过正面高度的四分之一不满足。', PJ)
+ev('3.1.3', '右侧面很窄，宽度约为正面宽度的十二分之一', '右侧面在画面上只是窄窄的一条，比正面窄得多；宽到超过正面宽度的四分之一不满足。', PJ)
+ev('3.1.3', '顶面露出窄窄一条，约为正面高度的十分之一', '顶面在画面上只露出窄窄一条；看不到或宽到超过正面高度的四分之一不满足。', PJ)
 ev('3.1.4', '竖直的棱边在画面上保持竖直', '书架竖直的棱边在画面上保持竖直；明显向一侧倾倒或上下收拢不满足。', PJ)
 ev('3.1.4', '正面的上下边沿向上斜约 15 度', '沿页面从左到右，正面的上下边沿向上斜约 15 度；水平、向下斜或超过 30 度不满足。', PJ)
 ev('3.1.4', '右侧面的上下边沿向下斜约 40 度', '沿页面从左到右，右侧面的上下边沿向下斜约 40 度；水平、向上斜或接近竖直不满足。', PJ)
@@ -131,9 +212,7 @@ ev('3.3.3', '约为格子高度的六分之一', '板材边缘宽度约为格子
 ev('3.3.4+3.2', '书顶上方露出近黑的背板', '每个格子里书顶上方露出近黑的深棕色背板；背板看不见（格子后面透出墙）、或是浅色不满足。', J, 'zoom', members=COMPS)
 ev('3.3.4', '每个格子靠页面右侧的一端露出近黑的左侧板内壁', '每个格子靠页面右侧的一端露出一条近黑的左侧板内壁。', J, 'zoom', members=COMPS)
 ev('3.3.4', '书前面露出一窄条深棕色的板面', '每个格子里书的前面露出一窄条深棕色的板面（下层板的上表面）。', J, 'zoom', members=COMPS)
-ev('3.4', '上面没有放任何东西', '书架顶面是一块平面，上面没有放任何东西。', J)
 ev('3.5', '从顶面一直到底板', '右侧面是一整块，从顶面一直延伸到底板；只到某一格、或中间断开不满足。', J)
-ev('3.5', '没有任何装饰', '右侧面没有任何装饰：没有花纹、把手、文字或开孔。', J)
 
 req('SR-04', '书架的腿', 'bookshelf.legs')
 ev('3.6.1+3.1.1', '画面上能看到三条', '画面上能看到书架底部的三条腿：页面左侧前后各一条，页面右侧一条；缺少的按缺的条数计。', J, 'zoom', members=LEGS, key='legs')
@@ -152,9 +231,8 @@ ev('4.1', '每格都摆满，一排书从格子的一端排到另一端', '每�
 ev('4.2', '竖立的薄长方体，棱角分明，没有圆角', '每本书是薄长方体，棱角分明，没有圆角。', J, 'zoom')
 ev('4.2', '所有书宽度相同', '所有书的书脊宽度相同。', J, 'zoom')
 ev('4.2', '书脊宽约为书高的五分之二', '书脊宽约为书高的五分之二；宽到接近书高或细到像一条线不满足。', J, 'zoom')
-ev('4.2', '书的前后深度与书高差不多，约为书架厚度的三分之二', '书的前后深度与书高差不多，约为书架厚度的三分之二（从书顶能看出）；薄得像一张片、或比书架还深不满足。', J, 'zoom')
 ev('4.2', '书高略有参差', '书高略有参差，不是一样高；参差大到有的书比别的矮一半以上不满足。', J, 'zoom')
-ev('4.2', '在格子内高的八成多到九成多之间，书顶和上方的板之间都留有空隙', '书高在格子内高的八成多到九成多之间，每本书的书顶和上方的板之间都留有空隙；顶到上方的板或矮到不到格子高度的三分之二不满足。', J, 'zoom', members=COMPS)
+ev('4.2', '在格子内高的八成多到九成多之间，书顶和上方的板之间都留有空隙', '书高大约是格子高度的八九成，每本书的书顶和上方的板之间都留有空隙；顶到上方的板或矮到不到格子高度的三分之二不满足。', J, 'zoom', members=COMPS)
 ev('4.3', '全部竖直站立，书脊朝前，没有倾斜或平放的书', '书全部竖直站立，书脊朝前；出现倾斜、平放或书脊朝侧面的书不满足。', J, 'zoom')
 ev('4.3', '左右紧挨着，中间没有空隙', '同一排的书左右紧挨着，中间没有空隙。', J, 'zoom', members=COMPS)
 ev('4.3', '一排书脊前后错落，不在一条线上', '书的前后位置不一：有的书脊几乎与板材前沿齐平，有的往里缩，一排书脊前后错落；全部齐平在一条线上不满足。', J, 'zoom', members=COMPS)
@@ -178,7 +256,8 @@ ev('M', '鼠标悬停或点击都不会引起任何变化', '指针悬停在书�
 
 # ---------------------------------------------------------------- checks
 used = {x for r in R for e in r['mandatory_evidence'] for x in e['input_full_refs']}
-missing = [k for k in ITEMS if k not in used]
+DROPPED = {'3.4': '第四步按用户确认删除 SR-03.C27（排除项从宽，不判书架上的小装饰）'}
+missing = [k for k in ITEMS if k not in used and k not in DROPPED]
 assert not missing, f'input_full items without a rule: {missing}'
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
@@ -215,19 +294,35 @@ MODULES = [
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
+FINAL_INPUT = CASE / 'input.json'
+fin = json.loads(FINAL_INPUT.read_text(encoding='utf-8'))
+PARA = {f"F{i}": t.split('. ', 1)[1] for i, t in enumerate(fin['functional_requirements'].split('\n\n'), 1)}
+PARA['M'] = fin['motion_constraints']
+allev = [e for r in R for e in r['mandatory_evidence']]
+assert len(allev) == len(FINAL), (len(allev), len(FINAL))
+for e, (refs, quote, basis) in zip(allev, FINAL):
+    refs = refs.split('+')
+    assert quote in PARA[refs[0]], (e['target'], refs, quote)
+    e['source_refs'] = refs
+    e['source_quote'] = quote
+    e['source_fields'] = sorted({'motion_constraints' if x == 'M' else 'functional_requirements' for x in refs})
+    e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
+used_f = {x for e in allev for x in e['source_refs']}
+assert set(PARA) <= used_f, set(PARA) - used_f
+
 rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-246',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'input_full_draft',
-                     'note': '依据第一步的完整版 input_full.json（各条 input_full_refs）；第四步一致性检查后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_CONSISTENCY_REVIEWED_PENDING_FREEZE',
+    'input_sha256': hashlib.sha256(FINAL_INPUT.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'input_consistency_review',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-22 原话：“按方案改”），来源改为最终 input.json 的段落（F=功能，M=动效），推断的条件写明由哪句推出。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'requirements': '最终 input.json 的全部需求（最初依据 input_full.json），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
         'gt': 'ground_truth.html（2026-12-22 删外链 normalize.css、加长墙和地板）只用于第四步自测，不作要求来源。',
         'model_outputs': '草稿阶段，尚无本案模型输出。',
     },
@@ -242,7 +337,8 @@ rules = {
     },
     'measure_policy': {
         'left_right': '书架和书的左右以书架自身为准：书架的右侧面在页面左侧、左端在页面右侧；条件里写“页面左侧/右侧”时指画面方向。',
-        'approximate': 'input_full 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第四步再按最终 input 的说法放宽。',
+        'approximate': 'input 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第三步换成大致说法的数值，规则已在第四步放宽到同样的说法。',
+        'exclusions': 'input 没有明说的排除项从宽判：只判明显多出的页面级标题、文字和控件，不判书架、墙面和书上的小装饰。',
         'program_first': '尺寸、位置、角度、颜色、滚动和动画由程序先判；程序不确定时交 Judge，不判 FAIL。',
         'members': '同一要求作用在五个格子、三条可见的腿、几个视口或几类对象上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。',
         'runtime_status': 'Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage.',
@@ -291,9 +387,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
+                     'checked': ['source quotes are literal substrings of input.json paragraphs (step 4)', 'input_full refs kept for traceability', 'consistency review against GT render (step 4)', 'every input_full item is covered by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')

@@ -2,18 +2,18 @@
   "schema_version": "semantic-eval-rules/3.0",
   "case_id": "case-246",
   "tier": "T1",
-  "rule_status": "DRAFT_PENDING_USER_REVIEW",
-  "input_sha256": "0c14ef81a738e675378d26168edbe69ec7a2b3b3a4c2b4daad32e68386a65685",
+  "rule_status": "DRAFT_CONSISTENCY_REVIEWED_PENDING_FREEZE",
+  "input_sha256": "f6f32b2106d0454974b8158d5daaa8d991ab81219a42535481e96236a3078d6f",
   "input_source": {
-    "path": "input_full.json",
-    "status": "input_full_draft",
-    "note": "依据第一步的完整版 input_full.json（各条 input_full_refs）；第四步一致性检查后来源改为最终 input.json。"
+    "path": "input.json",
+    "status": "input_consistency_review",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-22 原话：“按方案改”），来源改为最终 input.json 的段落（F=功能，M=动效），推断的条件写明由哪句推出。"
   },
   "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
   "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
   "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
   "source_policy": {
-    "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
+    "requirements": "最终 input.json 的全部需求（最初依据 input_full.json），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
     "gt": "ground_truth.html（2026-12-22 删外链 normalize.css、加长墙和地板）只用于第四步自测，不作要求来源。",
     "model_outputs": "草稿阶段，尚无本案模型输出。"
   },
@@ -45,7 +45,8 @@
   },
   "measure_policy": {
     "left_right": "书架和书的左右以书架自身为准：书架的右侧面在页面左侧、左端在页面右侧；条件里写“页面左侧/右侧”时指画面方向。",
-    "approximate": "input_full 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第四步再按最终 input 的说法放宽。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第三步换成大致说法的数值，规则已在第四步放宽到同样的说法。",
+    "exclusions": "input 没有明说的排除项从宽判：只判明显多出的页面级标题、文字和控件，不判书架、墙面和书上的小装饰。",
     "program_first": "尺寸、位置、角度、颜色、滚动和动画由程序先判；程序不确定时交 Judge，不判 FAIL。",
     "members": "同一要求作用在五个格子、三条可见的腿、几个视口或几类对象上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
     "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
@@ -96,12 +97,13 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F1",
+            "F2"
           ],
-          "source_quote": "没有文字、按钮和其他元素",
+          "source_quote": "页面就是房间的一个墙角",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "页面上除房间（两面墙和地板）与摆满书的书架外，没有明显多出来的内容：标题、说明文字、按钮、图标或别的物体。",
+          "check": "页面上没有明显多出来的页面级内容：标题、说明文字、按钮或其他控件。书架、墙面和书上的小装饰不在本条判。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -115,7 +117,7 @@
           "input_full_refs": [
             "1.2"
           ],
-          "source_basis": "明确写出"
+          "source_basis": "推断：由“页面就是房间的一个墙角”和第 3–9 段推出：页面内容已逐一列出，页面级的标题、说明文字和按钮不在其中；input 按 skill 不写排除句，本条从宽判"
         },
         {
           "id": "C2",
@@ -125,9 +127,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F2"
           ],
-          "source_quote": "左右、上下都基本居中",
+          "source_quote": "摆在页面正中",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架在页面中左右基本居中：书架左右两端到页面左右边缘的距离大致相等；明显偏到页面一侧不满足。",
@@ -154,9 +156,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F2"
           ],
-          "source_quote": "左右、上下都基本居中",
+          "source_quote": "摆在页面正中",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架在页面中上下基本居中：书架顶端到页面上边、腿底到页面下边的距离大致相等；明显偏上或偏下不满足。",
@@ -183,9 +185,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F2"
           ],
-          "source_quote": "场景尺寸固定，不随页面宽高缩放",
+          "source_quote": "整个场景的尺寸是固定的，不跟着页面缩放",
           "target": "page",
           "applies_when": "500×800、1280×900、1920×1080 三个视口的默认状态，对比同一对象的尺寸。",
           "check": "三个视口下书架在画面上的宽度相同，没有随页面变窄而缩小、随页面变宽而放大。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -221,9 +223,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F2"
           ],
-          "source_quote": "书架宽约为页面宽度的一半",
+          "source_quote": "书架差不多占页面一半宽",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "1280 宽下书架（含右侧面）宽约为页面宽度的一半；不到三分之一或超过四分之三不满足。",
@@ -250,9 +252,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F2"
           ],
-          "source_quote": "高约占页面高度的三分之二到四分之三",
+          "source_quote": "三分之二到四分之三高",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "1280×900 下书架从顶面到腿底的高度约占页面高度的三分之二到四分之三；不到一半或超出页面不满足。",
@@ -279,10 +281,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1",
-            "1.4"
+            "F1",
+            "F2"
           ],
-          "source_quote": "铺满整个页面",
+          "source_quote": "铺满整个画面",
           "target": "page",
           "applies_when": "1280×900 与 1920×1080 两个视口的默认状态。",
           "check": "房间铺满整个页面：两个视口下墙和地板盖住整个视口，画面边缘没有露出别的底色、空白或房间外的东西。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -316,9 +318,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F2"
           ],
-          "source_quote": "不出现滚动条",
+          "source_quote": "任何时候都不出现滚动条",
           "target": "page",
           "applies_when": "500×800、1280×900、1920×1080 三个视口的默认状态，对比同一对象的尺寸。",
           "check": "三个视口下页面都没有横向或竖向滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -353,9 +355,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F5"
           ],
-          "source_quote": "没有投影",
+          "source_quote": "画面里没有任何影子",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "画面中没有投影：书架、腿和书都不在地板、墙面或其他物体上投出影子。",
@@ -382,9 +384,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F5"
           ],
-          "source_quote": "每个面都是均匀的纯色，没有渐变和纹理",
+          "source_quote": "墙、地板、书架和书的每个面都是干净的纯色，没有渐变和纹理",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "墙面、地板、书架的每个面和每本书的每个面都是均匀的纯色，没有渐变、木纹、花纹或其他纹理；出现明显渐变或纹理按出错的对象计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -430,10 +432,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.1",
-            "1.1"
+            "F1",
+            "F3"
           ],
-          "source_quote": "竖直的平面，与书架背面平行",
+          "source_quote": "一面灰褐色的后墙",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架后面有一面竖直的墙（后墙），与书架背面平行。",
@@ -451,7 +453,7 @@
             "2.1",
             "1.1"
           ],
-          "source_basis": "明确写出"
+          "source_basis": "推断：由“一面灰褐色的后墙”“背面朝着后墙”推出：墙是竖直的，书架背面朝着它"
         },
         {
           "id": "C2",
@@ -461,10 +463,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1",
-            "2.1"
+            "F1"
           ],
-          "source_quote": "页面左侧和上方的大部分是一面灰褐色的后墙",
+          "source_quote": "左边和上方的大部分是一面灰褐色的后墙",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "后墙占页面左侧和上方的大部分，从书架后面一直延伸到页面左边缘和上边缘。",
@@ -492,10 +493,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1",
-            "2.1"
+            "F1"
           ],
-          "source_quote": "灰褐色",
+          "source_quote": "一面灰褐色的后墙",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "后墙是灰褐色（偏灰的暗褐色）；明显的冷色、亮色、白色或黑色不满足。",
@@ -523,10 +523,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2",
-            "1.1"
+            "F1"
           ],
-          "source_quote": "竖直的平面，与后墙垂直",
+          "source_quote": "右边大约三分之一宽是另一面墙",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "页面右侧有另一面竖直的墙（右墙），与后墙垂直相交。",
@@ -544,7 +543,7 @@
             "2.2",
             "1.1"
           ],
-          "source_basis": "明确写出"
+          "source_basis": "推断：“另一面墙”明确写出；与后墙垂直由“房间的一个墙角”推出（房间墙角的两面墙互相垂直）"
         },
         {
           "id": "C5",
@@ -554,9 +553,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F1"
           ],
-          "source_quote": "占页面右侧约三分之一宽",
+          "source_quote": "右边大约三分之一宽是另一面墙",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "右墙在 1280 宽下占页面右侧约三分之一宽；窄到不到六分之一或宽到超过一半不满足。",
@@ -583,10 +582,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2",
-            "1.1"
+            "F1"
           ],
-          "source_quote": "比后墙暗的灰褐色",
+          "source_quote": "颜色也是灰褐色",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "右墙也是灰褐色，与后墙同一色系；换成别的色系不满足。",
@@ -614,11 +612,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2",
-            "2.1",
-            "1.1"
+            "F1"
           ],
-          "source_quote": "比后墙暗的灰褐色",
+          "source_quote": "但更暗一些",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "右墙明显比后墙暗；比后墙亮或一样亮不满足。",
@@ -647,9 +643,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F1"
           ],
-          "source_quote": "位于页面约十分之七宽处",
+          "source_quote": "大约在页面十分之七宽的位置",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "两面墙相交成一条竖直的墙角线，位于页面约十分之七宽处，从书架顶面右端（页面右侧那端）附近向上到页面上边缘；墙角明显偏到页面中线以左、或在书架右端以外很远不满足。",
@@ -676,10 +672,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4",
-            "1.1"
+            "F1",
+            "F3"
           ],
-          "source_quote": "水平铺开",
+          "source_quote": "下方是浅粉褐色的地板",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "下方有一块水平铺开的地板，书架立在上面。",
@@ -707,9 +703,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F1"
           ],
-          "source_quote": "从书架下方向页面左下、正下和右下延伸到页面边缘",
+          "source_quote": "从书架底下一直铺到页面左下、正下和右下的边缘",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "地板从书架下方向页面左下、正下和右下延伸到页面边缘，占满页面下部。",
@@ -736,10 +732,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4",
-            "1.1"
+            "F1"
           ],
-          "source_quote": "浅粉褐色",
+          "source_quote": "浅粉褐色的地板",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "地板是浅粉褐色；冷色、纯白、灰色或明显的黄木色不满足。",
@@ -767,7 +762,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F1"
           ],
           "source_quote": "比两面墙都亮",
           "target": "room",
@@ -796,9 +791,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.5"
+            "F1"
           ],
-          "source_quote": "都是直线",
+          "source_quote": "后墙和地板的交线",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "墙与地板的两条交线都是直线，没有弯折或断开。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -815,7 +810,7 @@
           "input_full_refs": [
             "2.5"
           ],
-          "source_basis": "明确写出",
+          "source_basis": "推断：由“后墙和地板的交线”“右墙和地板的交线”推出：墙面和地板都是平面，两个平面相交必然是直线",
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "后墙与地板",
@@ -830,9 +825,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.5"
+            "F1"
           ],
-          "source_quote": "后墙与地板的交线从页面左边缘靠下处向页面右上方斜着延伸，进入书架后面",
+          "source_quote": "后墙和地板的交线从页面左边缘靠下的地方斜着往右上方延伸，钻到书架后面",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "后墙与地板的交线从页面左边缘靠下处向页面右上方斜着延伸，进入书架后面；水平、向右下斜或在页面上半部不满足。",
@@ -859,9 +854,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.5"
+            "F1"
           ],
-          "source_quote": "右墙与地板的交线从书架左端的腿旁向页面右下方斜着延伸到页面右边缘的下部",
+          "source_quote": "右墙和地板的交线从书架靠页面右侧那一头的腿旁边斜着往右下方去，一直到页面右边缘的下部",
           "target": "room",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "右墙与地板的交线从书架左端（页面右侧那端）的腿旁向页面右下方斜着延伸，到达页面右边缘的下部；向右上斜或离书架很远不满足。",
@@ -900,9 +895,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F3"
           ],
-          "source_quote": "一个立在地板上、摆满书的书架",
+          "source_quote": "书架立在地板上",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "画面中有一个书架。",
@@ -929,9 +924,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F3"
           ],
-          "source_quote": "立在地板上",
+          "source_quote": "书架立在地板上",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架立在地板上：腿底落在地板上，没有悬空。",
@@ -958,9 +953,8 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3",
-            "2.1",
-            "3.1.2"
+            "F3",
+            "F4"
           ],
           "source_quote": "背面朝着后墙",
           "target": "bookshelf",
@@ -981,7 +975,7 @@
             "2.1",
             "3.1.2"
           ],
-          "source_basis": "明确写出",
+          "source_basis": "推断：由“背面朝着后墙”“我们从书架右前方的斜上方看过去”推出：背面朝后墙、从右前方看，正面朝页面右前方、右侧面朝页面左前方",
           "note": "朝向只判一次：1.3 的“背面朝着后墙”、2.1 的“与书架背面平行”和 3.1.2 的朝向是同一事实。"
         },
         {
@@ -992,12 +986,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F3"
           ],
-          "source_quote": "与后墙之间隔着一段距离，约为书架厚度的八成",
+          "source_quote": "和后墙之间空出将近一个书架厚的距离",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "书架背面与后墙之间隔着一段距离，约为书架厚度的八成；紧贴后墙或远离超过两个书架厚度不满足。",
+          "check": "书架背面与后墙之间空出将近一个书架厚的距离；紧贴后墙或远离超过两个书架厚度不满足。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -1021,9 +1015,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F3"
           ],
-          "source_quote": "离右墙更近，约为书架厚度的一半",
+          "source_quote": "页面右侧那一头离右墙更近，只空出大约半个书架厚",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架左端（页面右侧那端）离右墙约为书架厚度的一半，比背面离后墙更近；贴住右墙、比离后墙还远或远离墙角不满足。",
@@ -1050,10 +1044,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1",
-            "3.3.2"
+            "F4",
+            "F6"
           ],
-          "source_quote": "开放式的长方体书架，没有门",
+          "source_quote": "这是一个没有门的开放式书架",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架是开放式的长方体，正面没有门或挡板，格子前面敞开。",
@@ -1081,9 +1075,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F4"
           ],
-          "source_quote": "棱角分明，没有圆角",
+          "source_quote": "棱角分明的长方体",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架的棱角分明，没有圆角。",
@@ -1110,9 +1104,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F4"
           ],
-          "source_quote": "宽约为高的 1.4 倍",
+          "source_quote": "宽大约是高的 1.4 倍",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "不算腿时书架宽约为高的 1.4 倍，是横向偏宽的长方体；比高还窄或宽超过高的 2 倍不满足。",
@@ -1139,9 +1133,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F4"
           ],
-          "source_quote": "厚度（前后深）约为宽度的七分之一",
+          "source_quote": "进深只有宽的七分之一左右",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架厚度（前后深）约为宽度的七分之一，是比较浅的书架；厚度超过宽度的三分之一或薄得像一块板不满足。",
@@ -1168,10 +1162,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.5",
-            "3.1.3"
+            "F4"
           ],
-          "source_quote": "能看到书架的顶面、正面和右侧面",
+          "source_quote": "我们从书架右前方的斜上方看过去",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "视线从斜上方俯视，能看到书架的顶面；平视或仰视、看不到顶面不满足。",
@@ -1200,12 +1193,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.3"
+            "F4"
           ],
-          "source_quote": "右侧面很窄，宽度约为正面宽度的十二分之一",
+          "source_quote": "右侧面只是窄窄的一条",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "右侧面在画面上很窄，宽度约为正面宽度的十二分之一；宽到超过正面宽度的四分之一不满足。",
+          "check": "右侧面在画面上只是窄窄的一条，比正面窄得多；宽到超过正面宽度的四分之一不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1229,12 +1222,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.3"
+            "F4"
           ],
-          "source_quote": "顶面露出窄窄一条，约为正面高度的十分之一",
+          "source_quote": "顶面也只露出一窄条",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "顶面在画面上露出窄窄一条，约为正面高度的十分之一；看不到或宽到超过正面高度的四分之一不满足。",
+          "check": "顶面在画面上只露出窄窄一条；看不到或宽到超过正面高度的四分之一不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1258,9 +1251,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F4"
           ],
-          "source_quote": "竖直的棱边在画面上保持竖直",
+          "source_quote": "几乎看不出近大远小",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架竖直的棱边在画面上保持竖直；明显向一侧倾倒或上下收拢不满足。",
@@ -1277,7 +1270,7 @@
           "input_full_refs": [
             "3.1.4"
           ],
-          "source_basis": "明确写出"
+          "source_basis": "推断：由“整体是个棱角分明的长方体”“几乎看不出近大远小”推出：立着的长方体在几乎没有近大远小时，竖棱在画面上是竖直的"
         },
         {
           "id": "C14",
@@ -1287,9 +1280,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F4"
           ],
-          "source_quote": "正面的上下边沿向上斜约 15 度",
+          "source_quote": "正面的上下边沿从页面左往右微微向上斜，大约 15 度",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "沿页面从左到右，正面的上下边沿向上斜约 15 度；水平、向下斜或超过 30 度不满足。",
@@ -1316,9 +1309,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F4"
           ],
-          "source_quote": "右侧面的上下边沿向下斜约 40 度",
+          "source_quote": "右侧面的上下边沿往右下斜得陡一些，大约 40 度",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "沿页面从左到右，右侧面的上下边沿向下斜约 40 度；水平、向上斜或接近竖直不满足。",
@@ -1345,7 +1338,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.5"
+            "F4"
           ],
           "source_quote": "几乎看不出近大远小",
           "target": "bookshelf",
@@ -1374,9 +1367,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F5"
           ],
-          "source_quote": "整个书架都是深浅不同的暖棕色",
+          "source_quote": "书架整体是暖棕色",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "整个书架（顶面、侧面、板材边缘、背板）都是深浅不同的暖棕色；出现明显的灰色、冷色、白色或浅木色不满足。",
@@ -1403,10 +1396,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2",
-            "1.6"
+            "F5"
           ],
-          "source_quote": "顶面为深棕色，最暗",
+          "source_quote": "书架和书都是朝前的面最亮，侧面稍暗，顶面最暗",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架三个可见面的明暗：正面露出的板材边缘最亮，右侧面稍暗，顶面最暗；顺序不对或三个面一样深不满足。",
@@ -1435,9 +1427,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F5"
           ],
-          "source_quote": "正面露出的板材边缘为偏红的棕色",
+          "source_quote": "正面露出的板边是偏红的棕色",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "正面露出的板材边缘是偏红的棕色。",
@@ -1464,10 +1456,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2",
-            "3.3.1"
+            "F6"
           ],
-          "source_quote": "分成五个等高的格子",
+          "source_quote": "分成上下五个一样高的格子",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "书架正面从上到下被顶板、四块隔板和底板分成五个格子；格子数不对不满足。",
@@ -1495,9 +1486,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F6"
           ],
-          "source_quote": "五个等高的格子",
+          "source_quote": "分成上下五个一样高的格子",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "五个格子等高；某一格明显高于或矮于其他格不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1532,9 +1523,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F6"
           ],
-          "source_quote": "顶板、隔板、底板和两块侧板在正面露出的边缘宽度相同",
+          "source_quote": "各块板露在正面的边一样宽",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "顶板、隔板、底板和两块侧板在正面露出的边缘宽度相同；某块明显更宽或更窄不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1569,9 +1560,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F6"
           ],
-          "source_quote": "约为格子高度的六分之一",
+          "source_quote": "大约是格子高度的六分之一",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "板材边缘宽度约为格子高度的六分之一；细到几乎看不见或宽到超过格子高度的三分之一不满足。",
@@ -1598,10 +1589,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4",
-            "3.2"
+            "F6"
           ],
-          "source_quote": "书顶上方露出近黑的背板",
+          "source_quote": "书顶上方能看到近黑的背板",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每个格子里书顶上方露出近黑的深棕色背板；背板看不见（格子后面透出墙）、或是浅色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1637,9 +1627,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F6"
           ],
-          "source_quote": "每个格子靠页面右侧的一端露出近黑的左侧板内壁",
+          "source_quote": "页面右侧那一头露出一条近黑的侧板内壁",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每个格子靠页面右侧的一端露出一条近黑的左侧板内壁。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1674,9 +1664,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F6"
           ],
-          "source_quote": "书前面露出一窄条深棕色的板面",
+          "source_quote": "书的前面露出一窄条深棕色的板面",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每个格子里书的前面露出一窄条深棕色的板面（下层板的上表面）。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1711,38 +1701,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4"
+            "F6"
           ],
-          "source_quote": "上面没有放任何东西",
-          "target": "bookshelf",
-          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "书架顶面是一块平面，上面没有放任何东西。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "wide",
-          "state": "default",
-          "required_objects": [
-            "bookshelf"
-          ],
-          "sample_viewports": [
-            "wide"
-          ],
-          "input_full_refs": [
-            "3.4"
-          ],
-          "source_basis": "明确写出"
-        },
-        {
-          "id": "C28",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_refs": [
-            "3.5"
-          ],
-          "source_quote": "从顶面一直到底板",
+          "source_quote": "左右两块侧板",
           "target": "bookshelf",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "右侧面是一整块，从顶面一直延伸到底板；只到某一格、或中间断开不满足。",
@@ -1759,36 +1720,7 @@
           "input_full_refs": [
             "3.5"
           ],
-          "source_basis": "明确写出"
-        },
-        {
-          "id": "C29",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_refs": [
-            "3.5"
-          ],
-          "source_quote": "没有任何装饰",
-          "target": "bookshelf",
-          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "右侧面没有任何装饰：没有花纹、把手、文字或开孔。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "wide",
-          "state": "default",
-          "required_objects": [
-            "bookshelf"
-          ],
-          "sample_viewports": [
-            "wide"
-          ],
-          "input_full_refs": [
-            "3.5"
-          ],
-          "source_basis": "明确写出"
+          "source_basis": "推断：由“书架正面由顶板、底板、左右两块侧板和四块隔板分成上下五个一样高的格子”推出：侧板围住五个格子，必然从顶到底"
         }
       ]
     },
@@ -1810,10 +1742,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1",
-            "3.1.1"
+            "F7"
           ],
-          "source_quote": "画面上能看到三条",
+          "source_quote": "从这个角度能看到其中三条：页面左侧前后各一条，页面右侧一条",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "画面上能看到书架底部的三条腿：页面左侧前后各一条，页面右侧一条；缺少的按缺的条数计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1847,9 +1778,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1"
+            "F7"
           ],
-          "source_quote": "分别在书架底部四角的正下方，外侧与书架的外沿齐平",
+          "source_quote": "四条腿分别在书架底部四个角的正下方，外侧和书架外沿齐平",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每条腿在书架底部一角的正下方，外侧与书架外沿齐平；缩进到书架中部或伸出书架外不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1883,9 +1814,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.2"
+            "F7"
           ],
-          "source_quote": "短小的方柱",
+          "source_quote": "小方柱",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "腿是方柱，横截面为方形；圆柱、锥形或带装饰的腿不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1918,9 +1849,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.2"
+            "F7"
           ],
-          "source_quote": "露出地面的高度与粗细相同",
+          "source_quote": "露出地面的部分高和粗差不多",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "腿露出地面的高度与粗细相同，是短小的一截；细长的柱子（高度超过粗细的 2 倍）或扁得几乎看不见不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1953,9 +1884,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.2"
+            "F7"
           ],
-          "source_quote": "粗细略大于隔板厚度",
+          "source_quote": "比隔板略粗一点",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "腿的粗细略大于隔板（正面露出的板材边缘）的厚度；不到板厚的一半或超过板厚的 3 倍不满足。",
@@ -1982,10 +1913,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3",
-            "3.2"
+            "F7"
           ],
-          "source_quote": "近黑色",
+          "source_quote": "腿是近黑色的",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "腿是近黑色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2019,9 +1949,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F7"
           ],
-          "source_quote": "朝前的一面略亮，为深棕色",
+          "source_quote": "朝前那一面稍亮一些，是深棕色",
           "target": "bookshelf.legs",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "腿朝前的一面比其他面略亮，为深棕色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2066,9 +1996,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1"
+            "F8"
           ],
-          "source_quote": "每个格子一排 24 本",
+          "source_quote": "每排 24 本",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每个格子里有一排 24 本书；某格数量不对按出错的格数计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2104,9 +2034,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1"
+            "F8"
           ],
-          "source_quote": "每格都摆满，一排书从格子的一端排到另一端",
+          "source_quote": "从格子这头排到那头",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每格都摆满：一排书从格子的一端排到另一端，两端没有明显空出一段。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2141,9 +2071,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F8"
           ],
-          "source_quote": "竖立的薄长方体，棱角分明，没有圆角",
+          "source_quote": "书都是竖着放的薄长方块，棱角分明",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每本书是薄长方体，棱角分明，没有圆角。",
@@ -2170,9 +2100,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F8"
           ],
-          "source_quote": "所有书宽度相同",
+          "source_quote": "每本一样宽",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "所有书的书脊宽度相同。",
@@ -2199,9 +2129,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F8"
           ],
-          "source_quote": "书脊宽约为书高的五分之二",
+          "source_quote": "书脊宽大约是书高的五分之二",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "书脊宽约为书高的五分之二；宽到接近书高或细到像一条线不满足。",
@@ -2228,12 +2158,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F8"
           ],
-          "source_quote": "书的前后深度与书高差不多，约为书架厚度的三分之二",
+          "source_quote": "书有高有低",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "书的前后深度与书高差不多，约为书架厚度的三分之二（从书顶能看出）；薄得像一张片、或比书架还深不满足。",
+          "check": "书高略有参差，不是一样高；参差大到有的书比别的矮一半以上不满足。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -2257,41 +2187,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F8"
           ],
-          "source_quote": "书高略有参差",
+          "source_quote": "大约是格子高度的八九成，书顶和上面的板之间都留着一点空",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "书高略有参差，不是一样高；参差大到有的书比别的矮一半以上不满足。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "wide",
-          "state": "default",
-          "required_objects": [
-            "books"
-          ],
-          "sample_viewports": [
-            "wide"
-          ],
-          "input_full_refs": [
-            "4.2"
-          ],
-          "source_basis": "明确写出"
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_refs": [
-            "4.2"
-          ],
-          "source_quote": "在格子内高的八成多到九成多之间，书顶和上方的板之间都留有空隙",
-          "target": "books",
-          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "书高在格子内高的八成多到九成多之间，每本书的书顶和上方的板之间都留有空隙；顶到上方的板或矮到不到格子高度的三分之二不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "书高大约是格子高度的八九成，每本书的书顶和上方的板之间都留有空隙；顶到上方的板或矮到不到格子高度的三分之二不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -2316,16 +2217,16 @@
           ]
         },
         {
-          "id": "C9",
+          "id": "C8",
           "mandatory": true,
           "source": "input",
           "source_fields": [
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3"
+            "F8"
           ],
-          "source_quote": "全部竖直站立，书脊朝前，没有倾斜或平放的书",
+          "source_quote": "书都是竖着放的薄长方块，棱角分明，书脊朝外",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "书全部竖直站立，书脊朝前；出现倾斜、平放或书脊朝侧面的书不满足。",
@@ -2345,6 +2246,43 @@
           "source_basis": "明确写出"
         },
         {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "一本紧挨一本没有缝",
+          "target": "books",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "同一排的书左右紧挨着，中间没有空隙。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "books"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "最下格",
+            "第二格",
+            "第三格",
+            "第四格",
+            "最上格"
+          ]
+        },
+        {
           "id": "C10",
           "mandatory": true,
           "source": "input",
@@ -2352,12 +2290,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3"
+            "F8"
           ],
-          "source_quote": "左右紧挨着，中间没有空隙",
+          "source_quote": "一排书脊前后错落",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "同一排的书左右紧挨着，中间没有空隙。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "书的前后位置不一：有的书脊几乎与板材前沿齐平，有的往里缩，一排书脊前后错落；全部齐平在一条线上不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -2389,46 +2327,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3"
+            "F8"
           ],
-          "source_quote": "一排书脊前后错落，不在一条线上",
-          "target": "books",
-          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "书的前后位置不一：有的书脊几乎与板材前沿齐平，有的往里缩，一排书脊前后错落；全部齐平在一条线上不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
-          "kind": "screenshot_visual",
-          "decider": "judge",
-          "viewport": "wide",
-          "state": "default",
-          "required_objects": [
-            "books"
-          ],
-          "sample_viewports": [
-            "wide"
-          ],
-          "input_full_refs": [
-            "4.3"
-          ],
-          "source_basis": "明确写出",
-          "member_scoring": "one_evidence_multiple_members",
-          "members": [
-            "最下格",
-            "第二格",
-            "第三格",
-            "第四格",
-            "最上格"
-          ]
-        },
-        {
-          "id": "C12",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_refs": [
-            "4.3"
-          ],
-          "source_quote": "最多约为书架厚度的六分之一",
+          "source_quote": "最多缩进书架进深的六分之一左右",
           "target": "books",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "书往里缩进最多约为书架厚度的六分之一，没有书伸出板材前沿；缩进到书架一半以上或伸出前沿不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2475,9 +2376,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5"
+            "F9"
           ],
-          "source_quote": "每本书是一种颜色",
+          "source_quote": "每本书都是一种颜色",
           "target": "books.color",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每本书是一种颜色（书脊上没有两种以上的颜色或色块）。",
@@ -2504,11 +2405,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5",
-            "1.6",
-            "4.4"
+            "F5",
+            "F8"
           ],
-          "source_quote": "书脊最亮，侧面稍暗，书顶最暗",
+          "source_quote": "书架和书都是朝前的面最亮，侧面稍暗，顶面最暗",
           "target": "books.color",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每本书书脊最亮，露出的侧面稍暗，书顶最暗；三个面一样深或顺序不对不满足。",
@@ -2538,9 +2438,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5"
+            "F9"
           ],
-          "source_quote": "所有颜色都偏暗，饱和度较高",
+          "source_quote": "颜色偏暗但很饱和，像深色的彩虹",
           "target": "books.color",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "所有书的颜色都偏暗、饱和度较高，看上去像深色的彩色；鲜亮的高亮色、粉彩色或灰暗得看不出色相不满足。",
@@ -2567,9 +2467,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5"
+            "F9"
           ],
-          "source_quote": "书上没有文字、书名或花纹",
+          "source_quote": "书上没有字和花纹",
           "target": "books.color",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "书上没有文字、书名、标签或花纹。",
@@ -2596,9 +2496,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6"
+            "F9"
           ],
-          "source_quote": "相邻两本只差一点",
+          "source_quote": "一本接一本慢慢过渡",
           "target": "books.color",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "书的颜色逐本渐变：相邻两本只差一点，没有明显跳色或几本同色成块。",
@@ -2625,14 +2525,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.1",
-            "4.6.2",
-            "4.6.3",
-            "4.6.4",
-            "4.6.5",
-            "4.6"
+            "F9"
           ],
-          "source_quote": "暗红 → 橙 → 暗黄（橄榄色）",
+          "source_quote": "最下格从暗红、橙过渡到暗黄（橄榄色）",
           "target": "books.color",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附书架整体和每个格子的 3 倍放大截图（device_scale_factor 3）。",
           "check": "各格的色段，每格都从页面左侧排到页面右侧：最下格暗红→橙→暗黄（橄榄色），第二格黄绿→绿，第三格绿→青→偏青的蓝，第四格蓝→蓝紫→紫，最上格紫→品红→暗红，最后一本回到接近最下格第一本的暗红。某格色段不对或方向反了按出错的格数计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2689,7 +2584,7 @@
           "source_refs": [
             "M"
           ],
-          "source_quote": "整个画面始终静止，没有动画",
+          "source_quote": "画面一直是静止的",
           "target": "page",
           "applies_when": "宽屏 1280×900；页面加载后指针停在空白处，间隔 2 秒连续截图。",
           "check": "页面加载后间隔 2 秒的两张截图相同，没有自动播放或循环的动画。",
@@ -2718,7 +2613,7 @@
           "source_refs": [
             "M"
           ],
-          "source_quote": "鼠标悬停或点击都不会引起任何变化",
+          "source_quote": "没有交互",
           "target": "page",
           "applies_when": "宽屏 1280×900；指针依次悬停在书架、书和墙面上、再点击一次，每次采证后移回空白处。",
           "check": "指针悬停在书架、书或墙面上、点击它们之后，画面没有变化（书不抽出、不高亮、不弹出内容）。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2834,8 +2729,6 @@
           "SR-03.C25",
           "SR-03.C26",
           "SR-03.C27",
-          "SR-03.C28",
-          "SR-03.C29",
           "SR-04.C1",
           "SR-04.C2",
           "SR-04.C3",
@@ -2854,7 +2747,6 @@
           "SR-05.C9",
           "SR-05.C10",
           "SR-05.C11",
-          "SR-05.C12",
           "SR-06.C1",
           "SR-06.C2",
           "SR-06.C3",
@@ -2910,7 +2802,6 @@
           "SR-05.C9",
           "SR-05.C10",
           "SR-05.C11",
-          "SR-05.C12",
           "SR-06.C1",
           "SR-06.C2",
           "SR-06.C3",
@@ -3241,16 +3132,6 @@
         "state": "default"
       },
       {
-        "evidence_id": "SR-03.C28",
-        "target": "bookshelf",
-        "state": "default"
-      },
-      {
-        "evidence_id": "SR-03.C29",
-        "target": "bookshelf",
-        "state": "default"
-      },
-      {
         "evidence_id": "SR-04.C1",
         "target": "bookshelf.legs",
         "state": "default"
@@ -3341,11 +3222,6 @@
         "state": "default"
       },
       {
-        "evidence_id": "SR-05.C12",
-        "target": "books",
-        "state": "default"
-      },
-      {
         "evidence_id": "SR-06.C1",
         "target": "books.color",
         "state": "default"
@@ -3416,13 +3292,14 @@
     "independent_review": false,
     "date": "2026-12-22",
     "checked": [
-      "source quotes are literal substrings of input_full.json items",
+      "source quotes are literal substrings of input.json paragraphs (step 4)",
+      "input_full refs kept for traceability",
+      "consistency review against GT render (step 4)",
       "every input_full item is covered by at least one rule",
       "module and dependency IDs resolve",
       "check_rules.py structural check"
     ],
     "not_performed": [
-      "consistency review (step 4)",
       "GT self-test",
       "Judge run",
       "freeze",
@@ -3430,8 +3307,8 @@
     ]
   },
   "evidence_count": {
-    "static": 79,
+    "static": 76,
     "dynamic": 2,
-    "total": 81
+    "total": 78
   }
 }
