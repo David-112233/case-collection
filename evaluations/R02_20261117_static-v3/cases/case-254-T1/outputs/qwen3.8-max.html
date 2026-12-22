@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜晚海边灯塔</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a0e2a}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;draw()}
+window.addEventListener('resize',resize);
+
+function draw(){
+const W=canvas.width,H=canvas.height;
+if(W===0||H===0)return;
+const S=Math.min(W/1280,H/900);
+const seaY=H*0.8;
+const towerH=H*0.6;
+const towerBotW=towerH/4;
+const towerTopW=towerBotW/1.25;
+const towerCX=W*0.18;
+const towerBotY=seaY-H/15;
+const towerTopY=towerBotY-towerH;
+const lanternH=towerTopW/3;
+const lanternW=towerTopW;
+const lanternTopY=towerTopY-lanternH;
+const railH=lanternH*0.4;
+const railTopY=lanternTopY-railH;
+const roofH=lanternH*1.2;
+const roofBaseW=lanternW*1.15;
+const roofTopY=roofH>0?lanternTopY-railH-roofH:lanternTopY;
+const moonD=towerTopW*0.85;
+const moonR=moonD/2;
+const moonX=W-W*0.1;
+const moonY=H*0.25+moonR;
+const rockH=H/15;
+const rockW=W*0.3;
+
+// Sky
+let g=ctx.createLinearGradient(0,0,0,seaY);
+g.addColorStop(0,'#0a0e2a');g.addColorStop(0.5,'#2a1f5e');g.addColorStop(1,'#7ab8d4');
+ctx.fillStyle=g;ctx.fillRect(0,0,W,seaY);
+
+// Sea
+g=ctx.createLinearGradient(0,seaY,0,H);
+g.addColorStop(0,'#5eeadc');g.addColorStop(0.15,'#3a2f7e');g.addColorStop(0.5,'#1a1050');g.addColorStop(1,'#0a0e2a');
+ctx.fillStyle=g;ctx.fillRect(0,seaY,W,H-seaY);
+
+// Stars
+const starSeed=[0.12,0.87,0.34,0.56,0.91,0.23,0.67,0.45,0.78,0.09,0.53,0.31,0.82,0.17,0.64,0.39,0.95,0.08,0.71,0.26,0.58,0.43,0.86,0.14,0.69,0.37,0.92,0.05,0.74,0.29,0.61,0.48,0.83,0.11,0.66,0.41,0.88,0.19,0.73,0.33,0.57,0.96,0.07,0.62,0.38,0.84,0.15,0.70,0.28,0.55,0.93,0.06,0.76,0.32,0.60,0.44,0.89,0.13,0.68,0.40,0.81,0.22,0.75,0.35,0.90,0.10,0.63,0.47,0.85,0.18];
+const maxStarR=moonD/20;
+for(let i=0;i<70;i++){
+let sx=starSeed[i%starSeed.length]*W;
+let sy=starSeed[(i*7+3)%starSeed.length]*seaY*0.95;
+let sr=maxStarR*(0.3+starSeed[(i*13+5)%starSeed.length]*0.7);
+let sa=0.4+starSeed[(i*11+2)%starSeed.length]*0.6;
+ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);
+ctx.fillStyle=`rgba(200,180,230,${sa})`;ctx.fill();
+}
+
+// Mountains
+const mGroupW=towerH*1.4;
+const mRightX=W-W*0.02;
+const mLeftX=mRightX-mGroupW;
+const mMaxVisH=towerH*0.35;
+const mHeights=[mMaxVisH,mMaxVisH*0.82,mMaxVisH*0.92,mMaxVisH*0.42];
+const mCenters=[mLeftX+mGroupW*0.15,mLeftX+mGroupW*0.42,mLeftX+mGroupW*0.72,mLeftX+mGroupW*0.82];
+const mOrder=[0,2,1,3];
+for(let idx of mOrder){
+let cx=mCenters[idx],h=mHeights[idx],hw=h;
+ctx.beginPath();ctx.moveTo(cx-hw,seaY);ctx.lineTo(cx,seaY-h);ctx.lineTo(cx+hw,seaY);ctx.closePath();
+let mg=ctx.createLinearGradient(0,seaY-h,0,seaY);
+mg.addColorStop(0,'#2a1f5e');mg.addColorStop(0.6,'#4a3f8e');mg.addColorStop(1,'#7ab8d4');
+ctx.fillStyle=mg;ctx.fill();
+}
+
+// Moon glow
+let mg2=ctx.createRadialGradient(moonX,moonY,moonR*0.9,moonX,moonY,moonR*2.2);
+mg2.addColorStop(0,'rgba(255,255,255,0.35)');mg2.addColorStop(0.5,'rgba(200,230,255,0.15)');mg2.addColorStop(1,'rgba(150,200,220,0)');
+ctx.fillStyle=mg2;ctx.beginPath();ctx.arc(moonX,moonY,moonR*2.2,0,Math.PI*2);ctx.fill();
+// Moon body
+ctx.beginPath();ctx.arc(moonX,moonY,moonR,0,Math.PI*2);ctx.fillStyle='#e8e0f0';ctx.fill();
+
+// Water ripples
+const ripW=towerBotW;
+for(let i=0;i<30;i++){
+let rx=starSeed[(i*3+1)%starSeed.length]*W;
+let ry=seaY+(H-seaY)*starSeed[(i*5+2)%starSeed.length];
+let rw=ripW*(0.6+starSeed[(i*7+4)%starSeed.length]*0.9);
+let ra=0.1+starSeed[(i*11+6)%starSeed.length]*0.35;
+ctx.beginPath();
+ctx.moveTo(rx-rw/2,ry);
+ctx.quadraticCurveTo(rx,ry-1.5*S,rx+rw/2,ry);
+ctx.quadraticCurveTo(rx,ry+1.5*S,rx-rw/2,ry);
+ctx.fillStyle=`rgba(210,200,240,${ra})`;ctx.fill();
+}
+
+// Sailboat
+const boatW=towerBotW;
+const boatH=boatW;
+const boatX=W*0.48;
+const boatCY=seaY+(H-seaY)*0.5;
+const hullH=boatH*0.18;
+const hullTopY=boatCY-hullH/2;
+const hullBotY=boatCY+hullH/2;
+// Hull
+ctx.beginPath();
+ctx.moveTo(boatX,hullTopY);ctx.lineTo(boatX+boatW*1.15,hullTopY);
+ctx.lineTo(boatX+boatW*1.15,hullBotY);ctx.lineTo(boatX+boatW*0.15,hullBotY);ctx.closePath();
+ctx.fillStyle='#1a1050';ctx.fill();
+// Left sail
+const lsW=boatW*0.45,lsH=boatH*0.75;
+const lsX=boatX+boatW*0.48;
+const lsBotY=hullTopY-2*S;
+let sg=ctx.createLinearGradient(0,lsBotY-lsH,0,lsBotY);
+sg.addColorStop(0,'#c8b8e8');sg.addColorStop(0.5,'#6a5acd');sg.addColorStop(1,'#1a1050');
+ctx.beginPath();ctx.moveTo(lsX,lsBotY);ctx.lineTo(lsX,lsBotY-lsH);ctx.lineTo(lsX-lsW,lsBotY);ctx.closePath();
+ctx.fillStyle=sg;ctx.fill();
+// Right sail
+const rsW=boatW*0.35,rsH=boatH*0.6;
+const rsX=lsX+3*S;
+sg=ctx.createLinearGradient(0,lsBotY-rsH,0,lsBotY);
+sg.addColorStop(0,'#c8b8e8');sg.addColorStop(0.5,'#6a5acd');sg.addColorStop(1,'#1a1050');
+ctx.beginPath();ctx.moveTo(rsX,lsBotY);ctx.lineTo(rsX,lsBotY-rsH);ctx.lineTo(rsX+rsW,lsBotY);ctx.closePath();
+ctx.fillStyle=sg;ctx.fill();
+// Wake
+let wg=ctx.createLinearGradient(boatX+boatW*1.15,0,boatX+boatW*1.15+boatW*2.2,0);
+wg.addColorStop(0,'rgba(210,200,240,0.3)');wg.addColorStop(1,'rgba(210,200,240,0)');
+ctx.fillStyle=wg;ctx.fillRect(boatX+boatW*1.15,boatCY-1*S,boatW*2.2,2*S);
+// Reflection
+let rg=ctx.createLinearGradient(0,hullBotY,0,hullBotY+boatH*0.5);
+rg.addColorStop(0,'rgba(10,14,42,0.6)');rg.addColorStop(1,'rgba(10,14,42,0)');
+ctx.beginPath();
+ctx.moveTo(boatX+boatW*0.1,hullBotY);ctx.lineTo(boatX+boatW*1.1,hullBotY);
+ctx.lineTo(boatX+boatW*0.9,hullBotY+boatH*0.5);ctx.lineTo(boatX-boatW*0.1,hullBotY+boatH*0.5);
+ctx.closePath();ctx.fillStyle=rg;ctx.fill();
+
+// Rock
+ctx.beginPath();
+ctx.moveTo(-10,towerBotY);ctx.lineTo(rockW-10*S,towerBotY);
+ctx.arcTo(rockW,towerBotY,rockW,towerBotY+10*S,8*S);
+ctx.lineTo(rockW+20*S,H+5);ctx.lineTo(-10,H+5);ctx.closePath();
+ctx.fillStyle='#0a0e2a';ctx.fill();
+// Rock edge highlight
+ctx.beginPath();ctx.moveTo(-10,towerBotY);ctx.lineTo(rockW-10*S,towerBotY);
+ctx.strokeStyle='rgba(140,130,200,0.5)';ctx.lineWidth=1.5*S;ctx.stroke();
+// Shadow on rock under lighthouse
+const shW=towerBotW*1.1;
+const shX=towerCX-shW*0.3;
+ctx.beginPath();ctx.moveTo(shX-shW*0.3,towerBotY);ctx.lineTo(shX+shW,towerBotY);
+ctx.lineTo(shX+shW,towerBotY+3*S);ctx.lineTo(shX-shW*0.1,towerBotY+3*S);ctx.closePath();
+ctx.fillStyle='#0a0e2a';ctx.fill();
+
+// Lighthouse tower
+ctx.save();
+ctx.beginPath();
+ctx.moveTo(towerCX-towerTopW/2,towerTopY);ctx.lineTo(towerCX+towerTopW/2,towerTopY);
+ctx.lineTo(towerCX+towerBotW/2,towerBotY);ctx.lineTo(towerCX-towerBotW/2,towerBotY);ctx.closePath();
+ctx.clip();
+// Stripes
+const stripeAngle=-40*Math.PI/180;
+const stripeW=towerBotW/3.5;
+const diagLen=Math.sqrt(towerH*towerH+towerBotW*towerBotW)*1.5;
+ctx.translate(towerCX,(towerTopY+towerBotY)/2);ctx.rotate(stripeAngle);
+for(let i=-8;i<8;i++){
+ctx.fillStyle=i%2===0?'#e0d8f0':'#1a1050';
+ctx.fillRect(-diagLen/2,i*stripeW*2-stripeW,diagLen,stripeW);
+}
+ctx.setTransform(1,0,0,1,0,0);
+// Re-clip
+ctx.beginPath();
+ctx.moveTo(towerCX-towerTopW/2,towerTopY);ctx.lineTo(towerCX+towerTopW/2,towerTopY);
+ctx.lineTo(towerCX+towerBotW/2,towerBotY);ctx.lineTo(towerCX-towerBotW/2,towerBotY);ctx.closePath();
+ctx.clip();
+// Cylinder shading
+let cg=ctx.createLinearGradient(towerCX-towerBotW/2,0,towerCX+towerBotW/2,0);
+cg.addColorStop(0,'rgba(200,190,230,0.35)');cg.addColorStop(0.06,'rgba(0,0,0,0.45)');
+cg.addColorStop(0.5,'rgba(0,0,0,0.05)');cg.addColorStop(0.85,'rgba(255,255,255,0.08)');
+cg.addColorStop(1,'rgba(200,190,230,0.15)');
+ctx.fillStyle=cg;ctx.fillRect(towerCX-towerBotW,towerTopY-towerH*0.1,towerBotW*2,towerH*1.2);
+ctx.restore();
+
+// Windows
+const winW=towerBotW/7;
+const winH=winW*1.7;
+for(let i=0;i<4;i++){
+let t=0.25+i*0.2;
+let wy=towerBotY-t*towerH;
+let ww=towerBotW-(towerBotW-towerTopW)*t;
+let wx=towerCX;
+ctx.beginPath();
+ctx.moveTo(wx-winW/2,wy);ctx.lineTo(wx-winW/2,wy-winH+winW/2);
+ctx.arc(wx,wy-winH+winW/2,winW/2,Math.PI,0);
+ctx.lineTo(wx+winW/2,wy);ctx.closePath();
+ctx.fillStyle='#0a0e2a';ctx.fill();
+ctx.beginPath();ctx.moveTo(wx-winW/2-1*S,wy);ctx.lineTo(wx+winW/2+1*S,wy);
+ctx.strokeStyle='rgba(180,170,220,0.6)';ctx.lineWidth=1.2*S;ctx.stroke();
+}
+
+// Door + steps
+const doorW=towerBotW/4;
+const doorStepH=towerH/8;
+const stepH=doorStepH/3;
+const doorH=doorStepH-stepH;
+const doorY=towerBotY-doorStepH;
+// Door
+ctx.beginPath();
+const dr=2*S;
+ctx.moveTo(towerCX-doorW/2+dr,doorY);
+ctx.arcTo(towerCX-doorW/2,doorY,towerCX-doorW/2,doorY+doorH,dr);
+ctx.lineTo(towerCX-doorW/2,doorY+doorH);ctx.lineTo(towerCX+doorW/2,doorY+doorH);
+ctx.lineTo(towerCX+doorW/2,doorY+dr);
+ctx.arcTo(towerCX+doorW/2,doorY,towerCX+doorW/2-dr,doorY,dr);
+ctx.closePath();ctx.fillStyle='#0a0e2a';ctx.fill();
+// Steps
+for(let i=0;i<5;i++){
+let sy=towerBotY-stepH*(i+1)+stepH;
+ctx.beginPath();ctx.moveTo(towerCX-doorW/2,sy);ctx.lineTo(towerCX+doorW/2,sy);
+ctx.strokeStyle='rgba(180,170,220,0.5)';ctx.lineWidth=1*S;ctx.stroke();
+}
+
+// Railing
+const railY=railTopY;
+ctx.fillStyle='#0a0e2a';
+ctx.fillRect(towerCX-towerTopW/2,railY,towerTopW,railH);
+const gridCount=9;
+const gridPad=2*S;
+const gridW=(towerTopW-gridPad*(gridCount+1))/gridCount;
+for(let i=0;i<gridCount;i++){
+let gx=towerCX-towerTopW/2+gridPad+(gridW+gridPad)*i;
+ctx.fillStyle='#f0e68c';ctx.fillRect(gx,railY+gridPad,gridW,railH-gridPad*2);
+}
+
+// Lantern room
+const lanY=lanternTopY;
+// Glow
+let lg=ctx.createRadialGradient(towerCX,lanY+lanternH/2,lanternW*0.3,towerCX,lanY+lanternH/2,lanternW*1.5);
+lg.addColorStop(0,'rgba(240,230,140,0.3)');lg.addColorStop(1,'rgba(240,230,140,0)');
+ctx.fillStyle=lg;ctx.fillRect(towerCX-lanternW*1.5,lanY-lanternH,lanternW*3,lanternH*3);
+// Glass panels
+const panelCount=4;
+const pillarW=2.5*S;
+const totalPillars=pillarW*(panelCount+1);
+const panelW=(lanternW-totalPillars)/panelCount;
+for(let i=0;i<panelCount;i++){
+let px=towerCX-lanternW/2+pillarW+(panelW+pillarW)*i;
+let pg=ctx.createLinearGradient(0,lanY,0,lanY+lanternH);
+pg.addColorStop(0,'#f5e6a0');pg.addColorStop(0.5,'#e8d88c');pg.addColorStop(1,'#8a7aaa');
+ctx.fillStyle=pg;ctx.fillRect(px,lanY,panelW,lanternH);
+}
+// Pillars
+ctx.fillStyle='#0a0e2a';
+for(let i=0;i<=panelCount;i++){
+let px=towerCX-lanternW/2+(panelW+pillarW)*i;
+ctx.fillRect(px,lanY,pillarW,lanternH);
+}
+// Top/bottom frame
+ctx.fillRect(towerCX-lanternW/2,lanY,lanternW,2*S);
+ctx.fillRect(towerCX-lanternW/2,lanY+lanternH-2*S,lanternW,2*S);
+
+// Roof
+const roofW2=roofBaseW/2;
+ctx.beginPath();
+ctx.moveTo(towerCX-roofW2,lanternTopY);ctx.lineTo(towerCX,roofTopY);ctx.lineTo(towerCX+roofW2,lanternTopY);ctx.closePath();
+ctx.fillStyle='#0a0e2a';ctx.fill();
+// Roof highlight
+let rhg=ctx.createLinearGradient(towerCX,roofTopY,towerCX+roofW2,lanternTopY);
+rhg.addColorStop(0,'rgba(0,0,0,0)');rhg.addColorStop(0.6,'rgba(0,0,0,0)');rhg.addColorStop(1,'rgba(200,190,150,0.2)');
+ctx.fillStyle=rhg;ctx.fill();
+// Finial ball
+ctx.beginPath();ctx.arc(towerCX,roofTopY-3*S,3*S,0,Math.PI*2);ctx.fillStyle='#0a0e2a';ctx.fill();
+// Spike
+ctx.beginPath();ctx.moveTo(towerCX,roofTopY-6*S);ctx.lineTo(towerCX-1*S,roofTopY-14*S);ctx.lineTo(towerCX+1*S,roofTopY-14*S);ctx.closePath();
+ctx.fillStyle='#0a0e2a';ctx.fill();
+
+// Light beam
+const beamStartX=towerCX+towerTopW/2;
+const beamStartTopY=railTopY;
+const beamStartBotY=lanternTopY+lanternH;
+const beamStartH=beamStartBotY-beamStartTopY;
+const beamEndX=W+200;
+const beamEndH=beamStartH*4;
+const upperAngle=-5*Math.PI/180;
+const lowerAngle=1.5*Math.PI/180;
+const beamLen=beamEndX-beamStartX;
+const beamEndTopY=beamStartTopY-Math.tan(-upperAngle)*beamLen;
+const beamEndBotY=beamStartBotY+Math.tan(lowerAngle)*beamLen;
+
+ctx.save();
+ctx.beginPath();
+ctx.moveTo(beamStartX,beamStartTopY);
+ctx.lineTo(beamEndX,beamEndTopY);
+ctx.lineTo(beamEndX,beamEndBotY);
+ctx.lineTo(beamStartX,beamStartBotY);
+ctx.closePath();
+let bg=ctx.createLinearGradient(beamStartX,0,beamEndX,0);
+bg.addColorStop(0,'rgba(245,235,150,0.95)');
+bg.addColorStop(0.15,'rgba(240,230,140,0.7)');
+bg.addColorStop(0.4,'rgba(220,215,150,0.4)');
+bg.addColorStop(0.7,'rgba(200,195,155,0.2)');
+bg.addColorStop(1,'rgba(180,175,150,0.05)');
+ctx.fillStyle=bg;ctx.fill();
+ctx.restore();
+}
+
+resize();
+</script>
+</body>
+</html>
