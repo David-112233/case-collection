@@ -1,6 +1,6 @@
 # Responsive infographic/ CSS variables, grid layout
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，已重新确认 GT（[review_20261222](review_20261222/static_check.md)，GT 未改，两处待用户决定），并写好第一步 [input_full.json](input_full.json)，等用户审核。旧流程的 `input.json`、规则草稿和 `input_problem.md` 已删除（git 历史里可找回）；旧的 GT 记录 `review_20261124/` 暂时保留。本文下面“input 草稿（2026-11-24）”一节已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，已重新确认 GT（[review_20261222](review_20261222/static_check.md)），按用户决定改了两处（见下方改动表），并写好第一步 [input_full.json](input_full.json)，等用户审核。旧流程的 `input.json`、规则草稿和 `input_problem.md` 已删除（git 历史里可找回）；旧的 GT 记录 `review_20261124/` 暂时保留。本文下面“input 草稿（2026-11-24）”一节已过时。
 
 来源：<https://codepen.io/thebabydino/pen/eQvWLB>（作者 thebabydino，CodePen 公开作品，默认 MIT 许可）
 
@@ -26,9 +26,11 @@
 | 改动 | 原因 |
 |---|---|
 | 删除 apple-touch-icon、`apple-mobile-web-app-title`、favicon、mask-icon、canonical，`<body translate="no">` 改为 `<body>` | CodePen 样板，与作品和评分无关（用户同意删除）。来源没有脚本 |
+| 2026-12-22：`html` 的 `height: 100%` 改为 `min-height: 100%` | 页面比内容矮时，最后一张卡片贴着页面底边、投影被切掉。用户原话：“两处都改”。改后高屏截图逐像素不变，矮屏底部多出约 16 像素间距 |
+| 2026-12-22：删除 `@media (max-width: 15em)` 文字缩小到 0.75em 的断点 | 约 240 像素以下才生效，实际遇不到。用户原话同上 |
 
 - **静止状态：** 来源本身没有动画、过渡和交互，默认画面就是静止画面，无须另选。
-- **保留不动：** Google Fonts 的 KoHo 字体样式表；页面背景图（s3-us-west-2.amazonaws.com 上的 `kreator_rockharz_july_2018.jpg`，上面盖一层 80% 白）；两个断点（39em、15em）；卡片里的水果 emoji；内联样式里未被使用的 `--idx` 变量；选择器 `article :after`（带空格，作用于卡片内所有子元素的 `::after`，来源如此）。
+- **保留不动：** Google Fonts 的 KoHo 字体样式表；页面背景图（s3-us-west-2.amazonaws.com 上的 `kreator_rockharz_july_2018.jpg`，上面盖一层 80% 白）；两个断点（39em、15em；15em 已于 2026-12-22 删除）；卡片里的水果 emoji；内联样式里未被使用的 `--idx` 变量；选择器 `article :after`（带空格，作用于卡片内所有子元素的 `::after`，来源如此）。
 - **档位复核：** GT 无动态、无交互，仍为 **T1**，目录名不变。
 - **自检：** 见 [review_20261124/static_check.md](review_20261124/static_check.md)。已用云端浏览器经 raw.githack.com 在 1280、600、500 宽下核对：KoHo 字体和背景图都加载，宽屏胶囊卡片与窄屏横条两套版式渲染正常，GT 不需要修改。
 
