@@ -50,6 +50,11 @@ CLARIFIED_UTC = None                               # no Judge-visible wording cl
 # because the locator was edited during the run; the supplement sends only the conditions it never answered.
 
 
+# User 2026-12-22 09:51Z (case-254 thread, the same Judge outage, relayed to this case): "按没计费，继续接口判".
+# These requests ended BILLING_UNKNOWN during the 09:36 outage; they count 0 CNY. The ledgers keep their rows unchanged.
+NOT_BILLED = {("qwen3.8-max", 5), ("deepseek-v4-pro-0813", 1), ("kimi-k3_retry02", 1)}
+
+
 def case_cap():
     """No total cap (user 08:55Z); the case can at most occupy the sum of its subject caps."""
     return float(sum(SUBJECT_CAPS.values()))
@@ -69,7 +74,8 @@ def budget_summary(directory=RUNS):
         attempts = state["attempts"]
         settled = sum(row.get("cost_cny", 0) for row in attempts)
         unknown = sum(row["reserved_cny"] for row in attempts
-                      if row["status"] not in {"SETTLED", "NOT_SENT"})
+                      if row["status"] not in {"SETTLED", "NOT_SENT"}
+                      and not (row["status"] == "BILLING_UNKNOWN" and (run_name, int(row["number"])) in NOT_BILLED))
         entry = subjects.setdefault(subject, {"cap_cny": SUBJECT_CAPS[subject], "settled_cny": 0,
                                               "unknown_reserved_cny": 0, "attempts": 0, "runs": []})
         entry["settled_cny"] += settled

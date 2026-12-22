@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蓝色磁带随身听 · 立体插画</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #b8d8f0; /* 浅天蓝纯色背景 */
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 主舞台：根据视口短边缩放，一屏放下 */
+        .scene {
+            position: relative;
+            width: min(100vw, 100vh);
+            height: min(100vw, 100vh);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 随身听整体容器，高度约为短边的2/3 */
+        .player-wrapper {
+            position: relative;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+        }
+
+        /* 实际尺寸由内部元素撑起，但为了定位方便，使用固定比例 */
+        .player {
+            position: relative;
+            width: 260px;  /* 基准宽度，后续用transform缩放 */
+            height: 338px; /* 高比宽多三成左右：260*1.3=338 */
+            transform: scale(var(--scale-factor, 1));
+            transform-origin: bottom center;
+            filter: drop-shadow(0 15px 12px rgba(0, 0, 0, 0.2));
+        }
+
+        /* 地面影子：从左侧底边伸向右侧，越远越窄越淡，远端尖角 */
+        .ground-shadow {
+            position: absolute;
+            bottom: -18px;
+            left: 10px;
+            width: 180px;
+            height: 40px;
+            background: linear-gradient(105deg, 
+                rgba(70, 90, 110, 0.55) 0%, 
+                rgba(70, 90, 110, 0.35) 45%, 
+                rgba(70, 90, 110, 0.12) 75%, 
+                rgba(70, 90, 110, 0.02) 100%);
+            clip-path: polygon(0% 30%, 100% 0%, 100% 100%, 0% 70%);
+            filter: blur(6px);
+            transform: skewX(-8deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 机身底边一圈极细深色阴影 */
+        .base-shadow {
+            position: absolute;
+            bottom: -6px;
+            left: -4px;
+            width: calc(100% + 8px);
+            height: 12px;
+            background: rgba(30, 40, 55, 0.35);
+            filter: blur(4px);
+            border-radius: 2px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 立体结构：正面、左侧面、顶面 */
+        .player-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg);
+        }
+
+        /* 正面：朝向页面左前方，上下边沿从左往右往下斜 */
+        .face-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #2f6db3 0%, #1e4f8a 100%);
+            transform: rotateY(0deg) translateZ(0px);
+            clip-path: polygon(0% 0%, 100% 4%, 100% 100%, 0% 96%);
+            z-index: 5;
+        }
+
+        /* 左侧面：很窄，大约正面宽度的1/5，上下边沿往上斜 */
+        .face-left {
+            position: absolute;
+            width: 20%;
+            height: 100%;
+            background: #b8c9d8;
+            transform: rotateY(-90deg) translateZ(0px);
+            transform-origin: left center;
+            left: 0;
+            top: 0;
+            clip-path: polygon(0% 0%, 100% 4%, 100% 100%, 0% 96%);
+            z-index: 4;
+            background: linear-gradient(180deg, #cbd8e4 0%, #a5b8c8 100%);
+        }
+
+        /* 顶面：只露出较窄一条 */
+        .face-top {
+            position: absolute;
+            width: 100%;
+            height: 18%;
+            background: #7fa8d0;
+            transform: rotateX(90deg) translateZ(0px);
+            transform-origin: top center;
+            top: 0;
+            left: 0;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            z-index: 6;
+            background: linear-gradient(135deg, #a8c8e8 0%, #6d9bc0 100%);
+        }
+
+        /* 端块（左侧四分之一） */
+        .end-block-front {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 25%;
+            height: 100%;
+            background: #eef4f8;
+            z-index: 7;
+            clip-path: polygon(0% 0%, 100% 4%, 100% 100%, 0% 96%);
+            background: linear-gradient(180deg, #f2f8fc 0%, #d9e4ec 100%);
+        }
+
+        .end-block-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20%;
+            height: 100%;
+            background: #9aacbc;
+            transform: rotateY(-90deg);
+            transform-origin: left center;
+            z-index: 3;
+            clip-path: polygon(0% 0%, 100% 4%, 100% 100%, 0% 96%);
+            background: linear-gradient(180deg, #b0c0ce 0%, #8a9cad 100%);
+        }
+
+        .end-block-top {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 25%;
+            height: 18%;
+            background: #ffffff;
+            transform: rotateX(90deg);
+            transform-origin: top center;
+            z-index: 8;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            background: #f8fbfe;
+        }
+
+        /* 端块顶面前后分两块，中间细缝 */
+        .end-block-top::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #b0c0cc;
+            z-index: 9;
+        }
+
+        /* 蓝色主体顶面 */
+        .main-top {
+            position: absolute;
+            left: 25%;
+            top: 0;
+            width: 75%;
+            height: 18%;
+            background: #8bb5dd;
+            transform: rotateX(90deg);
+            transform-origin: top center;
+            z-index: 7;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            background: linear-gradient(135deg, #b0d0f0 0%, #6d9bc0 100%);
+        }
+
+        /* 顶面插孔和按键区域 */
+        .top-elements {
+            position: absolute;
+            left: 25%;
+            top: 0;
+            width: 75%;
+            height: 18%;
+            transform: rotateX(90deg);
+            transform-origin: top center;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .jack {
+            width: 12px;
+            height: 12px;
+            background: #1a2a3a;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #7a8a7a;
+            margin: 0 6px;
+        }
+
+        .gold-button {
+            width: 28px;
+            height: 18px;
+            background: #d4a017;
+            border-radius: 2px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.3);
+            position: relative;
+            margin-left: 20px;
+            background-image: repeating-linear-gradient(45deg, #b8860b 0px, #b8860b 1px, #e0b020 1px, #e0b020 3px);
+        }
+
+        .hotline-label {
+            position: absolute;
+            right: -8px;
+            top: 2px;
+            background: white;
+            color: #1e4f8a;
+            font-size: 6px;
+            font-weight: bold;
+            padding: 1px 3px;
+            border-radius: 2px;
+            letter-spacing: 0.5px;
+            transform: rotate(0deg);
+            white-space: nowrap;
+        }
+
+        /* 左侧面细节 */
+        .side-details {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20%;
+            height: 100%;
+            transform: rotateY(-90deg);
+            transform-origin: left center;
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .side-column {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 8px;
+            color: #3a4a5a;
+            font-size: 5px;
+            font-weight: 600;
+        }
+
+        .side-front {
+            left: 0;
+            width: 55%;
+            border-right: 1px solid #7a8a9a;
+        }
+
+        .side-back {
+            right: 0;
+            width: 45%;
+        }
+
+        .mic-text {
+            margin-bottom: 4px;
+        }
+
+        .speaker-grid {
+            width: 70%;
+            aspect-ratio: 1/1;
+            background: #1a1e24;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 1px;
+            margin-bottom: 6px;
+        }
+
+        .eject-btn {
+            width: 70%;
+            height: 18px;
+            background: #b0c0ce;
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            margin-bottom: 4px;
+            background-image: repeating-linear-gradient(0deg, #a0b0c0 0px, #a0b0c0 1px, #c0d0e0 1px, #c0d0e0 3px);
+        }
+
+        .dc-in {
+            width: 16px;
+            height: 16px;
+            background: #1a2a3a;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-top: auto;
+            margin-bottom: 4px;
+        }
+
+        .dc-label {
+            margin-bottom: 6px;
+        }
+
+        .side-back .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .small-btn {
+            width: 16px;
+            height: 10px;
+            background: #a0b0c0;
+            border-radius: 2px;
+            background-image: repeating-linear-gradient(0deg, #90a0b0 0px, #90a0b0 1px, #b0c0d0 1px, #b0c0d0 3px);
+        }
+
+        .play-btn {
+            width: 16px;
+            height: 28px;
+            background: #a0b0c0;
+            border-radius: 2px;
+            clip-path: polygon(0% 0%, 100% 10%, 100% 100%, 0% 90%);
+            background-image: repeating-linear-gradient(0deg, #90a0b0 0px, #90a0b0 1px, #b0c0d0 1px, #b0c0d0 3px);
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.05s;
+        }
+
+        .play-btn.pressed {
+            transform: translateX(2px) scaleY(0.9);
+        }
+
+        .vent-row {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .vent-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .vent {
+            width: 8px;
+            height: 2px;
+            background: #4a5a6a;
+        }
+
+        .volume-slider {
+            width: 10px;
+            height: 22px;
+            background: #7a8a9a;
+            border-radius: 2px;
+            margin: 0 2px;
+            background-image: repeating-linear-gradient(0deg, #6a7a8a 0px, #6a7a8a 1px, #8a9aaa 1px, #8a9aaa 3px);
+        }
+
+        .volume-label {
+            margin-top: 4px;
+        }
+
+        /* 正面细节 */
+        .front-details {
+            position: absolute;
+            left: 25%;
+            top: 0;
+            width: 75%;
+            height: 100%;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .top-band {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 14%;
+            background: #2a5f9e;
+            border-bottom: 1px solid #1a3f6e;
+        }
+
+        .door {
+            position: absolute;
+            top: 14%;
+            left: 0;
+            width: 100%;
+            height: 86%;
+            background: #2f6db3;
+            border-left: 2px solid #4a8ac0;
+            border-right: 2px solid #4a8ac0;
+            border-top: 2px solid #4a8ac0;
+            transform-origin: right center;
+            transition: transform 0.05s;
+            z-index: 16;
+            pointer-events: none;
+        }
+
+        .door.open {
+            transform: perspective(600px) rotateY(20deg);
+        }
+
+        .door.closed {
+            transform: perspective(600px) rotateY(0deg);
+        }
+
+        .window {
+            position: absolute;
+            top: 25%;
+            left: 30%;
+            width: 40%;
+            height: 50%;
+            background: #1a1e24;
+            border: 2px solid #0f1a2a;
+            overflow: hidden;
+        }
+
+        .sony-logo {
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .walkman-logo {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Arial Black', sans-serif;
+            font-weight: 900;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* 磁带内腔 */
+        .cassette-bay {
+            position: absolute;
+            top: 14%;
+            left: 0;
+            width: 100%;
+            height: 86%;
+            background: #0a1420;
+            z-index: 14;
+            border-bottom: 3px solid #6d9bc0;
+        }
+
+        /* 磁带标签（开门时可见） */
+        .tape-label {
+            position: absolute;
+            top: 30%;
+            right: 15%;
+            width: 20%;
+            height: 40%;
+            background: #c0c8d0;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 10px;
+            color: #2a3a4a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 2px;
+            z-index: 17;
+        }
+
+        /* 播放状态下的磁带正面 */
+        .tape-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a1420;
+            z-index: 18;
+            display: none;
+        }
+
+        .reel {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 3px solid #a0a8b0;
+            border-radius: 50%;
+            background: #1a2a3a;
+            left: 15%;
+        }
+
+        .reel.top {
+            top: 20%;
+        }
+
+        .reel.bottom {
+            bottom: 20%;
+        }
+
+        .reel::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #2a3a4a;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 2px #a0a8b0;
+        }
+
+        .tape-edge {
+            position: absolute;
+            right: 5%;
+            top: 10%;
+            width: 6px;
+            height: 80%;
+            background: #c0c8d0;
+        }
+
+        /* 声波条 */
+        .soundwaves {
+            position: absolute;
+            bottom: -30px;
+            left: 25%;
+            width: 75%;
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .soundwaves.active {
+            opacity: 1;
+        }
+
+        .wave {
+            width: 8px;
+            background: #5a6a7a;
+            border-radius: 2px;
+            transform-origin: bottom center;
+        }
+
+        .wave:nth-child(1) { height: 24px; }
+        .wave:nth-child(2) { height: 22px; }
+        .wave:nth-child(3) { height: 22px; }
+        .wave:nth-child(4) { height: 28px; }
+        .wave:nth-child(5) { height: 25px; }
+        .wave:nth-child(6) { height: 22px; }
+        .wave:nth-child(7) { height: 24px; }
+
+        /* 缩放变量 */
+        :root {
+            --scale-factor: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene" id="scene">
+        <div class="player-wrapper" id="playerWrapper">
+            <div class="player" id="player">
+                <!-- 地面影子 -->
+                <div class="ground-shadow"></div>
+                <!-- 底边阴影 -->
+                <div class="base-shadow"></div>
+
+                <!-- 立体结构 -->
+                <div class="player-body">
+                    <!-- 左侧面 -->
+                    <div class="face-left"></div>
+                    <!-- 顶面 -->
+                    <div class="face-top"></div>
+                    <!-- 正面 -->
+                    <div class="face-front"></div>
+
+                    <!-- 端块 -->
+                    <div class="end-block-front"></div>
+                    <div class="end-block-left"></div>
+                    <div class="end-block-top"></div>
+
+                    <!-- 蓝色主体顶面 -->
+                    <div class="main-top"></div>
+
+                    <!-- 顶面元素 -->
+                    <div class="top-elements">
+                        <div class="jack"></div>
+                        <div class="jack"></div>
+                        <div class="gold-button">
+                            <span class="hotline-label">INE</span>
+                        </div>
+                    </div>
+
+                    <!-- 左侧面细节 -->
+                    <div class="side-details">
+                        <div class="side-column side-front">
+                            <span class="mic-text">MIC</span>
+                            <div class="speaker-grid"></div>
+                            <div class="eject-btn"></div>
+                            <span style="margin-bottom:4px;">EJECT</span>
+                            <div style="flex:1;"></div>
+                            <div class="dc-in"></div>
+                            <span class="dc-label">DC IN 3V</span>
+                        </div>
+                        <div class="side-column side-back">
+                            <div class="btn-group">
+                                <div class="small-btn"></div>
+                                <div class="small-btn"></div>
+                                <div class="play-btn" id="playBtn"></div>
+                            </div>
+                            <div class="vent-row">
+                                <div class="vent-col">
+                                    <div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div>
+                                </div>
+                                <div class="vent-col">
+                                    <div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div><div class="vent"></div>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:4px;">
+                                <div class="volume-slider"></div>
+                                <div class="volume-slider"></div>
+                            </div>
+                            <span class="volume-label">VOLUME</span>
+                        </div>
+                    </div>
+
+                    <!-- 正面细节 -->
+                    <div class="front-details">
+                        <div class="top-band"></div>
+                        <!-- 内腔 -->
+                        <div class="cassette-bay"></div>
+                        <!-- 仓门 -->
+                        <div class="door open" id="door">
+                            <div class="window" id="window">
+                                <!-- 开门时标签 -->
+                                <div class="tape-label" id="tapeLabel">MIX TAPE</div>
+                                <!-- 播放时磁带正面 -->
+                                <div class="tape-front" id="tapeFront">
+                                    <div class="reel top"></div>
+                                    <div class="reel bottom"></div>
+                                    <div class="tape-edge"></div>
+                                </div>
+                            </div>
+                            <div class="sony-logo">SONY</div>
+                            <div class="walkman-logo">WALKMAN</div>
+                        </div>
+                    </div>
+
+                    <!-- 声波条 -->
+                    <div class="soundwaves" id="soundwaves">
+                        <div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div><div class="wave"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 缩放逻辑：随身听高度约为短边的2/3
+            const scene = document.getElementById('scene');
+            const player = document.getElementById('player');
+            const wrapper = document.getElementById('playerWrapper');
+
+            function updateScale() {
+                const shortSide = Math.min(window.innerWidth, window.innerHeight);
+                const targetHeight = shortSide * (2/3);
+                // 基准高度338px
+                const scale = targetHeight / 338;
+                player.style.setProperty('--scale-factor', scale);
+                player.style.transform = `scale(${scale})`;
+                // 调整wrapper位置使底部对齐
+                wrapper.style.transform = `translateY(${targetHeight * 0.1}px)`;
+            }
+
+            window.addEventListener('resize', updateScale);
+            updateScale();
+
+            // 播放状态切换
+            const playBtn = document.getElementById('playBtn');
+            const door = document.getElementById('door');
+            const tapeLabel = document.getElementById('tapeLabel');
+            const tapeFront = document.getElementById('tapeFront');
+            const soundwaves = document.getElementById('soundwaves');
+            let isPlaying = false;
+
+            playBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                isPlaying = !isPlaying;
+                if (isPlaying) {
+                    // 播放状态
+                    playBtn.classList.add('pressed');
+                    door.classList.remove('open');
+                    door.classList.add('closed');
+                    tapeLabel.style.display = 'none';
+                    tapeFront.style.display = 'block';
+                    soundwaves.classList.add('active');
+                } else {
+                    // 恢复原样
+                    playBtn.classList.remove('pressed');
+                    door.classList.remove('closed');
+                    door.classList.add('open');
+                    tapeLabel.style.display = 'flex';
+                    tapeFront.style.display = 'none';
+                    soundwaves.classList.remove('active');
+                }
+            });
+
+            // 防止点击其他区域误触
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.play-btn')) {
+                    // 不处理
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

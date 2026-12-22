@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walkman</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #bfe3f2;
+  }
+  svg {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+  #playBtn { cursor: pointer; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frontGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f7fc4"/>
+      <stop offset="1" stop-color="#2f66a8"/>
+    </linearGradient>
+    <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a78bd"/>
+      <stop offset="1" stop-color="#2c62a4"/>
+    </linearGradient>
+    <linearGradient id="shadowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5f7f9e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#5f7f9e" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blurBig" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="blurSmall" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <pattern id="gridTex" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#b9c9d6"/>
+      <path d="M0,0 L4,0 M0,0 L0,4" stroke="#9fb2c0" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="gridTexDark" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#a9bccb"/>
+      <path d="M0,0 L4,0 M0,0 L0,4" stroke="#8fa5b5" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="dotTex" width="5" height="5" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" fill="#e0a92e"/>
+      <circle cx="2.5" cy="2.5" r="1.1" fill="#b57f14"/>
+    </pattern>
+  </defs>
+
+  <!-- ===================== 地面阴影 ===================== -->
+  <!-- 大投影：从机身左侧面底边伸向页面右侧，越远越窄越淡，远端尖角 -->
+  <polygon points="560,640 640,640 900,668 640,652" fill="url(#shadowGrad)" filter="url(#blurBig)"/>
+  <!-- 机身底边四周细深色阴影 -->
+  <polygon points="352,634 560,634 640,640 560,646 352,646" fill="#3d5a78" opacity="0.55" filter="url(#blurSmall)"/>
+
+  <!-- 开门时门底边旁的小块深色影子 -->
+  <g id="doorShadow">
+    <polygon points="352,640 300,656 340,664 392,646" fill="#4a6a8a" opacity="0.6" filter="url(#blurSmall)"/>
+  </g>
+
+  <!-- ===================== 声波条（播放时出现） ===================== -->
+  <g id="soundWaves" class="hidden" fill="#5f7f9e" opacity="0.8">
+    <!-- 7条，平铺地面，从正面底边向前（页面左下方）伸出，合起来与正面同宽(208) -->
+    <!-- 每条宽 208/7 ≈ 29.7，方向向量 (-0.5, 0.28) 归一后约 (-0.872, 0.488) -->
+    <!-- 机身厚度约 56*? 厚度=宽*0.3≈62，九成≈56 -->
+    <!-- 中心条(第4条)最长 56；1,7条=42；2,3,6条=39；5条=45 -->
+    <polygon points="352,640 381.7,640 345.1,660.5 315.4,660.5"/>
+    <polygon points="381.7,640 411.4,640 377.4,659.0 347.7,659.0"/>
+    <polygon points="411.4,640 441.1,640 407.1,659.0 377.4,659.0"/>
+    <polygon points="441.1,640 470.9,640 422.1,667.3 392.3,667.3"/>
+    <polygon points="470.9,640 500.6,640 461.3,662.0 431.6,662.0"/>
+    <polygon points="500.6,640 530.3,640 496.3,659.0 466.6,659.0"/>
+    <polygon points="530.3,640 560,640 523.4,660.5 493.7,660.5"/>
+  </g>
+
+  <!-- ===================== 随身听 ===================== -->
+  <!-- 机身参数：正面 560,140 到 768,640（宽208 高500）；左侧面深 56（到 352,196 / 352,640 方向 (-0.7,0.7)*80） -->
+  <!-- 顶面：560,140 768,140 712,84 504,84 -->
+
+  <g id="walkman">
+    <!-- ===== 顶面 ===== -->
+    <!-- 蓝色主体顶面（右3/4）：x 612..768 -->
+    <polygon points="612,140 768,140 712,84 582,84" fill="#5b9bd5"/>
+    <!-- 端块顶面前块（左1/4）：x 560..612 -->
+    <polygon points="560,140 612,140 582,84 543,84" fill="#ffffff"/>
+    <!-- 端块顶面后块（细缝分隔） -->
+    <polygon points="543,84 582,84 612,140 560,140" fill="none"/>
+    <polygon points="560,140 612,140 582,84 543,84" fill="#ffffff"/>
+    <!-- 端块顶面细缝（前后分块） -->
+    <line x1="551.5" y1="112" x2="597" y2="112" stroke="#c8d4dc" stroke-width="1.5"/>
+    <!-- 端块顶面后半 -->
+    <polygon points="543,84 582,84 597,112 551.5,112" fill="#f4f8fa"/>
+
+    <!-- 耳机插孔（两个，左右并排，顶面中部略偏左） -->
+    <!-- 顶面中心约 x=636，略偏左；直径≈208/12≈17 -->
+    <g>
+      <ellipse cx="618" cy="112" rx="9.5" ry="6.5" fill="#8fa39a"/>
+      <ellipse cx="618" cy="112" rx="8" ry="5.4" fill="#ffffff"/>
+      <ellipse cx="618" cy="112" rx="5" ry="3.4" fill="#0d1b2e"/>
+    </g>
+    <g>
+      <ellipse cx="648" cy="112" rx="9.5" ry="6.5" fill="#8fa39a"/>
+      <ellipse cx="648" cy="112" rx="8" ry="5.4" fill="#ffffff"/>
+      <ellipse cx="648" cy="112" rx="5" ry="3.4" fill="#0d1b2e"/>
+    </g>
+
+    <!-- 金色按键：中心离顶面右端约 208*0.3≈62 → x≈706；宽≈208/6≈35 -->
+    <!-- 深色凹槽 -->
+    <polygon points="684,124 730,124 706,96 666,96" fill="#1e3a5c"/>
+    <!-- 按键（上窄下宽扁方块，凸出顶面） -->
+    <polygon points="688,122 726,122 704,98 670,98" fill="url(#dotTex)"/>
+    <!-- 按键凸出的前棱 -->
+    <polygon points="688,122 726,122 726,126 688,126" fill="#b57f14"/>
+
+    <!-- HOT LINE 标签（按键后方，大半被挡住，露出 INE） -->
+    <g>
+      <rect x="700" y="86" width="34" height="12" rx="2" fill="#ffffff" transform="skewX(-30) translate(38,0)"/>
+      <text x="706" y="95" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#2f66a8" transform="skewX(-30) translate(38,0)">HOT LINE</text>
+    </g>
+
+    <!-- ===== 左侧面（端块侧面，浅灰蓝色，三个面里最暗） ===== -->
+    <!-- 侧面：560,140 560,640 352,640 352,196 —— 用平行四边形 -->
+    <polygon points="560,140 560,640 352,640 352,196" fill="#a9bccb"/>
+    <!-- 细竖槽：分前后两列，前列略宽（占一半多）。侧面深56(页面投影80斜向)，槽在距前边约 55% 处 -->
+    <!-- 侧面从 560(前) 到 352(后)，槽位置：560 - 208*0.55*... 用参数 t=0.55 -->
+    <line x1="560" y1="140" x2="352" y2="196" stroke="none"/>
+    <!-- 槽线：t=0.55 处从上到下的竖线 -->
+    <line x1="445.4" y1="170.8" x2="445.4" y2="640" stroke="#8fa5b5" stroke-width="1.5"/>
+
+    <!-- 前列（页面右侧那列，x 445.4..560）内容 -->
+    <!-- MIC -->
+    <text x="502" y="200" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#4a6076" text-anchor="middle">MIC</text>
+    <!-- 6x6 方孔，宽约前列 3/4。前列宽≈114.6，3/4≈86 -->
+    <g fill="#141c26">
+      <!-- 起始 x=460, y=215，间距 15 -->
+      <g>
+        <rect x="460" y="215" width="7" height="7"/><rect x="475" y="215" width="7" height="7"/><rect x="490" y="215" width="7" height="7"/><rect x="505" y="215" width="7" height="7"/><rect x="520" y="215" width="7" height="7"/><rect x="535" y="215" width="7" height="7"/>
+        <rect x="460" y="230" width="7" height="7"/><rect x="475" y="230" width="7" height="7"/><rect x="490" y="230" width="7" height="7"/><rect x="505" y="230" width="7" height="7"/><rect x="520" y="230" width="7" height="7"/><rect x="535" y="230" width="7" height="7"/>
+        <rect x="460" y="245" width="7" height="7"/><rect x="475" y="245" width="7" height="7"/><rect x="490" y="245" width="7" height="7"/><rect x="505" y="245" width="7" height="7"/><rect x="520" y="245" width="7" height="7"/><rect x="535" y="245" width="7" height="7"/>
+        <rect x="460" y="260" width="7" height="7"/><rect x="475" y="260" width="7" height="7"/><rect x="490" y="260" width="7" height="7"/><rect x="505" y="260" width="7" height="7"/><rect x="520" y="260" width="7" height="7"/><rect x="535" y="260" width="7" height="7"/>
+        <rect x="460" y="275" width="7" height="7"/><rect x="475" y="275" width="7" height="7"/><rect x="490" y="275" width="7" height="7"/><rect x="505" y="275" width="7" height="7"/><rect x="520" y="275" width="7" height="7"/><rect x="535" y="275" width="7" height="7"/>
+        <rect x="460" y="290" width="7" height="7"/><rect x="475" y="290" width="7" height="7"/><rect x="490" y="290" width="7" height="7"/><rect x="505" y="290" width="7" height="7"/><rect x="520" y="290" width="7" height="7"/><rect x="535" y="290" width="7" height="7"/>
+      </g>
+    </g>
+    <!-- EJECT 键：竖长方块，高约为侧面高度 1/5 = 100，凸出侧面 -->
+    <g>
+      <rect x="478" y="320" width="34" height="100" fill="url(#gridTex)"/>
+      <!-- 朝前的窄面更浅 -->
+      <rect x="512" y="320" width="7" height="100" fill="#d4e0e8"/>
+      <rect x="478" y="320" width="34" height="100" fill="none" stroke="#8fa5b5" stroke-width="1"/>
+    </g>
+    <text x="498" y="440" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4a6076" text-anchor="middle">EJECT</text>
+    <!-- 电源插孔：直径约前列宽一半 ≈ 57 → r=28? 一半=57 直径。底部附近 -->
+    <g>
+      <circle cx="502" cy="580" r="20" fill="#ffffff"/>
+      <circle cx="502" cy="580" r="15" fill="#0d1b2e"/>
+    </g>
+    <text x="502" y="622" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4a6076" text-anchor="middle">DC IN 3V</text>
+
+    <!-- 后列（页面左侧那列，x 352..445.4）内容 -->
+    <!-- 三个格纹按键，上部，合约侧面高 1/3 ≈ 166 -->
+    <!-- 小方块1 -->
+    <rect x="380" y="185" width="30" height="30" fill="url(#gridTexDark)" stroke="#8fa5b5" stroke-width="1"/>
+    <!-- 小方块2 -->
+    <rect x="380" y="225" width="30" height="30" fill="url(#gridTexDark)" stroke="#8fa5b5" stroke-width="1"/>
+    <!-- 播放键：竖长条，长度是小方块两倍多(≈70)，顶端斜切 -->
+    <g id="playBtn">
+      <polygon id="playKey" points="380,275 410,265 410,335 380,335" fill="url(#gridTexDark)" stroke="#8fa5b5" stroke-width="1"/>
+      <!-- 点击热区 -->
+      <rect x="370" y="255" width="55" height="95" fill="transparent"/>
+    </g>
+    <!-- 短横条孔：左右两列，每列7条 -->
+    <g fill="#7e93a5">
+      <rect x="368" y="360" width="24" height="4"/><rect x="368" y="372" width="24" height="4"/><rect x="368" y="384" width="24" height="4"/><rect x="368" y="396" width="24" height="4"/><rect x="368" y="408" width="24" height="4"/><rect x="368" y="420" width="24" height="4"/><rect x="368" y="432" width="24" height="4"/>
+      <rect x="404" y="360" width="24" height="4"/><rect x="404" y="372" width="24" height="4"/><rect x="404" y="384" width="24" height="4"/><rect x="404" y="396" width="24" height="4"/><rect x="404" y="408" width="24" height="4"/><rect x="404" y="420" width="24" height="4"/><rect x="404" y="432" width="24" height="4"/>
+    </g>
+    <!-- 音量滑块：两根并排竖长条，长约为侧面高 1/6 ≈ 83 -->
+    <rect x="372" y="460" width="18" height="83" rx="3" fill="#8fa5b5"/>
+    <rect x="398" y="460" width="18" height="83" rx="3" fill="#8fa5b5"/>
+    <text x="398" y="565" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#4a6076" text-anchor="middle">VOLUME</text>
+
+    <!-- ===== 正面 ===== -->
+    <!-- 端块正面（左1/4，近白淡青色） -->
+    <rect x="560" y="140" width="52" height="500" fill="#e6f2f4"/>
+    <!-- 蓝色主体正面（右3/4） -->
+    <rect x="612" y="140" width="156" height="500" fill="url(#frontGrad)"/>
+    <!-- 上部横带（高约机身 1/7 ≈ 71） -->
+    <rect x="612" y="140" width="156" height="71" fill="url(#frontGrad)"/>
+    <!-- 横带与仓门间细缝 -->
+    <line x1="612" y1="211" x2="768" y2="211" stroke="#1e3a5c" stroke-width="2"/>
+
+    <!-- ===== 磁带仓内腔（开门时露出，在端块与门左边缘之间） ===== -->
+    <g id="cavity">
+      <!-- 内腔：近黑深蓝。门开20°，左边缘前移。内腔区域在正面左部 -->
+      <polygon points="612,211 612,640 560,640 560,211" fill="#0d1b2e"/>
+      <!-- 内腔底部浅蓝细边 -->
+      <line x1="560" y1="636" x2="612" y2="636" stroke="#6ba3d8" stroke-width="3"/>
+    </g>
+
+    <!-- ===== 仓门（打开状态，绕右边竖边外转20°） ===== -->
+    <!-- 门原位置 612..768, 211..640（高约429≈机身6/5? 机身500*5/6≈417，取 211..640=429 近似） -->
+    <!-- 开门：左边缘伸向前方（页面左下方向）。门宽156，转20°后左边缘水平投影 156*cos20≈146.6，前移 156*sin20≈53.4 -->
+    <g id="doorOpen">
+      <!-- 门板（平行四边形表示透视） -->
+      <polygon points="768,211 768,640 621.4,693.4 621.4,264.4" fill="url(#doorGrad)"/>
+      <!-- 门边缘略浅（左、上） -->
+      <line x1="621.4" y1="264.4" x2="768" y2="211" stroke="#5b9bd5" stroke-width="2"/>
+      <line x1="621.4" y1="264.4" x2="621.4" y2="693.4" stroke="#5b9bd5" stroke-width="2"/>
+      <!-- 门厚度（左边缘） -->
+      <polygon points="621.4,264.4 621.4,693.4 615,688 615,260" fill="#24507f"/>
+
+      <!-- 透空窗口：宽约门宽 2/5≈62，高约门高一半≈215，上下居中、左右略偏右 -->
+      <!-- 门上坐标映射：门从 x 621.4(左) 到 768(右)，y 顶部 264.4→211 斜。用局部变换 -->
+      <!-- 窗口中心偏右：门宽方向 0.55 处。窗口竖直放置 -->
+      <g>
+        <!-- 窗口四角（沿门面插值）。门顶边从 (621.4,264.4) 到 (768,211)，底边 (621.4,693.4) 到 (768,640) -->
+        <!-- 窗口水平范围：门宽 0.35..0.75（略偏右），垂直范围：0.25..0.75 -->
+        <polygon points="672.7,371.6 731.1,351.4 731.1,565.9 672.7,586.1" fill="#0d1b2e"/>
+        <!-- 磁带灰色标签：宽约窗口一半，高约占 3/4，靠窗口右侧 -->
+        <polygon points="703,375 729,367.6 729,549.4 703,556.8" fill="#9aa5ad"/>
+        <!-- MIX TAPE 手写体竖排，字头朝页面右侧 -->
+        <text x="716" y="400" font-family="Comic Sans MS, cursive" font-size="13" font-weight="bold" fill="#2a3540" text-anchor="middle" transform="rotate(90 716 470)"></text>
+        <g font-family="Comic Sans MS, cursive" font-size="12" font-weight="bold" fill="#2a3540" text-anchor="middle">
+          <text x="717" y="395" transform="rotate(-8 717 395)">M</text>
+          <text x="717" y="412" transform="rotate(-8 717 412)">I</text>
+          <text x="717" y="429" transform="rotate(-8 717 429)">X</text>
+          <text x="717" y="452" transform="rotate(-8 717 452)">T</text>
+          <text x="717" y="469" transform="rotate(-8 717 469)">A</text>
+          <text x="717" y="486" transform="rotate(-8 717 486)">P</text>
+          <text x="717" y="503" transform="rotate(-8 717 503)">E</text>
+        </g>
+      </g>
+
+      <!-- SONY 标志：窗口上方居中，白色衬线粗体，宽略大于门宽一半(>78) -->
+      <text x="694" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="4" transform="skewY(-6) translate(0,88)">SONY</text>
+      <!-- WALKMAN 标志：门底部居中，白色圆润粗线条，宽约门宽 2/3 -->
+      <text x="694" y="640" font-family="'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2" transform="skewY(-6) translate(0,118)">WALKMAN</text>
+    </g>
+
+    <!-- ===== 仓门（关闭状态） ===== -->
+    <g id="doorClosed" class="hidden">
+      <rect x="612" y="211" width="156" height="429" fill="url(#doorGrad)"/>
+      <!-- 门边缘略浅 -->
+      <line x1="612" y1="211" x2="768" y2="211" stroke="#5b9bd5" stroke-width="2"/>
+      <line x1="612" y1="211" x2="612" y2="640" stroke="#5b9bd5" stroke-width="2"/>
+      <line x1="768" y1="211" x2="768" y2="640" stroke="#24507f" stroke-width="1.5"/>
+      <!-- 窗口：宽约 62，高约 215，上下居中、左右略偏右 -->
+      <rect x="666" y="318" width="62" height="215" fill="#0d1b2e"/>
+      <!-- 磁带正面：近黑深蓝（窗口内即磁带面） -->
+      <!-- 卷轴：靠窗口左侧，上下各一，分别在窗口高 1/4 和 3/4 处 -->
+      <!-- 窗口 318..533，1/4→371.75，3/4→479.25。靠左 x≈686 -->
+      <g>
+        <circle cx="686" cy="372" r="16" fill="#8a939c"/>
+        <circle cx="686" cy="372" r="9" fill="#0d1b2e"/>
+        <circle cx="686" cy="372" r="5" fill="#1e3a5c"/>
+        <line x1="682" y1="376" x2="690" y2="368" stroke="#c8d0d8" stroke-width="1.5"/>
+      </g>
+      <g>
+        <circle cx="686" cy="479" r="16" fill="#8a939c"/>
+        <circle cx="686" cy="479" r="9" fill="#0d1b2e"/>
+        <circle cx="686" cy="479" r="5" fill="#1e3a5c"/>
+        <line x1="682" y1="483" x2="690" y2="475" stroke="#c8d0d8" stroke-width="1.5"/>
+      </g>
+      <!-- 窗口右边缘灰色竖条（标签边） -->
+      <rect x="720" y="318" width="8" height="215" fill="#9aa5ad"/>
+      <!-- SONY -->
+      <text x="690" y="280" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="4">SONY</text>
+      <!-- WALKMAN -->
+      <text x="690" y="612" font-family="'Arial Rounded MT Bold', 'Helvetica Rounded', Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">WALKMAN</text>
+    </g>
+  </g>
+
+<script>
+  var playing = false;
+  var playBtn = document.getElementById('playBtn');
+  var playKey = document.getElementById('playKey');
+  var doorOpen = document.getElementById('doorOpen');
+  var doorClosed = document.getElementById('doorClosed');
+  var cavity = document.getElementById('cavity');
+  var doorShadow = document.getElementById('doorShadow');
+  var soundWaves = document.getElementById('soundWaves');
+
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    if (playing) {
+      // 播放键按进机身一小段
+      playKey.setAttribute('points', '384,275 410,267 410,335 384,335');
+      doorOpen.classList.add('hidden');
+      cavity.classList.add('hidden');
+      doorShadow.classList.add('hidden');
+      doorClosed.classList.remove('hidden');
+      soundWaves.classList.remove('hidden');
+    } else {
+      playKey.setAttribute('points', '380,275 410,265 410,335 380,335');
+      doorClosed.classList.add('hidden');
+      soundWaves.classList.add('hidden');
+      doorOpen.classList.remove('hidden');
+      cavity.classList.remove('hidden');
+      doorShadow.classList.remove('hidden');
+    }
+  });
+</script>
+</svg>
+</body>
+</html>
