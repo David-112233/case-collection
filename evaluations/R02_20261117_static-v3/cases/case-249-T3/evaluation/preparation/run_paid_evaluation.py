@@ -42,6 +42,12 @@ GENERATION_BY_SUBJECT = {}
 RULES_WRITTEN_UTC = "2026-12-22T09:08:10+00:00"   # freeze commit 0ffea04 (rules manual_v1 frozen by the user's words)
 CLARIFIED_UTC = None                               # no Judge-visible wording clarified so far
 # Chronology: rules never enter the generation prompt; the check below requires generation dispatch after the rules were written.
+# Supplementary runs (copied from case-243, where the user said 08:58Z "不要整份重跑，只跑还没有判完的条件"): --evidence-file
+# lists the conditions an earlier run of that subject never got a Judge answer for; every other condition is left out
+# of the API run. Listed conditions the program proofs decide in the new run are not Judge requests and are recorded
+# as such. Case-249 use: kimi-k3's release_candidate_01 run judged the static conditions, but its action sequence
+# stopped at the play key (locator bug with SVG shapes, fixed in release_candidate_02) and its postflight failed
+# because the locator was edited during the run; the supplement sends only the conditions it never answered.
 
 
 def case_cap():
@@ -190,6 +196,35 @@ def preflight(release_path, subject):
             "subject_provenance": provenance, "unknown_baseline_cny": summary["unknown_reserved_cny"]}
 
 
+def load_evidence_subset(path, subject):
+    """Conditions of an earlier run of this subject that never got a Judge answer."""
+    if path is None:
+        return None
+    data = read(path)
+    if data.get("subject") != subject or data.get("case_id") != "case-249":
+        raise ValueError("Evidence subset belongs to another subject or case")
+    ids = data["evidence_ids"]
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError("Empty or duplicate evidence subset")
+    return set(ids)
+
+
+SUBSET_RECORD = {}
+
+
+def restrict_light_judge(subset):
+    """Keep only the listed conditions in the API Judge request set; batches stay the frozen plan's batches."""
+    original = light.prepare
+
+    def prepare(plan, packet, rows, packet_dir, config, max_evidence=None):
+        tasks, groups = original(plan, packet, rows, packet_dir, config, max_evidence)
+        groups = [g for g in groups if g["envelope"]["evidence_id"] in subset]
+        tasks = [t for g in groups for t in g["tasks"]]
+        SUBSET_RECORD["not_judge_requests"] = sorted(subset - {g["envelope"]["evidence_id"] for g in groups})
+        return tasks, groups
+    light.prepare = prepare
+
+
 def select_run_directory(subject, directory=RUNS):
     directory = Path(directory)
     if not (directory / subject).exists():
@@ -199,10 +234,14 @@ def select_run_directory(subject, directory=RUNS):
     return directory / (subject + "_retry" + str(max(indices, default=1) + 1).zfill(2))
 
 
-def run(release_path, subject, *, execute=False):
+def run(release_path, subject, *, execute=False, evidence_file=None):
     check = preflight(release_path, subject)
+    subset = load_evidence_subset(evidence_file, subject)
     out = select_run_directory(subject)
     check.update(run_directory=str(out))
+    if subset is not None:
+        check.update(evidence_subset=str(evidence_file), evidence_subset_sha256=sha(evidence_file),
+                     evidence_subset_count=len(subset))
     if not execute:
         return check
     from scripts.eval_rules_generation.runtime import evaluate, release as releases
@@ -230,6 +269,8 @@ def run(release_path, subject, *, execute=False):
         subject_html = CASE / "ground_truth.html" if subject == "GT" else subject_output(subject)[0]
         light_content_zoom.install(read(ROOT / read(release_path)["paths"]["runtime"] / "judge_config.json"),
                                    subject_html)
+        if subset is not None:
+            restrict_light_judge(subset)
         if subject == "GT":
             result = evaluate.run(release_path, out, cost_client_factory=factory)
         else:
@@ -241,6 +282,9 @@ def run(release_path, subject, *, execute=False):
         summary = budget_summary()
         write(RUNS / "judge_budget_summary.json", {**summary, "updated_at": now()})
         compact = {key: result.get(key) for key in ("publication_status", "formal_score", "runtime_error")}
+        if subset is not None:
+            write(out / "evidence_subset_record.json", {"evidence_file": str(evidence_file), "count": len(subset),
+                  "not_judge_requests": SUBSET_RECORD.get("not_judge_requests")})
         return {"subject": subject, "run_directory": str(out), "result": compact, "budget": summary}
     finally:
         os.close(handle)
@@ -252,7 +296,8 @@ if __name__ == "__main__":
     parser.add_argument("--release", type=Path, required=True)
     parser.add_argument("--subject", choices=list(ACTIVE_SUBJECTS), required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--evidence-file", type=Path, default=None)
     args = parser.parse_args()
-    result = run(args.release, args.subject, execute=args.execute)
+    result = run(args.release, args.subject, execute=args.execute, evidence_file=args.evidence_file)
     print(json.dumps(result, ensure_ascii=False))
     raise SystemExit(1 if result.get("result", {}).get("runtime_error") else 0)

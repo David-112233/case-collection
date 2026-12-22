@@ -11,6 +11,10 @@
   // is a long vertical bar (more than twice the small keys), so the candidate whose visible area is tallest relative
   // to its width is used only when that ratio is at least 1.5 times every other candidate's; otherwise the route is
   // ambiguous and the next route is tried. No route => null, an evaluator-side gap (UNRESOLVED), never a model FAIL.
+  // Fix 2026-12-22 (release_candidate_02): the first version dropped every SVG element except <svg> itself, so a play
+  // key drawn as an SVG shape (<g>, <polygon>, ...) could never be found. That was an evaluator bug, seen when the
+  // first model run (kimi-k3, release_candidate_01) stopped at the click; no verdict had been read. The routes, names
+  // and the 1.5x rule are unchanged; GT (HTML elements) gets the same point as before.
   const MODE = 'play';
   if (MODE !== 'play') return null;
   const W = innerWidth, H = innerHeight;
@@ -62,7 +66,8 @@
       visible_box: best.visible_box, height_to_width: round(best.ratio),
       second_ratio: cands.length > 1 ? round(cands[1].ratio) : null}}};
   }
-  const all = [...document.querySelectorAll('body *')].filter(el => !skip(el) && !(el instanceof SVGElement && !(el instanceof SVGSVGElement)) && visible(el));
+  // SVG shapes count as candidates too (fix 2026-12-22, see the note at the top).
+  const all = [...document.querySelectorAll('body *')].filter(el => !skip(el) && visible(el));
   const NAME = /(^|[^a-z])play([-_ ]?(btn|button|key|toggle))?($|[^a-z])/;
   const names = el => {
     const parts = [el.id, typeof el.className === 'string' ? el.className : (el.className && el.className.baseVal) || '',
