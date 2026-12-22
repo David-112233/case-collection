@@ -14,7 +14,7 @@ Scoring (rules eval_rules.json score_modules; caps M1 0.5 / M2 0.5 / M3 0.5 / M4
 - UNRESOLVED rows are decided in ADJ; none may remain.
 - Requirement ids contain dots (SR-4.8.6), so a condition's requirement is evidence_id.rsplit('.', 1)[0].
 - D = sum over modules of max(0, cap - module deductions); Final = max(0, D - 2 x ordinary gate violations).
-- Status PENDING_USER_CONFIRMATION until Rong confirms the adjudications.
+- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed all 87 adjudications on 2026-12-22 09:16Z ("确认").
 """
 import json
 from pathlib import Path
@@ -201,7 +201,8 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'PENDING_USER_CONFIRMATION'}
+            'status': 'USER_CONFIRMED_ADJUDICATIONS',
+            'confirmation': '用户 2026-12-22 09:16Z 回复“确认”，确认全部 87 处改判和复核后的分数'}
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for m, s in out['subjects'].items():
         print(m, [(x['id'], x['score'], x['deductions']) for x in s['modules']], 'D', s['D'], 'gates', s['pipeline']['failed_gates'],

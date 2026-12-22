@@ -53,4 +53,4 @@ Judge 这次明显偏宽：qwen 是 canvas 上的等轴平行投影、隔板离�
 - deepseek：27 条 UNRESOLVED 改判（26 FAIL、1 PASS），8 条 PASS 改 FAIL。
 - M1 已到 0 的模型（kimi、deepseek）没有再逐条复查 M1 的其余 PASS；M4 扣分超过上限后，其余 PASS 也没有逐条复查，这些不影响得分。
 
-得分（复核后 / 只看流水线，UNRESOLVED 记 0）：kimi 0 / 0.5，qwen 0.25 / 8.0，deepseek 0.5 / 7.2。门禁 G1–G5 三份都过。状态：等用户确认改判。
+得分（复核后 / 只看流水线，UNRESOLVED 记 0）：kimi 0 / 0.5，qwen 0.25 / 8.0，deepseek 0.5 / 7.2。门禁 G1–G5 三份都过。用户 09:16Z 回复“确认”，改判和分数定下。
