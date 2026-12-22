@@ -1,6 +1,6 @@
 # case-244 R02 评测记录
 
-执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。用户 12-22 09:12Z 确认改判和得分（“确认”）：qwen 8.0、kimi 6.45、deepseek 2.65（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
+执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。用户 12-22 09:12Z 确认初次复核（qwen 8.0、kimi 6.45、deepseek 2.65）；09:22Z 要求再复核一遍、避免判松判紧，二次复核改 kimi SR-01.C5 为 FAIL，并按出错成员数改 7 处档内段，09:30Z 用户“按方案改”。最终 qwen 7.4、kimi 5.1、deepseek 2.3（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
 
 ## 现状
 
