@@ -1,6 +1,6 @@
 # CSS Lighthouse Scene
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；入库时的核对记录 `review_20261124/` 也已按用户要求删除（用户原话：旧记录可以删掉）。第一步 [input_full.json](input_full.json) 用户已通过（用户原话：可以，开始第二步）。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；入库时的核对记录 `review_20261124/` 也已按用户要求删除（用户原话：旧记录可以删掉）。第一步 [input_full.json](input_full.json) 用户已通过（用户原话：可以，开始第二步）；第二步规则草稿见 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，等用户审核与定模块上限。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
 
 来源：<https://codepen.io/agathaco/pen/JaGQPr>（作者 agathaco，CodePen 公开作品，默认 MIT 许可）
 
@@ -44,3 +44,7 @@
 ## 第一步：input_full.json（2026-12-22）
 
 [input_full.json](input_full.json) 按“页面整体 → 星星、月亮、远山、海面、礁石、帆船、灯塔、光束”写，大小以约 1280×900 的页面为准，并写明哪些部分固定大小、哪些随页面宽度变化。没有交互，画面始终静止。取舍留给用户在审核和第三步决定。
+
+## 第二步：规则草稿 manual_v1（2026-12-22）
+
+[rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json) 由同目录的 `build_rules.py` 从 input_full.json 生成：14 条 Requirement、188 条 mandatory Evidence，按能独立失败的事实划分，并列对象的同一事实合为一条。模块按 input_full 1.2 的组成部分划分为 9 个，上限是建议值，待用户定。审核要点见 [review.md](rules_drafts/manual_v1/review.md)。

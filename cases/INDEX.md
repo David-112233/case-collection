@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 4，full_draft 2，rules_draft 1，input_draft 2，consistency_review 1，frozen 1，generated 1，reported 7
+阶段分布：gt_ready 4，full_draft 1，rules_draft 2，input_draft 2，consistency_review 1，frozen 1，generated 1，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | consistency_review | duet | 2026-12-22 | pending | 第四步：用户“按方案改”，规则已改（来源改到最终 input、去掉 9 处多余界限、3 处从宽），62 条；GT 与 input 未改；等用户冻结 |
 | [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 按用户要求删去音频（改为再点一次恢复），input_full 已同步，待用户审核 GT 与第一步 |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对并按用户决定修复中等宽度 02、04 文字被切，旧流程文件已删，input_full 已写，待用户审核第一步 |
-| [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | full_draft | duet | 2026-12-22 | pending | 第一步 input_full 用户审核通过（GT 已按“两处都改”修改）；下一步写规则，等用户指示 / 用户通过 gt_ready：通过 |
+| [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | full_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（9 条 Requirement、103 条 Evidence），模块上限待用户定 / 第一步 input_full 用户审核通过（GT 已按“两处都改”修改）；下一步写规则，等用户指示 / 用户通过 gt_ready：通过 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对，按用户原话“删掉”删除外链 prefixfree 脚本（截图逐像素不变），旧流程文件已删，input_full 已写，待用户审核第一步 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对并按用户意见修改（去掉 React 与音效、内联重置样式、窄屏缩放；前侧面暗影保留），旧流程文件已删，input_full 已写，待用户审核第一步 |
-| [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | full_draft | duet | 2026-12-22 | pending | GT 已核对未改（窄屏保留现状），input_full 用户通过 / 用户通过 gt_ready：保留现状；可以，开始第二步 |
+| [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（14 条 Requirement、188 条 Evidence），模块上限待用户定 / 用户通过 full_draft：可以，开始第二步 |
