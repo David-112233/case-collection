@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：rules_draft 5，input_draft 2，consistency_review 2，frozen 2，generated 1，reported 7
+阶段分布：rules_draft 5，input_draft 1，consistency_review 3，frozen 2，generated 1，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | consistency_review | duet | 2026-12-22 | pending | 第四步：一致性检查清单已列，等用户确认修改方案 / 用户通过 input_draft：开始第四步 |
 | [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json（功能 14 段、交互 3 段）与 input_condense.md 已写，规则未改，待用户审核 / 用户通过 rules_draft：开始第三步 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | consistency_review | duet | 2026-12-22 | pending | 第四步：用户“按方案改”，规则已改（来源改到最终 input、去掉 9 处多余界限、3 处从宽），62 条；GT 与 input 未改；等用户冻结 |
-| [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json（功能 9 段、交互 3 段）与 input_condense.md；规则 184 条未改，上限 0.5/1/8.5 由用户定 / 用户通过 rules_draft：可以，继续进行第三步 |
+| [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | consistency_review | duet | 2026-12-22 | pending | 第四步检查清单：input 与 GT 不符 5 处、侧面小字 1 倍看不清 1 处、规则需放宽 3 条、来源改到最终 input；等用户确认 / 用户通过 input_draft：不用补，继续进行第四步。做一致性检查，检查GT，input，eval_rules三方有没有不匹配的地方。如果有，就列出并提出修改方案，我确认后再进行修改 |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（12 条 Requirement、104 条 Evidence），模块上限 2/1/7 由用户定，待用户审核规则 / 用户通过 full_draft：可以开始第二步 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1：9 条 Requirement、103 条 Evidence，模块上限用户定为页面 1.5、卡片 8.5；第三步等用户指示 / 用户通过 full_draft：开始第二步；按 1.5 和 8.5 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（9 条 Requirement、83 条 Evidence），模块上限待用户定 / 用户通过 full_draft：可以进入第二步 / 用户通过 gt_ready：可以进入第二步（GT 已按“删掉”去掉外链脚本；窄屏一节按“留着”保留） |
