@@ -1,0 +1,622 @@
+{
+ "case_id": "case-244",
+ "round": "R02_20261117_static-v3",
+ "release": "evaluation/runtime/release_candidate_01.json",
+ "rules": "rules_drafts/manual_v1/eval_rules.json（用户 2026-12-22 冻结，27 条，score_modules M1 1.5 / M2 8.5）",
+ "severity": "Judge 同步给出档内值（DEC-052，continuous-band/1.0）；ADJ 中的改判由 Claude 按同一尺度定值",
+ "modules": [
+  {
+   "id": "M1",
+   "name": "页面与背景（含位置、大小、窄屏缩放与静止）",
+   "cap": 1.5,
+   "requirements": [
+    "SR-01",
+    "DR-01"
+   ]
+  },
+  {
+   "id": "M2",
+   "name": "五环（组成与排列、圆环、交点）",
+   "cap": 8.5,
+   "requirements": [
+    "SR-02",
+    "SR-03",
+    "SR-04"
+   ]
+  }
+ ],
+ "adjudicator": "Claude (Agent)，依据输出源码和三种宽度的截图、逐个交点的取色；运行目录未改动",
+ "subjects": {
+  "GT": {
+   "pipeline": {
+    "counts": {
+     "PASS": 25,
+     "FAIL": 2,
+     "UNRESOLVED": 0
+    },
+    "publication_status": "PREPARATION_ONLY",
+    "judged_deductions": {
+     "SR-02.C4": 1.0,
+     "SR-03.C5": 0.5
+    },
+    "failed_gates": [
+     "G4"
+    ],
+    "modules_unresolved_as_zero": [
+     {
+      "id": "M1",
+      "cap": 1.5,
+      "deductions": 0,
+      "score": 1.5
+     },
+     {
+      "id": "M2",
+      "cap": 8.5,
+      "deductions": 1.5,
+      "score": 7.0
+     }
+    ],
+    "score_unresolved_as_zero": 6.5
+   },
+   "adjudications": [
+    {
+     "evidence_id": "SR-02.C4",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "medium",
+      "deduction": 1.0,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 说同排相邻两环直接相交。复核：GT 上排环左距 250（--u 计），外径 230，缝宽 20，环线 15，缝比环线略宽，三道缝等宽，截图上蓝黑、黑红之间都有白缝。Judge 判错"
+    },
+    {
+     "evidence_id": "SR-03.C5",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "light",
+      "deduction": 0.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 说环线约为直径的 1/10–1/12。复核：环线 15、外径 230，约 1/15.3，正合条文。Judge 目测偏差"
+    }
+   ],
+   "final_fails": {},
+   "modules": [
+    {
+     "id": "M1",
+     "cap": 1.5,
+     "deductions": 0,
+     "score": 1.5
+    },
+    {
+     "id": "M2",
+     "cap": 8.5,
+     "deductions": 0,
+     "score": 8.5
+    }
+   ],
+   "D": 10.0,
+   "gate_penalty": 2,
+   "round_score": 8.0,
+   "status": "REFERENCE_ONLY",
+   "note": "GT 门禁 G4 FAIL：冻结的 GT 沿用了源文件里嵌套的 <html><head><body> 骨架，判成“不是一个完整 HTML 文档”。GT 已冻结，没有改；因此 validation_01 / release_ready_01 未写，待用户决定。下面的 GT 分只作对照。"
+  },
+  "kimi-k3": {
+   "pipeline": {
+    "counts": {
+     "PASS": 21,
+     "FAIL": 5,
+     "UNRESOLVED": 1
+    },
+    "publication_status": "PARTIAL",
+    "judged_deductions": {
+     "SR-02.C4": 1.0,
+     "SR-02.C7": 1.3,
+     "SR-02.C8": 1.0,
+     "SR-04.C1": 1.3,
+     "SR-04.C3": 1.0
+    },
+    "failed_gates": [],
+    "modules_unresolved_as_zero": [
+     {
+      "id": "M1",
+      "cap": 1.5,
+      "deductions": 0,
+      "score": 1.5
+     },
+     {
+      "id": "M2",
+      "cap": 8.5,
+      "deductions": 5.6,
+      "score": 2.9
+     }
+    ],
+    "score_unresolved_as_zero": 4.4
+   },
+   "adjudications": [
+    {
+     "evidence_id": "SR-02.C7",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.3,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 的理由是“蓝与黑、黑与红不相交”，但条文要求相交的是蓝黄、黄黑、黑绿、绿红四对；源码与截图上这四对都各有两个交点。扣合与断口由 SR-04.C1/C3 判"
+    },
+    {
+     "evidence_id": "SR-02.C8",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "medium",
+      "deduction": 1.0,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 说有“重影和双线效果”。复核：环是 SVG 纯色描边，没有阴影、外描边或立体效果；交点附近多出的短弧和断口是叠放分段画错，同一事实已在 SR-04.C3 扣过，本条不重复"
+    },
+    {
+     "evidence_id": "SR-04.C2",
+     "pipeline": {
+      "verdict": "UNRESOLVED",
+      "band": null,
+      "deduction": 0,
+      "source": "judge"
+     },
+     "verdict": "FAIL",
+     "band": "light",
+     "deduction": 0.25,
+     "reason": "依赖政策（规则 dependency_policy 第三条、DEC-029）：四对环在两个交点都是下排环在上，没有一对扣在一起，方向条件无法判定，一并 FAIL；叠放这一事实已在 SR-04.C1 扣过，本条取轻档下沿 0.25"
+    }
+   ],
+   "final_fails": {
+    "SR-02.C4": {
+     "band": "medium",
+     "deduction": 1.0,
+     "source": "judge"
+    },
+    "SR-04.C1": {
+     "band": "severe",
+     "deduction": 1.3,
+     "source": "judge"
+    },
+    "SR-04.C2": {
+     "band": "light",
+     "deduction": 0.25,
+     "source": "agent_review"
+    },
+    "SR-04.C3": {
+     "band": "medium",
+     "deduction": 1.0,
+     "source": "judge"
+    }
+   },
+   "modules": [
+    {
+     "id": "M1",
+     "cap": 1.5,
+     "deductions": 0,
+     "score": 1.5
+    },
+    {
+     "id": "M2",
+     "cap": 8.5,
+     "deductions": 3.55,
+     "score": 4.95
+    }
+   ],
+   "D": 6.45,
+   "gate_penalty": 0,
+   "round_score": 6.45,
+   "status": "PENDING_USER_CONFIRMATION"
+  },
+  "qwen3.8-max": {
+   "pipeline": {
+    "counts": {
+     "PASS": 25,
+     "FAIL": 2,
+     "UNRESOLVED": 0
+    },
+    "publication_status": "PREPARATION_ONLY",
+    "judged_deductions": {
+     "SR-02.C4": 1.0,
+     "SR-03.C5": 1.0
+    },
+    "failed_gates": [],
+    "modules_unresolved_as_zero": [
+     {
+      "id": "M1",
+      "cap": 1.5,
+      "deductions": 0,
+      "score": 1.5
+     },
+     {
+      "id": "M2",
+      "cap": 8.5,
+      "deductions": 2.0,
+      "score": 6.5
+     }
+    ],
+    "score_unresolved_as_zero": 8.0
+   },
+   "adjudications": [
+    {
+     "evidence_id": "SR-03.C5",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "medium",
+      "deduction": 1.0,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 说环线“明显比十五分之一粗很多”。复核：源码环线 13、外径约 213，约 1/16，截图上是细环。Judge 判错"
+    },
+    {
+     "evidence_id": "SR-04.C1",
+     "pipeline": {
+      "verdict": "PASS",
+      "band": null,
+      "deduction": 0,
+      "source": "judge"
+     },
+     "verdict": "FAIL",
+     "band": "medium",
+     "deduction": 1.0,
+     "reason": "Judge 判 PASS。复核逐个交点截图：蓝黄两个交点都是黄在上，绿红两个交点都是绿在上，这两对只是叠放；黄黑两处交点挤成三色汇合，看不出扣合；只有黑绿一上一下。四对中两对明确未扣、一对看不清，取中档 1.0"
+    }
+   ],
+   "final_fails": {
+    "SR-02.C4": {
+     "band": "medium",
+     "deduction": 1.0,
+     "source": "judge"
+    },
+    "SR-04.C1": {
+     "band": "medium",
+     "deduction": 1.0,
+     "source": "agent_review"
+    }
+   },
+   "modules": [
+    {
+     "id": "M1",
+     "cap": 1.5,
+     "deductions": 0,
+     "score": 1.5
+    },
+    {
+     "id": "M2",
+     "cap": 8.5,
+     "deductions": 2.0,
+     "score": 6.5
+    }
+   ],
+   "D": 8.0,
+   "gate_penalty": 0,
+   "round_score": 8.0,
+   "status": "PENDING_USER_CONFIRMATION"
+  },
+  "deepseek-v4-pro-0813": {
+   "pipeline": {
+    "counts": {
+     "PASS": 9,
+     "FAIL": 18,
+     "UNRESOLVED": 0
+    },
+    "publication_status": "PREPARATION_ONLY",
+    "judged_deductions": {
+     "SR-01.C5": 0.8,
+     "SR-01.C8": 1.5,
+     "SR-02.C1": 1.5,
+     "SR-02.C2": 1.3,
+     "SR-02.C3": 1.5,
+     "SR-02.C4": 1.5,
+     "SR-02.C5": 1.5,
+     "SR-02.C6": 1.5,
+     "SR-02.C7": 1.5,
+     "SR-03.C1": 1.5,
+     "SR-03.C2": 1.7,
+     "SR-03.C4": 1.5,
+     "SR-03.C5": 1.0,
+     "SR-03.C6": 1.3,
+     "SR-03.C7": 1.3,
+     "SR-04.C1": 1.5,
+     "SR-04.C2": 1.5,
+     "SR-04.C3": 1.3
+    },
+    "failed_gates": [
+     "G4"
+    ],
+    "modules_unresolved_as_zero": [
+     {
+      "id": "M1",
+      "cap": 1.5,
+      "deductions": 2.3,
+      "score": 0
+     },
+     {
+      "id": "M2",
+      "cap": 8.5,
+      "deductions": 22.9,
+      "score": 0
+     }
+    ],
+    "score_unresolved_as_zero": 0
+   },
+   "adjudications": [
+    {
+     "evidence_id": "SR-01.C8",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "DUPLICATE",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 理由是 500 宽时“依然残缺”。源码 SVG 固定 360×180，500 宽时放得下、不需要缩小，排列与宽屏一致；“残缺”是上排三环被 SVG 顶边裁掉的同一事实，记在 SR-02.C1"
+    },
+    {
+     "evidence_id": "SR-02.C2",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.3,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 说上排左侧是黄色。复核：上排从左到右是蓝、黑、红的弧（蓝在 x≈460–520、黑居中、红在右），下排是黄、绿，位置颜色都对。Judge 看错"
+    },
+    {
+     "evidence_id": "SR-02.C3",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "源码上排圆心 (0,0)、(130,0)、(260,0)，同一水平线、等距 130；截图上三段弧的底部也在同一高度。残缺记在 SR-02.C1"
+    },
+    {
+     "evidence_id": "SR-02.C4",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "FAIL",
+     "band": "medium",
+     "deduction": 1.0,
+     "reason": "结论对、理由不对（不是“严重重叠”）。源码同排圆心距 130、外径 128，缝只有约 2px，环线 8，接近相切。与 qwen 上排相切同一尺度，中档 1.0"
+    },
+    {
+     "evidence_id": "SR-02.C5",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "源码下排圆心同在 y=60，比上排低 60，外径 128，不到半个直径；截图上黄、绿两环等高。Judge 理由是残缺带来的错觉"
+    },
+    {
+     "evidence_id": "SR-02.C6",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "源码黄环 cx=65 正在蓝 0 与黑 130 之间，绿环 cx=195 正在黑 130 与红 260 之间。Judge 把下排当成上排看错"
+    },
+    {
+     "evidence_id": "SR-02.C7",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "源码蓝(0,0) 与黄(65,60) 圆心距约 88，小于两倍半径 120，其余三对同理，四对都各有两个交点，截图上也都相交。扣合由 SR-04 判"
+    },
+    {
+     "evidence_id": "SR-03.C1",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "五个圆 r 都是 60、环线都是 8，外径相同；上排看起来小是被裁掉，记在 SR-02.C1"
+    },
+    {
+     "evidence_id": "SR-03.C2",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.7,
+      "source": "judge"
+     },
+     "verdict": "DUPLICATE",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 理由是蓝、红环“未闭合、是残缺的弧线”，即上排被裁的同一事实，记在 SR-02.C1；看得见的部分是正圆弧，不是椭圆或多边形"
+    },
+    {
+     "evidence_id": "SR-03.C4",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "五个圆 stroke-width 都是 8，截图上环线粗细均匀；Judge 理由是残缺，记在 SR-02.C1"
+    },
+    {
+     "evidence_id": "SR-03.C5",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "medium",
+      "deduction": 1.0,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "Judge 说环线“明显过粗”。源码环线 8、外径 128，约 1/16，截图上是细环。Judge 判错"
+    },
+    {
+     "evidence_id": "SR-03.C6",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.3,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "颜色为 #0081c8、#000000、#ee334e、#fcb131、#00a651，正是中蓝、纯黑、鲜红、金黄、鲜绿；Judge 理由是位置与残缺，不是色相"
+    },
+    {
+     "evidence_id": "SR-03.C7",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.3,
+      "source": "judge"
+     },
+     "verdict": "PASS",
+     "band": null,
+     "deduction": 0,
+     "reason": "每个环都是单一纯色描边，没有渐变或纹理；Judge 理由是残缺，记在 SR-02.C1"
+    },
+    {
+     "evidence_id": "SR-04.C1",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "FAIL",
+     "band": "severe",
+     "deduction": 1.3,
+     "reason": "结论对、理由不对（不是“残缺无法形成”）。源码先画五个整圆，再用裁剪路径补画上层弧，但补画的弧落在环外；逐个交点截图八处都是黄或绿（下排）在上，四对全是叠放。与 kimi 同一现象同值，重档 1.3"
+    },
+    {
+     "evidence_id": "SR-04.C2",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.5,
+      "source": "judge"
+     },
+     "verdict": "FAIL",
+     "band": "light",
+     "deduction": 0.25,
+     "reason": "依赖政策（规则 dependency_policy 第三条、DEC-029）：四对环在两个交点都是下排环在上，没有一对扣在一起，方向条件无法判定，一并 FAIL；叠放这一事实已在 SR-04.C1 扣过，本条取轻档下沿 0.25"
+    },
+    {
+     "evidence_id": "SR-04.C3",
+     "pipeline": {
+      "verdict": "FAIL",
+      "band": "severe",
+      "deduction": 1.3,
+      "source": "judge"
+     },
+     "verdict": "FAIL",
+     "band": "light",
+     "deduction": 0.5,
+     "reason": "复核：蓝黄、黑绿两处交点外侧各有一个约 4px 的蓝色或黑色小方块，是补画弧的裁剪路径边角，属于条文说的杂色；其余交点干净。Judge 的“断口”说法夸大，取轻档 0.5"
+    }
+   ],
+   "final_fails": {
+    "SR-01.C5": {
+     "band": "medium",
+     "deduction": 0.8,
+     "source": "program"
+    },
+    "SR-02.C1": {
+     "band": "severe",
+     "deduction": 1.5,
+     "source": "judge"
+    },
+    "SR-02.C4": {
+     "band": "medium",
+     "deduction": 1.0,
+     "source": "agent_review"
+    },
+    "SR-04.C1": {
+     "band": "severe",
+     "deduction": 1.3,
+     "source": "agent_review"
+    },
+    "SR-04.C2": {
+     "band": "light",
+     "deduction": 0.25,
+     "source": "agent_review"
+    },
+    "SR-04.C3": {
+     "band": "light",
+     "deduction": 0.5,
+     "source": "agent_review"
+    }
+   },
+   "modules": [
+    {
+     "id": "M1",
+     "cap": 1.5,
+     "deductions": 0.8,
+     "score": 0.7
+    },
+    {
+     "id": "M2",
+     "cap": 8.5,
+     "deductions": 4.55,
+     "score": 3.95
+    }
+   ],
+   "D": 4.65,
+   "gate_penalty": 2,
+   "round_score": 2.65,
+   "status": "PENDING_USER_CONFIRMATION",
+   "note": "门禁 G4 FAIL：<style> 写在 <head> 之外。上排三环的圆心放在 SVG 的 y=0，上半圈被 SVG 顶边裁掉，蓝环只剩约四分之一；这一事实只在 SR-02.C1 扣一次，其余因“残缺”判 FAIL 的条件按各自要看的事实重判。"
+  }
+ }
+}

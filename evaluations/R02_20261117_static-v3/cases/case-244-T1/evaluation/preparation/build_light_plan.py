@@ -163,9 +163,9 @@ def build_documents(acquisition, compiled, registry, input_data, destination,
     load_plan(config)
     budget = {
         "contract_version": "case244-cost-allocation/1.0", "round_id": "R02_20261117_static-v3",
-        "case_cap_cny": 20, "gt_cap_cny": 1, "model_cap_cny": 0.8, "model_count": 3,
-        "subject_caps_cny": {"GT": 1, "kimi-k3": 0.8, "deepseek-v4-pro-0813": 0.8, "qwen3.8-max": 0.8},
-        "budget_source": "User: one 20 CNY cap for every call since 2026-12-08 across cases (generation and Judge); GT self-test at most 1 CNY (2026-12-22 08:34Z). Model caps about twice the case-236 per-model cost scaled to 27 conditions.",
+        "case_cap_cny": 10, "gt_cap_cny": 1, "model_cap_cny": 3, "model_count": 3,
+        "subject_caps_cny": {"GT": 1, "kimi-k3": 3, "deepseek-v4-pro-0813": 3, "qwen3.8-max": 3},
+        "budget_source": "User 2026-12-22: GT self-test at most 1 CNY (08:34Z); no total cap, only per-output evaluation costs (08:55Z), 3 CNY each as set for case-243 (08:51Z).",
         "client": "scripts.eval_rules_generation.runtime.cost_control.CostClient",
         "judge_entry": "scripts.eval_rules_generation.runtime.light_judge_v1_2_2.execute",
         "severity_entry": "scripts.eval_rules_generation.runtime.experiment.light_severity_v1_2_2.grade_failed_evidence",
@@ -173,7 +173,7 @@ def build_documents(acquisition, compiled, registry, input_data, destination,
             "Judge verdict, format/member retries and severity share the same subject CostClient and ledger.",
             "Reserve before sending; SETTLED adds usage-priced cost; UNKNOWN retains reservation and halts calls.",
             "Case occupied cost is sum of all settled amounts and unknown reservations, never only successful calls.",
-            "The case cap is 20 CNY minus every other ledger since 2026-12-08 and this case's generation (run_paid_evaluation.case_cap).",
+            "No total cap; each subject run is capped separately (run_paid_evaluation.SUBJECT_CAPS).",
         ],
     }
     binding = {

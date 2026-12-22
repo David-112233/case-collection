@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 2，consistency_review 4，frozen 4，generated 2，reported 7
+阶段分布：input_draft 2，consistency_review 4，frozen 3，generated 3，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@
 | [case-241-T1](case-241-T1/) | T1 | [meylon__qByaYVp](https://codepen.io/meylon/pen/qByaYVp) | 圆环凹面、错落连线 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
 | [case-242-T1](case-242-T1/) | T1 | [zenete__BaMbmqW](https://codepen.io/zenete/pen/BaMbmqW) | 房间吊顶、扇叶遮叠 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
 | [case-243-T1](case-243-T1/) | T1 | [alvaromontoro__zxvqodP](https://codepen.io/alvaromontoro/pen/zxvqodP) | 四工位办公室、隔板交错 | generated | duet | 2026-12-22 | pending | 三模型生成完成（generation/case-243_3models_non_thinking_20261222_01，关推理，均 COMPLETE、finish=stop，1.334 元） |
-| [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | frozen | duet | 2026-12-22 | pending | 用户 08:34Z：删掉 然后可以开始完整的自动化评测流程。注意：1. GT自测花费不得超过1元。超过后你来亲自担任Judge。2. 注意我们之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（27 条），在生成之前 |
+| [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | generated | duet | 2026-12-22 | pending | 2026-12-22 三模型生成完成（关推理，0.34 元）；GT 与三份输出 Judge 接口评测（1.17 元），复核改判与模块计分：qwen 8.0、kimi 6.45、deepseek 2.65，待用户确认；GT 门禁 G4 不过（嵌套 html 骨架），release_ready_01 未写 |
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-245_3models_non_thinking_20261222_01，0.799 元） |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | frozen | duet | 2026-12-22 | pending | 用户 08:56Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（78 条），在生成之前 |
 | [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | consistency_review | duet | 2026-12-22 | pending | 第四步：三方一致性检查，已列出不一致与修改方案，待用户确认后再改 / 用户通过 input_draft：开始第四步 |

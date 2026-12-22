@@ -5,9 +5,9 @@ client, usage pricing, HTML normalisation); batch generation/case-244_3models_no
 
 Rules frozen first (registry stage frozen, user's words 2026-12-22 08:34Z "删掉 然后可以开始完整的自动化评测流程……");
 the rules never enter the prompt. Thinking off for all three models (profile extra_body).
-Budget: the user's 20 CNY cap covers all calls since 2026-12-08 across cases (generation and Judge);
-this script counts every other ledger since then (case-230's 12-01 refresh excluded) and refuses a
-reservation that would pass the cap. Failed attempts are kept, never overwritten.
+Budget: the user removed the 20 CNY total on 2026-12-22 08:55Z ("现在开始没有总额，只有GT自测和单份输出评测花费");
+generation has no case cap now. Each request still reserves its worst case before sending and is recorded
+(settled or held) in budget.json; other ledgers are only reported. Failed attempts are kept, never overwritten.
 
     python generate_batch.py            # dry plan only, no API call
     python generate_batch.py --execute  # send the three requests (in parallel)
@@ -41,7 +41,7 @@ TEMPLATE = ROUND / "generation/prompt.txt"
 MODULES = {"kimi-k3": "generate_kimi_k3_output", "qwen3.8-max": "generate_qwen_output",
            "deepseek-v4-pro-0813": "generate_deepseek_output"}
 MAX_TOKENS = 16384
-TOTAL_CAP_CNY = Decimal("20")          # user: all calls since 2026-12-08, every case together
+TOTAL_CAP_CNY = None                   # user 2026-12-22 08:55Z: no total cap any more
 TOKENS_PER_CHAR_UPPER = Decimal("1")   # prompt token upper bound: one token per character
 
 
@@ -112,8 +112,8 @@ def prepare(models):
             "input_snapshot": {"path": rel(snapshot), "sha256": sha(snapshot)},
             "prompt_template": {"path": rel(TEMPLATE), "sha256": sha(TEMPLATE)},
             "prompt": {"path": rel(prompt_path), "sha256": sha(prompt_path)},
-            "plans": plans, "total_cap_cny": str(TOTAL_CAP_CNY),
-            "budget_source": "User: 20 CNY for all calls since 2026-12-08 (generation and Judge, all cases); other ledgers counted at reservation.",
+            "plans": plans, "total_cap_cny": None, "other_ledgers_cny_at_plan": str(other_batches_cost()),
+            "budget_source": "User 2026-12-22 08:55Z: no total cap; only GT self-test and per-output evaluation costs are capped.",
             "generator": rel(__file__)}
     plan_path = BATCH / "plan.json"
     if not plan_path.exists():
@@ -147,11 +147,10 @@ def generate(model, plan, prompt):
     budget_path = BATCH / "budget.json"
     with LOCK:
         budget = read(budget_path) if budget_path.exists() else {
-            "total_cap_cny": str(TOTAL_CAP_CNY), "plan": {"path": rel(BATCH / "plan.json"), "sha256": sha(BATCH / "plan.json")},
+            "total_cap_cny": None, "plan": {"path": rel(BATCH / "plan.json"), "sha256": sha(BATCH / "plan.json")},
             "attempts": []}
         reservation = Decimal(entry["reservation_cny"])
-        if other_batches_cost() + settled(budget) + held(budget) + reservation >= TOTAL_CAP_CNY:
-            raise SystemExit(model + ": reservation would pass the shared 20 CNY cap")
+        # No total cap since 2026-12-22 08:55Z (user); the reservation is still recorded before sending.
         started = now()
         row = {"model": model, "attempt": attempt_no, "status": "SENT", "reservation_cny": entry["reservation_cny"],
                "started_at": started}

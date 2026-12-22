@@ -2,10 +2,9 @@
 
 Adapted from case-236 (same runtime path: fresh gates/binding/acquisition, program proofs,
 Light Judge 1.2.2, per-FAIL severity, one CostClient per subject run).
-Budget (user): one 20 CNY cap for every call since 2026-12-08 across cases, generation and
-Judge together. case_cap() is 20 minus every other ledger in the round (generation batches and
-Judge summaries of other cases, case-230's 12-01 refresh excluded, as in case-243's
-generate_batch.py) and this case's generation; read again at every reservation.
+Budget (user 2026-12-22 08:55Z): "现在开始没有总额，只有GT自测和单份输出评测花费" -- no total cap;
+each subject run has its own cap (GT 1 CNY; each model output 3 CNY, the per-output cap the user set
+for case-243 at 08:51Z). case_cap() is the sum of the subject caps; other ledgers are only reported.
 GT self-test: at most 1 CNY (user 2026-12-22 08:34Z: "GT自测花费不得超过1元。超过后你来亲自担任Judge");
 conditions left after the cap are judged by Claude and recorded at adjudication.
 Model outputs are admitted as existing files (DEC-030 subject identity); their chronology and
@@ -33,9 +32,9 @@ from scripts.eval_rules_generation.runtime.light_batching import load_plan
 
 CASE = Path(__file__).resolve().parents[2]
 RUNS = CASE / "evaluation/paid_runs"
-SUBJECT_CAPS = {"GT": 1, "kimi-k3": 0.8, "deepseek-v4-pro-0813": 0.8, "qwen3.8-max": 0.8}   # GT 1: user; models: about twice the case-236 per-model cost scaled to 27 conditions
+SUBJECT_CAPS = {"GT": 1, "kimi-k3": 3, "deepseek-v4-pro-0813": 3, "qwen3.8-max": 3}   # user: GT self-test 1, each output 3
 ACTIVE_SUBJECTS = tuple(SUBJECT_CAPS)
-TOTAL_CAP = Decimal("20")                          # user: every call since 2026-12-08, all cases, generation and Judge
+TOTAL_CAP = Decimal(sum(SUBJECT_CAPS.values()))     # no total cap (user 08:55Z): only the subject caps
 GENERATION = CASE.parents[1] / "generation/case-244_3models_non_thinking_20261222_01"
 GENERATION_BY_SUBJECT = {}
 RULES_WRITTEN_UTC = "2026-12-22T08:36:49+00:00"   # freeze commit ff045b4 (last manual_v1 change)
@@ -70,7 +69,7 @@ def other_ledgers_cost():
 
 
 def case_cap():
-    return float(TOTAL_CAP - other_ledgers_cost() - generation_cost())
+    return float(TOTAL_CAP)
 
 
 def budget_summary(directory=RUNS):
@@ -101,7 +100,7 @@ def budget_summary(directory=RUNS):
             "generation_cost_cny": float(generation_cost()), "settled_cny": settled,
             "unknown_reserved_cny": unknown, "occupied_cny": settled + unknown,
             "other_ledgers_cny": float(other_ledgers_cost()),
-            "generation_cost_included": "subtracted from the case cap together with every other ledger since 2026-12-08 (one 20 CNY cap)",
+            "generation_cost_included": "reported only; no total cap since 2026-12-22 08:55Z (user)",
             "cost_basis": "Provider usage times repository local prices; not invoice. Unknown holds remain occupied."}
 
 
