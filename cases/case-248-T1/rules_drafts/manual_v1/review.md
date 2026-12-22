@@ -1,6 +1,6 @@
 # case-248 manual_v1 采分点审核稿
 
-2026-12-22，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-22 通过第一步：“把外链样式表内联，窄屏保留现状。再确认一遍input_full完整覆盖需求之后开始进入第二步”）。第四步（用户 08:41Z“按方案改”）已按 [consistency_review.md](consistency_review.md) 修改：来源改到最终 [input.json](../../input.json)，去掉 9 处 input 没有的界限数值，3 处补从宽说明。未冻结、未对 GT 自测、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成。
+2026-12-22，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-22 通过第一步：“把外链样式表内联，窄屏保留现状。再确认一遍input_full完整覆盖需求之后开始进入第二步”）。第四步（用户 08:41Z“按方案改”）已按 [consistency_review.md](consistency_review.md) 修改：来源改到最终 [input.json](../../input.json)，去掉 9 处 input 没有的界限数值，3 处补从宽说明。用户 08:49Z“好，开始进行完整的自动化评测流程……”后按原话冻结（生成之前）。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成。
 
 **9 条 Requirement，62 条 mandatory Evidence**（静态 60、动态 2）；判定方式：程序 10、程序→Judge 36、Judge 16。input_full 的 33 个条目都有对应条件，`check_rules.py` 结构检查通过（第四步后按 input.json 校验）。
 

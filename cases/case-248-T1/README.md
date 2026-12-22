@@ -41,4 +41,5 @@
 | 第一步 | [input_full.json](input_full.json) | 用户通过（2026-12-22） |
 | 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) | 用户通过（2026-12-22），模块上限 1 / 1 / 8 |
 | 第三步 | [input.json](input.json)、[input_condense.md](input_condense.md) | 用户通过（2026-12-22） |
-| 第四步 | [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) | 用户确认方案（“按方案改”），规则已改；等用户冻结 |
+| 第四步 | [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) | 用户确认方案（“按方案改”），规则已改 |
+| 冻结 | 规则 manual_v1（62 条）`rule_status: FROZEN_BY_USER_INSTRUCTION`，台账 `frozen` | 用户 08:49Z：“好，开始进行完整的自动化评测流程。注意：1. GT自测环节花费不超过1元。如果超过，你就亲自担任Judge，完成剩余条件和判档。被测模型输出还是要由API来评测。2. 注意之前探讨过的提示词冗余问题”；预算 08:55Z：“现在开始没有总额，只有单份输出评测花费和GT自测花费”（每份输出 3 元） |
