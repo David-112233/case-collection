@@ -1,0 +1,119 @@
+{
+  "case_id": "case-254",
+  "state_templates": {
+    "wide": {
+      "scenario": "initial_wide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "wide2": {
+      "scenario": "initial_wide2",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_0": {
+      "scenario": "dr_still",
+      "phase": "dr_still_0",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_2s": {
+      "scenario": "dr_still",
+      "phase": "dr_still_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_wide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_wide2": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_still": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_still_0",
+        "dr_still_2s"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_0"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_2s"
+          ],
+          "observation_label": "after 2 s idle"
+        }
+      ],
+      "restore": "isolated page; pointer outside; disposed afterwards"
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x900 and 1600x900 (rules render_baseline); wide2 only feeds the conditions whose sample_viewports list it.",
+      "Each static state adds one full-document image plus one 2x zoom of the lighthouse-and-boat region (region_fraction 0.10-0.60 x 0.28-1.0); supplemental scroll views disabled to avoid duplicate images. The rules mention 3x detail crops; one 2x region zoom per state replaces them to keep the prompt lean (user: 注意之前探讨过的提示词冗余问题).",
+      "DR-01: collector captures on load and after 2 s idle; hover and click are measured by the program probe.",
+      "Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py)."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "83eaa4eb345aaacc3ba6cc2431b101a83b328ad854132f13af9deacb20751b17",
+  "auxiliary_states": []
+}
