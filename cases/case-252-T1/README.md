@@ -1,6 +1,6 @@
 # Responsive banners (clean markup, CSS grid & variables)
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`）已删，需要时到 git 历史里找；旧的 GT 记录 `review_20261124/` 暂时保留（里面有 GT 相对来源的差异），是否删除待用户统一。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)，未改；外链 prefixfree 脚本待用户定），第一步 [input_full.json](input_full.json) 已写，等用户审核。
 
 来源：<https://codepen.io/thebabydino/pen/pBmMaJ>（作者 thebabydino，CodePen 公开作品，默认 MIT 许可）
 
@@ -32,6 +32,7 @@
 - **档位复核：** 仍为 **T1**（无任何动态、无交互），目录名不变。
 - **自检：** 截图测量脚本 [review_20261124/shot_gt.py](review_20261124/shot_gt.py)，渲染核对见 [review_20261124/static_check.md](review_20261124/static_check.md)。
 
-## input 草稿（2026-11-24，duet）
+## GT 核对与第一步（2026-12-22，duet）
 
-[input.json](input.json) 由 GT 写出，外观经云端浏览器渲染核对（1280、500 宽），等用户审核 GT 与 input。取舍与待定问题见 [input_problem.md](input_problem.md)。
+- GT 核对见 [review_20261222/static_check.md](review_20261222/static_check.md)：唯一的外部资源是 prefixfree 脚本，会使 G4 不通过；拦掉它后 10 个视口截图逐像素不变。删不删由用户定，GT 暂未改。
+- 第一步 [input_full.json](input_full.json)：宽屏、窄屏两种版式都写了（窄屏是作品“Responsive banners”的一部分），是否保留窄屏一节由用户定。
