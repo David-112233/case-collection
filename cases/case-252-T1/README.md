@@ -1,6 +1,6 @@
 # Responsive banners (clean markup, CSS grid & variables)
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`）已删，需要时到 git 历史里找；旧的 GT 记录 `review_20261124/` 暂时保留（里面有 GT 相对来源的差异），是否删除待用户统一。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），按用户决定删了外链 prefixfree 脚本，第一步 [input_full.json](input_full.json) 用户已通过（“可以进入第二步”），第二步规则草稿 [rules_drafts/manual_v1](rules_drafts/manual_v1/review.md) 已写，等用户定模块上限。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`）已删，需要时到 git 历史里找；旧的 GT 记录 `review_20261124/` 暂时保留（里面有 GT 相对来源的差异），是否删除待用户统一。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），按用户决定删了外链 prefixfree 脚本，第一步 [input_full.json](input_full.json) 用户已通过（“可以进入第二步”），第二步规则草稿 [rules_drafts/manual_v1](rules_drafts/manual_v1/review.md) 已写，模块上限用户已定（页面 1、投影 0.5、横幅 8.5）。
 
 来源：<https://codepen.io/thebabydino/pen/pBmMaJ>（作者 thebabydino，CodePen 公开作品，默认 MIT 许可）
 
@@ -37,4 +37,4 @@
 
 - GT 核对见 [review_20261222/static_check.md](review_20261222/static_check.md)：唯一的外部资源是 prefixfree 脚本，会使 G4 不通过。用户原话“删掉”，已从 GT 删除这一行 `<script>`；删后 10 个视口截图与删前逐像素相同，页面不再有外部请求。新的完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
 - 第一步 [input_full.json](input_full.json)：宽屏、窄屏两种版式都写了（窄屏是作品“Responsive banners”的一部分），窄屏一节按用户原话“留着”保留。
-- 第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)（2026-12-22）：9 条 Requirement、83 条 Evidence，由 `build_rules.py` 生成，`check_rules.py` 通过；合并与未合并的条件、模块上限建议见 review.md。
+- 第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)（2026-12-22）：9 条 Requirement、98 条 Evidence（按“取值不同要拆开”复查后由 83 条拆到 98 条），由 `build_rules.py` 生成，`check_rules.py` 通过；合并与未合并的条件、模块上限建议见 review.md。

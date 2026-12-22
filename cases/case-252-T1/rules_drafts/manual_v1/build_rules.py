@@ -85,20 +85,27 @@ ev('1.5', '一屏放得下全部四条，不出现滚动条', '1280×640 的视�
 ev('1.6', '所有文字都是无衬线体', '标题、说明文字和编号都是无衬线体；衬线体、等宽体或手写体不满足。', PJ, 'both', members=['标题', '说明文字', '编号'])
 
 req('SR-02', '四条横幅的配色、编号和文字', 'banners.content')
-ev('2.1+2.2+2.3+2.4+2.5', '配色用在彩色细线和编号圆标的圆片上',
-   '每条横幅的彩色细线和编号圆片用同一种配色，从上到下四条依次为：橙红（浅橙到砖红）、青绿（浅薄荷绿到深青绿）、深棕（灰棕到近黑的深棕）、草绿（浅黄绿到深绿）；色系不对、顺序不对，或细线与圆片不同色不满足。', PJ, 'both', members=B4V)
-ev('2.2+2.3+2.4+2.5+2.1', '编号“01”', '四条横幅的编号从上到下依次为“01”“02”“03”“04”，两位数字带前导零；写成“1”或顺序不对不满足。', P, 'both', members=B4V)
-ev('2.2+2.3+2.4+2.5+2.1', '标题“gingerbread”', '四条横幅的标题从上到下依次逐字为“gingerbread”“brownie”“ice cream”“lava cake”，全部小写；缺失、改写、改大小写或顺序不对不满足。', P, 'both', members=B4V,
-   note='input_full 4.5.3“全部小写”由逐字一致的文案一并判，不另设条件。')
-ev('2.2+2.3+2.4+2.5+2.1', '说明“Pancake muffin chocolate syrup brownie.”',
-   '四条横幅的说明文字从上到下依次逐字为“Pancake muffin chocolate syrup brownie.”“Cake lemon berry muffin plum macaron.”“Wafer apple tart pie muffin gingerbread.”“Liquorice plum topping chocolate lemon.”；缺失、改写或顺序不对不满足。', P, 'both', members=B4V,
-   note='input_full 4.6.2“句首字母大写，以英文句号结尾”由逐字一致的文案一并判，不另设条件。')
+BANNERS = [
+    ('2.2', '第一条', '橙红', '橙红（上方浅橙，下方砖红）', '01', 'gingerbread', 'Pancake muffin chocolate syrup brownie.'),
+    ('2.3', '第二条', '青绿', '青绿（上方浅薄荷绿，下方深青绿）', '02', 'brownie', 'Cake lemon berry muffin plum macaron.'),
+    ('2.4', '第三条', '深棕', '深棕（上方灰棕，下方近黑的深棕）', '03', 'ice cream', 'Wafer apple tart pie muffin gingerbread.'),
+    ('2.5', '第四条', '草绿', '草绿（上方浅黄绿，下方深绿）', '04', 'lava cake', 'Liquorice plum topping chocolate lemon.'),
+]
+for ref, nth, cname, cdesc, num, title, desc in BANNERS:
+    ev(ref + '+2.1', cname, f'从上往下{nth}横幅的彩色细线和编号圆片都是{cdesc}；色系不对，或细线与圆片不同色不满足。', PJ, 'both', members=['宽屏', '窄屏'])
+for ref, nth, cname, cdesc, num, title, desc in BANNERS:
+    ev(ref + '+2.1', f'编号“{num}”', f'从上往下{nth}横幅的编号为“{num}”（两位数字，带前导零）；写成一位数或别的数字不满足。', P, 'both', members=['宽屏', '窄屏'])
+for ref, nth, cname, cdesc, num, title, desc in BANNERS:
+    ev(ref + '+2.1+4.5.3', f'标题“{title}”', f'从上往下{nth}横幅的标题逐字为“{title}”，全部小写；缺失、改写或改大小写不满足。', P, 'both', members=['宽屏', '窄屏'])
+for ref, nth, cname, cdesc, num, title, desc in BANNERS:
+    ev(ref + '+2.1+4.6.2', f'说明“{desc}”', f'从上往下{nth}横幅的说明文字逐字为“{desc}”；缺失或改写不满足。', P, 'both', members=['宽屏', '窄屏'])
 
 req('SR-03', '投影', 'banners.shadow')
 ev('3.1', '每条横幅正下方各一片', '每条横幅下方都有一片投影；没有投影不满足。', PJ, 'both', members=B4V, key='shadow')
 ev('3.1', '比横幅向下偏移约为横幅高度的五分之一', '投影向下偏移，下方露出的部分约为宽屏横幅高度的五分之一；投影只在上方、四周均匀，或向下伸出超过横幅高度的一半不满足。', J, 'both', members=['宽屏', '窄屏'])
 ev('3.1', '左右与横幅大致对齐', '投影左右与横幅大致对齐，没有明显偏向页面左侧或右侧。', J, 'both', members=['宽屏', '窄屏'])
-ev('3.2', '与横幅外形相同', '投影的外形跟随横幅：宽屏下两端是圆的，窄屏下是长方形的一整条。', J, 'both', members=['宽屏', '窄屏'])
+ev('3.2', '与横幅外形相同', '宽屏下投影的外形跟随胶囊形横幅，两端是圆的；方角的长方形投影不满足。', J)
+ev('3.2', '与横幅外形相同', '窄屏下投影的外形跟随长方形横幅，是占满宽度的一整条；两端是圆的不满足。', J, 'narrow')
 ev('3.2', '边缘模糊、向外渐淡', '投影边缘模糊、向外渐渐变淡；边缘清晰的实色块或描边不满足。', J, 'both', members=['宽屏', '窄屏'])
 ev('3.3', '很淡的灰色，半透明', '投影是很淡的灰色；浓黑、彩色或明显盖住背景的深色投影不满足。', PJ, 'both', members=['宽屏', '窄屏'])
 
@@ -163,7 +170,8 @@ req('SR-08', '窄屏版式', 'banners.narrow')
 ev('5.1+1.3', '占满页面宽度，左右不留边', '窄屏下每条横幅占满页面宽度，左右不留边；仍是固定宽度的胶囊、两侧留白或超出页面不满足。', P, 'narrow', members=B4)
 ev('5.1+1.3', '为直角长方形，四角没有圆角', '窄屏下横幅是直角长方形，四角没有圆角，两端不是半圆。', PJ, 'narrow', members=B4)
 ev('5.2', '彩色细线成为一个直角长方形边框，四边都完整可见', '窄屏下彩色细线是一个直角长方形边框，四边（包括左边）都完整可见，没有被别的部件盖住一段。', PJ, 'narrow', members=B4)
-ev('5.2', '外框宽度、细线粗细和各层颜色与宽屏相同', '窄屏下外框宽度和彩色细线粗细与宽屏大致相同；明显变宽、变细或消失不满足。', P, 'both', members=['外框', '彩色细线'])
+ev('5.2', '外框宽度、细线粗细和各层颜色与宽屏相同', '窄屏下外框宽度与宽屏大致相同；明显变宽或变细不满足。', P, 'both')
+ev('5.2', '外框宽度、细线粗细和各层颜色与宽屏相同', '窄屏下彩色细线粗细与宽屏大致相同；明显变粗或变细不满足。', P, 'both')
 ev('5.3', '没有斜切标签', '窄屏下没有斜切标签。', PJ, 'narrow', members=B4)
 ev('5.3', '编号圆标没有灰色圆环', '窄屏下圆片外没有灰色圆环。', PJ, 'narrow', members=B4)
 ev('5.4', '缩小到与标题文字大致同高', '窄屏下圆片缩小到与标题文字大致同高，明显小于宽屏圆片；仍与宽屏一样大，或小到不到标题字高的一半不满足。', P, 'both', members=B4)
@@ -172,7 +180,8 @@ ev('5.4', '上下对齐标题行的中间', '窄屏下圆片与标题行上下�
 ev('5.5', '紧接在圆片右侧', '窄屏下标题紧接在圆片右侧，中间只有很小的空隙；隔着大段空白不满足。', P, 'narrow', members=B4)
 ev('5.6', '从底板左边开始，与圆片左边大致对齐，不再与标题左对齐', '窄屏下说明文字在标题下一行，从底板左边开始，与圆片左边大致对齐；仍与标题左对齐（缩进在圆片右边）不满足。', P, 'narrow', members=B4)
 ev('5.6', '页面窄到手机竖屏宽度时自动折成两行', '375 宽时说明文字自动折行，完整显示在横幅内；不折行而超出横幅、被截断或缩小字号挤成一行不满足。', P, 'narrow', members=B4)
-ev('5.7', '文字字号与宽屏相同', '窄屏下标题和说明文字的字号与宽屏相同，没有随页面变窄而缩小。', P, 'both', members=['标题', '说明文字'])
+ev('5.7', '文字字号与宽屏相同', '窄屏下标题字号与宽屏相同，没有随页面变窄而缩小。', P, 'both')
+ev('5.7', '文字字号与宽屏相同', '窄屏下说明文字字号与宽屏相同，没有随页面变窄而缩小。', P, 'both')
 ev('5.7', '不出现横向滚动条', '窄屏下页面没有横向滚动条，内容没有超出页面右边。', P, 'narrow')
 
 # ================================================================ dynamic
@@ -203,18 +212,19 @@ prerequisites = [
     pre(KEYS['banners'], banner_down, '确认缺少某条横幅时，只阻断与该条有关的成员', 'wide+narrow'),
     pre(KEYS['shadow'], ids('SR-03', KEYS['shadow']), '确认某条横幅没有投影', 'wide+narrow'),
     pre(KEYS['frame'], ['SR-04.C3', 'SR-04.C4', 'SR-04.C5', 'SR-04.C7', 'SR-08.C4'], '确认某条横幅没有外框', 'wide+narrow'),
-    pre(KEYS['line'], ['SR-04.C7', 'SR-04.C8', 'SR-04.C9', 'SR-04.C10', 'SR-08.C3'], '确认某条横幅没有彩色细线', 'wide+narrow'),
+    pre(KEYS['line'], ['SR-04.C7', 'SR-04.C8', 'SR-04.C9', 'SR-04.C10', 'SR-08.C3', 'SR-08.C5'], '确认某条横幅没有彩色细线', 'wide+narrow'),
     pre(KEYS['badge'], ids('SR-06', KEYS['badge']), '确认某条横幅没有编号圆标；窄屏的圆片条件另看窄屏是否有圆片'),
     pre(KEYS['crescent'], ['SR-06.C12'], '确认圆片上没有月牙形暗带'),
-    pre(KEYS['label'], ids('SR-07', KEYS['label']) + ['SR-04.C9', 'SR-06.C4'], '确认某条横幅没有斜切标签'),
+    pre(KEYS['label'], ids('SR-07', KEYS['label']) + ['SR-04.C10', 'SR-06.C4'], '确认某条横幅没有斜切标签'),
 ]
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
 MODULES = [
-    {'id': 'M1', 'name': '页面背景、排列与静止', 'cap': None, 'requirements': ['SR-01', 'DR-01']},
-    {'id': 'M2', 'name': '投影', 'cap': None, 'requirements': ['SR-03']},
-    {'id': 'M3', 'name': '横幅', 'cap': None, 'requirements': ['SR-02', 'SR-04', 'SR-05', 'SR-06', 'SR-07', 'SR-08']},
+    {'id': 'M1', 'name': '页面背景、排列与静止', 'cap': 1.0, 'requirements': ['SR-01', 'DR-01']},
+    {'id': 'M2', 'name': '投影', 'cap': 0.5, 'requirements': ['SR-03']},
+    {'id': 'M3', 'name': '横幅', 'cap': 8.5, 'requirements': ['SR-02', 'SR-04', 'SR-05', 'SR-06', 'SR-07', 'SR-08']},
 ]
+assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
 rules = {
@@ -261,12 +271,12 @@ rules = {
     'dynamic_requirements': DYN,
     'dimension_policy': {'dimensions': ['D'], 'reason': 'DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动悬停/点击或连续采证。'},
     'granularity_policy': {
-        'parallel': '同一要求作用在四条横幅、宽屏与窄屏两个视口、或标题与说明两个对象上时合为一条，只判一次、定一档；成员见各条 members。',
+        'parallel': '同一要求、同一取值作用在四条横幅、宽屏与窄屏两个视口、或标题与说明两个对象上时合为一条，只判一次、定一档；成员见各条 members。取值不同的不算并列，分开设条件（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）：四条横幅的配色、编号、标题、说明各自一条，宽屏与窄屏投影外形、窄屏外框与细线的粗细、窄屏标题与说明的字号各自一条。',
         'facts': '能独立失败的事实各写一条：有无、位置、大小、形状、颜色、字重、状态分开；一条条件只判一个事实，并列合一只合并同一事实的多个成员。',
         'consequences': '由另一条件必然带来的结果不重复设条件：圆环宽度（外径与圆片直径）、斜边约 45 度（两端位置与宽高比）、窄屏编号几乎撑满圆片（圆片缩小与字号不变）、全部小写和句首大写句号结尾（逐字文案）、四条横幅结构相同（各部件条件逐条横幅判）。',
     },
     'score_modules': {
-        'status': '待用户定上限。模块按 input_full 1.2 的组成部分（横幅、投影）划分，页面整体与背景单列；窄屏版式是同一组横幅在另一视口的样子，归入横幅模块。',
+        'status': '用户 2026-12-22 定（“页面1 投影0.5 横幅8.5”），在任何模型输出生成前设定。模块按 input_full 1.2 的组成部分（横幅、投影）划分，页面整体与背景单列；窄屏版式是同一组横幅在另一视口的样子，归入横幅模块。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -280,9 +290,9 @@ rules = {
         'direct_duplicates': '同一事实只扣一次；门禁与 Evidence 不重复。',
         'shared': {
             '多余元素': '只由 SR-01.C3 判；缺少的部件由其存在条件判。',
-            '配色': '色系与顺序只由 SR-02.C1 判；细线、圆片的上浅下深由 SR-04.C9、SR-06.C10 判。',
-            '文案': '编号、标题、说明逐字由 SR-02.C2–C4 判；大小写不另判。',
-            '窄屏圆片': '有无圆片由 SR-06.C1 的宽屏成员和 SR-08.C7–C9 的窄屏判；圆环有无宽屏由 SR-06.C7、窄屏由 SR-08.C6 判。',
+            '配色': '各条横幅的色系只由 SR-02.C1–C4 判；细线、圆片的上浅下深由 SR-04.C9、SR-06.C10 判。',
+            '文案': '编号由 SR-02.C5–C8、标题由 C9–C12、说明由 C13–C16 逐条横幅判；大小写不另判。',
+            '窄屏圆片': '有无圆片由 SR-06.C1 的宽屏成员和 SR-08.C8–C10 的窄屏判；圆环有无宽屏由 SR-06.C7、窄屏由 SR-08.C7 判。',
             '宽高与缩放': 'SR-01.C8 判不随页面缩放，C9 判宽高比，C10 判占页面宽度的比例，C11 判一屏放下。',
         },
         'owner_index': [{'evidence_id': k, 'target': e['target'], 'state': e['state']} for k, e in EV.items()],
@@ -295,7 +305,7 @@ rules = {
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
                      'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['module caps (user decides)', 'consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -304,7 +314,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：上限待定，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
