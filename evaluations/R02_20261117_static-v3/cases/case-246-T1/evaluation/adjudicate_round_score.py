@@ -4,7 +4,8 @@ Reads paid_runs/<model> (Judge API runs, each under the user's 3 CNY per-output 
 round_final_score.json with two scores per model:
 - pipeline: the Judge/program verdicts as they are; UNRESOLVED charges nothing.
 - proposed: pipeline plus Claude's review proposals in ADJ (Judge misses checked against the run's own
-  screenshots and the output source). Status PROPOSED_AWAITING_USER: the user decides whether they stand.
+  screenshots and the output source). Status USER_CONFIRMED_ADJUDICATIONS: the user chose these on
+  2026-12-22 09:29Z ("用建议分"), so the proposed score is the final score.
 Scoring (eval_rules.json score_modules): D = sum over modules of max(0, cap - deductions); caps M1 page 1,
 M2 room 1, M3 bookcase 3.5, M4 books 4.5; Final = max(0, D - 2 x ordinary gate violations). No gate failed.
 Bands (DEC-052): light 0.25-0.75, medium 0.75-1.25, severe 1.25-1.75. Run directories are not modified.
@@ -56,7 +57,8 @@ def main():
     result = {"case_id": "case-246", "round": "R02_20261117_static-v3",
               "release": "evaluation/runtime/release_candidate_01.json",
               "rules": "rules_drafts/manual_v1/eval_rules.json（用户 2026-12-22 08:56Z 冻结，78 条，模块上限 1/1/3.5/4.5）",
-              "status": "PROPOSED_AWAITING_USER",
+              "status": "USER_CONFIRMED_ADJUDICATIONS", "user_words": "用建议分（2026-12-22 09:29Z）",
+              "final_scores": {},
               "modules": MODULES, "subjects": {}}
     gt = json.loads((HERE / "agent_judge_gt/gt_supplement.json").read_text(encoding="utf-8"))
     result["gt"] = {"counts": gt["counts"], "note": "GT 78 条全过：接口与程序 35 条，Claude 补判 43 条（用户允许）"}
@@ -87,6 +89,7 @@ def main():
             "pipeline": {"counts": {k: sum(v["verdict"] == k for v in pipe.values()) for k in ("PASS", "FAIL", "UNRESOLVED")},
                          "modules": pm, "final": pt},
             "proposed": {"modules": qm, "final": qt, "changes": changes}}
+        result["final_scores"][s] = qt
         print(s, "pipeline", pt, "proposed", qt)
     (HERE / "round_final_score.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

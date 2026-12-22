@@ -6,3 +6,4 @@
 4. GT：0.529 元、4 次请求后下一批预留会超 1 元，停在 35 PASS / 43 UNRESOLVED。Claude 按用户许可补判 43 条，用同一采集图和 3 倍渲染（agent_judge_gt/render_zoom.py），全部通过（agent_judge_gt/gt_supplement.json）。左墙内部有几个单像素暗点，是 SwiftShader 下 3D 接缝漏点，不在页面边缘。
 5. 三个模型依次运行，各自账本都在 3 元以内，没有因预留停批。
 6. 复核：adjudicate_round_score.py 记下 Judge 漏判和未决条件的改判建议（状态 PROPOSED_AWAITING_USER），流水线分和建议分都写进 round_final_score.json。运行目录未改动。
+7. 用户 09:29Z “用建议分”：13 处改判确认，最终 kimi 5.75、qwen 0.75、deepseek 1.0；阶段 reported。
