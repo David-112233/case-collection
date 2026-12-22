@@ -39,4 +39,5 @@
 |---|---|---|
 | 准备：确认 GT | [review_20261222/](review_20261222/static_check.md) | 用户已定两处，重置样式表已内联 |
 | 第一步 | [input_full.json](input_full.json) | 用户通过（2026-12-22） |
-| 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) | 草稿，待用户审核 |
+| 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) | 用户通过（2026-12-22），模块上限 1 / 1 / 8 |
+| 第三步 | [input.json](input.json)、[input_condense.md](input_condense.md) | 已写（2026-12-22），待用户审核 |

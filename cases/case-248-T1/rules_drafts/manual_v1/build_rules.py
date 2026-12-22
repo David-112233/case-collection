@@ -245,7 +245,7 @@ rules = {
         'consequences': '由另一条件必然带来的结果不重复设条件：第二张原图最矮、第三张最高；纸高随图片比例、比原图略高；纸上图片比原图略宽；六块折面大小相同。',
     },
     'score_modules': {
-        'status': '上限为 duet 的提议，待用户定（skill：上限由用户定）。模块按 input_full 1.2 的组成部分划分，页面整体与背景单列。',
+        'status': '用户 2026-12-22 定（“可以，模块上限没问题。开始第三步”），在任何模型输出生成前设定。模块按 input_full 1.2 的组成部分划分，页面整体与背景单列。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -273,7 +273,7 @@ rules = {
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
                      'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls', 'user approval of module caps']},
+                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -282,7 +282,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：提议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
