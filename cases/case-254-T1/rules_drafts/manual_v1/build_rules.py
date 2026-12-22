@@ -71,7 +71,7 @@ ev('1.1', '没有纹理', '天空上没有纹理、噪点或图案。', J)
 ev('1.1', '页面顶部的深藏青色', '天空最上端是深藏青色（很深的蓝紫）；纯黑、灰色或明显偏亮不满足。', PJ)
 ev('1.1', '中部的蓝紫色', '天空中部是蓝紫色（偏紫的蓝）；灰色、纯蓝绿或暖色不满足。', PJ)
 ev('1.1', '接近海平线处变成浅天蓝色', '天空靠近海平线的部分是浅天蓝色，比上方明显浅；仍是深色或变成暖色（如晚霞的橙红）不满足。', PJ)
-ev('1.2', '没有文字、按钮或其他元素', '页面上没有文字、按钮，也没有明显多出来的物体（云、飞鸟、第二座灯塔、第二艘船等）。各对象自身多出的小细节不影响本条。', PJ)
+ev('1.2', '没有文字、按钮或其他元素', '页面上没有明显多余的标题、说明文字或按钮。只判这类页面级的多余内容，画面里的小装饰、各对象自身多出的细节不影响本条。', PJ)
 ev('1.3', '礁石和灯塔在最前面', '礁石和灯塔画在天空和海面前面：海平线不从塔身上穿过，塔身和礁石不透出后面的天空和海面。水波纹、星星与灯塔的前后由各自的条件判。', PJ)
 ev('1.6', '都按固定大小绘制，不随页面宽度缩放', '页面从 1280 宽变到 1600 宽时，以下对象的大小不变：灯塔、礁石、远山、海面高度、帆船、月亮、水波纹。随宽度等比放大或缩小不满足。', P, 'two',
    members=['灯塔', '礁石', '远山', '海面高度', '帆船', '月亮', '水波纹'])
@@ -188,7 +188,7 @@ ev('7.6.3', '水平的细条', '水痕是水平的；斜向或弯曲不满足。
 ev('7.6.3', '浅紫白色', '水痕是浅紫白色。', PJ, 'zoom')
 ev('7.6.3', '半透明', '水痕半透明；不透明的实色条不满足。', PJ, 'zoom')
 ev('7.6.3', '越往右越淡，直到消失', '水痕越往右越淡，直到消失；两端一样深或末端突然截断不满足。', J, 'zoom')
-ev('7.7.1+7.3', '紧贴船身底边，向下方偏页面左侧伸出', '船身底边下方紧贴着一块倒影，向下方偏页面左侧伸出；没有倒影或与船身脱开不满足。', J, 'zoom', key='reflection')
+ev('7.7.1+7.3', '紧贴船身底边', '船身底边下方紧贴着一块倒影；没有倒影或与船身脱开不满足（倒影伸出的方向由 SR-09.C12 判）。', J, 'zoom', key='reflection')
 ev('7.7.2', '宽度与船身相当', '倒影宽度与船身相当。', PJ, 'zoom')
 ev('7.7.2', '高度约为整只船高度的一半', '倒影高度约为整只船高度的一半；只有细细一条或比整只船还高不满足。', PJ, 'zoom')
 ev('7.7.3', '平行四边形', '倒影是平行四边形，左右两边是斜的；矩形、三角形或船形倒影不满足。', J, 'zoom')
@@ -200,7 +200,7 @@ req('SR-10', '灯塔的位置、整体与塔身', 'lighthouse', 'element')
 ev('8.1.1+1.4+1.6', '立在礁石顶面上', '两个视口下，页面左下角的礁石上都立着一座灯塔；没有灯塔或不在礁石上不满足。', PJ, 'two', key='lighthouse')
 ev('8.1.1', '右侧只留出约半个塔身宽的礁石', '灯塔立在礁石顶面靠右的位置，右侧只留出约半个塔身宽的礁石；立在礁石中间或左端不满足。', PJ, key='lh_on_rock')
 ev('1.5', '灯塔连同屋顶高约为页面高度的五分之三', '1280×900 下灯塔连同屋顶高约为页面高度的五分之三；不到一半或高出页面上沿不满足。', P)
-ev('1.5', '塔身中线约在页面宽度的 18% 处', '1280×900 下塔身中线约在页面宽度的 18% 处；在页面中线右侧或贴着左边缘不满足。', P)
+ev('1.5', '塔身中线约在页面宽度的 18% 处', '1280×900 下塔身中线离页面左边缘不到页面宽度的五分之一，又不贴着左边缘；塔身中线超过页面宽度的四分之一或塔身贴着左边缘不满足。', P)
 ev('8.1.2', '从上到下依次为屋顶、灯室、栏杆、塔身', '灯塔从上到下依次为屋顶、灯室、栏杆、塔身。', J, 'zoom')
 ev('8.1.3+8.2.1', '塔身上窄下宽，两条侧边向上微微向内收拢', '塔身上窄下宽，两条侧边向上微微向内收拢；上下一样宽或上宽下窄不满足。', PJ)
 ev('8.2.1', '底部宽约为顶部宽的 1.25 倍', '塔身底部宽约为顶部宽的 1.25 倍，收窄看得出但不夸张；底部宽超过顶部的两倍不满足。', PJ)
@@ -212,7 +212,7 @@ ev('8.2.2', '深紫蓝色的斜条纹', '深色条纹是深紫蓝色。', PJ)
 ev('8.2.2', '两种颜色的条纹宽度相同', '深浅两种条纹宽度大致相同。', PJ)
 ev('8.2.2', '从页面左下方斜向右上方', '条纹从页面左下方斜向右上方；斜向右下不满足。', J)
 ev('8.2.2', '倾角约 40 度', '条纹的倾角约 40 度；接近水平（不到 20 度）或接近竖直（超过 60 度）不满足。', PJ)
-ev('8.2.2', '整个塔身上约有四道深色条纹', '整个塔身上约有四道深色条纹；只有一两道或多于七道不满足。', PJ)
+ev('8.2.2', '整个塔身上约有三道深色条纹', '整个塔身上约有三道深色条纹；只有一道或多于六道不满足。', PJ)
 ev('8.2.3', '最靠页面左侧的边缘有一条很细的浅色亮边', '塔身最靠页面左侧的边缘有一条很细的浅色亮边。', J, 'zoom', key='shade')
 ev('8.2.3', '紧挨亮边是一段最暗的深色，向页面右侧逐渐变亮', '塔身靠页面左侧最暗，向页面右侧逐渐变亮，看得出圆柱的立体感；左右一样亮或左亮右暗不满足。', PJ)
 ev('8.2.3', '靠页面右侧边缘的一窄条又略微', '塔身靠页面右侧边缘的一窄条又略微发亮。', J, 'zoom')
@@ -245,7 +245,7 @@ ev('8.6.1', '宽度与塔身顶部相当', '栏杆宽度与塔身顶部相当。
 ev('8.6.1+8.7.1', '比灯室略宽', '栏杆比灯室略宽；比灯室窄或宽出很多不满足。', PJ, 'zoom', key='rail_vs_lantern')
 ev('8.6.1', '约为灯室高度的五分之二', '栏杆很矮，高度约为灯室高度的五分之二；与灯室一样高或更高不满足。', PJ, 'zoom')
 ev('8.6.2', '框内一排约九个小方格', '栏杆框内一排约九个小方格，格与格之间由竖条隔开；没有分格或少于五格、多于十五格不满足。', J, 'zoom')
-ev('8.7.1', '高约为宽的五分之二', '灯室高约为宽的五分之二，是横向扁长的；接近方形或竖长不满足。', PJ, 'zoom', key='lantern_ratio')
+ev('8.7.1', '高约为宽的三分之一', '灯室高约为宽的三分之一，是横向扁长的；接近方形或竖长不满足。', PJ, 'zoom', key='lantern_ratio')
 ev('8.7.2', '一排四块竖长的玻璃', '灯室是一排四块玻璃；数量不是四块不满足。', J, 'zoom', key='lantern')
 ev('8.7.2', '两端各有一根', '玻璃之间由竖柱隔开，两端也各有一根竖柱，共五根。', J, 'zoom', key='posts')
 ev('8.7.3', '每块玻璃内带一点浅黄到灰紫的过渡', '每块玻璃内带一点浅黄到灰紫的过渡，不是完全均匀的一块颜色。', J, 'zoom', members=['四块玻璃'], key='glass_grad')
@@ -291,6 +291,225 @@ assert not missing, f'input_full items without a rule: {missing}'
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+# Each line: evidence id | paragraph(s) and literal quote(s) "F11:quote" separated by " && " | inference note (empty = stated).
+FINAL = CASE / 'input.json'
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {}
+for f, tag in ((FR, 'F'), (MC, 'M')):
+    for block in final[f].split('\n\n'):
+        n, body = block.split('. ', 1)
+        PARA[tag + n] = (f, body)
+SRC_TABLE = """
+SR-01.C1|F1:天空从顶部的深藏青色往下慢慢变成中间的蓝紫色|
+SR-01.C2|F1:干干净净没有纹理|
+SR-01.C3|F1:天空从顶部的深藏青色|
+SR-01.C4|F1:中间的蓝紫色|
+SR-01.C5|F1:到海平线附近变成浅天蓝色|
+SR-01.C6|F1:页面是一幅夜晚海边灯塔的插画|页面上的内容已逐一列出，页面级的标题、说明文字和按钮不在其中
+SR-01.C7|F1:灯塔和礁石在最前面，挡住后面的天空和海|
+SR-01.C8|F3:页面变宽时它们都不跟着放大|
+SR-01.C9|F1:正好铺满一屏，不出现滚动条|
+SR-02.C1|F4:星星是数十颗|
+SR-02.C2|F4:不规则地撒在整片天空，疏密不一|
+SR-02.C3|F3:星星和水波纹按比例铺满整个宽度|
+SR-02.C4|F4:它们在最后面，海面、远山、灯塔和月亮上都看不到星星|
+SR-02.C5|F4:最大的也只有月亮直径的二十分之一左右|
+SR-02.C6|F4:大小不一|
+SR-02.C7|F4:小圆点|
+SR-02.C8|F4:浅紫色|
+SR-03.C1|F1:右上方挂着月亮|
+SR-03.C2|F3:月亮的上沿在页面高度四分之一左右|
+SR-03.C3|F3:离页面右边缘大约十分之一页宽|
+SR-03.C4|F5:直径比塔身稍窄|
+SR-03.C5|F5:正圆|
+SR-03.C6|F5:浅紫白色|
+SR-03.C7|F5:颜色均匀|
+SR-03.C8|F5:边缘清楚|
+SR-03.C9|F5:四周有一圈柔和的白色光晕 && F5:向外慢慢淡开|
+SR-03.C10|F5:外圈带一点青色|
+SR-03.C11|F5:宽度大约是月亮的半径|
+SR-04.C1|F6:远山有四座|
+SR-04.C2|F3:远山靠着页面右边缘，只留一小段空|
+SR-04.C3|F6:山脚都被海面挡住|
+SR-04.C4|F6:它们前后交叠成一组|
+SR-04.C5|F6:三座大山依次是最高、矮一点、第二高|
+SR-04.C6|F6:高度相差不大|
+SR-04.C7|F6:在第二、三座之间偏右|
+SR-04.C8|F6:站在最前面|
+SR-04.C9|F6:中间那座站在左右两座前面，挡住它们相邻的山坡|
+SR-04.C10|F6:最高的那座露出海面的部分有塔身高度的三分之一多一点|
+SR-04.C11|F6:高度不到最高那座的一半|
+SR-04.C12|F6:整组宽度大约是塔身高度的 1.4 倍|
+SR-04.C13|F6:都是等腰三角形|
+SR-04.C14|F6:山顶差不多是直角|
+SR-04.C15|F6:山坡是笔直的斜线|
+SR-04.C16|F6:山上没有纹理|
+SR-04.C17|F6:山的上部是较深的蓝紫色|
+SR-04.C18|F6:到底部变成和海平线附近天空差不多的浅天蓝色，像被雾气淡化了|
+SR-04.C19|F6:没有描边|
+SR-05.C1|F1:页面下部大约五分之一是海|占页面下部一整条，宽度就是页面宽度
+SR-05.C2|F1:页面下部大约五分之一是海|
+SR-05.C3|F7:海面最上面是明亮的青色|
+SR-05.C4|F7:比紧挨着的天空更亮，看得出一道清楚的海平线|
+SR-05.C5|F7:往下经过蓝紫色、深紫蓝色|
+SR-05.C6|F7:到页面底部是深藏青色|
+SR-06.C1|F7:三十条左右|
+SR-06.C2|F7:高低错落地散在整片海面上|
+SR-06.C3|F7:有几条贴着海平线|
+SR-06.C4|F7:都在灯塔、礁石和帆船的后面|
+SR-06.C5|F3:星星和水波纹按比例铺满整个宽度|
+SR-06.C6|F7:长短不一|
+SR-06.C7|F7:长度大约是塔身宽度的 0.6 到 1.5 倍|
+SR-06.C8|F7:都是水平的细线|
+SR-06.C9|F7:都是水平的细线|
+SR-06.C10|F7:两头圆滑收尖|
+SR-06.C11|F7:浅紫白色的水波纹|
+SR-06.C12|F7:它们半透明|
+SR-06.C13|F7:深浅不一，有的淡得几乎看不出来|
+SR-07.C1|F3:灯塔和礁石一直贴在左下角 && F8:左端伸出页面左边缘，底边贴着页面底边|
+SR-07.C2|F2:大约是页面高度的十五分之一|
+SR-07.C3|F2:从页面左边缘向右伸到页面宽度三成左右的地方|
+SR-07.C4|F8:扁平台，顶面平直|
+SR-07.C5|F8:右端的上角是个小圆角|
+SR-07.C6|F8:右侧边从上往右下斜切下去|
+SR-07.C7|F8:礁石是一块深藏青色的扁平台|
+SR-07.C8|F8:顶面边上有一道细细的浅蓝紫色亮边|
+SR-07.C9|F8:灯塔脚下那一段亮边被灯塔的影子盖成深藏青色，影子和塔底差不多宽|
+SR-07.C10|F8:左端是斜切的|
+SR-08.C1|F1:海面中间漂着一艘帆船|
+SR-08.C2|F3:帆船的左端在页面宽度一半略偏左的地方|
+SR-08.C3|F9:船底大约在海面高度的一半|
+SR-08.C4|F9:整只船连帆差不多和塔身一样宽|
+SR-08.C5|F9:高和宽差不多|
+SR-08.C6|F9:两面帆都是直角三角形 && F9:船身在帆下面|部分推断：直角边相对、中间隔着窄缝，就是并排立着
+SR-08.C7|F9:帆和船身之间也空着一条细缝|
+SR-08.C8|F9:中间隔着一条窄缝|
+SR-08.C9|F9:没有画桅杆|
+SR-08.C10|F9:左边那面大一些、高一些|
+SR-08.C11|F9:两面都有船身的三倍左右高|
+SR-08.C12|F9:两面帆都是直角三角形|
+SR-08.C13|F9:竖直的直角边相对，中间隔着一条窄缝，斜边分别朝页面左右两侧|
+SR-08.C14|F9:上端是浅淡紫色|
+SR-08.C15|F9:下半部基本是深紫蓝色|
+SR-08.C16|F9:船身在帆下面|
+SR-08.C17|F9:左端和左帆的左端对齐|
+SR-08.C18|F9:比右帆伸出更多|
+SR-08.C19|F9:从上往右下斜切成船头 && F9:帆船船头朝页面左侧|
+SR-08.C20|F9:右端竖直|
+SR-08.C21|F9:深紫蓝色梯形|
+SR-08.C22|F9:均匀的深紫蓝色梯形|
+SR-09.C1|F10:船底向页面右侧拖出一道水痕|
+SR-09.C2|F10:大约有船身两倍长|
+SR-09.C3|F10:水平细条|
+SR-09.C4|F10:水平细条|
+SR-09.C5|F10:浅紫白色|
+SR-09.C6|F10:半透明|
+SR-09.C7|F10:越往右越淡，直到消失|
+SR-09.C8|F10:船身底下紧贴着一块深藏青色的倒影|
+SR-09.C9|F10:和船身差不多宽|
+SR-09.C10|F10:大约有半只船高|
+SR-09.C11|F10:平行四边形|
+SR-09.C12|F10:左右两边都向左下倾斜|
+SR-09.C13|F10:深藏青色的倒影|
+SR-09.C14|F10:上端最深，往下渐渐淡到透明|
+SR-10.C1|F1:左下角是一块礁石，上面立着一座灯塔 && F3:灯塔和礁石一直贴在左下角|
+SR-10.C2|F11:灯塔立在礁石顶面靠右的地方，右边只剩大约半个塔身宽的礁石|
+SR-10.C3|F2:灯塔连屋顶大约有页面高度的五分之三|
+SR-10.C4|F2:塔身中线在离页面左边缘不到五分之一页宽的地方|
+SR-10.C5|F11:从上到下依次是屋顶、灯室、栏杆和塔身|
+SR-10.C6|F11:上窄下宽|
+SR-10.C7|F11:底部大约是顶部的 1.25 倍宽|
+SR-10.C8|F11:塔身竖直不歪|
+SR-10.C9|F11:塔身高大约是底部宽的 4 倍|
+SR-10.C10|F11:浅紫白色和深紫蓝色两种一样宽的斜条纹|
+SR-10.C11|F11:浅紫白色|
+SR-10.C12|F11:深紫蓝色|
+SR-10.C13|F11:两种一样宽的斜条纹|
+SR-10.C14|F11:从页面左下斜向右上|
+SR-10.C15|F11:大约 40 度|
+SR-10.C16|F11:三道左右深色条纹|
+SR-10.C17|F11:最左边有一条很细的亮边|
+SR-10.C18|F11:紧挨着亮边最暗，然后向右慢慢变亮|
+SR-10.C19|F11:最右边一窄条又稍微亮一点|
+SR-11.C1|F12:四扇深藏青色的小拱窗|
+SR-11.C2|F12:塔身中线上等距排着四扇|
+SR-11.C3|F12:等距排着|
+SR-11.C4|F12:最低一扇在塔身高度四分之一左右|
+SR-11.C5|F12:最高一扇快到塔身顶端|
+SR-11.C6|F12:宽大约是塔身的七分之一|
+SR-11.C7|F12:高大约是宽的 1.7 倍|
+SR-11.C8|F12:上面是半圆、下面平直|
+SR-11.C9|F12:下沿有一条细细的浅紫色窗台线|
+SR-11.C10|F12:塔底正中是一扇深藏青色的竖长方形门|
+SR-11.C11|F12:门下面接着一段台阶一直到塔底|
+SR-11.C12|F12:宽大约是塔身的四分之一|
+SR-11.C13|F12:门连台阶大约有塔身八分之一高|
+SR-11.C14|F12:竖长方形门|
+SR-11.C15|F12:上面两个角是很小的圆角|
+SR-11.C16|F12:门下面接着一段台阶一直到塔底|
+SR-11.C17|F12:占门连台阶总高的三分之一左右|
+SR-11.C18|F12:大约五级|
+SR-11.C19|F12:每级是一条细细的浅紫色横线|
+SR-11.C20|F12:台阶和门一样宽|
+SR-12.C1|F13:塔身顶端是一圈矮栏杆|
+SR-12.C2|F13:和塔身顶部一样宽|
+SR-12.C3|F13:比灯室宽一点|
+SR-12.C4|F13:高度大约是灯室的五分之二|
+SR-12.C5|F13:框里是一排九个左右浅黄色的小方格|部分推断：格与格之间的隔条是边框的一部分
+SR-12.C6|F13:高大约是宽的三分之一|
+SR-12.C7|F13:一排四块发亮的浅黄色玻璃|
+SR-12.C8|F13:玻璃之间和两端各有一根深藏青色的竖柱|
+SR-12.C9|F13:每块玻璃里带一点浅黄到灰紫的过渡|
+SR-12.C10|F13:深藏青色的边框 && F13:深藏青色的竖柱 && F14:屋顶是深藏青色的等腰三角形 && F12:四扇深藏青色的小拱窗 && F12:深藏青色的竖长方形门|
+SR-12.C11|F13:浅黄色的小方格 && F13:发亮的浅黄色玻璃|
+SR-12.C12|F12:浅紫色窗台线 && F12:浅紫色横线|
+SR-12.C13|F13:灯室四周有一圈柔和的浅黄色光晕，向外慢慢淡开|
+SR-12.C14|F13:浅黄色光晕|
+SR-12.C15|F13:宽度和灯室的高度差不多|
+SR-12.C16|F14:底边比灯室和栏杆都宽一点，两端挑出|
+SR-12.C17|F14:高大约是灯室的 1.2 倍|
+SR-12.C18|F14:等腰三角形|
+SR-12.C19|F14:屋顶尖上有一个深色小圆球|
+SR-12.C20|F14:球上竖着一根细短的尖杆|
+SR-12.C21|F14:靠页面右下的部分带一点浅灰黄的过渡|
+SR-13.C1|F15:光束从灯室和栏杆的右侧射出|
+SR-13.C2|F15:一直伸出页面右边缘，看不到头 && F3:光束总是伸出页面右边缘|
+SR-13.C3|F15:光束盖在月亮前面|
+SR-13.C4|F15:光束上沿正好从月亮的下半部穿过|
+SR-13.C5|F15:起点和灯室连栏杆一样高|
+SR-13.C6|F15:到页面右边缘处大约有起点的四倍宽|
+SR-13.C7|F15:上沿向右上斜升大约 5 度|
+SR-13.C8|F15:下沿向右下微斜 1 到 2 度|
+SR-13.C9|F15:两条边都是清晰的直线|
+SR-13.C10|F15:两条边都是清晰的直线|
+SR-13.C11|F15:亮浅黄色|
+SR-13.C12|F15:靠近灯室的一段是不透明的亮浅黄色|
+SR-13.C13|F15:越往右越淡、越透明，远端是带灰的浅黄色|
+SR-13.C14|F15:能透出后面的天空、星星和月亮|
+DR-01.C1|M1:画面一直是静止的，没有任何动画|
+DR-01.C2|M1:鼠标悬停或点击页面也不会有变化|
+"""
+SRC = {}
+for line in SRC_TABLE.strip().splitlines():
+    eid, cites, infer = line.split('|')
+    SRC[eid] = ([tuple(c.split(':', 1)) for c in cites.split(' && ')], infer)
+assert set(SRC) == set(EV), (set(EV) - set(SRC), set(SRC) - set(EV))
+for r in R:
+    r['source_fields'] = []
+    for e in r['mandatory_evidence']:
+        eid = f"{r['id']}.{e['id']}"
+        cites, infer = SRC[eid]
+        for para, quote in cites:
+            assert quote in PARA[para][1], (eid, para, quote)
+        e['source_refs'] = [c[0] for c in cites]
+        e['source_quote'] = '；'.join(c[1] for c in cites)
+        e['source_fields'] = sorted({PARA[c[0]][0] for c in cites})
+        e['source_basis'] = ('推断：由“' + e['source_quote'] + '”推出，' + infer.replace('部分推断：', '')) if infer else '明确写出'
+        if infer.startswith('部分推断'):
+            e['source_basis'] = '部分推断：由“' + e['source_quote'] + '”推出，' + infer.replace('部分推断：', '')
+        r['source_fields'] += [x for x in e['source_fields'] if x not in r['source_fields']]
 
 
 def ids(rid, *skip):
@@ -366,15 +585,15 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-254',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'input_full_draft',
-                     'note': '依据第一步的完整版 input_full.json（各条 input_full_refs）；第四步一致性检查后来源改为最终 input.json。'},
+    'rule_status': 'CONSISTENCY_REVIEWED_PENDING_FREEZE',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'requirements': '每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。',
         'gt': 'ground_truth.html（2026-12-22 核对，未改；窄屏用户定为保留现状）只用于第四步自测，不作要求来源。',
         'model_outputs': '草稿阶段，尚无本案模型输出。',
     },
@@ -438,9 +657,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
+                     'checked': ['source quotes are literal substrings of input_full.json items and of the final input.json paragraphs', 'step-4 consistency review against GT renders (user: 按方案修改)', 'every input_full item is covered by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -451,9 +670,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | 来源 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])}{'（推断）' if e['source_basis'] != '明确写出' else ''} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:

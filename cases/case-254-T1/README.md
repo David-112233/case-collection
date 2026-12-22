@@ -53,3 +53,7 @@
 
 用户原话：“可以开始第三步”。[input.json](input.json) 由 input_full 改写成 15 个自然段，删掉的句子和换成大致说法的数值见 [input_condense.md](input_condense.md)。规则未改，拿 188 条逐条对照过，没有需要补回的。
 
+## 第四步：三方一致性检查（2026-12-22）
+
+用户原话：“按方案修改”。改了 5 处：塔身深色条纹改为三道、灯室高宽比改为三分之一（按 GT 实测，input_full、input、规则同步）；SR-10.C4 放宽到 input 的说法；SR-01.C6 只判明显多余的标题、说明和按钮；SR-09.C8 与 C12 去重。规则来源已改到最终 input 的段落。详见 [review.md](rules_drafts/manual_v1/review.md)。冻结由用户做。
+

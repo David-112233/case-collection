@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 1，consistency_review 2，frozen 5，generated 2，evaluated 1，reported 8
+阶段分布：consistency_review 3，frozen 5，generated 2，evaluated 1，reported 8
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -24,4 +24,4 @@
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | consistency_review | duet | 2026-12-22 | pending | 第四步：用户“可以，按照这个方案改”，已改（删细微渐变 2 处、取值不同拆开 9 处、放宽 3 条、来源改到最终 input），120 条；GT 未改；等用户冻结 / 用户通过 input_draft：维持现在的写法，第四步按推断保留这条规则 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | frozen | duet | 2026-12-22 | pending | 用户 09:11Z：可以，请你继续进行完整的自动化评测流程（GT 自测≤1 元、每份输出≤3 元）；规则 manual_v1（98 条）按原话冻结，在生成之前 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | frozen | duet | 2026-12-22 | pending | 用户 09:08Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 |
-| [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json（15 段）与 input_condense.md；规则 188 条未改，上限为用户定的 4 组 / 用户通过 rules_draft：可以开始第三步 |
+| [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | consistency_review | duet | 2026-12-22 | pending | 第四步一致性检查：改 5 处（条纹三道、灯室高宽比三分之一、SR-10.C4 放宽、SR-01.C6 从宽、SR-09.C8 去重），规则来源改到最终 input；188 条，等用户冻结 / 用户通过 input_draft：按方案修改 |
