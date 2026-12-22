@@ -44,4 +44,4 @@
 ## 冻结与评测（2026-12-22，duet）
 
 - 用户 09:11Z 原话“可以，请你继续进行完整的自动化评测流程”，规则 manual_v1（98 条）在生成之前冻结。
-- R02 评测见 [评测报告](../../evaluations/R02_20261117_static-v3/cases/case-252-T1/评测报告.md)：二次复核后 kimi-k3 8.75、qwen3.8-max 2.8、deepseek-v4-pro-0813 0.8，GT 10.0；生成 0.39 元，Judge 3.83 元。改判和得分等用户确认。
+- R02 评测见 [评测报告](../../evaluations/R02_20261117_static-v3/cases/case-252-T1/评测报告.md)：二次复核后 kimi-k3 8.75、qwen3.8-max 2.8、deepseek-v4-pro-0813 0.8，GT 10.0；生成 0.39 元，Judge 3.83 元。用户 09:50Z“确认”，得分定下。

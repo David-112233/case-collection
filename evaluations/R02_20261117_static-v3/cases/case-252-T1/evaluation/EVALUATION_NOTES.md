@@ -1,6 +1,6 @@
 # case-252 R02 评测记录
 
-执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。改判和得分**待用户确认**（`round_final_score.json` 状态 PENDING_USER_CONFIRMATION）。
+执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。二次复核后的改判和得分由用户 12-22 09:50Z 确认（“确认”）：kimi 8.75、qwen 2.8、deepseek 0.8（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
 
 ## 现状
 
@@ -64,4 +64,4 @@ GT 第二批调用的预留（约 0.56–0.75 元）会超过 1 元上限，运�
 
 ## 未完成
 
-- 改判和得分等用户确认；确认后把状态改为 USER_CONFIRMED，台账推进到 reported。
+无。
