@@ -9,6 +9,7 @@ every other generation and Judge ledger since then (case-230's 12-01 refresh exc
 each model may occupy up to 2.1 CNY (raised from 1.8 before any model run, release_candidate_02: the
 reservation before a batch is about 0.6-0.75 CNY against an actual 0.12-0.16, so 1.8 would have blocked the
 last batch); the shared-cap check on what is actually occupied still keeps all calls under the 20 CNY cap.
+User 2026-12-22 08:51Z raised each output to 3 CNY (release_candidate_03).
 Model outputs are admitted as existing files (DEC-030 subject identity); their chronology and input hash
 are checked against the generation status files. Generation batch
 generation/case-243_3models_non_thinking_20261222_01 (generate_batch.py, after the rules freeze).
@@ -36,7 +37,10 @@ from scripts.eval_rules_generation.runtime.light_batching import load_plan
 
 CASE = Path(__file__).resolve().parents[2]
 RUNS = CASE / "evaluation/paid_runs"
-SUBJECT_CAPS = {"GT": 1, "kimi-k3": 2.1, "deepseek-v4-pro-0813": 2.1, "qwen3.8-max": 2.1}
+SUBJECT_CAPS = {"GT": 1, "kimi-k3": 3, "deepseek-v4-pro-0813": 3, "qwen3.8-max": 3}
+# user 2026-12-22 08:51Z: "每份输出的评测花费额度上调到3元". Earlier runs kept the cap they ran with
+# (kimi-k3 and qwen3.8-max: 2.1, release_candidate_02); their ledgers stay valid and count toward the 3 CNY.
+EARLIER_CAPS = {"kimi-k3": {2.1}, "qwen3.8-max": {2.1}}
 ACTIVE_SUBJECTS = tuple(SUBJECT_CAPS)
 TOTAL_CAP = Decimal("20")                          # user: all calls since 2026-12-08, every case together
 GENERATION = CASE.parents[1] / "generation/case-243_3models_non_thinking_20261222_01"
@@ -78,7 +82,7 @@ def budget_summary(directory=RUNS):
         if subject is None:
             raise ValueError("Unknown Judge ledger: " + str(ledger))
         state = read(ledger)
-        if state.get("budget_cny") != SUBJECT_CAPS[subject]:
+        if state.get("budget_cny") != SUBJECT_CAPS[subject] and state.get("budget_cny") not in EARLIER_CAPS.get(subject, set()):
             raise ValueError("Subject ledger allocation changed: " + subject)
         attempts = state["attempts"]
         settled = sum(row.get("cost_cny", 0) for row in attempts)

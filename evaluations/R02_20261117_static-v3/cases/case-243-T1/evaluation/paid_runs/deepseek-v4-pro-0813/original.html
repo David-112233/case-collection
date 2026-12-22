@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>复古开放式办公区 · 立体场景</title>
+  <style>
+    /* 全局重置：无滚动条，浅灰背景，固定场景 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #d9d9d9; /* 浅灰背景 */
+      font-size: 0; /* 消除内联块间隙 */
+    }
+
+    /* 场景容器：固定尺寸，居中，超出部分裁切 */
+    .scene {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1200px;   /* 固定宽度，足够容纳地面与工位 */
+      height: 900px;   /* 固定高度，地面占大部分 */
+      transform: translate(-50%, -50%);
+      /* 透视视角：斜上方约30度，近大远小 */
+      perspective: 1200px;
+      perspective-origin: 50% 30%;
+      overflow: hidden; /* 裁掉超出部分 */
+    }
+
+    /* 地面：大块水平方形平面，透视下呈菱形 */
+    .ground {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1000px;
+      height: 1000px;
+      background-color: #6f8f6f; /* 偏灰中绿色 */
+      transform: translate(-50%, -50%) rotateX(60deg) rotateZ(45deg);
+      transform-style: preserve-3d;
+      /* 地面中心十字交叉柔和暗带，通过径向渐变模拟 */
+      background-image: 
+        radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.08) 25%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.05) 35%, transparent 70%);
+      background-blend-mode: multiply;
+      box-shadow: none;
+      /* 地面边外是浅灰背景，由场景背景透出 */
+    }
+
+    /* 地面暗带叠加层：更精确的十字交叉柔和暗带 */
+    .ground::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.06) 30%, rgba(0,0,0,0.06) 70%, transparent 100%),
+        linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.06) 30%, rgba(0,0,0,0.06) 70%, transparent 100%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* 所有3D元素容器：统一透视 */
+    .world {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%) rotateX(30deg) rotateZ(45deg);
+      /* 旋转使地面边与视线方向一致，形成菱形透视 */
+    }
+
+    /* 方柱 */
+    .pillar {
+      position: absolute;
+      left: -60px;  /* 宽度120px，中心对齐 */
+      top: -180px;  /* 高度360px，底部在y=0 */
+      width: 120px;
+      height: 360px;
+      transform-style: preserve-3d;
+      transform: translateZ(0);
+    }
+
+    .pillar-face {
+      position: absolute;
+      width: 120px;
+      height: 360px;
+      background: #f5f5f0;
+      border: 1px solid #ddd;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+    }
+
+    .pillar-face.front {
+      transform: translateZ(60px);
+      background: #fafaf7; /* 朝纸巾盒工位略亮 */
+    }
+
+    .pillar-face.left {
+      transform: rotateY(90deg) translateZ(60px);
+      background: #e8e8e2; /* 朝左手工位略暗 */
+    }
+
+    /* 柱子底部浅灰矮底座 */
+    .pillar-base {
+      position: absolute;
+      left: -70px;
+      top: 350px;
+      width: 140px;
+      height: 20px;
+      background: #c0c0c0;
+      transform: translateZ(0);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* 黑色细竖条：朝左手工位那面下半部，贴近棱 */
+    .pillar-stripe {
+      position: absolute;
+      left: 8px;
+      top: 180px;
+      width: 4px;
+      height: 180px;
+      background: #1a1a1a;
+      transform: rotateY(90deg) translateZ(60px);
+      transform-origin: left center;
+      opacity: 0.9;
+    }
+
+    /* 工位通用样式 */
+    .workstation {
+      position: absolute;
+      width: 300px;  /* 桌子长度 */
+      height: 210px; /* 隔板高度 */
+      transform-style: preserve-3d;
+    }
+
+    /* 隔板 */
+    .partition {
+      position: absolute;
+      width: 300px;
+      height: 210px;
+      background: #1e3a2f; /* 深墨绿色 */
+      border: 3px solid #d0d0d0; /* 浅灰白边框 */
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+      transform-origin: left center;
+    }
+
+    .partition-top {
+      position: absolute;
+      width: 300px;
+      height: 6px;
+      background: #f0f0f0;
+      top: -3px;
+      left: -3px;
+      border-radius: 1px;
+    }
+
+    .partition-side {
+      position: absolute;
+      width: 6px;
+      height: 210px;
+      background: #c8c8c8;
+      top: -3px;
+    }
+
+    .partition-side.left {
+      left: -3px;
+    }
+    .partition-side.right {
+      right: -3px;
+    }
+
+    /* 桌子 */
+    .desk {
+      position: absolute;
+      width: 300px;
+      height: 150px; /* 进深约长度一半 */
+      background: #f2f2ec; /* 接近纯白略带绿 */
+      transform-origin: left center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .desk-front {
+      position: absolute;
+      width: 300px;
+      height: 12px;
+      background: #b0b0a8;
+      bottom: -12px;
+      left: 0;
+    }
+
+    .desk-side {
+      position: absolute;
+      width: 12px;
+      height: 150px;
+      background: #c0c0b8;
+      top: 0;
+    }
+
+    .desk-side.left {
+      left: -12px;
+    }
+    .desk-side.right {
+      right: -12px;
+    }
+
+    /* 抽屉柜 */
+    .drawer-unit {
+      position: absolute;
+      width: 120px;
+      height: 70px;
+      background: #fafafa;
+      transform-style: preserve-3d;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .drawer-front {
+      position: absolute;
+      width: 120px;
+      height: 70px;
+      background: #f0f0f0;
+      border: 2px solid #d0d0d0;
+      box-shadow: inset 0 -2px 0 #ccc;
+    }
+
+    .drawer-line {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: #333;
+      top: 23px;
+    }
+
+    .drawer-side {
+      position: absolute;
+      width: 10px;
+      height: 70px;
+      background: #e0e0e0;
+    }
+
+    .drawer-side.left {
+      left: -10px;
+    }
+    .drawer-side.right {
+      right: -10px;
+    }
+
+    /* 键盘 */
+    .keyboard {
+      position: absolute;
+      width: 140px;
+      height: 45px;
+      background: #b0b8c0;
+      border: 2px solid #e0e0e0;
+      transform-style: preserve-3d;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+    }
+
+    .keyboard-top {
+      position: absolute;
+      width: 140px;
+      height: 45px;
+      background: #a0a8b0;
+      border: 2px solid #f0f0f0;
+      transform: rotateX(8deg);
+      transform-origin: bottom;
+    }
+
+    .trackball {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #111;
+      border-radius: 50%;
+      right: 8px;
+      top: 12px;
+    }
+
+    .keys {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      width: 80px;
+      height: 30px;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .key {
+      background: #c8d8e8;
+      border-radius: 2px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    }
+
+    /* 显示器 */
+    .monitor {
+      position: absolute;
+      width: 110px;
+      height: 80px;
+      background: #f0f0f0;
+      transform-style: preserve-3d;
+    }
+
+    .monitor-base {
+      position: absolute;
+      width: 130px;
+      height: 20px;
+      background: #d0d0d0;
+      bottom: -20px;
+      left: -10px;
+    }
+
+    .monitor-stand {
+      position: absolute;
+      width: 8px;
+      height: 40px;
+      background: #e0e0e0;
+      bottom: -20px;
+      left: 51px;
+    }
+
+    .monitor-screen {
+      position: absolute;
+      width: 100px;
+      height: 60px;
+      background: #1a2a3a;
+      border: 4px solid #1e3a5f;
+      left: 5px;
+      top: 5px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .monitor-screen-inner {
+      position: absolute;
+      width: 80px;
+      height: 40px;
+      background: #b0d0e0;
+      left: 10px;
+      top: 10px;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+    }
+
+    .monitor-grille {
+      position: absolute;
+      width: 20px;
+      height: 8px;
+      background: #444;
+      top: 2px;
+      left: 10px;
+      box-shadow: 0 0 2px #222;
+    }
+
+    /* 椅垫 */
+    .chair-mat {
+      position: absolute;
+      width: 120px;
+      height: 100px;
+      background: #2a4a4a;
+      border-radius: 20px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .chair-mat::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background: #2a4a4a;
+      border-radius: 50%;
+      top: -10px;
+      left: 40px;
+    }
+
+    /* 纸巾盒 */
+    .tissue-box {
+      position: absolute;
+      width: 60px;
+      height: 40px;
+      background: #b0c8d8;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .tissue-slot {
+      position: absolute;
+      width: 30px;
+      height: 8px;
+      background: #fff;
+      border-radius: 4px;
+      top: 10px;
+      left: 15px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    /* 便签 */
+    .sticky-note {
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      background: #fefefe;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .sticky-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #a03030;
+      border-radius: 50%;
+      top: 6px;
+      left: 12px;
+    }
+
+    .sticky-lines {
+      position: absolute;
+      top: 18px;
+      left: 6px;
+      width: 18px;
+      height: 16px;
+      background: repeating-linear-gradient(to bottom, #333 0px, #333 2px, transparent 2px, transparent 5px);
+    }
+
+    /* 工位定位：风车状围绕方柱 */
+    .ws-tissue {
+      transform: translate(180px, 0px) rotateY(0deg);
+    }
+    .ws-left {
+      transform: translate(0px, -180px) rotateY(90deg);
+    }
+    .ws-opposite {
+      transform: translate(-180px, 0px) rotateY(180deg);
+    }
+    .ws-sticky {
+      transform: translate(0px, 180px) rotateY(270deg);
+    }
+
+    /* 调整工位内部元素位置 */
+    .ws-tissue .partition { transform: translateZ(0); }
+    .ws-tissue .desk { transform: translateZ(0) translateY(60px); }
+    .ws-tissue .drawer-unit { transform: translate(180px, 60px); }
+    .ws-tissue .keyboard { transform: translate(80px, 100px); }
+    .ws-tissue .monitor { transform: translate(70px, 40px); }
+    .ws-tissue .chair-mat { transform: translate(60px, 180px); }
+    .ws-tissue .tissue-box { transform: translate(220px, 80px) rotateZ(15deg); }
+
+    .ws-left .partition { transform: translateZ(0); }
+    .ws-left .desk { transform: translateZ(0) translateY(60px); }
+    .ws-left .drawer-unit { transform: translate(180px, 60px); }
+    .ws-left .keyboard { transform: translate(80px, 100px); }
+    .ws-left .monitor { transform: translate(70px, 40px); }
+    .ws-left .chair-mat { transform: translate(60px, 180px); }
+
+    .ws-opposite .partition { transform: translateZ(0); }
+    .ws-opposite .desk { transform: translateZ(0) translateY(60px); }
+    .ws-opposite .drawer-unit { transform: translate(180px, 60px); }
+    .ws-opposite .keyboard { transform: translate(80px, 100px); }
+    .ws-opposite .monitor { transform: translate(70px, 40px); }
+    .ws-opposite .chair-mat { transform: translate(60px, 180px); }
+
+    .ws-sticky .partition { transform: translateZ(0); }
+    .ws-sticky .desk { transform: translateZ(0) translateY(60px); }
+    .ws-sticky .drawer-unit { transform: translate(180px, 60px); }
+    .ws-sticky .keyboard { transform: translate(80px, 100px); }
+    .ws-sticky .monitor { transform: translate(70px, 40px); }
+    .ws-sticky .chair-mat { transform: translate(60px, 180px); }
+    .ws-sticky .sticky-note { transform: translate(200px, 20px); }
+
+    /* 便签工位隔板上的便签 */
+    .ws-sticky .sticky-note {
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      background: #fefefe;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transform: translate(200px, 20px);
+    }
+
+    /* 隐藏部分椅垫：左手工位大部分被隔板挡住 */
+    .ws-left .chair-mat {
+      opacity: 0.3;
+      clip-path: inset(0 0 60% 0);
+    }
+    .ws-opposite .chair-mat,
+    .ws-sticky .chair-mat {
+      opacity: 0.1;
+    }
+
+    /* 抽屉柜浅青色薄板露出 */
+    .drawer-unit::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 10px;
+      background: #b0d8d8;
+      bottom: -5px;
+      right: -5px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <!-- 地面 -->
+    <div class="ground"></div>
+
+    <!-- 3D世界 -->
+    <div class="world">
+      <!-- 方柱 -->
+      <div class="pillar">
+        <div class="pillar-face front"></div>
+        <div class="pillar-face left"></div>
+        <div class="pillar-base"></div>
+        <div class="pillar-stripe"></div>
+      </div>
+
+      <!-- 纸巾盒工位（最近，右前方） -->
+      <div class="workstation ws-tissue">
+        <div class="partition">
+          <div class="partition-top"></div>
+          <div class="partition-side left"></div>
+          <div class="partition-side right"></div>
+        </div>
+        <div class="desk">
+          <div class="desk-front"></div>
+          <div class="desk-side left"></div>
+          <div class="desk-side right"></div>
+        </div>
+        <div class="drawer-unit">
+          <div class="drawer-front">
+            <div class="drawer-line"></div>
+          </div>
+          <div class="drawer-side left"></div>
+          <div class="drawer-side right"></div>
+        </div>
+        <div class="keyboard">
+          <div class="keyboard-top">
+            <div class="trackball"></div>
+            <div class="keys">
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor">
+          <div class="monitor-base"></div>
+          <div class="monitor-stand"></div>
+          <div class="monitor-screen">
+            <div class="monitor-screen-inner"></div>
+            <div class="monitor-grille"></div>
+          </div>
+        </div>
+        <div class="chair-mat"></div>
+        <div class="tissue-box">
+          <div class="tissue-slot"></div>
+        </div>
+      </div>
+
+      <!-- 左手工位 -->
+      <div class="workstation ws-left">
+        <div class="partition">
+          <div class="partition-top"></div>
+          <div class="partition-side left"></div>
+          <div class="partition-side right"></div>
+        </div>
+        <div class="desk">
+          <div class="desk-front"></div>
+          <div class="desk-side left"></div>
+          <div class="desk-side right"></div>
+        </div>
+        <div class="drawer-unit">
+          <div class="drawer-front">
+            <div class="drawer-line"></div>
+          </div>
+          <div class="drawer-side left"></div>
+          <div class="drawer-side right"></div>
+        </div>
+        <div class="keyboard">
+          <div class="keyboard-top">
+            <div class="trackball"></div>
+            <div class="keys">
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor">
+          <div class="monitor-base"></div>
+          <div class="monitor-stand"></div>
+          <div class="monitor-screen">
+            <div class="monitor-screen-inner"></div>
+            <div class="monitor-grille"></div>
+          </div>
+        </div>
+        <div class="chair-mat"></div>
+      </div>
+
+      <!-- 对面工位 -->
+      <div class="workstation ws-opposite">
+        <div class="partition">
+          <div class="partition-top"></div>
+          <div class="partition-side left"></div>
+          <div class="partition-side right"></div>
+        </div>
+        <div class="desk">
+          <div class="desk-front"></div>
+          <div class="desk-side left"></div>
+          <div class="desk-side right"></div>
+        </div>
+        <div class="drawer-unit">
+          <div class="drawer-front">
+            <div class="drawer-line"></div>
+          </div>
+          <div class="drawer-side left"></div>
+          <div class="drawer-side right"></div>
+        </div>
+        <div class="keyboard">
+          <div class="keyboard-top">
+            <div class="trackball"></div>
+            <div class="keys">
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor">
+          <div class="monitor-base"></div>
+          <div class="monitor-stand"></div>
+          <div class="monitor-screen">
+            <div class="monitor-screen-inner"></div>
+            <div class="monitor-grille"></div>
+          </div>
+        </div>
+        <div class="chair-mat"></div>
+      </div>
+
+      <!-- 便签工位 -->
+      <div class="workstation ws-sticky">
+        <div class="partition">
+          <div class="partition-top"></div>
+          <div class="partition-side left"></div>
+          <div class="partition-side right"></div>
+        </div>
+        <div class="desk">
+          <div class="desk-front"></div>
+          <div class="desk-side left"></div>
+          <div class="desk-side right"></div>
+        </div>
+        <div class="drawer-unit">
+          <div class="drawer-front">
+            <div class="drawer-line"></div>
+          </div>
+          <div class="drawer-side left"></div>
+          <div class="drawer-side right"></div>
+        </div>
+        <div class="keyboard">
+          <div class="keyboard-top">
+            <div class="trackball"></div>
+            <div class="keys">
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+              <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor">
+          <div class="monitor-base"></div>
+          <div class="monitor-stand"></div>
+          <div class="monitor-screen">
+            <div class="monitor-screen-inner"></div>
+            <div class="monitor-grille"></div>
+          </div>
+        </div>
+        <div class="chair-mat"></div>
+        <div class="sticky-note">
+          <div class="sticky-dot"></div>
+          <div class="sticky-lines"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
