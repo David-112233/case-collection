@@ -25,8 +25,9 @@ Scoring (rules eval_rules.json score_modules):
 - Each FAIL keeps the Judge's in-band value (DEC-052, continuous bands light 0.25-0.75 / medium 0.75-1.25 /
   severe 1.25-1.75) unless overridden in ADJ; an Agent value uses the same bands.
 - DUPLICATE: the reason is the same fact as another condition; charged once, on that condition.
-- DEP: dependency policy (rules dependency_policy, DEC-029): upstream SR-05.C9 confirmed missing (no fold at the
-  slant), so SR-05.C10 / SR-05.C11 FAIL as well, at the light-band floor 0.25 because the fact is charged upstream.
+- Second review (user 09:52Z: "再复核一遍"): every condition re-read, PASS included. Rules applied as in case-243's second
+  pass: what cannot be seen is not charged; a downstream FAIL only when the upstream object is confirmed missing; one
+  fact is charged once. SR-05.C10/C11 are DUPLICATE of SR-05.C9 (the triangle exists but is misplaced).
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01, SR-02, DR-01) cap 1.5, M2 (SR-03..SR-08)
   cap 8.5; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
 - Status PROPOSED_ADJUDICATIONS: waiting for the user's confirmation.
@@ -47,9 +48,9 @@ RUNS = {
 }
 PLACEHOLDER_PREFIXES = ('Light JSON/answer structure', 'Light transport/model/budget')
 
-DEP = ('FAIL', 'light', 0.25,
-       '依赖政策（规则 dependency_policy、DEC-029）：上游 SR-05.C9 已确认斜边处没有折角，本条无法成立，一并 FAIL；'
-       '同一事实已在 SR-05.C9 扣过，本条取轻档下沿 0.25')
+DUP_C9 = ('DUPLICATE', None, 0,
+          '第二遍复核：页面上有三角形，只是没贴在斜边下半段；顶点位置、沿底边伸到哪里都是“位置不对”这一个事实，'
+          '已在 SR-05.C9 扣过。上游“没有三角形”没有确认，不按依赖政策连带 FAIL（第一遍按依赖取 0.25，改为不重复扣）')
 
 GT_ALL = ('PASS', None, 0, 'Judge 接口在 GT 1 元额度前停发，由 Claude 判：对照 GT 在 1280×900、1920×1080、700、600、500×800、375×667、'
           '1280×640（滚到底）的截图和源码逐条核对，符合；这些条件在第四步一致性检查时已逐条对 GT 核过')
@@ -92,8 +93,8 @@ ADJ = {
         'SR-05.C9': ('FAIL', 'severe', 1.3,
                      '保留 Judge 判定与值：深色三角形没有贴在色块斜边下半段里侧，而是另画在卡片中部到另一端的下沿（01/03 在右侧、02/04 在左侧），'
                      '与色块分离，四张都错，并盖在说明文字和圆点上（文字仍画在三角形上方、可读）'),
-        'SR-05.C10': DEP,
-        'SR-05.C11': DEP,
+        'SR-05.C10': DUP_C9,
+        'SR-05.C11': DUP_C9,
         'SR-07.C11': ('DUPLICATE', None, 0,
                       '源码每张 5 个圆点；02/04 后两个被错位的三角形挡住，同一事实记在 SR-05.C9'),
         'SR-04.C13': ('FAIL', 'medium', 0.75,
@@ -121,8 +122,8 @@ ADJ = {
         'SR-05.C9': ('FAIL', 'severe', 1.5,
                      'Judge 判 FAIL（1.3）。色块没有斜边，深色直角三角形另画在卡片中部，竖边贴着文字区、斜边朝外，与色块分离；'
                      '四张都错，并且完全挡住标题和说明文字的中段（BROWNIE 只剩 BROW、LAVA CAKE 中间缺字），比 kimi 的错位更影响阅读，取 1.5'),
-        'SR-05.C10': DEP,
-        'SR-05.C11': DEP,
+        'SR-05.C10': DUP_C9,
+        'SR-05.C11': DUP_C9,
         'SR-05.C12': ('PASS', None, 0,
                       'Judge 的理由是“不存在三角形”。页面上有三角形，颜色比色块深色更深，明显比旁边的浅色深；位置错误记在 SR-05.C9'),
         'SR-07.C2': ('DUPLICATE', None, 0,
@@ -141,8 +142,8 @@ ADJ = {
         'SR-05.C9': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。深色三角形画在色块内部靠外端的下角（01 在 x≈345–397，离斜边下端 474 还有约 80px），尖朝上，'
                      '不贴着斜边下半段里侧；四张都这样。三角形仍在色块里、像一块折角，也不挡内容，比 kimi、qwen 轻，取中档 1.0'),
-        'SR-05.C10': DEP,
-        'SR-05.C11': DEP,
+        'SR-05.C10': DUP_C9,
+        'SR-05.C11': DUP_C9,
         'SR-08.C1': ('FAIL', 'light', 0.5,
                      'Judge 判 PASS。宽屏图标框 y 75–112，卡片 16–172，中线 94：图标压在上下两半的分界线上，不在上半部分；四张都这样'),
         'SR-08.C2': ('FAIL', 'medium', 0.75,
@@ -152,11 +153,19 @@ ADJ = {
                      'Judge 判 FAIL（1.0），理由是 02/04 文字不从图标右侧开始：原因是图标被放到色块旁边，同一事实记在 SR-08.C2'),
         'SR-06.C12': ('FAIL', 'light', 0.25,
                       '窄屏编号右端 214、OPTION 左端 227，间隔 13px，按 22.4px 字号不到一个字宽（要求约两个字宽）；不算紧挨，取轻档下沿'),
-        'SR-06.C15': ('FAIL', 'light', 0.25,
-                      '窄屏编号与 OPTION 字号 22.4px，标题 19.2px，横条里的字比标题大，条文写明不满足；四张一样，视觉影响小，取轻档下沿'),
-        'SR-07.C9': ('FAIL', 'light', 0.25,
-                     '宽屏标题 22.4px、说明 16px，约 1.4 倍，可接受；窄屏标题 19.2px、说明 16px，只有 1.2 倍，与说明文字差不多大。'
-                     '两个视口错一个，取轻档下沿'),
+        'SR-06.C15': ('DUPLICATE', None, 0,
+                      '窄屏编号与 OPTION 22.4px，比标题 19.2px 大；横条字号接近 GT，原因是标题偏小，同一事实记在 SR-07.C9'
+                      '（第二遍复核：第一遍单独扣 0.25，改为不重复扣）'),
+        'SR-07.C9': ('FAIL', 'light', 0.5,
+                     '宽屏标题 22.4px、说明 16px，约 1.4 倍，可接受；窄屏标题 19.2px、说明 16px，只有 1.2 倍，与说明文字差不多大，'
+                     '四张都一样，并因此比横条里的编号还小（SR-06.C15）、横条显得和标题区一样高（SR-05.C15）。两个视口错一个，'
+                     '这三处只在这里扣一次，取轻档中段 0.5（第二遍复核由 0.25 调高）'),
+        'SR-04.C3': ('FAIL', 'light', 0.25,
+                     '第二遍复核新增（第一遍 Judge 判 PASS）：卡片投影是 box-shadow 0 12px 24px，横向偏移为 0，正对下方，'
+                     '不偏向右下方；GT、kimi、qwen 都向右下偏。投影本身柔和、半透明，只错方向，取轻档下沿'),
+        'SR-05.C13': ('FAIL', 'light', 0.25,
+                      '第二遍复核新增（第一遍 Judge 判 PASS）：三处边缘里，三角形和窄屏横条下边有阴影；宽屏色块的斜边没有阴影'
+                      '（源码色块无 box-shadow 或 drop-shadow，放大图上斜边是干净的硬边）。错一个成员，取轻档下沿'),
     },
 }
 
