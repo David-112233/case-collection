@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 4，generated 3，evaluated 6，reported 18
+阶段分布：frozen 4，generated 3，evaluated 5，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：确认。第二遍复核后得分 kimi 0.8、deepseek 0、qwen 0（qwen 页面全空） |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | reported | duet | 2026-12-22 | pending | 用户 09:29Z：用建议分（13 处改判确认）；最终 kimi 5.75、qwen 0.75、deepseek 1.0 |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | frozen | duet | 2026-12-22 | pending | 用户 08:56Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（78 条），在生成之前 |
-| [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | evaluated | duet | 2026-12-22 | pending | 第四遍复核待确认：kimi 0.75、qwen 0.25、deepseek 0.5（第三遍 0.5/0.25/0.5） |
+| [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | reported | duet | 2026-12-22 | pending | 用户 11:08Z：确认（第四遍复核）；最终 kimi 0.75、qwen 0.25、deepseek 0.5 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | reported | duet | 2026-12-22 | pending | 用户 09:40Z 确认二次复核：最终 kimi 8.95、qwen 6.9、deepseek 3.8（kimi 替代文字直引号按规则保留 FAIL） |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | evaluated | duet | 2026-12-22 | pending | GT 自测（接口 0.28 元 + Claude 判 41 条）全过；三份输出 Judge 接口 kimi 1.14、qwen 1.05、deepseek 0.90 元；复核后 kimi 9.35、qwen 9.0、deepseek 4.8，改判待用户确认 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（0.61 元）；评测准备完成（10 条程序判定，单测通过），release_candidate_01 |

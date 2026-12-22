@@ -21,7 +21,7 @@ Scoring (rules eval_rules.json score_modules; caps M1 0.5 / M2 1 / M3 0.5 / M4 8
 - Third pass 11:06Z (kimi 0.5, qwen 0.25, deepseek 0.5). Rong 11:07Z "再复核一遍": fourth pass looked for over-tight verdicts
   (kimi shadow measured pixel by pixel, invisible monitor stands charged once) and re-checked the PASS items that carry
   qwen's and deepseek's points.
-- Status AGENT_ADJUDICATED_PENDING_USER_CONFIRMATION until Rong confirms.
+- Status AGENT_ADJUDICATED_PENDING_USER_CONFIRMATION until Rong confirms. Rong 2026-12-22T11:08:53Z "确认" → USER_CONFIRMED (fourth pass final).
 """
 import json
 from pathlib import Path
@@ -241,7 +241,7 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'AGENT_ADJUDICATED_PENDING_USER_CONFIRMATION'}
+            'status': 'USER_CONFIRMED', 'confirmed_by_user': 'Rong 2026-12-22T11:08:53Z: 确认'}
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for m, s in out['subjects'].items():
         print(m, [(x['id'], x['score'], x['deductions']) for x in s['modules']], 'D', s['D'], 'gates', s['pipeline']['failed_gates'],
