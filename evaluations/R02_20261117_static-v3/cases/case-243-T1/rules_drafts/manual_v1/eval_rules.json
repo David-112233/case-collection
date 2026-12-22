@@ -1,0 +1,4413 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-243",
+  "tier": "T1",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "revision": "manual_v1",
+  "revision_history": [
+    {
+      "revision": "pre-dec054 manual_v1",
+      "date": "2026-12-08",
+      "note": "按旧 input.json 写的草稿，已归档到 versions/pre-dec054/rules_drafts/manual_v1/，本版不参考。"
+    },
+    {
+      "revision": "manual_v1",
+      "date": "2026-12-22",
+      "note": "案例构建流程第二步：依据 input_full.json 写成（用户 07:13Z 通过：“其他没什么问题，继续第三步可以”）；之后按用户要求加椅垫露出 4 条，按前三步审核删 2 条、加没有圆角 2 条、补 input_full_refs。第四步（用户 08:14Z“按方案修改”）：改正 2 条、删 4 条、放宽 11 条，来源改到最终 input.json，共 150 条。"
+    }
+  ],
+  "input_sha256": "4390ba65cf74093d543c5d6bd27836279b47b60a8ee5757c2d1c088633372901",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_approved",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效）。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "最终 input.json（条件最初由 input_full.json 逐条写出）；每个能独立失败的事实一条，不加常识条件。forbidden 为空，没有门禁 G5.n；“画面一直是静止的”写成 DR-M1。",
+    "gt": "ground_truth.html 只用于第四步自测，不作要求来源。",
+    "model_outputs": "草稿阶段，尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "states": [
+      "default",
+      "idle"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ],
+      "narrow": [
+        1000,
+        800
+      ]
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "device_scale_factor": 1,
+    "note": "默认浏览器参数下云端截图的隔板有缺块，用上面的软件渲染参数后与代码几何一致（与 238–242 相同）。"
+  },
+  "member_policy": {
+    "workstations": "四个工位按最终 input 第 3 段命名：纸巾盒工位 = 桌上有纸巾盒、离观者最近；左手工位 = 纸巾盒工位左手边（纸巾盒工位桌子左端顶着它的隔板背面）；对面工位 = 隔着方柱与纸巾盒工位斜对；便签工位 = 隔板上贴着便签。input_full 里依次叫工位四、工位二、工位一、工位三。",
+    "left_right": "工位的左右、前后以坐在桌前、面对电脑的人为准：方柱在桌子左端，前方是坐人的一侧。",
+    "workstation_parts": "按位置和外形识别部件，不依赖 DOM 结构或类名。"
+  },
+  "granularity_policy": {
+    "facts": "一个能独立失败的事实一条：存在与位置、相对大小、形状、颜色、状态分开；由另一条必然带来的结果不单设。",
+    "members": "同一检查作用在并列对象上合为一条（四个工位、两根立柱、两个旋钮、两个圆点、四块隔板、六种部件的直角），只判一次、定一档，出错数量只决定档内扣分；要求不同或分属不同模块的不合并。",
+    "same_fact": "同一事实在 input 里出现多次的只写一条，其余在 note 里写由哪条判定；由其他条件推出的句子不另立（见 review 的“未写成条件的句子”）。",
+    "numbering": "Requirement 编号沿用 input_full 的层级编号（SR-4.8.7 = input_full 4.8.7）；每条条件的 source_refs 写最终 input 的段落，input_full_refs 写对应的 input_full 条目。"
+  },
+  "measure_policy": {
+    "qualitative_words": "“约”“略”“很”只按明显偏离判不满足；色名只判色系。",
+    "visibility": "被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-1.1",
+      "dimension": "static",
+      "description": "背景与界面",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "页面背景是浅灰色",
+          "target": "page.background",
+          "check": "视口中地面以外露出的背景是浅灰色（中性灰，明度较高）。白色、深灰、彩色或带渐变、图案的不满足。",
+          "kind": "computed_color",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page.background"
+          ],
+          "note": "“页面铺满视口”并入本条：背景铺满整个视口。",
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "场景由一块绿色地面、立在地面正中的一根白色方柱和围着方柱的四个工位组成",
+          "target": "page.ui",
+          "check": "页面上没有明显多出来的内容：标题、说明文字、按钮等界面控件。场景本身多出的小装饰（如桌上多一件小物件）不影响本条。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "推断：由“场景由一块绿色地面、立在地面正中的一根白色方柱和围着方柱的四个工位组成”推出，页面上的内容已逐一列出，页面级的标题、说明文字和按钮不在其中；用户删去了排除句，本条从宽判"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "不出现滚动条",
+          "target": "page.scroll",
+          "check": "在 1280×800 和 1000×800 两个视口下，页面都没有横向或纵向滚动条，文档宽高不超过视口。",
+          "kind": "geometry",
+          "decider": "program",
+          "viewport": [
+            "desktop",
+            "narrow"
+          ],
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-1.2",
+      "dimension": "static",
+      "description": "组成",
+      "target": "scene",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "场景由一块绿色地面、立在地面正中的一根白色方柱和围着方柱的四个工位组成",
+          "target": "scene.parts",
+          "check": "场景里有一块地面、一根方柱和四个工位，数量都对。缺任一部分、方柱不止一根、工位不是四个的，不满足，按缺多的部分数在档内取值。颜色和位置由其他条件判。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor",
+            "tower",
+            "workstations"
+          ],
+          "note": "地面、方柱、工位的存在合为一条（并列对象、同一检查），第 2、3、4 部分不再写存在。",
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-1.3",
+      "dimension": "static",
+      "description": "场景位置与尺寸",
+      "target": "scene",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "场景放在页面正中，方柱底部大致就在页面中心",
+          "target": "scene.center",
+          "check": "在 1280×800 视口中，方柱底部中心大致落在视口正中（水平、竖直都没有明显偏移）。明显靠向一侧或一角的不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "场景大小固定，不随页面缩放，页面变窄时两边被裁掉",
+          "target": "scene.fixed_size",
+          "check": "比较 1280×800 与 1000×800 两个视口：方柱、工位的像素大小基本相同，没有随视口变窄而缩小；窄视口下两边被裁掉不算错。随视口缩放的不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": [
+            "desktop",
+            "narrow"
+          ],
+          "state": "default",
+          "required_objects": [
+            "tower",
+            "workstations"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "工位和方柱合起来大约占页面中间一半宽、上面三分之二高",
+          "target": "scene.extent",
+          "check": "在 1280×800 视口中，四个工位和方柱合起来的包围盒宽约为视口宽度的一半、水平居中，竖直方向在视口上部约三分之二的范围内。明显过大（超出视口或占满）、过小（不到三分之一宽）或落在视口下半部的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower",
+            "workstations"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "地面向四周铺开，占满页面的大部分",
+          "target": "floor.coverage",
+          "check": "地面向四周延伸，绿色区域占视口面积的大部分（超过一半）。地面只是视口里的一小块的，不满足。",
+          "kind": "geometry",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-1.4",
+      "dimension": "static",
+      "description": "视角",
+      "target": "view",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "我们从斜上方大约 30 度往下看",
+          "target": "view.elevation",
+          "check": "视线从斜上方向下看，俯视角约 30 度（能同时看到桌面等物体的顶面和竖直侧面，地面明显向远处倾斜）。正俯视的平面图、平视（看不到顶面）或接近正俯视（看不到竖直侧面）的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "scene"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "有透视，近大远小",
+          "target": "view.perspective",
+          "check": "画面带透视：同样大小的物体近处的比远处的大，地面平行的边向远处收拢。正投影（平行线不收拢、远近一样大）的不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "scene"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "大致顺着地面方块的一条对角线看过去……离我们最近、桌上放着纸巾盒的叫纸巾盒工位，我们在它的右前方",
+          "target": "view.direction",
+          "check": "有纸巾盒的工位离观者最近，观者从它的右前方看（以坐在这个工位桌前、面对电脑的人为准：能看到它的桌面、抽屉柜正面和右侧面、电脑和键盘的正面）；视线大致沿地面方块的对角线，地面呈斜放的菱形而不是正对观者的梯形。纸巾盒工位不是最近的、从它的左侧或背后看的、正对地面一条边看的，不满足，按出错的项数在档内取值。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4",
+            "floor"
+          ],
+          "note": "5.5.1“离观者最近，观者从它的右前方斜上方看”是同一事实，由本条判定。各工位离观者远近、正对还是背对观者（5.2.1–5.5.1）由本条和 SR-5.1 推出，不另立条件。",
+          "input_full_refs": [
+            "1.4",
+            "5.5.1"
+          ],
+          "source_refs": [
+            "F2",
+            "F3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "地面最近的角在页面下边之外，最远的角藏在工位后面",
+          "target": "floor.corners",
+          "check": "地面离观者最近的角在视口下边之外（看不到），最远的角被工位挡住。近角落在视口内或远角露在工位外面的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-1.5",
+      "dimension": "static",
+      "description": "光照与投影",
+      "target": "lighting",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "没有明显的光源方向：物体顶面最亮，竖着的侧面暗一些，朝向不同的侧面深浅也略有不同",
+          "target": "lighting.faces",
+          "check": "各物体的顶面最亮，竖直侧面略暗，朝向不同的侧面深浅略有差别；没有强烈的高光或明确的光源方向。所有面一样亮看不出立体、或有很强的单向光照（一侧很亮一侧很黑）的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "scene"
+          ],
+          "note": "3.2“顶面比侧面亮”、4.6.5“侧面略暗”等各部件的同一明暗规律并入本条。",
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "物体在地面上不投影子",
+          "target": "lighting.shadow",
+          "check": "方柱、隔板、桌子等物体都不在地面上投出影子。出现明显的投影的不满足。椅垫是地上的物体，不算影子。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "scene"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-2.1",
+      "dimension": "static",
+      "description": "地面整体",
+      "target": "floor",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "地面是一大块水平的方形平面，透视下看成一个斜放的菱形，看不出厚度",
+          "target": "floor.shape",
+          "check": "地面是一块方形的水平平面，透视下呈斜放的菱形；只看得到顶面，没有可见的厚度侧面。圆形、竖立、明显有厚度的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor"
+          ],
+          "note": "“只看得到顶面”并入本条；“很大”由 SR-1.3.C4 判。",
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "场景由一块绿色地面、立在地面正中的一根白色方柱和围着方柱的四个工位组成……它平铺在桌子前方的地上",
+          "target": "floor.support",
+          "check": "方柱、四个工位的隔板、抽屉柜和椅垫都在这块地面上方或平铺在地面上，没有悬在地面外。任一部分落在地面以外的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor",
+            "tower",
+            "workstations"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_refs": [
+            "F1",
+            "F8"
+          ],
+          "source_basis": "推断：由“场景由一块绿色地面、立在地面正中的一根白色方柱和围着方柱的四个工位组成……它平铺在桌子前方的地上”推出，地面是整个场景的地，方柱写明立在地面上，围着方柱的工位和铺在地上的椅垫也在这块地面上"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "颜色是偏灰的中绿色",
+          "target": "floor.color",
+          "check": "地面主色是略带灰的中绿色（明度中等、不鲜艳的绿）。深绿、墨绿、鲜绿、黄绿、蓝绿或其他色相的不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "地面远处的两条边在页面上部露出来，边外是浅灰背景；页面下方两个角也各露出一小块浅灰背景",
+          "target": "floor.edges",
+          "check": "在 1280×800 视口中，地面远处的两条边在视口上部可见，边外是浅灰背景；视口左下角和右下角各露出一小块浅灰背景。远边看不见、背景露出很大一片或下方两角没有露出背景的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor",
+            "page.background"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-2.2",
+      "dimension": "static",
+      "description": "地面顶面",
+      "target": "floor.surface",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "露出来的部分看上去就是工位周围的地面略深，往外渐渐变回本色。外围颜色均匀",
+          "target": "floor.center_shade",
+          "check": "工位周围（地面中心一带）的地面颜色略深一些，向外逐渐过渡到地面本色；外围颜色均匀。整块地面一样亮、或深色区不在中心一带、或外围有明显图案的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "floor"
+          ],
+          "note": "“两条十字交叉的宽暗带”大部分被挡住，露出部分的样子就是本条；“外围颜色均匀”并入本条。",
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-3.1",
+      "dimension": "static",
+      "description": "方柱整体",
+      "target": "tower",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "立在地面正中的一根白色方柱……竖直立在四个工位中间",
+          "target": "tower.position",
+          "check": "方柱立在地面正中，四个工位围在它四周。偏到一边或不在四个工位中间的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower",
+            "floor"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F1",
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "竖直立在四个工位中间，截面是正方形",
+          "target": "tower.shape",
+          "check": "方柱是竖直立着的四棱柱，横截面为正方形。圆柱、扁长方截面、倾斜的不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "侧面跟地面的边平行",
+          "target": "tower.orientation",
+          "check": "方柱的侧面与地面的边平行（俯视时方柱的边与地面菱形的边同向）。方柱相对地面转了一个角度的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower",
+            "floor"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "它的宽约为桌子长度的三成",
+          "target": "tower.width",
+          "check": "方柱宽约为桌面长度的三成（大约在四分之一到三分之一多一点之间）。明显更粗（接近桌长一半）或更细（不到桌长的六分之一）的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower",
+            "workstations"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "高差不多是宽的三倍多",
+          "target": "tower.height",
+          "check": "方柱高约为宽度的三倍多。明显更矮（不到宽度的两倍半）或更高（超过宽度的五倍）的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "顶端比隔板略低一点",
+          "target": "tower.top_vs_panel",
+          "check": "方柱顶端比隔板顶端略低一点，两者高度相近。方柱比隔板高、或明显矮很多（低于隔板高度的四分之三）的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower",
+            "workstations"
+          ],
+          "note": "4.4.2“顶端略高于方柱顶端”是同一事实，由本条判定。",
+          "input_full_refs": [
+            "3.1",
+            "4.4.2"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "方柱是根白色的方柱子",
+          "target": "tower.color",
+          "check": "方柱是白色（侧面因明暗略带灰仍算白）。灰色、米色或其他颜色的不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "note": "3.2 顶面“白色”、3.4 侧面“白色”是同一事实，由本条判定。",
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "截面是正方形，棱角分明",
+          "target": "tower.corners",
+          "check": "方柱棱角分明，竖棱和顶面的边都是直角，没有圆角。明显倒圆的不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-3.3",
+      "dimension": "static",
+      "description": "方柱底座",
+      "target": "tower.base",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "底部有一圈浅灰色的矮底座",
+          "target": "tower.base.presence",
+          "check": "方柱底部有一圈底座，贴着地面、围住方柱底部。没有底座的不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "只比柱子宽出一点点",
+          "target": "tower.base.width",
+          "check": "底座只比方柱宽出一点点，四周形成一道窄边。与方柱一样宽、或明显宽出一大圈的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "矮底座",
+          "target": "tower.base.height",
+          "check": "底座是矮矮的一圈。高得像一截台座、或薄得看不出高度的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "浅灰色的矮底座",
+          "target": "tower.base.color",
+          "check": "底座是浅灰色，比白色的方柱略深。与方柱同为纯白、深灰或彩色的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-3.4",
+      "dimension": "static",
+      "description": "方柱侧面",
+      "target": "tower.faces",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "朝左手工位的那面略暗，朝纸巾盒工位的那面略亮",
+          "target": "tower.faces.shade",
+          "check": "方柱两个看得见的侧面中，朝左手工位的侧面略暗，朝纸巾盒工位的侧面略亮。两面一样亮或明暗相反的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "每面都朝一个下角很淡地变暗",
+          "target": "tower.faces.gradient",
+          "check": "每个看得见的侧面从上到一个下角很淡地渐暗。侧面完全均匀、或渐变很重的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "note": "很淡，可能难判。",
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "朝左手工位那面的下半部有一条黑色细竖条，贴近两面相交的那条棱",
+          "target": "tower.slots.position",
+          "check": "方柱朝左手工位的侧面下半部有一条细竖条，靠近两个看得见的侧面相交的那条竖棱。没有竖条、或竖条在这个侧面的另一边、或在上半部的，不满足。朝纸巾盒工位那面有没有竖条不判。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "note": "GT 里朝纸巾盒工位那面的竖条被桌子挡住，最终 input 只写看得见的这一条（用户 2026-12-22 第四步同意）。",
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "细竖条……从底部一直到柱子半腰",
+          "target": "tower.slots.size",
+          "check": "竖条是细的一条，从方柱底部往上约到柱高的一半。宽得像一块板、或明显更短更长（不到柱高三分之一、超过三分之二）的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "黑色细竖条",
+          "target": "tower.slots.color",
+          "check": "竖条是黑色（或接近黑的深色）。灰色、彩色的不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "tower"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.1",
+      "dimension": "static",
+      "description": "工位组成",
+      "target": "workstations",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "每个工位有一块竖着的隔板、一张贴着隔板的桌子、桌下挂着的抽屉柜、桌上的电脑和键盘，桌前地上还有一块椅垫",
+          "target": "workstations.parts",
+          "check": "每个工位都有一块隔板、一张桌面、一个抽屉柜、一台电脑、一块键盘和一块椅垫，各一个。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。 缺或多的部件按个数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "六种部件的“存在和数量”（4.3.1–4.8.1）合为一条：并列对象、同一检查。浅青色薄板几乎看不见，单列 SR-4.2，不并入本条。",
+          "input_full_refs": [
+            "4.1",
+            "4.3.1",
+            "4.4.1",
+            "4.5.1",
+            "4.6.1",
+            "4.7.1",
+            "4.8.1"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "棱角分明",
+          "target": "workstations.corners",
+          "check": "桌面、隔板、抽屉柜、键盘、显示器外壳和纸巾盒都棱角分明，没有圆角。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。 六种部件一并判，出现明显圆角的部件越多，档内扣得越多。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "同一要求作用在六种部件上，同属工位模块，合为一条。椅垫本来就是圆角矩形，不在此列。",
+          "input_full_refs": [
+            "4.3.4",
+            "4.4.4",
+            "4.6.4",
+            "4.7.4",
+            "4.8.6",
+            "5.5.3"
+          ],
+          "source_refs": [
+            "F7",
+            "F9",
+            "F10",
+            "F11",
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.2",
+      "dimension": "static",
+      "description": "浅青色薄板",
+      "target": "workstation.holder",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "抽屉柜里靠后靠下竖放着一块浅青色薄板，几乎全被柜子包住，只在柜子后下角露出一点",
+          "target": "holder.position",
+          "check": "抽屉柜后下角露出一小点竖放的薄板。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "GT 中只在左手工位露出约 86 像素，可能判不了。",
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "浅青色薄板",
+          "target": "holder.color",
+          "check": "露出的薄板是浅青色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.3",
+      "dimension": "static",
+      "description": "桌面",
+      "target": "workstation.desk",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "它的后边贴着隔板正面",
+          "target": "desk.against_panel",
+          "check": "桌面的后边贴着隔板朝前的一面，两者长边平行、没有明显的缝或错位。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "4.4.2“竖立在工位后边，长边与桌子长边平行”是同一事实，由本条判定。",
+          "input_full_refs": [
+            "4.3.2",
+            "4.4.2"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "高度大约在隔板中间，离地约为隔板顶端高度的三分之二",
+          "target": "desk.height",
+          "check": "桌面离地高度约为隔板顶端高度的三分之二，落在隔板高度的中间一带。明显贴地、或接近隔板顶端的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "桌子和隔板一样长",
+          "target": "desk.length",
+          "check": "桌面长度与隔板长度相同（两端基本对齐）。明显长于或短于隔板的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "4.4.3“长度与桌面长度相同”是同一事实，由本条判定。",
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "进深约是长度的一半",
+          "target": "desk.depth",
+          "check": "桌面前后深度约为长度的一半。明显更窄（不到长度的三分之一）或更深（超过长度的四分之三）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "有点厚度的长方形薄板",
+          "target": "desk.thickness",
+          "check": "桌面是薄板，看得出一点厚度。厚得像一块厚木块的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "桌面是一块有点厚度的长方形薄板",
+          "target": "desk.shape",
+          "check": "桌面是长方形的板，有看得见的厚度。圆角很大、L 形、圆形或完全没有厚度的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "接近纯白，略带点绿",
+          "target": "desk.top_color",
+          "check": "桌面顶面接近纯白（可略带一点绿）。灰色、木色或其他颜色的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "桌子前沿和左右两头的侧面明显发灰",
+          "target": "desk.edge_color",
+          "check": "桌面的前沿和两端侧面明显比顶面偏灰。与顶面一样白的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.4",
+      "dimension": "static",
+      "description": "隔板",
+      "target": "workstation.panel",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "下面离地空出一截，约有隔板高度的四成多",
+          "target": "panel.gap",
+          "check": "隔板下沿离地有一段空隙，约为隔板高度的四成多。贴地、或空隙明显更大（超过隔板高度）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "顶端明显高过桌上的电脑",
+          "target": "panel.above_computer",
+          "check": "隔板顶端明显高于桌上电脑的顶端。与电脑差不多高或更低的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "隔板高约是长度的七成",
+          "target": "panel.height",
+          "check": "隔板高约为长度的七成。明显更矮（不到长度的一半）或更高（与长度相当或更高）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "隔板是一块薄薄的长方形板",
+          "target": "panel.thickness",
+          "check": "隔板是薄薄的一块板。厚得像一堵墙的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "一块竖着的隔板……隔板是一块薄薄的长方形板",
+          "target": "panel.shape",
+          "check": "隔板是竖直立着的长方形板。倾斜、弯曲或非长方形的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F6",
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "隔板两个大面是深墨绿色",
+          "target": "panel.face_color",
+          "check": "隔板前后两个大面是深墨绿色（很深、偏冷的绿）。浅绿、草绿、灰色或其他颜色的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "四周镶着一圈很细的浅灰白边框",
+          "target": "panel.border",
+          "check": "隔板大面四周有一圈很细的浅灰白色边框。没有边框、边框很粗或颜色不对的，不满足，按出错的项数在档内取值。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "顶上的窄边是白色",
+          "target": "panel.top_color",
+          "check": "隔板顶面（窄长的上沿）是白色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左右两头的窄面浅灰",
+          "target": "panel.end_color",
+          "check": "隔板两端的窄面是浅灰色（比顶面略深）。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.5",
+      "dimension": "static",
+      "description": "椅垫",
+      "target": "workstation.mat",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "它平铺在桌子前方的地上",
+          "target": "mat.position",
+          "check": "椅垫平铺在地面上（贴地、没有厚度或很薄），位于桌子前方。立起来、悬空或在桌子后方的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "正对电脑和键盘、稍偏左",
+          "target": "mat.alignment",
+          "check": "椅垫大致正对电脑和键盘，略偏左。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。明显偏到桌子右端（抽屉柜一侧）的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "宽比半张桌子窄一点",
+          "target": "mat.width",
+          "check": "椅垫宽度比半张桌子窄一点。明显超过半张桌子、或窄得只有桌长的一小段的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "前后和桌子差不多深",
+          "target": "mat.length",
+          "check": "椅垫前后长度与桌面深度相当。明显更短（不到一半）或更长（超过一倍半）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "圆角矩形垫子",
+          "target": "mat.shape",
+          "check": "椅垫主体是圆角矩形。直角矩形、圆形或不规则形状的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "靠桌子那条边的中间凸出一块半圆",
+          "target": "mat.bump",
+          "check": "椅垫靠桌子一侧的边中间向外凸出一块半圆形。没有凸出、凸在别的边上或不在中间的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "深青绿色",
+          "target": "mat.color",
+          "check": "椅垫是深青绿色（深、偏蓝的绿）。黑色、灰色、草绿或其他颜色的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "靠一个角的地方略亮",
+          "target": "mat.highlight",
+          "check": "椅垫靠一角的区域略亮，其余较深。颜色完全均匀的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "很淡，可能难判。",
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.6",
+      "dimension": "static",
+      "description": "抽屉柜",
+      "target": "workstation.cabinet",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "抽屉柜挂在桌面下方的右端",
+          "target": "cabinet.position",
+          "check": "抽屉柜在桌面下方的右端，上沿贴着桌面底面。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。在左端、居中或不贴桌面的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "正面和桌子前沿齐平",
+          "target": "cabinet.front_flush",
+          "check": "抽屉柜正面与桌子前沿基本齐平。明显缩进或凸出的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "往后一直伸到隔板跟前，跟桌子一样深",
+          "target": "cabinet.depth",
+          "check": "抽屉柜从桌子前沿向后几乎伸到隔板，深度与桌面相同。明显更浅（不到桌深的四分之三）的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "“向后几乎伸到隔板”和“深度与桌面相同”是同一事实，合为一条。",
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "柜子不到半张桌子宽",
+          "target": "cabinet.width",
+          "check": "抽屉柜宽不到半张桌子。明显超过半张桌子、或窄得像一根柱子的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "高度大约是桌面离地高度的一半",
+          "target": "cabinet.height",
+          "check": "抽屉柜高约为桌面离地高度的一半。明显更矮（不到三分之一）或更高（超过三分之二）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "白色长方体",
+          "target": "cabinet.shape",
+          "check": "抽屉柜是长方体。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左右两块薄侧板夹着柜体，正面两边各露出一窄条侧板边",
+          "target": "cabinet.side_boards",
+          "check": "抽屉柜由左右两块薄侧板夹着柜体，正面左右各露出一条窄窄的侧板边。看不出侧板、只有一侧有、或侧板很厚的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "它是个白色长方体",
+          "target": "cabinet.color",
+          "check": "抽屉柜是白色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "“侧面略暗”由 SR-1.5.C1 判定。",
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "正面有一条黑色细横线，分出上下两层抽屉",
+          "target": "cabinet.divider",
+          "check": "抽屉柜正面有一条黑色细横线，把正面分成上下两层抽屉。没有横线、不是黑色、多条或竖线的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "上层约占三分之一高",
+          "target": "cabinet.divider_position",
+          "check": "横线把正面分成上层约三分之一、下层约三分之二。两层一样高或上大下小的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "紧贴桌面下沿的地方略暗",
+          "target": "cabinet.top_shade",
+          "check": "抽屉柜正面紧贴桌面下沿的一窄条略暗。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "很淡，可能难判。",
+          "input_full_refs": [
+            "4.6"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.7",
+      "dimension": "static",
+      "description": "键盘",
+      "target": "workstation.keyboard",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "放在显示器正前方，左右跟显示器对齐",
+          "target": "keyboard.position",
+          "check": "键盘放在桌面上、显示器正前方，左右与显示器基本对齐。偏到一侧、在显示器后面或不在桌面上的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "前沿离桌边很近",
+          "target": "keyboard.front",
+          "check": "键盘前沿离桌子前沿很近。放在桌面中部或靠后的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "宽度跟显示器差不多",
+          "target": "keyboard.width",
+          "check": "键盘宽度与显示器差不多。明显窄于（不到四分之三）或宽于（超过一倍半）显示器的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "进深约是宽的三分之一",
+          "target": "keyboard.depth",
+          "check": "键盘前后深度约为宽度的三分之一。接近正方形或细长条（不到宽度的五分之一）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "键盘是扁平的长方块",
+          "target": "keyboard.shape",
+          "check": "键盘是扁平的长方块，有一点厚度。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "前低后高，顶面微微向前倾",
+          "target": "keyboard.tilt",
+          "check": "键盘前低后高，顶面微微向前倾斜。顶面水平或后低前高的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "倾角很小，可能难判。",
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "顶面灰蓝色",
+          "target": "keyboard.top_color",
+          "check": "键盘顶面主色是灰蓝色（不鲜艳的中蓝）。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "4.7.6“键与键之间露出灰蓝色细缝”是同一底色，由本条判定。",
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "四周一圈细白边",
+          "target": "keyboard.border",
+          "check": "键盘顶面四周有一圈细白边。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "侧面浅灰",
+          "target": "keyboard.side_color",
+          "check": "键盘侧面是浅灰色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "顶面右边有一个黑色圆形轨迹球",
+          "target": "keyboard.trackball.position",
+          "check": "键盘顶面右侧有一个轨迹球。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。没有轨迹球或在左侧的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "直径约是键盘进深的三分之一",
+          "target": "keyboard.trackball.size",
+          "check": "轨迹球直径约为键盘前后深度的三分之一。明显更大（超过深度的三分之二）或小得像一个点的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "黑色圆形轨迹球",
+          "target": "keyboard.trackball.look",
+          "check": "轨迹球是黑色的圆形。不是圆形或不是黑色的，不满足，按出错的项数在档内取值。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "形状与颜色是两个事实；轨迹球很小，这里合为一条，见 review 待定第 3 条。",
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左边一半是浅蓝色的小方键",
+          "target": "keyboard.keys.position",
+          "check": "键盘顶面左侧一半是按键区。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。按键区在右侧、居中或铺满整个顶面的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "小方键，排成约十列四排的网格",
+          "target": "keyboard.keys.grid",
+          "check": "按键是小方键排成的网格，大约十列、四排。不是方键、不成网格、或排数列数明显不同（少于三排或多于六排、少于七列或多于十五列）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C15",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "浅蓝色的小方键",
+          "target": "keyboard.keys.color",
+          "check": "按键是浅蓝色（比底色亮、偏青的蓝）。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.8",
+      "dimension": "static",
+      "description": "电脑整体",
+      "target": "workstation.computer",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左右大致居中、稍偏左",
+          "target": "computer.x",
+          "check": "电脑放在桌面上，左右方向大致居中、略偏左。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。明显偏到右端（抽屉柜一侧）或左端尽头的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "电脑放在桌子后半部",
+          "target": "computer.y",
+          "check": "电脑在桌面的后半部（靠隔板一侧）。在前沿附近的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "屏幕朝前、背对隔板",
+          "target": "computer.facing",
+          "check": "屏幕朝前（朝坐人的一侧），背对隔板。朝向隔板或侧面的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "宽约为桌长的三分之一多一点",
+          "target": "computer.width",
+          "check": "电脑（显示器外壳）宽约为桌面长度的三分之一多一点。明显更宽（超过一半）或更窄（不到四分之一）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.8.4",
+      "dimension": "static",
+      "description": "显示器底板",
+      "target": "computer.base",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "显示器下面垫着一块浅灰色薄底板",
+          "target": "computer.base.presence",
+          "check": "显示器下方有一块薄底板，垫在显示器和桌面之间。没有底板的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.4"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "比显示器略宽",
+          "target": "computer.base.width",
+          "check": "底板比显示器略宽（两侧各宽出一点）。明显窄于显示器或宽出很多的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.4"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "进深约是显示器的一半",
+          "target": "computer.base.depth",
+          "check": "底板前后深度约为显示器深度的一半。与显示器一样深或很窄的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.4"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "浅灰色薄底板",
+          "target": "computer.base.color",
+          "check": "底板是浅灰色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.4"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.8.5",
+      "dimension": "static",
+      "description": "两侧立柱与旋钮",
+      "target": "computer.posts",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "显示器左右各立着一根白色细柱，从底板上竖起来",
+          "target": "computer.posts.presence",
+          "check": "显示器左右两侧各有一根细立柱，从底板上立起。缺一根或两根、粗得像板的，不满足，按出错的立柱数在档内取值。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "左右两根立柱是并列对象，合为一条。",
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "比显示器矮一点",
+          "target": "computer.posts.height",
+          "check": "立柱比显示器矮一点。比显示器高、或矮得不到显示器一半的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "白色细柱",
+          "target": "computer.posts.color",
+          "check": "立柱是白色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "每根柱子外侧的上部有一个深蓝色圆形旋钮",
+          "target": "computer.knobs.presence",
+          "check": "每根立柱外侧面的上部有一个旋钮。缺旋钮、在立柱下部或内侧的，不满足，按出错的旋钮数在档内取值。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "两个旋钮是并列对象，合为一条。",
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "直径约是柱高的一半",
+          "target": "computer.knobs.size",
+          "check": "旋钮直径约为立柱高度的一半。小得像点或比立柱还宽很多的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "深蓝色圆形旋钮",
+          "target": "computer.knobs.shape",
+          "check": "旋钮是圆形。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "深蓝色圆形旋钮",
+          "target": "computer.knobs.color",
+          "check": "旋钮是深蓝色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "中心略亮",
+          "target": "computer.knobs.highlight",
+          "check": "旋钮中心比边缘略亮。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "很小，可能难判。",
+          "input_full_refs": [
+            "4.8.5"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.8.6",
+      "dimension": "static",
+      "description": "显示器外壳",
+      "target": "computer.case",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "显示器外壳是个方正的白色盒子",
+          "target": "computer.case.shape",
+          "check": "显示器外壳是方正的盒子（直角为主的长方体）。扁平的薄板屏或圆滚的外形不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "前后比上下略深一点",
+          "target": "computer.case.depth",
+          "check": "外壳前后深度略大于高度。薄得像平板显示器、或深度是高度两倍以上的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "往后略微收窄",
+          "target": "computer.case.taper",
+          "check": "外壳从前往后略微收窄（背面比正面小一点）。前后一样大或后面更大的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "收窄很小，可能难判。",
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "方正的白色盒子",
+          "target": "computer.case.color",
+          "check": "外壳是白色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "4.8.6.2 侧面“白色”、4.8.6.3 顶面“白色”是同一事实，由本条判定。",
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "整个显示器稍微往上仰着",
+          "target": "computer.case.tilt",
+          "check": "显示器整体稍微往上仰着（屏幕微微朝上）。笔直不仰、明显前倾或仰得很厉害的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "角度很小，可能难判。",
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左右侧面的半高处各有一条前后方向的横向细缝",
+          "target": "computer.case.side_seam",
+          "check": "外壳左右侧面的半高处各有一条前后方向的横向细缝线。竖着的缝、或缝不在半高处的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。 左右两个侧面并列，一并判。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "侧面上有一片淡灰阴影",
+          "target": "computer.case.side_shade",
+          "check": "外壳侧面上有一片淡灰色阴影。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "顶面有两排两列共四组深灰色短格栅",
+          "target": "computer.case.top_vents",
+          "check": "外壳顶面有四组格栅，排成两排两列。少于或多于四组、排列不是两排两列的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "每组是几道平行的短缝",
+          "target": "computer.case.top_vent_shape",
+          "check": "每组格栅是几道平行的短缝。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "深灰色短格栅",
+          "target": "computer.case.top_vent_color",
+          "check": "格栅短缝是深灰色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.6"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-4.8.7",
+      "dimension": "static",
+      "description": "显示器前面板",
+      "target": "computer.front",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "正面几乎被前面板占满",
+          "target": "computer.front.size",
+          "check": "前面板几乎占满外壳正面。只占正面一小块的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "深蓝色边框",
+          "target": "computer.front.bezel_color",
+          "check": "前面板边框是深蓝色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "上、下、左三边窄，右边很宽，约占面板宽度的四成",
+          "target": "computer.front.bezel_widths",
+          "check": "边框上、下、左三边较窄，右边框很宽，约占面板宽度的四成。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。四边一样宽、宽边在左或宽边很窄的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "浅蓝色屏幕偏在左边",
+          "target": "computer.front.screen_color",
+          "check": "屏幕是浅蓝色。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "约占面板宽度的一半、高度的三分之二",
+          "target": "computer.front.screen_size",
+          "check": "屏幕约占面板宽度的一半、高度的三分之二。明显更大（几乎占满）或更小（不到三分之一）的，不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "四周偏暗，中间偏上有一点反光",
+          "target": "computer.front.screen_light",
+          "check": "屏幕四周较暗，中间偏上有一点高光。颜色完全均匀的不满足。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "面板最外圈有一道很细的白边",
+          "target": "computer.front.white_rim",
+          "check": "面板最外圈有一道很细的白边。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "边框上有两个很小的深色圆点，一个在上边中部偏左，一个在下边偏右",
+          "target": "computer.front.dots",
+          "check": "边框上有两个很小的深色圆点：一个在上边中部偏左，一个在下边偏右。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。缺点、多点或位置不对的，不满足，按出错的点数在档内取值。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "两个圆点是并列对象，合为一条；颜色和形状写在同一句里，点很小，“深色小圆点”作为一个对象判。",
+          "input_full_refs": [
+            "4.8.7"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-5.1",
+      "dimension": "static",
+      "description": "工位排列",
+      "target": "arrangement",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "四个工位绕着方柱排成风车状，一个接一个转 90 度",
+          "target": "arrangement.pinwheel",
+          "check": "四个工位以方柱为中心呈风车状排列，相邻工位依次转 90 度。排成一排、两两相对、或朝向全都相同的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations",
+            "tower"
+          ],
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "每块隔板的左端顶在方柱一个侧面靠角的地方，背面跟那个侧面平齐",
+          "target": "arrangement.panel_tower",
+          "check": "每块隔板的左端顶在方柱一个侧面靠角的位置，隔板背面与方柱的这个侧面齐平；四块隔板各占方柱的一个侧面。四个工位分别判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；被挡住、看不见的工位或部分不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations",
+            "tower"
+          ],
+          "note": "四块隔板是并列对象，合为一条；“四块隔板两两错开、把地面中部分成四块”由 C1、C2 推出，不另立。4.1 的“隔板左端靠着方柱”是同一事实。",
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "每个工位的桌子左端都顶着下一个工位隔板的背面",
+          "target": "arrangement.desk_panel",
+          "check": "每个工位桌子的左端顶着下一个工位隔板的背面：纸巾盒工位的桌子左端顶着左手工位的隔板背面，便签工位的桌子左端顶着纸巾盒工位隔板的背面，其余依此类推。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。顶的是隔板正面、顶的是右端、或便签工位与纸巾盒工位的位置关系不对的，不满足，按出错的工位数在档内取值。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstations"
+          ],
+          "note": "四个关系是并列对象，合为一条；它同时决定风车的转向和带小物件的两个工位的位置。4.1 的“桌子左端顶着相邻工位隔板的背面”是同一事实。",
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-5.2",
+      "dimension": "static",
+      "description": "对面工位、便签工位的椅垫",
+      "target": "workstations.mats_hidden",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "对面工位和便签工位的椅垫被挡住，基本看不见",
+          "target": "mats.hidden",
+          "check": "对面工位（隔着方柱与纸巾盒工位斜对、离观者最远）和便签工位的椅垫基本看不见：对面工位的椅垫完全被挡住，便签工位的椅垫至多露出很小的一角（不到椅垫的十分之一）。两个对面工位并判，任一工位的椅垫明显露出的，不满足，按出错的工位数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation1",
+            "workstation3"
+          ],
+          "note": "用户 2026-12-22 要求把椅垫露出程度的差别写回 input 并设详细条件（最终 input 5.2）。两个工位的要求都是“基本看不见”，合为一条。",
+          "input_full_refs": [
+            "5.2.2",
+            "5.4.2"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-5.3",
+      "dimension": "static",
+      "description": "左手工位的椅垫",
+      "target": "workstation2.mat",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左手工位的椅垫大部分被隔板挡住，只能从隔板下沿和地面之间的空隙里看到一小块",
+          "target": "workstation2.mat.where",
+          "check": "左手工位（纸巾盒工位左手边、背对观者）的椅垫是从隔板下沿与地面之间的空隙里露出来的（露出的部分在隔板下沿下方的地面上）。从隔板上方、侧面或别处露出的，或完全看不见的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation2"
+          ],
+          "input_full_refs": [
+            "5.3.2"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左手工位的椅垫大部分被隔板挡住，只能从隔板下沿和地面之间的空隙里看到一小块",
+          "target": "workstation2.mat.amount",
+          "check": "左手工位的椅垫只露出一小部分，大部分被隔板挡住（露出的面积明显不到椅垫的一半）。整块或大半块露出的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation2"
+          ],
+          "note": "与 C1 分开：位置对但露出过多、或露出量对但从别处露出，都能单独出错。",
+          "input_full_refs": [
+            "5.3.2"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-5.4",
+      "dimension": "static",
+      "description": "便签",
+      "target": "workstation3.note",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "便签工位的隔板朝桌子那面的上部、从右端数约三分之一处，贴着一张白色便签",
+          "target": "note.position",
+          "check": "便签工位隔板朝桌子一面的上部、从右端算起约三分之一处贴着一张便签。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。没有便签、贴在隔板背面、下部或左侧的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "note": "“画面里在便签工位显示器的正上方”由透视推出，不另立。",
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "竖长的小长方形",
+          "target": "note.shape",
+          "check": "便签是竖长的小长方形（高大于宽）。横长或正方形的不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "高约是隔板的七分之一",
+          "target": "note.size",
+          "check": "便签高约为隔板高度的七分之一。明显更大（超过三分之一）或小得看不出的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "白色便签",
+          "target": "note.color",
+          "check": "便签是白色。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "上面有一个暗红色小圆点",
+          "target": "note.dot",
+          "check": "便签上部有一个小圆点。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "暗红色小圆点",
+          "target": "note.dot_color",
+          "check": "小圆点是暗红色。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "下面有大约四道黑色细横线",
+          "target": "note.lines",
+          "check": "圆点下面有约四道细横线（三到六道都算）。没有横线或横线在圆点上方的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "黑色细横线",
+          "target": "note.lines_color",
+          "check": "横线是黑色。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation3"
+          ],
+          "input_full_refs": [
+            "5.4"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-5.5",
+      "dimension": "static",
+      "description": "纸巾盒",
+      "target": "workstation4.tissue",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "纸巾盒工位的桌面右端、差不多在抽屉柜正上方，前后在桌面中间偏后",
+          "target": "tissue.position",
+          "check": "纸巾盒工位的桌面右端、大致在抽屉柜正上方放着一个纸巾盒，前后在桌面中部偏后。左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。没有纸巾盒、在桌面左端、贴着前沿的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "斜放着",
+          "target": "tissue.rotation",
+          "check": "纸巾盒斜放着，边不跟桌边平行。与桌边平行的不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "长约是桌长的五分之一",
+          "target": "tissue.size",
+          "check": "纸巾盒长约为桌面长度的五分之一。明显更大（超过三分之一）或更小（不到十分之一）的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "长方体纸巾盒",
+          "target": "tissue.shape",
+          "check": "纸巾盒是长方体。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "浅蓝色长方体纸巾盒",
+          "target": "tissue.color",
+          "check": "纸巾盒是浅蓝色。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "盒顶中间有个椭圆开口",
+          "target": "tissue.opening",
+          "check": "纸巾盒顶面中间有一个椭圆形开口。没有开口、不是椭圆或不在中间的，不满足。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "开口里是白色的",
+          "target": "tissue.opening_color",
+          "check": "开口里是白色。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "有一道深色细缝",
+          "target": "tissue.slit",
+          "check": "开口里有一道深色细缝。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "露出一小片白色纸巾",
+          "target": "tissue.sheet",
+          "check": "开口里露出一小片白色纸巾。被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "note": "纸巾很小，可能难判。",
+          "input_full_refs": [
+            "5.5"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "纸巾盒工位的椅垫整块露在桌子前方",
+          "target": "workstation4.mat.visible",
+          "check": "纸巾盒工位的椅垫整块露在桌子前方的地上，轮廓完整，没有被桌子、抽屉柜或其他工位挡住。只露出一部分或看不见的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "workstation4"
+          ],
+          "note": "用户 2026-12-22 要求写回椅垫露出程度（最终 input 5.2）。",
+          "input_full_refs": [
+            "5.5.2"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-M1",
+      "dimension": "dynamic",
+      "description": "静止",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_quote": "画面一直是静止的。",
+          "target": "page.static",
+          "check": "页面加载后静置 2 秒，前后两张截图相同：没有动画、旋转或任何变化。",
+          "kind": "visual",
+          "decider": "program+judge",
+          "viewport": "desktop",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "input_full_refs": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-4.1.C1",
+        "downstream": [
+          "SR-4.3.C1",
+          "SR-4.6.C1",
+          "SR-4.7.C1",
+          "SR-4.8.C1",
+          "SR-4.5.C1"
+        ],
+        "when": "确认某工位缺对应部件时，只阻断涉及该部件的条件。"
+      },
+      {
+        "upstream": "SR-5.4.C1",
+        "downstream": [
+          "SR-5.4.C2",
+          "SR-5.4.C3",
+          "SR-5.4.C4",
+          "SR-5.4.C5",
+          "SR-5.4.C6",
+          "SR-5.4.C7",
+          "SR-5.4.C8"
+        ],
+        "when": "确认没有便签时，便签的形状、大小、颜色与细节无法成立。"
+      },
+      {
+        "upstream": "SR-5.5.C1",
+        "downstream": [
+          "SR-5.5.C2",
+          "SR-5.5.C3",
+          "SR-5.5.C4",
+          "SR-5.5.C5",
+          "SR-5.5.C6",
+          "SR-5.5.C7",
+          "SR-5.5.C8",
+          "SR-5.5.C9"
+        ],
+        "when": "确认没有纸巾盒时，纸巾盒的其余条件无法成立。"
+      },
+      {
+        "upstream": "SR-4.8.5.C4",
+        "downstream": [
+          "SR-4.8.5.C5",
+          "SR-4.8.5.C6",
+          "SR-4.8.5.C7",
+          "SR-4.8.5.C8"
+        ],
+        "when": "确认没有旋钮时，旋钮的大小、形状、颜色无法成立。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-22 定",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面整体（背景、组成、位置、视角、光照）与静止",
+        "cap": 0.5,
+        "requirements": [
+          "SR-1.1",
+          "SR-1.2",
+          "SR-1.3",
+          "SR-1.4",
+          "SR-1.5",
+          "DR-M1"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "地面",
+        "cap": 0.5,
+        "requirements": [
+          "SR-2.1",
+          "SR-2.2"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "中央方柱",
+        "cap": 0.5,
+        "requirements": [
+          "SR-3.1",
+          "SR-3.3",
+          "SR-3.4"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "工位（共同构造、排列与独有小物件）",
+        "cap": 8.5,
+        "requirements": [
+          "SR-4.1",
+          "SR-4.2",
+          "SR-4.3",
+          "SR-4.4",
+          "SR-4.5",
+          "SR-4.6",
+          "SR-4.7",
+          "SR-4.8",
+          "SR-4.8.4",
+          "SR-4.8.5",
+          "SR-4.8.6",
+          "SR-4.8.7",
+          "SR-5.1",
+          "SR-5.2",
+          "SR-5.3",
+          "SR-5.4",
+          "SR-5.5"
+        ]
+      }
+    ],
+    "cap_basis": "用户 2026-12-22 定：页面整体 0.5、地面 0.5、方柱 0.5、工位 8.5（工位的共同构造与排列、小物件合为一个模块）。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-22",
+    "checked": [
+      "source quotes are exact substrings of the final input.json (paragraph refs F1–F14, M1)",
+      "step-4 consistency review against GT renders (SwiftShader, 1280×800)",
+      "one condition per independently failing fact",
+      "parallel-object merging",
+      "same fact written once",
+      "module caps sum to 10",
+      "check_rules.py structural check (against input.json)"
+    ],
+    "not_performed": [
+      "GT self-test",
+      "Judge run",
+      "API calls",
+      "model generation or scoring",
+      "user acceptance"
+    ]
+  },
+  "evidence_count": 150,
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-22",
+    "user_words": "好的，可以继续进行完整的自动化评测流程。注意：1. GT自测花费不得超过1块。超过的部分你亲自作为Judge进行评测。2. 注意之前商讨过的提示词冗余问题",
+    "before_outputs": true,
+    "note": "用户 08:26Z 确认第四步并要求继续完整评测，按原话冻结；冻结在生成和读取任何模型输出之前，看到输出后不改规则、input、GT 和模块上限。GT 自测 Judge API 花费上限 1 元，超出部分由 Claude（Agent）逐条判定（用户原话）。"
+  }
+}
