@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埃舍尔错觉房间</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1c1f; /* 深炭灰，带一点蓝灰 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            /* 禁止滚动 */
+            position: fixed;
+            inset: 0;
+        }
+
+        /* 图案容器：固定宽高比 1.36:1，最大宽度为 92% 视口，最大高度为 96% 视口 */
+        .canvas-wrapper {
+            width: min(92vw, 96vh * 1.36);
+            height: min(96vh, 92vw / 1.36);
+            aspect-ratio: 1.36 / 1;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1c1f; /* 与背景一致，但图案会覆盖 */
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-wrapper">
+        <canvas id="escherCanvas"></canvas>
+    </div>
+    <script>
+        (function() {
+            const canvas = document.getElementById('escherCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // 固定逻辑尺寸：宽高比 1.36，宽度约 1280 的 92% ≈ 1177.6，取整 1180，高度 1180/1.36 ≈ 867.6，取 868
+            const LOGICAL_WIDTH = 1180;
+            const LOGICAL_HEIGHT = 868;
+            canvas.width = LOGICAL_WIDTH;
+            canvas.height = LOGICAL_HEIGHT;
+
+            // 颜色定义
+            const COLOR_BG = '#1a1c1f';        // 页面背景
+            const COLOR_BLACK_WALL = '#0e0f11'; // 近黑墙，比背景更黑
+            const COLOR_TAN_WALL = '#c2a88d';   // 浅驼色/米棕色
+            const COLOR_DARK_RED = '#7a3b2e';   // 暗红色地面
+            const COLOR_STRIPE_LIGHT = '#8a7a6a'; // 灰褐条纹浅色
+            const COLOR_STRIPE_DARK = '#5f5145';  // 灰褐条纹深色
+            const COLOR_STRIPE_AVG = '#6e5f52';   // 远看均匀灰褐色
+            const COLOR_WINDOW_DARK = '#0e0f11';  // 窗洞近黑
+            const COLOR_WINDOW_SILL = '#8a7a6a';  // 窗台灰褐
+
+            // 六边形几何参数
+            const hexRadius = 42;          // 外接圆半径
+            const hexHeight = hexRadius * Math.sqrt(3); // 约72.746
+            const hexWidth = hexRadius * 2;             // 84
+            const verticalSpacing = hexHeight;          // 排间距
+            const horizontalSpacing = hexWidth * 0.75;  // 水平间距（相邻排错开半格）
+
+            // 计算排数和每排格子数
+            // 矩形高度约868，上边切第一排中心，下边切最后一排中心
+            // 第一排中心y = hexHeight/2, 最后一排中心y = LOGICAL_HEIGHT - hexHeight/2
+            // 排数 = (LOGICAL_HEIGHT - hexHeight) / verticalSpacing + 1
+            const rows = Math.floor((LOGICAL_HEIGHT - hexHeight) / verticalSpacing) + 1;
+            // 每排大约14格，左右切边
+            const colsPerRow = 14;
+
+            // 存储所有格子的中心坐标和行列索引
+            const cells = [];
+            for (let r = 0; r < rows; r++) {
+                const y = hexHeight / 2 + r * verticalSpacing;
+                // 奇数排（从0开始，第0,2,4...对应题目第1,3,5...排）左偏半格
+                const isOddRow = (r % 2 === 0); // 第1,3,5...排
+                const offsetX = isOddRow ? 0 : horizontalSpacing / 2;
+                for (let c = 0; c < colsPerRow; c++) {
+                    const x = offsetX + c * horizontalSpacing + hexRadius;
+                    cells.push({
+                        row: r,
+                        col: c,
+                        x: x,
+                        y: y,
+                        isOddRow: isOddRow
+                    });
+                }
+            }
+
+            // 辅助函数：绘制六边形格子（尖角朝上/下）
+            function drawHexagon(ctx, cx, cy, radius, fillColor) {
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const angle = Math.PI / 6 + i * Math.PI / 3; // 尖角朝上
+                    const px = cx + radius * Math.cos(angle);
+                    const py = cy + radius * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fillStyle = fillColor;
+                ctx.fill();
+            }
+
+            // 绘制条纹地面（菱形区域，线从左下斜向右上，与左上边平行）
+            function drawStripedFloor(ctx, cx, cy, radius, stripeLight, stripeDark) {
+                // 地面菱形：中心下方，四个顶点
+                const top = cy; // 中心
+                const bottom = cy + radius * 0.9; // 下尖
+                const left = cx - radius * 0.8;
+                const right = cx + radius * 0.8;
+                const midY = cy + radius * 0.45; // 左右顶点高度
+
+                // 菱形路径
+                ctx.beginPath();
+                ctx.moveTo(cx, top);
+                ctx.lineTo(right, midY);
+                ctx.lineTo(cx, bottom);
+                ctx.lineTo(left, midY);
+                ctx.closePath();
+                ctx.fillStyle = stripeLight;
+                ctx.fill();
+
+                // 绘制细条纹线，方向从左下到右上，与左上边平行
+                // 左上边方向向量：从(cx, top)到(left, midY) 即 (-0.8r, 0.45r)
+                // 条纹线方向与左上边平行，即斜率相同
+                const dx = -0.8 * radius;
+                const dy = 0.45 * radius;
+                const len = Math.sqrt(dx * dx + dy * dy);
+                const unitX = dx / len;
+                const unitY = dy / len;
+                // 垂直方向
+                const perpX = -unitY;
+                const perpY = unitX;
+
+                // 条纹间距
+                const stripeSpacing = 3.5;
+                // 在菱形内部绘制多条线
+                const steps = 30;
+                for (let s = -steps; s <= steps; s++) {
+                    const offset = s * stripeSpacing;
+                    const startX = cx + perpX * offset - unitX * radius * 1.5;
+                    const startY = cy + perpY * offset - unitY * radius * 1.5;
+                    const endX = cx + perpX * offset + unitX * radius * 1.5;
+                    const endY = cy + perpY * offset + unitY * radius * 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(endX, endY);
+                    ctx.strokeStyle = (s % 2 === 0) ? stripeDark : stripeLight;
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                }
+            }
+
+            // 绘制暗红色地面
+            function drawDarkRedFloor(ctx, cx, cy, radius) {
+                const top = cy;
+                const bottom = cy + radius * 0.9;
+                const left = cx - radius * 0.8;
+                const right = cx + radius * 0.8;
+                const midY = cy + radius * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(cx, top);
+                ctx.lineTo(right, midY);
+                ctx.lineTo(cx, bottom);
+                ctx.lineTo(left, midY);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_DARK_RED;
+                ctx.fill();
+            }
+
+            // 绘制小方块（贴墙角）
+            function drawSmallCube(ctx, cx, cy, radius, topColor, leftColor, rightColor) {
+                const size = radius * 0.5;
+                // 方块中心位于墙角，顶面最下尖角在格子中心
+                const cubeCenterX = cx;
+                const cubeCenterY = cy - size * 0.2;
+                // 顶面菱形
+                const topW = size * 0.8;
+                const topH = size * 0.5;
+                ctx.beginPath();
+                ctx.moveTo(cubeCenterX, cubeCenterY - topH);
+                ctx.lineTo(cubeCenterX + topW, cubeCenterY);
+                ctx.lineTo(cubeCenterX, cubeCenterY + topH);
+                ctx.lineTo(cubeCenterX - topW, cubeCenterY);
+                ctx.closePath();
+                ctx.fillStyle = topColor;
+                ctx.fill();
+
+                // 左面（浅驼）
+                ctx.beginPath();
+                ctx.moveTo(cubeCenterX - topW, cubeCenterY);
+                ctx.lineTo(cubeCenterX, cubeCenterY + topH);
+                ctx.lineTo(cubeCenterX, cubeCenterY + topH + size * 0.6);
+                ctx.lineTo(cubeCenterX - topW, cubeCenterY + size * 0.6);
+                ctx.closePath();
+                ctx.fillStyle = leftColor;
+                ctx.fill();
+
+                // 右面（近黑）
+                ctx.beginPath();
+                ctx.moveTo(cubeCenterX + topW, cubeCenterY);
+                ctx.lineTo(cubeCenterX, cubeCenterY + topH);
+                ctx.lineTo(cubeCenterX, cubeCenterY + topH + size * 0.6);
+                ctx.lineTo(cubeCenterX + topW, cubeCenterY + size * 0.6);
+                ctx.closePath();
+                ctx.fillStyle = rightColor;
+                ctx.fill();
+            }
+
+            // 绘制窗洞
+            function drawWindow(ctx, cx, cy, radius, wallSide) {
+                // wallSide: 'right' 表示右墙，'left' 表示左墙
+                const wallWidth = radius * 0.8;
+                const wallHeight = radius * 0.9;
+                const winW = wallWidth * 0.2;
+                const winH = wallHeight * 0.4;
+                const offsetTop = wallHeight * 0.25;
+                const offsetLeft = wallWidth * 0.125;
+
+                let winX, winY;
+                if (wallSide === 'right') {
+                    // 右墙：从中心向右
+                    winX = cx + offsetLeft;
+                    winY = cy - wallHeight * 0.5 + offsetTop;
+                } else {
+                    // 左墙：从中心向左
+                    winX = cx - offsetLeft - winW;
+                    winY = cy - wallHeight * 0.5 + offsetTop;
+                }
+
+                // 窗洞近黑
+                ctx.fillStyle = COLOR_WINDOW_DARK;
+                ctx.fillRect(winX, winY, winW, winH);
+
+                // 窗台三角
+                ctx.beginPath();
+                ctx.moveTo(winX + winW * 0.7, winY + winH);
+                ctx.lineTo(winX + winW, winY + winH);
+                ctx.lineTo(winX + winW, winY + winH - winH * 0.3);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_WINDOW_SILL;
+                ctx.fill();
+            }
+
+            // 绘制地面缺角（小菱形坑）
+            function drawFloorPit(ctx, cx, cy, radius) {
+                const pitSize = radius * 0.25;
+                const pitY = cy + radius * 0.7;
+                const pitX = cx;
+                // 小菱形
+                ctx.beginPath();
+                ctx.moveTo(pitX, pitY - pitSize);
+                ctx.lineTo(pitX + pitSize * 0.7, pitY);
+                ctx.lineTo(pitX, pitY + pitSize);
+                ctx.lineTo(pitX - pitSize * 0.7, pitY);
+                ctx.closePath();
+                // 左半近黑，右半浅驼
+                ctx.fillStyle = COLOR_BLACK_WALL;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(pitX, pitY - pitSize);
+                ctx.lineTo(pitX + pitSize * 0.7, pitY);
+                ctx.lineTo(pitX, pitY + pitSize);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_TAN_WALL;
+                ctx.fill();
+            }
+
+            // 绘制长方块（3-3, 3-6）
+            function drawLongBlock(ctx, cx, cy, radius) {
+                const blockWidth = radius * 0.5;
+                const blockHeight = radius * 0.45;
+                const blockDepth = radius * 0.7;
+                // 位置：从右墙脚到地面最前面
+                const startX = cx + radius * 0.3;
+                const startY = cy + radius * 0.2;
+                // 顶面暗红
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(startX + blockWidth, startY - blockHeight * 0.3);
+                ctx.lineTo(startX + blockWidth + blockDepth * 0.5, startY - blockHeight * 0.3 + blockDepth * 0.4);
+                ctx.lineTo(startX + blockDepth * 0.5, startY + blockDepth * 0.4);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_DARK_RED;
+                ctx.fill();
+
+                // 长侧面近黑（朝右下）
+                ctx.beginPath();
+                ctx.moveTo(startX + blockWidth, startY - blockHeight * 0.3);
+                ctx.lineTo(startX + blockWidth + blockDepth * 0.5, startY - blockHeight * 0.3 + blockDepth * 0.4);
+                ctx.lineTo(startX + blockWidth + blockDepth * 0.5, startY - blockHeight * 0.3 + blockDepth * 0.4 + blockHeight);
+                ctx.lineTo(startX + blockWidth, startY - blockHeight * 0.3 + blockHeight);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_BLACK_WALL;
+                ctx.fill();
+
+                // 小端面浅驼（朝左下）
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(startX + blockDepth * 0.5, startY + blockDepth * 0.4);
+                ctx.lineTo(startX + blockDepth * 0.5, startY + blockDepth * 0.4 + blockHeight);
+                ctx.lineTo(startX, startY + blockHeight);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_TAN_WALL;
+                ctx.fill();
+
+                // 门洞
+                const doorW = blockWidth * 0.4;
+                const doorH = blockHeight * 0.5;
+                const doorX = startX + blockWidth * 0.3;
+                const doorY = startY + blockHeight * 0.5;
+                ctx.fillStyle = COLOR_BLACK_WALL;
+                ctx.fillRect(doorX, doorY, doorW, doorH);
+            }
+
+            // 绘制特殊格子 1-2 和 1-5 的退墙结构
+            function drawRecessedWall(ctx, cx, cy, radius, isWindow) {
+                // 右墙退后，近黑窄面，浅驼墙面延伸到右侧格子
+                // 这里简化：绘制右墙一半浅驼，一半近黑窄面，然后浅驼延伸
+                const wallWidth = radius * 0.8;
+                const wallHeight = radius * 0.9;
+                // 右墙区域
+                const rightWallX = cx;
+                const rightWallY = cy - wallHeight * 0.5;
+                // 浅驼部分（靠墙棱的一半）
+                ctx.fillStyle = COLOR_TAN_WALL;
+                ctx.fillRect(rightWallX, rightWallY, wallWidth * 0.5, wallHeight);
+                // 近黑窄面
+                ctx.fillStyle = COLOR_BLACK_WALL;
+                ctx.fillRect(rightWallX + wallWidth * 0.5, rightWallY, wallWidth * 0.15, wallHeight);
+                // 延伸浅驼墙面（占住右侧格子黑墙位置）
+                ctx.fillStyle = COLOR_TAN_WALL;
+                ctx.fillRect(rightWallX + wallWidth * 0.65, rightWallY, wallWidth * 0.35, wallHeight * 0.75);
+                // 上方小三角（戳进上方格子）
+                ctx.beginPath();
+                ctx.moveTo(cx + wallWidth * 0.5, cy - wallHeight * 0.5);
+                ctx.lineTo(cx + wallWidth * 0.65, cy - wallHeight * 0.5);
+                ctx.lineTo(cx + wallWidth * 0.5, cy - wallHeight * 0.5 - radius * 0.3);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_BLACK_WALL;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(cx + wallWidth * 0.65, cy - wallHeight * 0.5);
+                ctx.lineTo(cx + wallWidth * 0.8, cy - wallHeight * 0.5);
+                ctx.lineTo(cx + wallWidth * 0.65, cy - wallHeight * 0.5 - radius * 0.3);
+                ctx.closePath();
+                ctx.fillStyle = COLOR_TAN_WALL;
+                ctx.fill();
+
+                if (isWindow) {
+                    drawWindow(ctx, cx + wallWidth * 0.8, cy, radius, 'right');
+                }
+            }
+
+            // 主绘制循环
+            function drawScene() {
+                ctx.clearRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+                // 背景填充
+                ctx.fillStyle = COLOR_BG;
+                ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+
+                // 遍历所有格子
+                for (let cell of cells) {
+                    const { row, col, x, y, isOddRow } = cell;
+                    // 计算组内位置：4排×6格
+                    const groupRow = row % 4; // 0,1,2,3
+                    const groupCol = col % 6; // 0..5
+                    const posKey = `${groupRow+1}-${groupCol+1}`;
+
+                    // 绘制基础六边形（先填充背景色，然后绘制墙面和地面）
+                    // 实际上我们直接绘制墙面和地面，不需要先画六边形背景，因为墙面和地面会覆盖
+                    // 但为了边缘切割，我们使用clip
+                    ctx.save();
+                    drawHexagon(ctx, x, y, hexRadius, COLOR_BG);
+                    ctx.clip();
+
+                    // 绘制左墙（近黑）和右墙（浅驼）
+                    const wallHeight = hexRadius * 0.9;
+                    const wallWidth = hexRadius * 0.8;
+                    // 左墙
+                    ctx.fillStyle = COLOR_BLACK_WALL;
+                    ctx.fillRect(x - wallWidth, y - wallHeight * 0.5, wallWidth, wallHeight);
+                    // 右墙
+                    ctx.fillStyle = COLOR_TAN_WALL;
+                    ctx.fillRect(x, y - wallHeight * 0.5, wallWidth, wallHeight);
+
+                    // 地面
+                    const isDarkRed = ['1-1','1-2','1-3','1-4','2-3','2-5','3-2','3-5','4-2','4-4','4-5','4-6'].includes(posKey);
+                    if (isDarkRed) {
+                        drawDarkRedFloor(ctx, x, y, hexRadius);
+                    } else {
+                        drawStripedFloor(ctx, x, y, hexRadius, COLOR_STRIPE_LIGHT, COLOR_STRIPE_DARK);
+                    }
+
+                    // 特殊处理
+                    if (posKey === '1-1' || posKey === '1-4' || posKey === '2-1' || posKey === '4-4') {
+                        drawFloorPit(ctx, x, y, hexRadius);
+                    }
+
+                    if (posKey === '2-1' || posKey === '2-4') {
+                        drawSmallCube(ctx, x, y, hexRadius, COLOR_DARK_RED, COLOR_TAN_WALL, COLOR_BLACK_WALL);
+                    }
+
+                    if (posKey === '1-2') {
+                        drawRecessedWall(ctx, x, y, hexRadius, false);
+                    }
+                    if (posKey === '1-5') {
+                        drawRecessedWall(ctx, x, y, hexRadius, false);
+                    }
+                    if (posKey === '1-6') {
+                        drawRecessedWall(ctx, x, y, hexRadius, true);
+                    }
+
+                    if (posKey === '3-3' || posKey === '3-6') {
+                        // 左墙条纹
+                        ctx.fillStyle = COLOR_STRIPE_AVG;
+                        ctx.fillRect(x - wallWidth, y - wallHeight * 0.5, wallWidth, wallHeight);
+                        // 条纹线
+                        for (let s = -5; s <= 5; s++) {
+                            const offset = s * 3;
+                            ctx.beginPath();
+                            ctx.moveTo(x - wallWidth + offset, y - wallHeight * 0.5);
+                            ctx.lineTo(x - wallWidth + offset + wallWidth * 0.5, y + wallHeight * 0.5);
+                            ctx.strokeStyle = (s % 2 === 0) ? COLOR_STRIPE_DARK : COLOR_STRIPE_LIGHT;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                        drawWindow(ctx, x, y, hexRadius, 'right');
+                        drawLongBlock(ctx, x, y, hexRadius);
+                    }
+
+                    if (posKey === '4-3' || posKey === '4-6') {
+                        const topColor = (posKey === '4-3') ? COLOR_DARK_RED : COLOR_STRIPE_AVG;
+                        drawSmallCube(ctx, x - hexRadius * 0.3, y, hexRadius * 0.8, topColor, COLOR_TAN_WALL, COLOR_BLACK_WALL);
+                    }
+
+                    ctx.restore();
+                }
+            }
+
+            drawScene();
+
+            // 响应窗口大小变化，重新调整canvas显示尺寸（但逻辑尺寸不变）
+            function resizeCanvas() {
+                const wrapper = document.querySelector('.canvas-wrapper');
+                if (!wrapper) return;
+                const maxWidth = window.innerWidth * 0.92;
+                const maxHeight = window.innerHeight * 0.96;
+                let displayWidth = Math.min(maxWidth, maxHeight * 1.36);
+                let displayHeight = displayWidth / 1.36;
+                if (displayHeight > maxHeight) {
+                    displayHeight = maxHeight;
+                    displayWidth = displayHeight * 1.36;
+                }
+                wrapper.style.width = displayWidth + 'px';
+                wrapper.style.height = displayHeight + 'px';
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+        })();
+    </script>
+</body>
+</html>

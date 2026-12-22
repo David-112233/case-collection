@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1a1c20;display:flex;justify-content:center;align-items:center}
+canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(function(){
+var canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+var S3=Math.sqrt(3),R=40,COLS=14,TROWS=9;
+var PW=COLS*S3*R,PH=(TROWS*1.5+0.5)*R;
+var BW=1280,BH=900,MW=BW*0.92,MH=BH*0.96;
+var sc=Math.min(MW/PW,MH/PH,1);
+var dpr=window.devicePixelRatio||1;
+var cw=Math.round(PW*sc),ch=Math.round(PH*sc);
+canvas.width=cw*dpr;canvas.height=ch*dpr;
+canvas.style.width=cw+'px';canvas.style.height=ch+'px';
+ctx.scale(dpr,dpr);ctx.translate(cw/2,ch/2);ctx.scale(sc,sc);ctx.translate(-PW/2,-PH/2);
+
+var BG='#1a1c20',BK='#0e0f12',CR='#c4ad8c',RD='#7a2e2e';
+var G1='#6b5e52',G2='#584c42';
+
+function hexV(cx,cy){
+var v=[];for(var i=0;i<6;i++){var a=-Math.PI/2+i*Math.PI/3;v.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}return v;
+}
+
+function poly(pts,col){
+if(!pts||pts.length<3)return;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+ctx.closePath();ctx.fillStyle=col;ctx.fill();
+}
+
+function quad(a,b,c,d,col){poly([a,b,c,d],col)}
+function tri(a,b,c,col){poly([a,b,c],col)}
+
+function mid(a,b){return[(a[0]+b[0])/2,(a[1]+b[1])/2]}
+
+function drawStripes(p1,p2,p3,p4){
+var dx=p3[0]-p2[0],dy=p3[1]-p2[1];
+var len=Math.sqrt(dx*dx+dy*dy);if(len<0.01)return;
+var nx=-dy/len,ny=dx/len;
+var pts=[p1,p2,p3,p4];
+var corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+var maxD=-1e9,minD=1e9;
+for(var i=0;i<4;i++){
+var d=pts[i][0]*nx+pts[i][1]*ny;
+if(d>maxD)maxD=d;if(d<minD)minD=d;
+}
+var sp=2.5,n=Math.ceil((maxD-minD)/sp)+2;
+ctx.save();ctx.beginPath();ctx.moveTo(p1[0],p1[1]);
+ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.lineTo(p4[0],p4[1]);
+ctx.closePath();ctx.clip();
+for(var i=0;i<n;i++){
+var d=minD+i*sp;
+ctx.beginPath();
+ctx.moveTo(p2[0]+nx*d,p2[1]+ny*d);
+ctx.lineTo(p3[0]+nx*d,p3[1]+ny*d);
+ctx.strokeStyle=(i%2===0)?G1:G2;ctx.lineWidth=1.2;ctx.stroke();
+}
+ctx.restore();
+}
+
+function drawWindow(wallPts,isLeft){
+var A=wallPts[0],B=wallPts[1],C=wallPts[2],D=wallPts[3];
+function lp(u,v){return[A[0]+u*(B[0]-A[0])+v*(D[0]-A[0]),A[1]+u*(B[1]-A[1])+v*(D[1]-A[1])]}
+var u0=1/8,u1=u0+1/5,v0=0.25,v1=v0+0.4;
+var wTL=lp(u0,v0),wTR=lp(u1,v0),wBR=lp(u1,v1),wBL=lp(u0,v1);
+poly([wTL,wTR,wBR,wBL],BK);
+var sL=lp(u0+0.55,v1-0.08),sR=lp(u1,v1),sB=lp(u0+0.55,v1+0.04);
+tri([sL,sR,sB],G1);
+}
+
+function drawCell(row,col,cx,cy){
+var pr=((row%4)+4)%4,pc=((col%6)+6)%6;
+var pos=pr*6+pc+1;
+var v=hexV(cx,cy);
+var T=v[0],TR=v[1],BR=v[2],B=v[3],BL=v[4],TL=v[5];
+var C=[cx,cy];
+var mTL_T=mid(TL,T),mT_TR=mid(T,TR);
+var isRed=[1,2,3,4,9,11,14,17,20,22,23,24].indexOf(pos)>=0;
+var hasPit=[1,4,7,22].indexOf(pos)>=0;
+var hasCube=[7,10].indexOf(pos)>=0;
+var hasBlock=[15,18].indexOf(pos)>=0;
+var hasSmall=[19,24].indexOf(pos)>=0;
+var isRecessed=(pos===5||pos===6);
+var recessTarget=(pos===5)?20:23;
+var hasWinOnRight=(pos===6||pos===15||pos===18);
+var hasStripeWall=(pos===15||pos===18);
+
+// Left wall
+if(isRecessed){
+var mLW=mid(C,mTL_T);
+quad(C,mTL_T,TL,mLW,CR);
+var stripTop=[mLW,mTL_T,T,C];
+var stripBot=[C,T,TR,mT_TR];
+quad(mLW,T,C,[C[0],C[1]],BK);
+// Actually let me redo the recess
+// Near half of left wall (adjacent to edge): cream
+quad(C,mTL_T,mid(mTL_T,TL),mid(C,TL),CR);
+// Recess face: near-black
+var rTL=mid(mTL_T,TL),rBL=mid(C,TL);
+quad(rTL,TL,rBL,mid(C,TL),BK); // Hmm this doesn't look right
+
+// Let me simplify:
+// Left wall split at midpoint of top edge
+var mLT=mid(TL,T); // This is same as mTL_T
+var mLC=mid(C,mTL_T); // midpoint from center to mTL_T
+// Near half (closer to wall edge TL-T): cream
+quad(C,mTL_T,TL,mid(C,TL),CR);
+// Wait, I need to think about this more carefully.
+// The left wall is quad(C, mTL_T, TL, BL)... no.
+// Left wall = quad(TL, T, C_center, ... )
+// From my earlier analysis: left wall = quad(v4, v5, v0, center) = quad(BL, TL, T, C)
+// No wait: left wall = quad(TL, T, C, BL)? Let me recheck.
+// T=v0(top), TL=v5(top-left), BL=v4(bottom-left), C=center
+// Left wall = quad(TL, T, C, BL)? That's not convex in general.
+// Actually the left wall should be: from T down to C (wall edge), and from TL to BL (left boundary).
+// Left wall = polygon(T, TL, BL, C)? But that crosses itself if not ordered correctly.
+// Going around: T -> TL -> BL -> C -> T. Yes that's the left wall region.
+// Wait no. T is top, TL is upper-left, BL is lower-left, C is center.
+// The left wall is bounded by: top-left edge (T to TL), left edge (TL to BL), bottom-left edge (BL to C), and vertical edge (C to T).
+// So it's quad(T, TL, BL, C).
+
+// OK so for the recessed left wall in 1-2:
+// Left wall = quad(T, TL, BL, C)
+// Split at midpoint of top-left edge (T to TL):
+var mEdge=mid(T,TL);
+// Near half (from wall edge T-C to midpoint): quad(T, mEdge, mid(mEdge,C)... 
+// Hmm, the "near half" means the half closer to the wall edge (T-C line).
+// If we split the left wall along the line from C to mEdge:
+// Half closer to T-C: triangle(T, C, mEdge) - but that's only a triangle
+// Actually splitting quad(T, TL, BL, C) with line from C to mEdge gives:
+// Part 1 (near wall edge): triangle(T, mEdge, C)
+// Part 2 (far from wall edge): quad(mEdge, TL, BL, C)
+
+// Near half = cream (the part that stays)
+tri(T,mEdge,C,CR);
+// Far half = near-black (the recess face)
+// But the recess face should extend upward beyond the cell
+quad(mEdge,TL,BL,C,BK);
+
+// Draw stripe extending into target cell above
+// We'll handle this separately
+}else if(hasStripeWall){
+// Left wall with stripes instead of black
+drawStripes(T,TL,BL,C);
+}else{
+quad(T,TL,BL,C,BK);
+}
+
+// Right wall
+quad(T,TR,BR,C,CR);
+
+// Window on right wall
+if(hasWinOnRight){
+drawWindow([T,TR,BR,C],false);
+}
+
+// Floor
+if(isRecessed && pos===5){
+// Extended floor covering both 1-2 and 1-3
+// 1-2 floor: quad(C, BL, B, BR_12) where BR_12 is right-bottom of 1-2
+// 1-3 floor: quad(C, BR_12, B_13, BR_13)
+// Combined: the floor extends from 1-2's left through 1-3's right
+// For simplicity, draw 1-2's normal floor area + extra to the right
+var extR=[cx+S3*R,cy+R]; // approximate extension point
+// Actually the combined floor of 1-2 and 1-3 forms a larger shape
+// 1-2 floor: C, BL, B, BR
+// 1-3 floor would be: C, BR, B_of_13, BR_of_13
+// Since they merge, the combined floor is: C, BL, B, BR, B_of_13, BR_of_13
+// But BR of 1-2 = BL of 1-3 (they share an edge? No, they're adjacent horizontally)
+// For row 0 (even), cells are at x = col * S3 * R
+// 1-2 center: cx, 1-3 center: cx + S3*R
+// 1-2 BR = [cx + S3*R/2, cy + R] (approximately... let me compute)
+// Actually BR of hex at (cx,cy) = v[2] = [cx + S3*R/2, cy + R/2]
+// And BL of hex at (cx+S3*R, cy) = v[4] = [cx+S3*R - S3*R/2, cy + R/2] = [cx + S3*R/2, cy + R/2]
+// So 1-2's BR = 1-3's BL! They share a vertex.
+// Combined floor: C_12, BL_12, B_12, BR_12(=BL_13), B_13, BR_13, C_13(=C_12? No...)
+// Hmm, C_12 ≠ C_13. The two cells have different centers.
+// This is getting complicated. Let me just draw the floor for 1-2 normally and extend it.
+// The merged floor is a hexagon-like shape spanning both cells' lower halves.
+// For simplicity, I'll draw: polygon(C, BL, B, BR, [cx+S3*R, cy+R], [cx+S3*R+S3*R/2, cy+R/2], C)
+// Actually let me just draw the two floors merged:
+var c2=[cx+S3*R,cy]; // center of 1-3
+var v2=hexV(c2[0],c2[1]);
+var flr=[C,BL,B,BR,v2[3],v2[2]];
+if(isRed)poly(flr,RD);else drawStripes(flr[0],flr[1],flr[2],flr[3]);
+// Draw ground under recess
+quad(mEdge,TL,mid(TL,c2[4]),C,BK); // approximate
+}else if(!(isRecessed&&pos===6)){
+// Normal floor (skip 1-3 since it's merged with 1-2)
+if(isRed){
+quad(C,BL,B,BR,RD);
+}else{
+drawStripes(C,BL,B,BR);
+}
+}
+
+// Pit
+if(hasPit){
+var pitW=R*0.5;
+var pF=[cx,cy+pitW];
+var pL=[cx-pitW/2,cy+pitW/2];
+var pR=[cx+pitW/2,cy+pitW/2];
+var pB=[cx,cy];
+tri(pF,pL,pB,BK);
+tri(pF,pB,pR,CR);
+}
+
+// Small cube at corner (2-1, 2-4)
+if(hasCube){
+var cs=R*0.45;
+var cbF=[cx,cy+cs];
+var cbL=[cx-cs*S3/2,cy+cs/2];
+var cbR=[cx+cs*S3/2,cy+cs/2];
+var cbT=[cx,cy-cs];
+var cbTL=[cx-cs*S3/2,cy-cs/2];
+var cbTR=[cx+cs*S3/2,cy-cs/2];
+// Top face
+poly([cbT,cbTL,cbF,cbTR],RD);
+// Left face
+poly([cbTL,cbL,cbF,cbT],CR);
+// Right face  
+poly([cbTR,cbF,cbR,cbT],BK);
+}
+
+// Long block (3-3, 3-6)
+if(hasBlock){
+var bw=R*0.5,bh=R*0.9;
+// Block sits on right half of floor, from right wall base to front
+var bFR=[cx+bw*S3/4,cy+R*0.3]; // front-right base
+var bFL=[cx,cy+R*0.1]; // front-left base (at center-ish)
+var bBR=[cx+S3*R/2,cy+R/2-bh*0.1]; // back-right base
+var bBL=[cx+bw*0.3,cy-bh*0.2]; // back-left base
+// Simplified block
+var bf1=[cx,cy+R*0.4];
+var bf2=[cx+S3*R*0.4,cy+R*0.15];
+var bf3=[cx+S3*R*0.4,cy+R*0.15-bh];
+var bf4=[cx,cy+R*0.4-bh];
+// Top face
+var bt1=[cx,cy+R*0.4-bh];
+var bt2=[cx+S3*R*0.4,cy+R*0.15-bh];
+var bt3=[cx+S3*R*0.25,cy-bh*0.7];
+var bt4=[cx-S3*R*0.1,cy+R*0.1-bh];
+poly([bt1,bt2,bt3,bt4],RD);
+// Right-long face (facing page bottom-right)
+poly([bf2,bf3,bt3,bt2],BK);
+// Front-small face (facing page bottom-left)
+poly([bf1,bf2,bt2,bt1],CR);
+// Door on front face
+var dw=bw*0.4*0.4;
+var dh=bh*0.5;
+var dcx=(bf1[0]+bf2[0])/2-dw*0.3;
+var dcy=bf1[1];
+var door=[[dcx-dw/2,dcy],[dcx+dw/2,dcy],[dcx+dw/2,dcy-dh],[dcx-dw/2,dcy-dh]];
+poly(door,BK);
+}
+
+// Small block at left (4-3, 4-6)
+if(hasSmall){
+var ss=R*0.45;
+var sbC=[cx-R*0.35,cy+R*0.15];
+var sbF=[sbC[0],sbC[1]+ss*0.5];
+var sbL=[sbC[0]-ss*S3/2,sbC[1]];
+var sbR=[sbC[0]+ss*S3/2,sbC[1]];
+var sbT=[sbC[0],sbC[1]-ss*0.5];
+var sbTL=[sbC[0]-ss*S3/2,sbC[1]-ss];
+var sbTR=[sbC[0]+ss*S3/2,sbC[1]-ss];
+var sbTC=[sbC[0],sbC[1]-ss*1.2];
+// Left face
+poly([sbTL,sbL,sbF,sbTC],CR);
+// Right face
+poly([sbTR,sbTC,sbF,sbR],BK);
+// Top face
+if(pos===19){
+poly([sbTC,sbTL,sbT,sbTR],RD);
+}else{
+// Striped top for 4-6
+poly([sbTC,sbTL,sbT,sbTR],G1);
+}
+}
+}
+
+// Draw recess extensions into target cells
+function drawRecessExtension(srcRow,srcCol,tgtCx,tgtCy){
+var srcCx=S3*R*srcCol+(srcRow%2===0?0:S3*R/2);
+var srcCy=3*R*srcRow/2;
+var mEdge=mid(hexV(srcCx,srcCy)[0],hexV(srcCx,srcCy)[5]);
+// The near-black strip extends from 1-2's left wall up into 4-2's floor front corner
+// In 4-2's local coordinates, it appears as a small triangle at the bottom
+var C=[tgtCx,tgtCy];
+var v=hexV(tgtCx,tgtCy);
+var stripW=R*0.15;
+// Triangle at front of floor: near-black on left, cream on right
+tri([C[0]-stripW,C[1]+R*0.3],[C[0],C[1]+R*0.5],[C[0],C[1]],BK);
+tri([C[0],C[1]],[C[0]+stripW,C[1]+R*0.3],[C[0],C[1]+R*0.5],CR);
+}
+
+// Clip to pattern rectangle
+ctx.save();
+ctx.beginPath();
+ctx.rect(0,0,PW,PH);
+ctx.clip();
+
+// Draw all cells
+for(var row=0;row<TROWS;row++){
+var offX=(row%2===0)?0:S3*R/2;
+for(var col=-1;col<=COLS;col++){
+var cx=S3*R*col+offX;
+var cy=3*R*row/2;
+drawCell(row,col,cx,cy);
+}
+}
+
+// Draw recess extensions
+// 1-2 (row 0, col 1) extends into 4-2 (row 3, col 1 in pattern = row 3, col 1)
+var tgtCells=[[0,1,3,1],[0,4,3,4]]; // [srcRow,srcCol,tgtRow,tgtCol]
+for(var i=0;i<tgtCells.length;i++){
+var tc=tgtCells[i];
+var tOffX=(tc[2]%2===0)?0:S3*R/2;
+var tcx=S3*R*tc[3]+tOffX;
+var tcy=3*R*tc[2]/2;
+drawRecessExtension(tc[0],tc[1],tcx,tcy);
+}
+
+ctx.restore();
+})();
+</script>
+</body>
+</html>
