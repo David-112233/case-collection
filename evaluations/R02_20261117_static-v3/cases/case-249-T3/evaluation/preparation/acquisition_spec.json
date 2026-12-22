@@ -1,0 +1,197 @@
+{
+  "case_id": "case-249",
+  "state_templates": {
+    "desktop": {
+      "scenario": "initial_desktop",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "narrow": {
+      "scenario": "initial_narrow",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_default": {
+      "scenario": "dr_play",
+      "phase": "dr_default",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_default_2s": {
+      "scenario": "dr_play",
+      "phase": "dr_default_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_playing": {
+      "scenario": "dr_play",
+      "phase": "dr_playing",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_playing_2s": {
+      "scenario": "dr_play",
+      "phase": "dr_playing_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_back": {
+      "scenario": "dr_play",
+      "phase": "dr_back",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_desktop": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_narrow": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 500,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_play": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_default",
+        "dr_default_2s",
+        "dr_playing",
+        "dr_playing_2s",
+        "dr_back"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_default"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_default_2s"
+          ],
+          "observation_label": "default state after 2 s idle"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-249-T3/evaluation/preparation/locators/locate_play.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_playing"
+          ],
+          "observation_label": "1 s after clicking the play key"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_playing_2s"
+          ],
+          "observation_label": "playing state after 2 s more idle"
+        },
+        {
+          "action": "click",
+          "target": "page",
+          "member_index": 0,
+          "position": {
+            "locator_script": "evaluations/R02_20261117_static-v3/cases/case-249-T3/evaluation/preparation/locators/locate_play.js"
+          }
+        },
+        {
+          "action": "pointer_outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_back"
+          ],
+          "observation_label": "1 s after clicking the play key again"
+        }
+      ],
+      "restore": "isolated page; pointer moved outside after every click; disposed afterwards",
+      "locator_note": "Click point from the case-frozen play-key locator (play-key name, pointer cursor or button)."
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x800 and 500x800 (rules render_baseline); narrow only feeds SR-01.C3, SR-03.C2 and SR-03.C3.",
+      "Each static state adds one full-document image; supplemental scroll views disabled to avoid duplicate images.",
+      "Dynamic: one action sequence (load, 2 s idle, play, 2 s idle, play again), 1 s after each click; drag, sound, switching speed and the repeated toggle are measured by the program probe.",
+      "The default and playing states also get one 2x detail image of the walkman, rendered separately at device scale 2 (detail_render.py, light_content_zoom.py).",
+      "Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py)."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "086c6709f2b1f2af0e763beadf3560f6ef9a6b795f37543760f3dde5c548e72b",
+  "auxiliary_states": []
+}
