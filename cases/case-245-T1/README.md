@@ -1,6 +1,6 @@
 # MC Escher Cube 23150 with CSS only
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，2026-12-22 按用户决定加了视口放不下时整块等比缩小（见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已通过（2026-12-22），第二步规则已通过（模块上限 1 / 9 由用户定），第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已写，等用户审核；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，2026-12-22 按用户决定加了视口放不下时整块等比缩小（见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已通过（2026-12-22），第二步规则已通过（模块上限 1 / 9 由用户定），第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已通过，第四步一致性检查已按用户确认修改，等用户冻结；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
 
 来源：<https://codepen.io/HunorMarton/pen/BazeOpE>（作者 HunorMarton，CodePen 公开作品，默认 MIT 许可）
 
@@ -64,4 +64,8 @@ GT 改成整块等比缩小后，1.4 同步改为“视口放得下时保持原�
 ## 第三步：最终 input.json（2026-12-22）
 
 [input.json](input.json) 由 input_full 精简改写成 11 段自然段（用户 2026-12-22 要求补回三处推断较弱的句子：“三处都补”），删掉的句子、由哪句推出和对应条件见 [input_condense.md](input_condense.md)。规则没有改动（删句不删规则）。
+
+## 第四步：三方一致性检查（2026-12-22）
+
+用户确认方案（“按方案修改”）后改了 4 处：input 与 input_full 的“所有面平涂”加上“除了条纹”；SR-01.C10 去掉像素数；SR-02.C2 只在 1280×900 原大时判；规则来源全部改为最终 input 的段落。详见 [review.md](rules_drafts/manual_v1/review.md)。阶段 consistency_review，冻结由用户做。
 

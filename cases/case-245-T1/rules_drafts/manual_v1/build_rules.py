@@ -89,7 +89,7 @@ ev('1.4', '图案区宽约占视口宽度的九成多', '1280×900 下图案区�
 ev('1.4', '视口再大，图案区也不再放大', '1920×1080 下图案区的宽高与 1280×900 下相同，没有随视口放大。', P, 'large')
 ev('1.4', '整块等比缩小（格子数、比例和花样都不变）', '视口放不下时图案区整块等比缩小：宽高比不变，每排仍约 14 个格子、花样相同；只压窄宽度、改变格子数或重新排布不满足。', PJ, 'small', members=SMALL)
 ev('1.4', '保持居中并完整显示，不被裁掉', '这些视口里图案区四条边都在视口内，图案完整可见，没有被裁掉。', P, 'small', members=SMALL)
-ev('1.4', '缩到正好放下为止', '缩小的程度正好放下：受限的方向上只留窄边（宽度不够时左右各约与 1280 宽时同样宽、约 50px；高度不够时上下各很窄一条）；贴满视口边缘，或缩得过小、受限方向上也留出大片背景不满足。', P, 'small', members=SMALL)
+ev('1.4', '缩到正好放下为止', '缩小的程度正好放下：受限的方向上只留窄边（宽度不够时左右各留出和 1280 宽时一样宽的边，高度不够时上下各留一条窄边）；贴满视口边缘，或缩得过小、受限方向上也留出大片背景不满足。', P, 'small', members=SMALL)
 ev('1.5', '图案区四角是直角', '图案区四角是直角，没有圆角。', PJ)
 ev('1.5', '没有边框', '图案区四周没有边框或描边，格子被切断的边缘直接贴着背景。', PJ)
 ev('1.5', '阴影', '图案区没有投影或外发光。', PJ)
@@ -102,7 +102,7 @@ ev('M', '没有交互', '指针悬停在图案区上、点击它之后，画面�
 # ================================================================ M2 pattern
 req('SR-02', '格子的形状与排列、边缘裁切', 'pattern.grid')
 ev('2.1', '大小相同的正六边形格子', '图案区由大小相同的正六边形格子密铺而成；没有六边形格子、格子大小不一或明显不是正六边形不满足。', PJ, 'zoom', key='tiling')
-ev('2.1', '格子之间没有间隙和描边线', '格子之间没有间隙，也没有描边线；格子之间露出背景色的缝或画出轮廓线不满足（亚像素的抗锯齿浅线不算）。', J, 'zoom')
+ev('2.1', '格子之间没有间隙和描边线', '格子之间没有间隙，也没有描边线；格子之间露出背景色的缝或画出轮廓线不满足（亚像素的抗锯齿浅线不算）。只在 1280×900 原大时判，缩小后格子交界因缩放出现的细缝不判。', J, 'zoom')
 ev('2.1', '六边形的尖角朝上、朝下，左右两条边竖直', '六边形尖角朝上、朝下，左右两条边竖直；尖角朝左右（平边朝上）不满足。', J, 'zoom')
 ev('2.2', '上下相邻两排左右错开半个格子', '格子成横排，上下相邻两排左右错开半个格子，下一排的上尖角嵌在上一排两格之间。', J, 'zoom')
 ev('2.2', '每排在图案区宽度内约 14 个格子', '每排在图案区宽度内约 14 个格子（12 到 16 个可接受）。', PJ, 'zoom',
@@ -120,7 +120,7 @@ ev('2.5+3.5.6', '右墙浅驼色（米棕色）', '右墙都是浅驼色（米�
 ev('2.5', '地面是暗红色', '暗红地面是偏暗的砖红色；鲜红、粉红、橙色或棕色不满足。', PJ, 'zoom')
 ev('2.5', '条纹由深、浅两种灰褐色的极细条交替组成', '条纹地面由深、浅两种灰褐色的极细条交替组成，远看是均匀的灰褐色；粗条纹、明显别的颜色或纯色平涂不满足。', J, 'zoom')
 ev('2.5', '条纹方向从左下斜向右上', '地面条纹从左下斜向右上，与地面菱形的左上边平行；横条、竖条或另一个斜向不满足。', J, 'zoom')
-ev('2.5', '所有面都是均匀平涂', '所有面都是均匀平涂，没有渐变、阴影或高光。', J, 'zoom')
+ev('2.5', '所有面都是均匀平涂', '除条纹外，所有面都是均匀平涂，没有渐变、阴影或高光。', J, 'zoom')
 
 req('SR-04', '花样按 4 排 × 6 格重复', 'pattern.repeat')
 ev('2.6', '横向每 6 格重复一次', '花样横向每 6 个格子重复一次：同一排里相隔 6 格的格子样子相同，相隔 1–5 格的不全相同。', J, 'zoom')
@@ -186,6 +186,103 @@ ev('3.9.1+3.6.3+3.7.2', '上沿离墙顶约为墙高的四分之一', '窗洞在
 ev('3.9.1+3.6.3+3.7.2', '左沿离墙左边约为墙宽的八分之一', '窗洞靠墙的左边：左沿离墙左边约为墙宽的八分之一（1-6 的窗洞因此在近黑色平行四边形左边，3-3、3-6 的窗洞靠近竖直棱线）；在墙的中间或右半不满足。', J, 'zoom', members=WIN)
 ev('3.9.2', '下端靠右有一小块灰褐色三角', '窗洞下端靠右有一小块灰褐色三角；没有或颜色明显不同不满足。', J, 'zoom', members=WIN)
 
+# ---------------------------------------------------------------- final input sources (step 4)
+FINAL_INPUT = CASE / 'input.json'
+fin = json.loads(FINAL_INPUT.read_text(encoding='utf-8'))
+FPARA = {}
+for i, para in enumerate(fin[FR].split('\n\n'), 1):
+    assert para.startswith(f'{i}. '), para[:10]
+    FPARA[f'F{i}'] = (FR, para)
+FPARA['M'] = (MC, fin[MC])
+FINAL = {  # evidence id: (final paragraphs, literal quote from the first one, inference or None)
+    'SR-01.C1': ('F1', '深炭灰（近黑、带一点蓝灰）的纯色背景', None),
+    'SR-01.C2': ('F1', '正中只放一块矩形图案', None),
+    'SR-01.C3': ('F1', '也没有任何文字、标题或按钮', None),
+    'SR-01.C4': ('F1', '始终居中', None),
+    'SR-01.C5': ('F1', '图案宽约为高的 1.36 倍', None),
+    'SR-01.C6': ('F1', '宽度占屏幕的九成多，左右各露出约 4% 的背景', None),
+    'SR-01.C7': ('F1', '屏幕再大，它也不跟着放大', None),
+    'SR-01.C8': ('F1', '整块等比缩小到正好放下为止，格子数和花样都不变', None),
+    'SR-01.C9': ('F1', '完整显示', None),
+    'SR-01.C10': ('F1', '左右至少留出和 1280 宽时一样宽的边，上下至少留一条窄边', None),
+    'SR-01.C11': ('F1', '四个角是直角', None),
+    'SR-01.C12': ('F1', '没有边框', None),
+    'SR-01.C13': ('F1', '没有边框和阴影', None),
+    'SR-01.C14': ('F1', '页面不滚动，不出现滚动条', None),
+    'DR-01.C1': ('M', '画面一直是静止的', None),
+    'DR-01.C2': ('M', '没有交互', None),
+    'SR-02.C1': ('F2', '大小相同的正六边形格子', None),
+    'SR-02.C2': ('F2', '格子之间没有缝，也没有描边', None),
+    'SR-02.C3': ('F2', '六边形尖角朝上、朝下', '由“六边形尖角朝上、朝下”推出左右两条边竖直'),
+    'SR-02.C4': ('F2', '相邻两排错开半格', '错开半格明确写出；“下一排的上尖角嵌在上一排两格之间”由“无缝铺满”加“错开半格”推出'),
+    'SR-02.C5': ('F2', '每排大约 14 格', None),
+    'SR-02.C6': ('F2', '矩形的四条边直接把边上的格子切断', None),
+    'SR-02.C7': ('F2', '上边切在最上面一排格子的中心', None),
+    'SR-02.C8': ('F2', '下边切在最下面一排格子的中心', None),
+    'SR-02.C9': ('F2', '第 1、3、5……排两头的格子各切掉一半', None),
+    'SR-03.C1': ('F3', '格子中心就是墙角，从中心往上是一条竖直的墙棱', '三块的划分明确写出；两面墙是平行四边形、地面是菱形，由正六边形从中心这样划分推出'),
+    'SR-03.C2': ('F3', '墙棱左边是一面近黑色的墙（比背景还黑一点）', None),
+    'SR-03.C3': ('F3', '右边是一面浅驼色（米棕色）的墙', None),
+    'SR-03.C4': ('F3', '地面有暗红色和灰褐色细条纹两种', None),
+    'SR-03.C5': ('F3', '条纹由深浅两种灰褐色的极细线交替组成', None),
+    'SR-03.C6': ('F3', '线从左下斜向右上，和地面的左上边平行', None),
+    'SR-03.C7': ('F3', '除了条纹，所有面都是平涂的纯色', None),
+    'SR-04.C1': ('F4', '横着每 6 格重复一次', None),
+    'SR-04.C2': ('F4', '竖着每 4 排重复一次', None),
+    'SR-04.C3': ('F4', '最上面一排是一组的第 1 排', None),
+    'SR-05.C1': ('F5', '地面是暗红色的格子有 1-1 到 1-4', None),
+    'SR-05.C2': ('F5', '其余 12 格的地面是条纹', '由暗红名单推出其余 12 格的名单'),
+    'SR-06.C1': ('F5', '下面没有提到的格子，都只有两面墙和地面', '普通格名单由第 6–11 段列出的特殊格推出'),
+    'SR-07.C1': ('F6', '1-1、1-4、2-1、4-4 的地面最前面的尖角缺了一小块', None),
+    'SR-07.C2': ('F6', '最前面的尖角缺了一小块', '缺在尖角上，所以缺口的下尖角与地面的下尖角重合'),
+    'SR-07.C3': ('F6', '宽约为地面一半的小菱形', None),
+    'SR-07.C4': ('F6', '左边近黑、右边浅驼', None),
+    'SR-08.C1': ('F7+F8', '2-1、2-4 的墙角里放着一个小方块', None),
+    'SR-08.C2': ('F7+F8', '顶面最下面的尖角落在格子中心', None),
+    'SR-08.C3': ('F7+F8', '边长约为墙宽的一半', None),
+    'SR-08.C4': ('F7+F8', '顶面暗红', None),
+    'SR-08.C5': ('F7+F8', '左面浅驼，右面近黑', None),
+    'SR-09.C1': ('F8', '1-2 的右墙在一半宽的地方往里退了一截', '退进去的两段仍是墙面，所以都从地面通到格子上沿'),
+    'SR-09.C2': ('F8', '戳进上方 4-2 格的地面前角', None),
+    'SR-09.C3': ('F8', '占住了 1-3 本该是黑墙的位置', None),
+    'SR-09.C4': ('F8', '只在上半部挨着墙棱的地方留下一小块黑色', None),
+    'SR-09.C5': ('F8', '1-2 的地面往右加长了一倍，和 1-3 的地面连成一整片', None),
+    'SR-10.C1': ('F9', '左墙不是黑的，而是和条纹地面一样的灰褐细条纹', None),
+    'SR-10.C2': ('F9', '条纹顺着墙的上下边，从左下斜向右上', None),
+    'SR-10.C3': ('F9', '地面的右半边立着一个长方块', None),
+    'SR-10.C4': ('F9', '从右墙脚一直伸到地面最前面', '位置明确写出；地面只在长方块左边露出一条，由“地面的右半边立着”推出'),
+    'SR-10.C5': ('F9', '高约为墙的一半', None),
+    'SR-10.C6': ('F9', '宽约为地面的一半', None),
+    'SR-10.C7': ('F9', '长方块的顶面暗红', None),
+    'SR-10.C8': ('F9', '朝页面右下的长侧面近黑', None),
+    'SR-10.C9': ('F9', '小端面上开着一个近黑色的门洞', None),
+    'SR-10.C10': ('F9', '在端面中间偏左，从半高一直通到底边', None),
+    'SR-10.C11': ('F9', '宽约为端面的五分之二', None),
+    'SR-11.C1': ('F10', '4-3 和 4-6 的地面左前方放着一个同样大小的小方块', None),
+    'SR-11.C2': ('F10', '左边和格子的左边齐平，右边正好到格子中心', None),
+    'SR-11.C3': ('F10', '4-3 的小方块顶面暗红', None),
+    'SR-11.C4': ('F10', '4-6 的顶面是和地面一样的灰褐条纹', None),
+    'SR-11.C5': ('F10', '左面浅驼，右面近黑', None),
+    'SR-12.C1': ('F11+F8+F9', '三扇窗（1-6、3-3、3-6）', None),
+    'SR-12.C2': ('F11', '跟着墙面倾斜的竖长近黑小洞', None),
+    'SR-12.C3': ('F11', '宽约为墙宽的五分之一', None),
+    'SR-12.C4': ('F11', '高约为墙高的五分之二', None),
+    'SR-12.C5': ('F11', '上沿离墙顶约为墙高的四分之一', None),
+    'SR-12.C6': ('F11', '左沿离墙的左边约为墙宽的八分之一', '位置明确写出；1-6 的窗在近黑块左边，由窗靠墙的左边、黑块挨着墙棱推出'),
+    'SR-12.C7': ('F11', '窗洞下端靠右有一小块灰褐色三角', None),
+}
+for r in R:
+    for e in r['mandatory_evidence']:
+        k = f"{r['id']}.{e['id']}"
+        refs, quote, basis = FINAL.pop(k)
+        refs = refs.split('+')
+        assert quote in FPARA[refs[0]][1], (k, quote)
+        e['source_refs'] = refs
+        e['source_quote'] = quote
+        e['source_fields'] = sorted({FPARA[x][0] for x in refs})
+        e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
+assert not FINAL, FINAL
+
 # ---------------------------------------------------------------- checks
 used = {x for r in R for e in r['mandatory_evidence'] for x in e['input_full_refs']}
 missing = [k for k in ITEMS if k not in used and k not in HEADERS]
@@ -231,15 +328,15 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-245',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'input_full_draft',
-                     'note': '依据第一步的完整版 input_full.json（各条 input_full_refs）；第四步一致性检查后来源改为最终 input.json。'},
+    'rule_status': 'CONSISTENCY_REVIEWED_PENDING_FREEZE',
+    'input_sha256': hashlib.sha256(FINAL_INPUT.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'input_approved',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效），由删句推出的条件 source_basis 标“推断”。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'requirements': '最终 input.json 的全部需求（第二步由 input_full.json 逐条写出，第四步核对来源），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
         'gt': 'ground_truth.html（2026-12-22 加了视口放不下时整块等比缩小）只用于第四步自测，不作要求来源。',
         'model_outputs': '草稿阶段，尚无本案模型输出。',
     },
@@ -255,7 +352,7 @@ rules = {
     'measure_policy': {
         'left_right': '本案的左墙、右墙、左侧面、右侧面都按画面方向（页面左侧、右侧），input_full 2.4 已写明。',
         'cell_ids': '格子编号 a-b 指组内第 a 排第 b 格；组从矩形左上角起算（input_full 2.6），按出现的所有组判，任一组出错即该成员出错。',
-        'approximate': 'input_full 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第四步再按最终 input 的说法放宽。',
+        'approximate': 'input 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第四步已核对，规则没有比最终 input 更细的数值。',
         'program_first': '尺寸、位置、居中、滚动和动画由程序先判；程序不确定时交 Judge，不判 FAIL。',
         'members': '同一要求作用在多个格子、多个视口或多处窗洞上时合为一条，任一成员不满足即不满足，按出错成员数在档内取值。',
         'runtime_status': 'Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage.',
@@ -304,9 +401,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
+                     'checked': ['source quotes are literal substrings of the final input.json paragraphs', 'every input_full item is covered by at least one rule', 'step 4 consistency check against GT screenshots, input.json and rules',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -317,9 +414,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input（input_full） | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])}（{'、'.join(e['input_full_refs'])}） | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单（自动生成）\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:
