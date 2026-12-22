@@ -529,7 +529,11 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-247',
     'tier': 'T3',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
+    'rule_status': 'FROZEN_BY_USER_INSTRUCTION',
+    'freeze': {'status': 'FROZEN_BY_USER_INSTRUCTION', 'date': '2026-12-22', 'by': 'user',
+               'user_words': '可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题',
+               'before_outputs': True,
+               'note': '用户 2026-12-22 09:17Z 确认第四步修改并要求开始完整评测，按原话冻结；冻结在生成和读取任何模型输出之前，看到输出后不改规则、input、GT 和模块上限。GT 自测 Judge API 花费上限 1 元，没判完的条件由 Claude 判；每份模型输出的 Judge 评测上限 3 元（用户 09:17Z：“每份输出评测额度3元，不是生成额度”）。'},
     'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
     'input_source': {'path': 'input.json', 'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=交互），见 sources_final.txt。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
@@ -604,7 +608,7 @@ rules = {
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'Claude implementer self-review', 'independent_review': False, 'date': '2026-12-22',
                      'checked': ['source quotes are literal substrings of the cited paragraphs of the final input.json', 'every input_full item except the convention and headings is covered by at least one rule (input_full_refs)', 'module and dependency IDs resolve'],
-                     'not_performed': ['user check of step 4', 'freeze (user)', 'independent review', 'pipeline GT self-test']},
+                     'not_performed': ['independent review']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')

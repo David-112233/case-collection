@@ -1,6 +1,6 @@
 # case-247 manual_v1 采分点审核稿
 
-2026-12-22，duet 按案例构建流程（DEC-054）第二步起草（依据 [input_full.json](../../input_full.json)），第四步一致性检查后按用户同意的方案修改，来源改为最终 [input.json](../../input.json)。未冻结、未对 GT 自测、未调用 Judge 或任何 API，也没有任何模型输出。
+2026-12-22，duet 按案例构建流程（DEC-054）第二步起草（依据 [input_full.json](../../input_full.json)），第四步一致性检查后按用户同意的方案修改，来源改为最终 [input.json](../../input.json)。用户 2026-12-22 09:17Z 冻结（原话：“可以，请你继续进行完整的自动化评测流程……”），冻结时没有任何模型输出。
 
 - 规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成。修改时改脚本后在仓库根目录运行 `python cases/case-247-T3/rules_drafts/manual_v1/build_rules.py`。
 - 来源：每条条件的“input 段落”列是最终 input 的自然段（F 为功能，M 为交互），“来源”列是原文，推断得出的写“推断”和依据（逐条见 [sources_final.txt](sources_final.txt)）。最初的 input_full 条目编号保留在 eval_rules.json 的 input_full_refs。
