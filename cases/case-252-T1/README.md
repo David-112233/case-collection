@@ -36,4 +36,4 @@
 ## GT 核对与第一步（2026-12-22，duet）
 
 - GT 核对见 [review_20261222/static_check.md](review_20261222/static_check.md)：唯一的外部资源是 prefixfree 脚本，会使 G4 不通过。用户原话“删掉”，已从 GT 删除这一行 `<script>`；删后 10 个视口截图与删前逐像素相同，页面不再有外部请求。新的完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
-- 第一步 [input_full.json](input_full.json)：宽屏、窄屏两种版式都写了（窄屏是作品“Responsive banners”的一部分），是否保留窄屏一节由用户定。
+- 第一步 [input_full.json](input_full.json)：宽屏、窄屏两种版式都写了（窄屏是作品“Responsive banners”的一部分），窄屏一节按用户原话“留着”保留。
