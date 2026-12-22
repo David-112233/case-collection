@@ -38,6 +38,10 @@ ACTIVE_SUBJECTS = tuple(SUBJECT_CAPS)
 TOTAL_CAP = None   # user 2026-12-22 08:55Z: "现在开始没有总额，只有GT自测和单份输出评测花费" (the earlier 20 CNY total no longer applies)
 # Supplementary runs (user 08:58Z: "不要整份重跑，只跑还没有判完的条件"): --evidence-file lists the conditions
 # the earlier run of that subject never got a Judge answer for; every other condition is left out of the API run.
+# User 2026-12-22 09:51Z: "按没计费，继续接口判". These requests were refused by the Judge endpoint with HTTP 400
+# (TransportError, no usage returned); their ledgers keep status BILLING_UNKNOWN and are not edited, but their
+# reservations are counted as 0 CNY here instead of staying occupied (release_candidate_02).
+REJECTED_UNBILLED = {("qwen3.8-max", "9"), ("deepseek-v4-pro-0813", "1"), ("deepseek-v4-pro-0813_retry02", "1")}
 GENERATION = CASE.parents[1] / "generation/case-254_3models_non_thinking_20261222_01"
 GENERATION_BY_SUBJECT = {}
 RULES_WRITTEN_UTC = "2026-12-22T09:16:48+00:00"   # freeze commit 3ca70eb (rules manual_v1 frozen by the user's words)
@@ -82,7 +86,8 @@ def budget_summary(directory=RUNS):
         attempts = state["attempts"]
         settled = sum(row.get("cost_cny", 0) for row in attempts)
         unknown = sum(row["reserved_cny"] for row in attempts
-                      if row["status"] not in {"SETTLED", "NOT_SENT"})
+                      if row["status"] not in {"SETTLED", "NOT_SENT"}
+                      and not (row["status"] == "BILLING_UNKNOWN" and (run_name, str(row["number"])) in REJECTED_UNBILLED))
         entry = subjects.setdefault(subject, {"cap_cny": SUBJECT_CAPS[subject], "settled_cny": 0,
                                               "unknown_reserved_cny": 0, "attempts": 0, "runs": []})
         entry["settled_cny"] += settled
