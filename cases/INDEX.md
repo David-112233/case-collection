@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：rules_draft 4，input_draft 2，consistency_review 1，frozen 3，generated 2，reported 7
+阶段分布：rules_draft 3，input_draft 3，consistency_review 1，frozen 3，generated 2，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,5 @@
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（12 条 Requirement、123 条 Evidence，取值不同的已按用户意见拆开），模块上限 2/1/7 由用户定，待用户审核规则 / 用户通过 full_draft：可以开始第二步 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json（11 段）与 input_condense.md，规则 103 条未改，待用户审核 / 用户通过 rules_draft：可以，开始进行第3步 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（9 条 Requirement、98 条 Evidence，按“取值不同要拆开”复查后由 83 条拆出）；模块上限用户已定：页面1 投影0.5 横幅8.5 / 用户通过 full_draft：可以进入第二步 / 用户通过 gt_ready：可以进入第二步（GT 已按“删掉”去掉外链脚本；窄屏一节按“留着”保留） |
-| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1：10 条 Requirement、80 条 Evidence，按能独立失败的事实划分、并列对象合并；模块上限用户已定（0.5/0.5/9） / 用户通过 full_draft：可以开始第二步 |
+| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json 与 input_condense.md 已写，规则未改，待用户审核 / 用户通过 rules_draft：可以开始第三步 |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | rules_draft | duet | 2026-12-22 | pending | 第二步规则草稿 manual_v1（14 条 Requirement、188 条 Evidence）；模块上限用户定：页面与背景0.5分，灯塔光束和礁石3分，海面水波纹与帆船3分，星星、月亮和远山3.5分 / 用户通过 full_draft：可以，开始第二步 |
