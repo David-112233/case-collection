@@ -1,6 +1,6 @@
 # 3D Walkman - Pure CSS Art
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对后未改，见 [review_20261222/static_check.md](review_20261222/static_check.md)）。按用户要求删除了旧流程生成的文件：`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`（git 历史里仍可查到）。第一步 [input_full.json](input_full.json) 已写，等用户审核。
 
 来源：<https://codepen.io/ricardoolivaalonso/pen/RwBZMGB>（作者 ricardoolivaalonso，CodePen 公开作品，默认 MIT 许可）
 
@@ -21,7 +21,7 @@
 
 ## GT 相对来源的改动（2026-11-24，duet）
 
-`ground_truth.html` 以 `source.html` 为基础，结构、各部件的样式数值、文案、id 与 class、音频引用都不动。完整差异见 [review_20261124/source_to_gt.diff](review_20261124/source_to_gt.diff)。
+`ground_truth.html` 以 `source.html` 为基础，结构、各部件的样式数值、文案、id 与 class、音频引用都不动。完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
 
 | 改动 | 原因 |
 |---|---|
@@ -33,14 +33,8 @@
 | 脚本中 `setTimeout(() => waveElement.classList.add('is-wave-playing'), 1100)` 改为点击时立即添加 | 点击后的一次性延时，按“一次性过渡去掉时长、直接到终态”处理 |
 | 删除仓门 `.c`、`.is-c-close` 的 300ms 过渡和播放键 `.button5`、`.is-button-pressed` 的 100ms 过渡 | 同上，点击后直接到终态 |
 
-- **静止状态：** 默认态即来源的初始画面：仓门以底边为轴向外打开约 19°，露出深色内腔，播放键在原位。播放态见上表，声波条固定在 1300ms 那一帧。
+- **静止状态：** 默认态即来源的初始画面：仓门以页面左侧的竖边为轴向外转开约 19°，露出深色内腔，播放键在原位。播放态见上表，声波条固定在 1300ms 那一帧。
 - **保留的交互：** 点击机身侧面的播放键：开始播放音频，播放键被按下（向机身内移动），仓门合上，地面上出现 7 条声波条。播放期间再点播放键无反应（来源在播放时移除了点击监听）；音频播放完毕后自动恢复默认态，可再次点击播放。切换都是瞬时的。
 - **保留的外部资源：** 只有音频（rawcdn.githack.com 上作者仓库的 `audio.mp3`）。没有外部字体和图片，文字用浏览器默认无衬线字体。
-- **疑点（默认照来源，未改）：** 播放态何时结束取决于音频长度；音频加载失败时 `play()` 被拒，`ended` 不会触发，页面会一直停在播放态。见 `input_problem.md`。
 - **档位复核：** GT 有“点击后进入并保持播放态”（按键、仓门、声波条保持到音频结束），按难度模型 v2.1 为 **T3**，与暂定一致，目录名不变。
-- **自检：** 见 [review_20261124/](review_20261124/)。`state_view.html` 是自检辅助页：在同源 iframe 里打开 GT 并自动点击指定元素，供只能截图的云端浏览器查看点击后的状态，不属于 GT。
-- **渲染核对：** 已用云端浏览器经 raw.githack.com 在 1280、500 宽下核对默认态和播放态，渲染正常，GT 不需要再改；音频播放与“播完自动复原”没能在云端核实（脚本点击被自动播放策略拦下的可能性大），待本地运行 `gt_selfcheck.py`。详见 [static_check.md](review_20261124/static_check.md)。
-
-## input 草稿（2026-11-24，duet）
-
-[input.json](input.json) 由 GT 和渲染截图写出，等用户审核 GT 与 input。需要用户定的事（播放态结束方式、音乐去留、声波条静止帧、播放键提示闪烁）和取舍见 [input_problem.md](input_problem.md)。
+- **自检：** 2026-12-22 重新核对，见 [review_20261222/](review_20261222/)：7 个视口、真实鼠标点击，播放、播放中再点无反应、播完自动复原、再次播放均通过。截图要用软件渲染参数，否则标签和侧面插孔会丢失。
