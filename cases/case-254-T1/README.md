@@ -1,6 +1,6 @@
 # CSS Lighthouse Scene
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；入库时的核对记录 `review_20261124/` 也已按用户要求删除（用户原话：旧记录可以删掉）。第一步 [input_full.json](input_full.json) 用户已通过（用户原话：可以，开始第二步）；第二步规则草稿见 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，等用户审核与定模块上限。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；入库时的核对记录 `review_20261124/` 也已按用户要求删除（用户原话：旧记录可以删掉）。第一步 [input_full.json](input_full.json) 用户已通过（用户原话：可以，开始第二步）；第二步规则草稿见 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，模块上限用户已定，等用户审核规则。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
 
 来源：<https://codepen.io/agathaco/pen/JaGQPr>（作者 agathaco，CodePen 公开作品，默认 MIT 许可）
 
@@ -47,4 +47,4 @@
 
 ## 第二步：规则草稿 manual_v1（2026-12-22）
 
-[rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json) 由同目录的 `build_rules.py` 从 input_full.json 生成：14 条 Requirement、188 条 mandatory Evidence，按能独立失败的事实划分，并列对象的同一事实合为一条。模块按 input_full 1.2 的组成部分划分为 9 个，上限是建议值，待用户定。审核要点见 [review.md](rules_drafts/manual_v1/review.md)。
+[rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json) 由同目录的 `build_rules.py` 从 input_full.json 生成：14 条 Requirement、188 条 mandatory Evidence，按能独立失败的事实划分，并列对象的同一事实合为一条。模块上限由用户定为 4 组：页面与背景 0.5、灯塔光束和礁石 3、海面水波纹与帆船 3、星星月亮和远山 3.5。审核要点见 [review.md](rules_drafts/manual_v1/review.md)。

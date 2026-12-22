@@ -354,15 +354,10 @@ prerequisites = [
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
 MODULES = [
-    {'id': 'M1', 'name': '页面、背景与静止', 'cap': 1.0, 'requirements': ['SR-01', 'DR-01']},
-    {'id': 'M2', 'name': '星星', 'cap': 0.5, 'requirements': ['SR-02']},
-    {'id': 'M3', 'name': '月亮', 'cap': 0.5, 'requirements': ['SR-03']},
-    {'id': 'M4', 'name': '远山', 'cap': 1.0, 'requirements': ['SR-04']},
-    {'id': 'M5', 'name': '海面与水波纹', 'cap': 1.0, 'requirements': ['SR-05', 'SR-06']},
-    {'id': 'M6', 'name': '礁石', 'cap': 0.5, 'requirements': ['SR-07']},
-    {'id': 'M7', 'name': '帆船', 'cap': 1.5, 'requirements': ['SR-08', 'SR-09']},
-    {'id': 'M8', 'name': '灯塔', 'cap': 3.0, 'requirements': ['SR-10', 'SR-11', 'SR-12']},
-    {'id': 'M9', 'name': '光束', 'cap': 1.0, 'requirements': ['SR-13']},
+    {'id': 'M1', 'name': '页面与背景', 'cap': 0.5, 'requirements': ['SR-01', 'DR-01']},
+    {'id': 'M2', 'name': '灯塔、光束和礁石', 'cap': 3.0, 'requirements': ['SR-07', 'SR-10', 'SR-11', 'SR-12', 'SR-13']},
+    {'id': 'M3', 'name': '海面、水波纹与帆船', 'cap': 3.0, 'requirements': ['SR-05', 'SR-06', 'SR-08', 'SR-09']},
+    {'id': 'M4', 'name': '星星、月亮和远山', 'cap': 3.5, 'requirements': ['SR-02', 'SR-03', 'SR-04']},
 ]
 assert abs(sum(m['cap'] for m in MODULES) - 10) < 1e-9
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
@@ -416,7 +411,7 @@ rules = {
         'consequences': '由另一条件必然带来的结果不重复设条件：帆船比灯塔小得多（宽约等于塔身宽、高约等于宽）；光束是向右张开的梯形（越来越宽、两边是直线）；船身顶长底短（左端斜切、右端竖直）；灯室在栏杆上方屋顶下方（从上到下的顺序）。',
     },
     'score_modules': {
-        'status': '模块按 input_full 1.2 的组成部分划分，页面整体与背景单列；上限是 duet 的建议，待用户定。',
+        'status': '用户 2026-12-22 定（“页面与背景0.5分，灯塔光束和礁石3分，海面水波纹与帆船3分，星星、月亮和远山3.5分”），在任何模型输出生成前设定。模块由 input_full 1.2 的组成部分按用户的分组合成，页面整体与背景单列。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -454,7 +449,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
