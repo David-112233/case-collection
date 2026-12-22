@@ -1,0 +1,14 @@
+{
+  "case_id": "case-247",
+  "subject": "GT",
+  "run": "paid_runs/GT (release_candidate_01)",
+  "what_happened": "The first Judge request of the GT run (batch 001, 16 conditions, 2 images) came back HTTP 400 BadRequest at 2026-12-22T09:39:38Z. The runtime keeps the 0.739164 CNY reservation as BILLING_UNKNOWN (fail-closed) and stopped the run, so every GT condition except the 6 program proofs stayed UNRESOLVED. The ledger is left unchanged.",
+  "diagnostic": {
+    "method": "Rebuilt the same batch 001 request offline with the same release (evaluate.run with a capturing transport, no network), then sent it once directly to the same Judge (qwen3.8-max, legacy profile, thinking off, same response_format and max_tokens), printing only the outcome and token usage.",
+    "at": "2026-12-22T09:41Z (approximately)",
+    "outcome": "OK, finish_reason stop; 9803 input and 988 output tokens; 0.1532 CNY at the repository's local prices. The answer itself was not kept.",
+    "conclusion": "The 400 was a transient service error, not a property of the request (images 182 KB and 603 KB as data URLs, text about 9.2k characters)."
+  },
+  "gt_budget": "User 09:17Z: GT self-test at most 1 CNY, the rest judged by Claude. Ledger: 0.739164 held as unknown (a 400 is normally not billed) + this diagnostic 0.1532 outside the ledger. No further GT API call is made: the runner's next reservation (~0.74) would pass the 1 CNY cap. All GT conditions left by the program proofs are judged by Claude (agent_judge_gt).",
+  "script_note": "The one-off capture/send helpers ran from a temporary directory and are not kept; they read the Judge configuration only to send this request."
+}
