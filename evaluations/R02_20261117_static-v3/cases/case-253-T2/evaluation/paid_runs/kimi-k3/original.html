@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>立体数字小键盘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BioRhyme:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #d3dbe4;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  svg {
+    display: block;
+    width: min(60vw, 960px);
+    height: auto;
+  }
+  @media (max-width: 1000px) {
+    svg { width: 75vw; }
+  }
+  text {
+    font-family: 'BioRhyme', serif;
+    font-weight: 800;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 960 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 托盘顶面渐变 -->
+    <linearGradient id="trayTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset="1" stop-color="#e6eaee"/>
+    </linearGradient>
+    <!-- 托盘内侧（缝隙）渐变：后/左深，前/右浅 -->
+    <linearGradient id="innerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a7b3c2"/>
+      <stop offset="0.55" stop-color="#bcc6d1"/>
+      <stop offset="1" stop-color="#ccd4dc"/>
+    </linearGradient>
+    <!-- 右后角深色缝 -->
+    <radialGradient id="cornerDark" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8e9cad" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#8e9cad" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 普通键帽顶面 -->
+    <radialGradient id="keyTop" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#f7f9fa"/>
+      <stop offset="1" stop-color="#e9edf0"/>
+    </radialGradient>
+    <!-- 普通键帽侧面：上近白，下浅灰 -->
+    <linearGradient id="keySide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f4f6"/>
+      <stop offset="1" stop-color="#ccd2d8"/>
+    </linearGradient>
+    <!-- 橙色键帽顶面 -->
+    <radialGradient id="orangeTop" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#ffc06a"/>
+      <stop offset="0.5" stop-color="#ffa53e"/>
+      <stop offset="1" stop-color="#f68f22"/>
+    </radialGradient>
+    <!-- 橙色键帽前侧面（深橙） -->
+    <linearGradient id="orangeFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e07f14"/>
+      <stop offset="1" stop-color="#c96e0e"/>
+    </linearGradient>
+    <!-- 橙色键帽右侧面（浅橙到淡黄） -->
+    <linearGradient id="orangeRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc46e"/>
+      <stop offset="1" stop-color="#ffe9a8"/>
+    </linearGradient>
+    <!-- 托盘右侧面 -->
+    <linearGradient id="trayRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9edf1"/>
+      <stop offset="1" stop-color="#dde2e8"/>
+    </linearGradient>
+    <!-- 托盘前侧面 -->
+    <linearGradient id="trayFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e7ec"/>
+      <stop offset="1" stop-color="#d3d9e0"/>
+    </linearGradient>
+    <!-- 前侧面灰蓝暗影（左深右淡） -->
+    <linearGradient id="frontShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d9cae" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#8d9cae" stop-opacity="0.35"/>
+      <stop offset="0.78" stop-color="#8d9cae" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 模糊滤镜 -->
+    <filter id="blurBig" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurMid" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="blurSmall" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="blurTiny" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+  </defs>
+
+  <!-- 整体场景：旋转45度并做30度俯视的垂直压缩 -->
+  <g transform="translate(480,392) scale(1,0.866) rotate(45)">
+
+    <!-- 托盘底部淡影：主要从下方角和左下侧壁外露出 -->
+    <g filter="url(#blurBig)">
+      <rect x="-252" y="-252" width="504" height="504" rx="58" fill="#b3bfcc" opacity="0.55"
+            transform="translate(14,26)"/>
+    </g>
+
+    <!-- 托盘侧壁（先画右侧面，再画前侧面） -->
+    <!-- 右侧面（键盘中坐标 y=+252 的边，即画面右侧） -->
+    <path d="M -196 252 L 196 252 Q 252 252 252 196 L 252 252 Q 252 308 196 308 L -196 308 Q -252 308 -252 252 L -252 196 Q -252 252 -196 252 Z"
+          fill="none"/>
+    <path d="M -252 196 L -252 252 Q -252 308 -196 308 L 196 308 Q 252 308 252 252 L 252 196 Q 252 252 196 252 L -196 252 Q -252 252 -252 196 Z"
+          fill="url(#trayRight)"/>
+    <!-- 前侧面（键盘中坐标 x=-252 的边，即画面左下侧） -->
+    <path d="M -252 -196 L -252 196 Q -252 252 -196 252 L -196 308 Q -252 308 -252 252 Z" fill="none"/>
+    <path d="M -308 -196 L -308 196 Q -308 252 -252 252 L -196 252 Q -252 252 -252 196 L -252 -196 Q -252 -252 -196 -252 L -196 -308 Q -252 -308 -308 -252 Z"
+          fill="none"/>
+    <path d="M -252 -196 Q -252 -252 -196 -252 L -196 -252 L -252 -252 Q -308 -252 -308 -196 L -308 196 Q -308 252 -252 252 L -252 252 L -252 196 Q -252 252 -308 196 Z"
+          fill="none"/>
+    <!-- 前侧面实际路径：x=-252 边向下延伸 -->
+    <path d="M -252 -196 L -308 -196 Q -308 -252 -252 -252 Z" fill="none"/>
+    <path d="M -252 -252 L -252 252 L -308 252 Q -308 252 -308 246 L -308 -246 Q -308 -252 -302 -252 Z" fill="none"/>
+    <path d="M -252 -196 Q -252 -252 -196 -252 L -196 -308 Q -252 -308 -308 -252 L -308 -196 Z" fill="none"/>
+    <!-- 用简洁路径重画前侧面 -->
+    <path d="M -196 -252 Q -252 -252 -252 -196 L -252 196 Q -252 252 -196 252 L -196 308 Q -252 308 -308 252 L -308 -196 Q -308 -252 -252 -308 Z" fill="none"/>
+    <path d="M -252 -196 L -252 196 Q -252 252 -196 252 L -196 308 Q -252 308 -308 252 L -308 -196 Q -308 -252 -252 -308 L -196 -308 L -196 -252 Q -252 -252 -252 -196 Z"
+          fill="url(#trayFront)"/>
+    <!-- 前侧面灰蓝暗影：从左端起，上下占满，约3/4处淡出 -->
+    <path d="M -252 -196 L -252 196 Q -252 252 -196 252 L -196 308 Q -252 308 -308 252 L -308 -196 Q -308 -252 -252 -308 L -196 -308 L -196 -252 Q -252 -252 -252 -196 Z"
+          fill="url(#frontShadow)"/>
+
+    <!-- 托盘上沿（顶面外圈） -->
+    <rect x="-252" y="-252" width="504" height="504" rx="56" fill="url(#trayTop)"/>
+    <!-- 上沿外侧近白细高光 -->
+    <rect x="-252" y="-252" width="504" height="504" rx="56" fill="none" stroke="#fbfdfe" stroke-width="3" opacity="0.9"/>
+    <rect x="-249" y="-249" width="498" height="498" rx="53" fill="none" stroke="#c9d1d9" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- 托盘内侧凹槽（比上沿低） -->
+    <rect x="-228" y="-228" width="456" height="456" rx="34" fill="url(#innerGrad)"/>
+    <!-- 内沿阴影：后边和左边最明显 -->
+    <rect x="-228" y="-228" width="456" height="456" rx="34" fill="none" stroke="#93a1b1" stroke-width="3" opacity="0.55" filter="url(#blurTiny)"/>
+    <path d="M -194 -228 L 194 -228 Q 228 -228 228 -194" fill="none" stroke="#8b99a9" stroke-width="5" opacity="0.5" filter="url(#blurTiny)"/>
+    <path d="M -228 -194 L -228 194 Q -228 228 -194 228" fill="none" stroke="#8b99a9" stroke-width="5" opacity="0.5" filter="url(#blurTiny)"/>
+    <!-- 右后角 "+" 后端旁更深的缝 -->
+    <rect x="150" y="-228" width="90" height="90" fill="url(#cornerDark)" filter="url(#blurMid)"/>
+
+    <!-- ======== 键帽（g 内为键盘自身坐标，x 向右，y 向前） ======== -->
+    <!-- 布局参数：普通键 96×96，缝 12；列 x: -216,-108,0；右列 x:108(宽96)；行 y: -216,-108,0；前排 y:108 -->
+    <!-- 0 键宽 204（两键+缝），+ / - 长 204 -->
+
+    <!-- 后排：7 8 9 + ( + 为长键后半 ) -->
+    <!-- 7 -->
+    <g class="key" data-key="7" transform="translate(-216,-216)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 16 0 L 80 0 Q 96 0 96 16 L 96 44 L 96 44 Q 96 60 80 60 L 16 60 Q 0 60 0 44 L 0 16 Q 0 0 16 0 Z" fill="url(#keySide)" transform="translate(0,36)"/>
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">7</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">7</text>
+        </g>
+      </g>
+    </g>
+    <!-- 8 -->
+    <g class="key" data-key="8" transform="translate(-108,-216)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">8</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">8</text>
+        </g>
+      </g>
+    </g>
+    <!-- 9 -->
+    <g class="key" data-key="9" transform="translate(0,-216)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">9</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">9</text>
+        </g>
+      </g>
+    </g>
+    <!-- +（长键，后） -->
+    <g class="key" data-key="+" transform="translate(108,-216)">
+      <rect x="4" y="10" width="96" height="204" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 160 L 0 188 Q 0 204 16 204 L 80 204 Q 96 204 96 188 L 96 160 Q 96 176 80 176 L 16 176 Q 0 176 0 160 Z" fill="url(#orangeFront)"/>
+        <path d="M 96 16 L 96 188 Q 96 204 80 204 L 80 176 Q 96 176 96 160 Z" fill="none"/>
+        <path d="M 96 16 L 96 188 Q 96 204 80 204 L 80 204 Q 96 204 96 188 Z" fill="url(#orangeRight)"/>
+        <rect x="80" y="16" width="16" height="172" fill="url(#orangeRight)" opacity="0"/>
+        <path d="M 96 16 L 96 188 Q 96 204 80 204 L 80 176 Q 96 176 96 160 L 96 16 Z" fill="url(#orangeRight)"/>
+        <rect x="0" y="0" width="96" height="204" rx="16" fill="url(#orangeTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="201" rx="14.5" fill="none" stroke="#ffd9a0" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,104)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">+</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">+</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- 第二排：4 5 6 -->
+    <g class="key" data-key="4" transform="translate(-216,-108)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">4</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">4</text>
+        </g>
+      </g>
+    </g>
+    <g class="key" data-key="5" transform="translate(-108,-108)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">5</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">5</text>
+        </g>
+      </g>
+    </g>
+    <g class="key" data-key="6" transform="translate(0,-108)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">6</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">6</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- 第三排：1 2 3 -->
+    <g class="key" data-key="1" transform="translate(-216,0)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">1</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">1</text>
+        </g>
+      </g>
+    </g>
+    <g class="key" data-key="2" transform="translate(-108,0)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">2</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">2</text>
+        </g>
+      </g>
+    </g>
+    <g class="key" data-key="3" transform="translate(0,0)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">3</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">3</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- 最前排：0（宽键） . ；右列 -（长键，前） -->
+    <g class="key" data-key="0" transform="translate(-216,108)">
+      <rect x="4" y="10" width="204" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 188 96 Q 204 96 204 80 L 204 52 Q 204 68 188 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="204" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="201" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(102,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">0</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">0</text>
+        </g>
+      </g>
+    </g>
+    <g class="key" data-key="." transform="translate(0,108)">
+      <rect x="4" y="10" width="96" height="96" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 52 L 0 80 Q 0 96 16 96 L 80 96 Q 96 96 96 80 L 96 52 Q 96 68 80 68 L 16 68 Q 0 68 0 52 Z" fill="url(#keySide)"/>
+        <rect x="0" y="0" width="96" height="96" rx="16" fill="url(#keyTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="93" rx="14.5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,50)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">.</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">.</text>
+        </g>
+      </g>
+    </g>
+    <!-- -（长键，前） -->
+    <g class="key" data-key="-" transform="translate(108,0)">
+      <rect x="4" y="10" width="96" height="204" rx="16" fill="#9aa5b1" opacity="0.45" filter="url(#blurSmall)"/>
+      <g class="press">
+        <path d="M 0 160 L 0 188 Q 0 204 16 204 L 80 204 Q 96 204 96 188 L 96 160 Q 96 176 80 176 L 16 176 Q 0 176 0 160 Z" fill="url(#orangeFront)"/>
+        <path d="M 96 16 L 96 188 Q 96 204 80 204 L 80 176 Q 96 176 96 160 L 96 16 Z" fill="url(#orangeRight)"/>
+        <rect x="0" y="0" width="96" height="204" rx="16" fill="url(#orangeTop)"/>
+        <rect x="1.5" y="1.5" width="93" height="201" rx="14.5" fill="none" stroke="#ffd9a0" stroke-width="2" opacity="0.7"/>
+        <g transform="translate(48,104)">
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#31445c" transform="translate(0,2.6)">−</text>
+          <text text-anchor="middle" dominant-baseline="central" font-size="52" fill="#5f7186">−</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+<script>
+(function () {
+  var PRESS_DEPTH = 20; // 约键帽边长的五分之一
+  var pressed = {};
+
+  function keyFromEvent(e) {
+    var k = e.key;
+    if (k >= '0' && k <= '9') return k;
+    if (k === '.' || k === ',') return '.';
+    if (k === '+') return '+';
+    if (k === '-') return '-';
+    if (e.code) {
+      if (e.code.indexOf('Numpad') === 0) {
+        var c = e.code.slice(6);
+        if (c >= '0' && c <= '9') return c;
+        if (c === 'Decimal') return '.';
+        if (c === 'Add') return '+';
+        if (c === 'Subtract') return '-';
+      }
+      if (e.code.indexOf('Digit') === 0) {
+        var d = e.code.slice(5);
+        if (d >= '0' && d <= '9') return d;
+      }
+    }
+    return null;
+  }
+
+  function setPressed(k, on) {
+    var g = document.querySelector('.key[data-key="' + k + '"] .press');
+    if (!g) return;
+    if (on) {
+      g.setAttribute('transform', 'translate(0,' + PRESS_DEPTH + ')');
+    } else {
+      g.removeAttribute('transform');
+    }
+  }
+
+  window.addEventListener('keydown', function (e) {
+    var k = keyFromEvent(e);
+    if (k === null) return;
+    e.preventDefault();
+    if (pressed[k]) return;
+    pressed[k] = true;
+    setPressed(k, true);
+  });
+
+  window.addEventListener('keyup', function (e) {
+    var k = keyFromEvent(e);
+    if (k === null) return;
+    if (!pressed[k]) return;
+    pressed[k] = false;
+    setPressed(k, false);
+  });
+
+  window.addEventListener('blur', function () {
+    for (var k in pressed) {
+      if (pressed[k]) {
+        pressed[k] = false;
+        setPressed(k, false);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

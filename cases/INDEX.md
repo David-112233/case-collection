@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 2，generated 5，evaluated 1，reported 11
+阶段分布：frozen 2，generated 4，evaluated 2，reported 11
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,5 @@
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | frozen | duet | 2026-12-22 | pending | 用户 09:13Z：可以，请你继续进行完整的自动化评测流程（GT 自测最多 1 元，剩余由 Claude 判；每份输出 Judge 3 元；注意提示词冗余） / 规则 manual_v1 按原话冻结（122 条），在生成之前 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | frozen | duet | 2026-12-22 | pending | 用户 09:14Z 原话：可以，请你继续进行完整的自动化评测流程……（GT 自测≤1 元，三份输出 Judge API 各≤3 元）；规则 manual_v1 120 条冻结于生成之前 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | evaluated | duet | 2026-12-22 | pending | 二次复核后 kimi 8.75、qwen 2.8、deepseek 0.8（GT 10.0）；Judge 3.83 元；改判和得分待用户确认 |
-| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE，1.090 元；GT 自测 Judge 0.50 元（32 条）+ 程序 8 条 + Claude 判 40 条，全部通过 |
+| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | evaluated | duet | 2026-12-22 | pending | Judge 接口评三份（kimi 1.26、qwen 0.89、deepseek 0.83+未知0.77 元，均≤3 元）；建议分 kimi 4.0、qwen 3.25、deepseek 0，待用户确认 |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（kimi 0.645、qwen 0.219、deepseek 0.132 元，共 0.997 元） |
