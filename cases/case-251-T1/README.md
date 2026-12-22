@@ -37,3 +37,7 @@
 ## input 草稿（2026-11-24，duet，已过时）
 
 旧流程的 input.json 和 input_problem.md 已于 2026-12-22 删除，见上方说明。
+
+## 第二步规则草稿（2026-12-22，duet）
+
+用户通过第一步（“通过”）后，按“开始第二步”由 input_full.json 写出 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)：9 条 Requirement、103 条 Evidence，由 `build_rules.py` 生成。合并了哪些条件、没合并的和较难判定的见 review.md。模块上限是建议值，等用户定；台账阶段等用户通过后再改为 `rules_draft`。
