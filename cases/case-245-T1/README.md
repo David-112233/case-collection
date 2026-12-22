@@ -63,5 +63,5 @@ GT 改成整块等比缩小后，1.4 同步改为“视口放得下时保持原�
 
 ## 第三步：最终 input.json（2026-12-22）
 
-[input.json](input.json) 由 input_full 精简改写成 11 段自然段，删掉的句子、由哪句推出和对应条件见 [input_condense.md](input_condense.md)。规则没有改动（删句不删规则）。
+[input.json](input.json) 由 input_full 精简改写成 11 段自然段（用户 2026-12-22 要求补回三处推断较弱的句子：“三处都补”），删掉的句子、由哪句推出和对应条件见 [input_condense.md](input_condense.md)。规则没有改动（删句不删规则）。
 
