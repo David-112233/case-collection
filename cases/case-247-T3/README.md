@@ -59,4 +59,4 @@ GT 保留两个“点击切换并保持状态”的开关（灯光、缩放）�
 
 ## 规则
 
-第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/)（2026-12-22）：依据 input_full，28 条 Requirement、242 条条件，合并清单和待定事项见 [review.md](rules_drafts/manual_v1/review.md)。模块上限待用户定。
+第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/)（2026-12-22）：依据 input_full，28 条 Requirement、242 条条件，合并清单和待定事项见 [review.md](rules_drafts/manual_v1/review.md)。模块上限由用户定（原话：“按建议的上限”）：背景与页面 0.5、右下角按钮 1、投影 0.5、工作室 8。

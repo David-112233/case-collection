@@ -484,14 +484,15 @@ for p in prerequisites:
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
 MODULES = [
-    {'id': 'M1', 'name': '背景与页面', 'cap': None, 'requirements': ['SR-01', 'DR-01', 'DR-02']},
-    {'id': 'M2', 'name': '右下角按钮', 'cap': None, 'requirements': ['SR-02', 'DR-03']},
-    {'id': 'M3', 'name': '投影', 'cap': None, 'requirements': ['SR-03']},
-    {'id': 'M4', 'name': '工作室', 'cap': None,
+    {'id': 'M1', 'name': '背景与页面', 'cap': 0.5, 'requirements': ['SR-01', 'DR-01', 'DR-02']},
+    {'id': 'M2', 'name': '右下角按钮', 'cap': 1, 'requirements': ['SR-02', 'DR-03']},
+    {'id': 'M3', 'name': '投影', 'cap': 0.5, 'requirements': ['SR-03']},
+    {'id': 'M4', 'name': '工作室', 'cap': 8,
      'requirements': ['SR-04', 'SR-05', 'SR-06', 'SR-07', 'SR-08', 'SR-09', 'SR-10', 'SR-11', 'SR-12', 'SR-13', 'SR-14', 'SR-15', 'SR-16',
                       'SR-17', 'SR-18', 'SR-19', 'SR-20', 'SR-21', 'SR-22', 'SR-23', 'DR-04', 'DR-05']},
 ]
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
+assert sum(m['cap'] for m in MODULES) == 10
 
 rules = {
     'schema_version': 'semantic-eval-rules/3.0',
@@ -543,7 +544,7 @@ rules = {
         'entries': '每个按钮的点击各一条；切换后的结果按所属对象分别判，不按入口重复。',
     },
     'score_modules': {
-        'status': '待用户定上限。模块按 input_full 1.2 列出的组成部分（按钮、投影、工作室）划分，背景单列；点击后的变化按所属对象归入模块。',
+        'status': '用户 2026-12-22 定上限（原话：“按建议的上限”）：背景与页面 0.5、右下角按钮 1、投影 0.5、工作室 8。模块按 input_full 1.2 列出的组成部分（按钮、投影、工作室）划分，背景单列；点击后的变化按所属对象归入模块。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -572,7 +573,7 @@ rules = {
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'Claude implementer self-review', 'independent_review': False, 'date': '2026-12-22',
                      'checked': ['source quotes are literal substrings of the cited input_full items', 'every input_full item except the convention and headings is covered by at least one rule', 'module and dependency IDs resolve'],
-                     'not_performed': ['user review', 'independent review', 'pipeline GT self-test', 'score module caps (user decides)']},
+                     'not_performed': ['user review', 'independent review', 'pipeline GT self-test', 'step-2 user review']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -581,7 +582,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：上限待定，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 来源原文 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
