@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>等轴小工作室 · 日夜与镜头</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #b8d8f0;
+            /* 浅天蓝 */
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            transition: background 0.01s;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 夜间背景 */
+        body.night {
+            background: #0b1a2a;
+            /* 深藏青 */
+        }
+
+        /* 主场景容器：根据短边缩放 */
+        .scene {
+            position: relative;
+            width: 60vmin;
+            height: 60vmin;
+            /* 正方形区域，工作室宽度约短边3/5，这里用60vmin保证完整 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(-2vmin);
+            /* 略偏上 */
+        }
+
+        /* 工作室整体容器，用于等轴变换 */
+        .studio {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.01s;
+        }
+
+        /* 等轴视角：旋转45度并俯视 */
+        .iso-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            transform: rotateX(55deg) rotateZ(45deg);
+            /* 经典等轴俯视 */
+        }
+
+        /* 所有立体块都基于这个坐标系 */
+        .iso {
+            position: absolute;
+            transform-style: preserve-3d;
+        }
+
+        /* 地板正方形 */
+        .floor {
+            width: 100%;
+            height: 100%;
+            background: #e8e4dc;
+            /* 浅灰白木地板 */
+            position: relative;
+            transform: rotateX(90deg) translateZ(-0.5vmin);
+            /* 薄板厚度 */
+            box-shadow: 0 0 0 0.5vmin #c9b69a;
+            /* 木边颜色稍后细化 */
+        }
+
+        /* 地板木条纹理 */
+        .floor::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(90deg,
+                    #d9d2c5 0px, #d9d2c5 2px,
+                    #c8bfae 2px, #c8bfae 4px,
+                    #e2dbcf 4px, #e2dbcf 6px);
+            opacity: 0.7;
+        }
+
+        /* 地板前边薄边：左前棕色，右前浅色 */
+        .floor-edge-left {
+            position: absolute;
+            width: 100%;
+            height: 0.8vmin;
+            background: #8b5a2b;
+            bottom: -0.8vmin;
+            left: 0;
+            transform: rotateX(90deg);
+            transform-origin: top;
+        }
+
+        .floor-edge-right {
+            position: absolute;
+            width: 0.8vmin;
+            height: 100%;
+            background: #b89b7a;
+            right: -0.8vmin;
+            top: 0;
+            transform: rotateY(90deg);
+            transform-origin: left;
+        }
+
+        /* 左墙 */
+        .wall-left {
+            width: 100%;
+            height: 45%;
+            background: #f5f3f0;
+            /* 白墙 */
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transform-origin: bottom left;
+            transform: rotateY(-90deg) rotateX(0deg);
+            transform-style: preserve-3d;
+            box-shadow: inset 0 0 0 0.5vmin #d0ccc4;
+            /* 墙顶浅灰 */
+        }
+
+        /* 右墙 */
+        .wall-right {
+            width: 45%;
+            height: 100%;
+            background: #d9d5cf;
+            /* 浅灰 */
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            transform-origin: bottom right;
+            transform: rotateX(0deg) rotateY(90deg);
+            transform-style: preserve-3d;
+            box-shadow: inset 0 0 0 0.5vmin #c2beb6;
+        }
+
+        /* 墙顶断面 */
+        .wall-left-top {
+            position: absolute;
+            width: 100%;
+            height: 0.8vmin;
+            background: #e0ddd6;
+            top: -0.8vmin;
+            left: 0;
+            transform: rotateX(90deg);
+            transform-origin: top;
+        }
+
+        .wall-right-top {
+            position: absolute;
+            width: 0.8vmin;
+            height: 100%;
+            background: #d0ccc4;
+            right: -0.8vmin;
+            top: 0;
+            transform: rotateY(90deg);
+            transform-origin: left;
+        }
+
+        /* 踢脚线 */
+        .baseboard-left {
+            position: absolute;
+            width: 100%;
+            height: 2.5%;
+            background: #e2ded6;
+            bottom: 0;
+            left: 0;
+            transform: translateZ(0.2vmin);
+        }
+
+        .baseboard-right {
+            position: absolute;
+            width: 2.5%;
+            height: 100%;
+            background: #d4cfc6;
+            bottom: 0;
+            right: 0;
+            transform: translateZ(0.2vmin);
+        }
+
+        /* 地毯 */
+        .rug {
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: #1e2a3a;
+            /* 深藏青 */
+            bottom: 15%;
+            left: 20%;
+            transform: rotateX(90deg) translateZ(0.2vmin);
+            box-shadow: 0 0 0 0.2vmin #0f1822;
+        }
+
+        /* 左墙上的JFDI牌子 */
+        .jfdi {
+            position: absolute;
+            width: 25%;
+            height: 8%;
+            background: #111;
+            top: 8%;
+            left: 37.5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 3.2vmin;
+            letter-spacing: 0.1em;
+            transform: translateZ(0.3vmin);
+            box-shadow: 0.4vmin 0.4vmin 0.8vmin rgba(0, 0, 0, 0.2);
+        }
+
+        /* 右墙窗户 */
+        .window {
+            position: absolute;
+            width: 50%;
+            height: 35%;
+            background: rgba(180, 210, 230, 0.6);
+            /* 半透明淡天蓝 */
+            right: 5%;
+            top: 25%;
+            border: 0.5vmin solid white;
+            box-shadow: 0 0 0 0.2vmin #b0b0b0;
+            transform: translateZ(0.2vmin);
+        }
+
+        .window-cross {
+            position: absolute;
+            width: 100%;
+            height: 0.4vmin;
+            background: white;
+            top: 33%;
+            left: 0;
+        }
+
+        /* 窗台 */
+        .windowsill {
+            position: absolute;
+            width: 50%;
+            height: 2.5%;
+            background: #a67c52;
+            right: 5%;
+            top: 60%;
+            transform: translateZ(0.5vmin);
+            box-shadow: 0 0.3vmin 0.5vmin rgba(0, 0, 0, 0.2);
+        }
+
+        /* 搁板 */
+        .shelf {
+            position: absolute;
+            width: 25%;
+            height: 2%;
+            background: #f0ede8;
+            right: 5%;
+            top: 68%;
+            transform: translateZ(0.6vmin);
+            box-shadow: 0 0.3vmin 0.5vmin rgba(0, 0, 0, 0.2);
+        }
+
+        /* 方块灯 */
+        .cube-lamp {
+            position: absolute;
+            width: 6%;
+            height: 6%;
+            background: #f5f5f5;
+            right: 7%;
+            top: 66%;
+            transform: rotateZ(45deg) translateZ(0.7vmin);
+            box-shadow: 0 0 0 0.2vmin #ccc;
+        }
+
+        /* 花盆 */
+        .plant-pot {
+            position: absolute;
+            width: 7%;
+            height: 7%;
+            background: #b5654a;
+            right: 18%;
+            top: 65%;
+            transform: translateZ(0.7vmin);
+        }
+
+        .plant-leaves {
+            position: absolute;
+            width: 10%;
+            height: 20%;
+            background: #3a6b4a;
+            right: 16.5%;
+            top: 50%;
+            clip-path: polygon(20% 100%, 0 0, 40% 30%, 60% 0, 100% 20%, 80% 60%, 100% 100%);
+            transform: translateZ(0.8vmin);
+        }
+
+        /* 画 */
+        .bear-painting {
+            position: absolute;
+            width: 25%;
+            height: 25%;
+            background: #fafafa;
+            right: 5%;
+            top: 72%;
+            transform: translateZ(0.3vmin);
+            box-shadow: 0.3vmin 0.3vmin 0.6vmin rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bear-painting::after {
+            content: "🐻";
+            font-size: 5vmin;
+            filter: grayscale(1);
+            opacity: 0.8;
+        }
+
+        /* 书桌 */
+        .desk {
+            position: absolute;
+            width: 75%;
+            height: 30%;
+            background: #2c2c2c;
+            /* 黑色石材 */
+            left: 12.5%;
+            bottom: 20%;
+            transform: translateZ(1.2vmin);
+            box-shadow: 0 0.5vmin 1vmin rgba(0, 0, 0, 0.3);
+        }
+
+        .desk-front {
+            position: absolute;
+            width: 100%;
+            height: 1.5%;
+            background: #1e1e1e;
+            bottom: -1.5%;
+            left: 0;
+            transform: rotateX(90deg);
+            transform-origin: top;
+        }
+
+        .desk-leg {
+            position: absolute;
+            width: 4%;
+            height: 20%;
+            background: #1a1a1a;
+            bottom: -20%;
+            left: 15%;
+            transform: translateZ(0.5vmin);
+        }
+
+        .desk-leg2 {
+            left: 75%;
+        }
+
+        /* 主机 */
+        .pc-case {
+            position: absolute;
+            width: 12%;
+            height: 8%;
+            background: #b0b0b0;
+            right: 5%;
+            bottom: 5%;
+            transform: translateZ(0.8vmin);
+        }
+
+        /* 显示器 */
+        .monitor-main {
+            position: absolute;
+            width: 40%;
+            height: 16%;
+            background: #5a5a5a;
+            left: 30%;
+            bottom: 25%;
+            transform: translateZ(1.5vmin);
+            box-shadow: 0 0 0 0.3vmin #333;
+        }
+
+        .monitor-stand {
+            position: absolute;
+            width: 2%;
+            height: 8%;
+            background: #777;
+            left: 49%;
+            bottom: 17%;
+            transform: translateZ(1.4vmin);
+        }
+
+        .monitor-vertical {
+            position: absolute;
+            width: 16%;
+            height: 26%;
+            background: #5a5a5a;
+            right: 8%;
+            bottom: 22%;
+            transform: translateZ(1.6vmin) rotateY(-15deg);
+            box-shadow: 0 0 0 0.3vmin #333;
+        }
+
+        /* 鼠标垫 */
+        .mousepad {
+            position: absolute;
+            width: 45%;
+            height: 12%;
+            background: #111;
+            left: 27%;
+            bottom: 12%;
+            transform: translateZ(1.1vmin);
+        }
+
+        /* 键盘 */
+        .keyboard {
+            position: absolute;
+            width: 20%;
+            height: 6%;
+            background: #444;
+            left: 30%;
+            bottom: 14%;
+            transform: translateZ(1.2vmin);
+            box-shadow: 0 0 0 0.2vmin #222;
+        }
+
+        .keyboard::after {
+            content: "";
+            position: absolute;
+            width: 30%;
+            height: 40%;
+            background: #e8a0a0;
+            right: 5%;
+            top: 30%;
+        }
+
+        /* 鼠标 */
+        .mouse {
+            position: absolute;
+            width: 4%;
+            height: 6%;
+            background: #666;
+            right: 28%;
+            bottom: 13%;
+            transform: translateZ(1.3vmin);
+        }
+
+        .mouse::after {
+            content: "";
+            position: absolute;
+            width: 30%;
+            height: 30%;
+            background: #7fff00;
+            top: 10%;
+            left: 35%;
+            border-radius: 50%;
+        }
+
+        /* 台灯 */
+        .lamp {
+            position: absolute;
+            width: 3%;
+            height: 30%;
+            background: #888;
+            left: 8%;
+            bottom: 25%;
+            transform: translateZ(1.4vmin);
+        }
+
+        .lamp-head {
+            position: absolute;
+            width: 12%;
+            height: 4%;
+            background: #444;
+            left: -4%;
+            bottom: 28%;
+            transform: rotateZ(20deg) translateZ(1.5vmin);
+        }
+
+        /* 电竞椅 */
+        .chair {
+            position: absolute;
+            width: 25%;
+            height: 40%;
+            bottom: 5%;
+            left: 35%;
+            transform: translateZ(1.0vmin);
+        }
+
+        .chair-base {
+            position: absolute;
+            width: 30%;
+            height: 8%;
+            background: #aaa;
+            bottom: 0;
+            left: 35%;
+            border-radius: 50%;
+        }
+
+        .chair-pole {
+            position: absolute;
+            width: 6%;
+            height: 20%;
+            background: #222;
+            bottom: 8%;
+            left: 47%;
+        }
+
+        .chair-seat {
+            position: absolute;
+            width: 40%;
+            height: 12%;
+            background: #111;
+            bottom: 28%;
+            left: 30%;
+            box-shadow: 0 0 0 0.2vmin #fff;
+        }
+
+        .chair-back {
+            position: absolute;
+            width: 30%;
+            height: 35%;
+            background: #333;
+            bottom: 40%;
+            left: 35%;
+            box-shadow: 0 0 0 0.2vmin #a00;
+        }
+
+        /* 按钮容器 */
+        .buttons {
+            position: fixed;
+            bottom: 3vmin;
+            right: 3vmin;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2vmin;
+            z-index: 100;
+        }
+
+        .btn {
+            width: 6vmin;
+            height: 6vmin;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5a6a;
+            /* 灰蓝 */
+            transition: color 0.01s;
+            position: relative;
+        }
+
+        .btn svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        /* 缩放按钮白色圆底（拉近时） */
+        .btn.zoom-active {
+            background: white;
+            border-radius: 50%;
+            color: #4a5a6a;
+            box-shadow: 0 0 0 0.2vmin rgba(0, 0, 0, 0.1);
+        }
+
+        /* 夜间灯光按钮太阳 */
+        body.night .btn-light {
+            color: #f0c040;
+        }
+
+        /* 隐藏灯光按钮（拉近时） */
+        .btn-light.hidden {
+            display: none;
+        }
+
+        /* 夜间房间变暗 */
+        body.night .wall-left {
+            background: #6b6f76;
+        }
+        body.night .wall-right {
+            background: #4a4e55;
+        }
+        body.night .floor {
+            background: #3a3f46;
+        }
+        body.night .floor-edge-left {
+            background: #4a2e1a;
+        }
+        body.night .floor-edge-right {
+            background: #5a4a3a;
+        }
+        body.night .jfdi {
+            background: #222;
+            color: #ccc;
+        }
+        body.night .windowsill {
+            background: #6b4e2e;
+        }
+        body.night .shelf {
+            background: #b0aaa2;
+        }
+        body.night .cube-lamp {
+            background: #ffb6c1;
+            box-shadow: 0 0 2vmin #ff99aa;
+        }
+        body.night .bear-painting {
+            background: #aaa;
+        }
+        body.night .desk {
+            background: #1e1e1e;
+        }
+        body.night .monitor-main,
+        body.night .monitor-vertical {
+            background: #2a2a2a;
+        }
+        body.night .chair-seat {
+            background: #222;
+        }
+        body.night .chair-back {
+            background: #2a2a2a;
+        }
+        body.night .rug {
+            background: #0f1a24;
+        }
+        body.night .baseboard-left,
+        body.night .baseboard-right {
+            background: #555;
+        }
+
+        /* 夜间百叶帘 */
+        .blinds {
+            display: none;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(to bottom,
+                    #8b5a2b 0px, #8b5a2b 4px,
+                    #6b4226 4px, #6b4226 6px);
+            top: 0;
+            left: 0;
+            z-index: 5;
+        }
+        body.night .blinds {
+            display: block;
+        }
+
+        /* 台灯暖光 */
+        .lamp-glow {
+            display: none;
+            position: absolute;
+            width: 40%;
+            height: 30%;
+            background: radial-gradient(circle, rgba(255, 220, 150, 0.7), transparent 70%);
+            left: 5%;
+            top: 5%;
+            z-index: 2;
+        }
+        body.night .lamp-glow {
+            display: block;
+        }
+
+        /* 拉近视角 */
+        .studio.zoomed .iso-wrapper {
+            transform: rotateX(0deg) rotateZ(0deg) scale(2.2);
+            transform-origin: center;
+        }
+        .studio.zoomed .chair {
+            display: none;
+        }
+        .studio.zoomed .btn-light {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="studio" id="studio">
+            <div class="iso-wrapper">
+                <!-- 地板 -->
+                <div class="iso" style="width:100%; height:100%;">
+                    <div class="floor"></div>
+                    <div class="floor-edge-left"></div>
+                    <div class="floor-edge-right"></div>
+                </div>
+                <!-- 左墙 -->
+                <div class="iso" style="width:100%; height:45%; bottom:0; left:0; transform-origin: bottom left; transform: rotateY(-90deg);">
+                    <div class="wall-left"></div>
+                    <div class="wall-left-top"></div>
+                    <div class="baseboard-left"></div>
+                    <div class="jfdi">JFDI</div>
+                    <div class="lamp-glow"></div>
+                </div>
+                <!-- 右墙 -->
+                <div class="iso" style="width:45%; height:100%; bottom:0; right:0; transform-origin: bottom right; transform: rotateY(90deg);">
+                    <div class="wall-right"></div>
+                    <div class="wall-right-top"></div>
+                    <div class="baseboard-right"></div>
+                    <div class="window">
+                        <div class="blinds"></div>
+                        <div class="window-cross"></div>
+                    </div>
+                    <div class="windowsill"></div>
+                    <div class="shelf"></div>
+                    <div class="cube-lamp"></div>
+                    <div class="plant-pot"></div>
+                    <div class="plant-leaves"></div>
+                    <div class="bear-painting"></div>
+                </div>
+                <!-- 地毯 -->
+                <div class="rug"></div>
+                <!-- 书桌及设备 -->
+                <div class="desk"></div>
+                <div class="desk-front"></div>
+                <div class="desk-leg" style="left:15%;"></div>
+                <div class="desk-leg" style="left:75%;"></div>
+                <div class="pc-case"></div>
+                <div class="monitor-main"></div>
+                <div class="monitor-stand"></div>
+                <div class="monitor-vertical"></div>
+                <div class="mousepad"></div>
+                <div class="keyboard"></div>
+                <div class="mouse"></div>
+                <div class="lamp"></div>
+                <div class="lamp-head"></div>
+                <!-- 电竞椅 -->
+                <div class="chair">
+                    <div class="chair-base"></div>
+                    <div class="chair-pole"></div>
+                    <div class="chair-seat"></div>
+                    <div class="chair-back"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="btn btn-light" id="lightBtn" aria-label="切换日夜">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+        </button>
+        <button class="btn btn-zoom" id="zoomBtn" aria-label="缩放镜头">
+            <svg viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" />
+                <path d="M12 10h-2v2H8v-2H6V8h2V6h2v2h2z" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        (function() {
+            const body = document.body;
+            const studio = document.getElementById('studio');
+            const lightBtn = document.getElementById('lightBtn');
+            const zoomBtn = document.getElementById('zoomBtn');
+            let isNight = false;
+            let isZoomed = false;
+
+            // 灯光按钮切换
+            lightBtn.addEventListener('click', () => {
+                isNight = !isNight;
+                if (isNight) {
+                    body.classList.add('night');
+                    lightBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+                } else {
+                    body.classList.remove('night');
+                    lightBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>`;
+                }
+            });
+
+            // 缩放按钮切换
+            zoomBtn.addEventListener('click', () => {
+                isZoomed = !isZoomed;
+                if (isZoomed) {
+                    studio.classList.add('zoomed');
+                    zoomBtn.classList.add('zoom-active');
+                    zoomBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/><path d="M7 9h5v2H7z"/></svg>`;
+                    lightBtn.classList.add('hidden');
+                } else {
+                    studio.classList.remove('zoomed');
+                    zoomBtn.classList.remove('zoom-active');
+                    zoomBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/><path d="M12 10h-2v2H8v-2H6V8h2V6h2v2h2z"/></svg>`;
+                    lightBtn.classList.remove('hidden');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isometric Studio</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #bfe3f2;
+  }
+  body.night { background: #0d1526; }
+
+  #stage {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+  }
+  #stage svg { display: block; width: 100%; height: 100%; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    position: fixed;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #btnZoom { bottom: 78px; }
+  #btnLight { bottom: 26px; }
+  .btn svg { width: 30px; height: 30px; display: block; }
+  .btn .ic { fill: #5f7a94; }
+
+  body.zoomed #btnLight { display: none; }
+  body.zoomed #btnZoom {
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  .zoom-minus { display: none; }
+  body.zoomed .zoom-minus { display: block; }
+  body.zoomed .zoom-plus { display: none; }
+
+  .sun-icon { display: none; }
+  body.night .sun-icon { display: block; }
+  body.night .moon-icon { display: none; }
+
+  /* ---------- zoom state ---------- */
+  body.zoomed #stage {
+    top: 50%;
+    transform: translate(-50%, -50%) scale(2.05) translate(0px, 26px);
+  }
+  body.zoomed #chairG { display: none; }
+
+  /* ---------- night palette ---------- */
+  body.night .c-bgshadow { opacity: .55; }
+  body.night .c-wallL   { fill: #7d8288; }
+  body.night .c-wallR   { fill: #5f646b; }
+  body.night .c-wallTop { fill: #4c5158; }
+  body.night .c-wallEnd { fill: #6d7278; }
+  body.night .c-base    { fill: #8b9096; }
+  body.night .c-floorA  { fill: #4a4d52; }
+  body.night .c-floorB  { fill: #43464b; }
+  body.night .c-edgeL   { fill: #4a3423; }
+  body.night .c-edgeR   { fill: #54402c; }
+  body.night .c-rug     { fill: #141d33; }
+  body.night .c-screen  { fill: #3a3f45; }
+  body.night .c-desk    { fill: #23262b; }
+  body.night .c-sill    { fill: #4a3423; }
+  body.night .c-pot     { fill: #6e4230; }
+  body.night .c-leaf    { fill: #2c4a33; }
+  body.night .c-shelf   { fill: #9aa0a6; }
+  body.night .c-artbg   { fill: #8f959b; }
+  body.night .c-bear    { fill: #6a6f75; }
+  body.night .c-chairW  { fill: #8f959b; }
+  body.night .c-red     { stroke: #7a2a2a; }
+  body.night .c-jfdi    { fill: #c9ced4; }
+  body.night .c-cube    { fill: #ff9ecf; }
+  body.night .c-glass   { fill: #1c2f4a; opacity: .9; }
+  body.night .c-keyP    { fill: #8a6a72; }
+  body.night .c-keyW    { fill: #9aa0a6; }
+  body.night .c-stand   { fill: #565b61; }
+  body.night .c-leg     { fill: #1c1f23; }
+  body.night .c-pc      { fill: #4c5157; }
+  body.night .c-arm     { fill: #3a3e44; }
+  body.night .c-back    { fill: #33373d; }
+  body.night .c-cush    { fill: #23262b; }
+  body.night .c-lampP   { fill: #565b61; }
+  body.night .c-lampH   { fill: #3a3e44; }
+  body.night .c-mat     { fill: #1c1f24; }
+  body.night .c-mouse   { fill: #4c5157; }
+  body.night .c-frame   { fill: #8f959b; }
+  body.night .c-blinds  { display: block; }
+  body.night .c-glow    { display: block; }
+  body.night .c-shadow  { opacity: .35; }
+  body.night .sh-sign   { transform: translate(-14px, -12px); }
+  .c-blinds, .c-glow { display: none; }
+  .sh-sign { transition: none; }
+</style>
+</head>
+<body>
+
+<div id="stage">
+<svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- soft blur for shadows -->
+    <filter id="blur8" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur14" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="blur24" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="24"/></filter>
+
+    <!-- wood floor pattern : planks run along X (left-wall direction) -->
+    <pattern id="wood" width="240" height="26" patternUnits="userSpaceOnUse">
+      <rect class="c-floorA" width="240" height="26" fill="#e9e6e0"/>
+      <rect class="c-floorB" y="13" width="240" height="13" fill="#e2ded6"/>
+      <line x1="0" y1="0.5" x2="240" y2="0.5" stroke="#cfc9bf" stroke-width="1"/>
+      <line x1="0" y1="13.5" x2="240" y2="13.5" stroke="#cfc9bf" stroke-width="1"/>
+      <line x1="70" y1="0" x2="70" y2="13" stroke="#cfc9bf" stroke-width="1"/>
+      <line x1="170" y1="13" x2="170" y2="26" stroke="#cfc9bf" stroke-width="1"/>
+      <path d="M10 6 q30 2 60 0 M100 19 q40 2 80 0 M150 7 q25 1.5 50 0" stroke="#d8d3c9" stroke-width="1" fill="none"/>
+    </pattern>
+
+    <!-- speckled black stone for desk top -->
+    <pattern id="stone" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect width="34" height="34" fill="#26262b"/>
+      <circle cx="6" cy="8" r="1.1" fill="#c9c9cf"/>
+      <circle cx="20" cy="4" r="0.8" fill="#8f8f96"/>
+      <circle cx="28" cy="14" r="1.2" fill="#d8d8de"/>
+      <circle cx="12" cy="20" r="0.9" fill="#7d7d85"/>
+      <circle cx="26" cy="27" r="1" fill="#bdbdc4"/>
+      <circle cx="4" cy="29" r="0.8" fill="#9a9aa2"/>
+      <circle cx="16" cy="13" r="0.7" fill="#e2e2e8"/>
+    </pattern>
+
+    <!-- window glass -->
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfeaf7" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#aedcf2" stop-opacity=".85"/>
+    </linearGradient>
+
+    <!-- warm lamp glow -->
+    <radialGradient id="warm" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#ffe9bd" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffc4e2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffc4e2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- blinds slat -->
+    <linearGradient id="slat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9805a"/>
+      <stop offset="1" stop-color="#8a6543"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= ground shadow ================= -->
+  <ellipse class="c-bgshadow" cx="500" cy="640" rx="330" ry="72" fill="#7fa8bd" opacity=".4" filter="url(#blur24)"/>
+
+  <!-- ================= ROOM ================= -->
+  <!-- floor : diamond, corner at top (500,300), left (260,420), right (740,420), front (500,540) -->
+  <g id="room">
+    <!-- floor slab edges (front two thin sides) -->
+    <polygon class="c-edgeL" points="260,420 500,540 500,552 260,432" fill="#8a6543"/>
+    <polygon class="c-edgeR" points="740,420 500,540 500,552 740,432" fill="#a9805a"/>
+    <!-- floor top -->
+    <polygon points="500,300 740,420 500,540 260,420" fill="url(#wood)"/>
+
+    <!-- rug (square in plan, 3/5 of floor) -->
+    <g>
+      <polygon class="c-rug" points="500,378 644,450 500,522 356,450" fill="#22304f"/>
+      <polygon points="500,384 636,450 500,516 364,450" fill="none" stroke="#2c3d63" stroke-width="2" opacity=".6"/>
+    </g>
+
+    <!-- desk floor shadow -->
+    <polygon class="c-shadow" points="330,392 470,462 430,478 300,412" fill="#9aa7b2" opacity=".45" filter="url(#blur14)"/>
+
+    <!-- ======== LEFT WALL (back-left, white) ======== -->
+    <!-- wall runs from corner (500,300) to left (260,420); height 150 -->
+    <g>
+      <!-- wall top face -->
+      <polygon class="c-wallTop" points="500,150 260,270 252,266 492,146" fill="#c9ccd1"/>
+      <!-- wall end (open side) -->
+      <polygon class="c-wallEnd" points="260,270 260,420 252,416 252,266" fill="#eef0f2"/>
+      <!-- wall face -->
+      <polygon class="c-wallL" points="500,150 260,270 260,420 500,300" fill="#f4f5f6"/>
+      <!-- baseboard -->
+      <polygon class="c-base" points="500,286 260,406 260,420 500,300" fill="#e3e6e9"/>
+
+      <!-- soft shadows on left wall behind desk/monitors -->
+      <ellipse class="c-shadow" cx="400" cy="300" rx="70" ry="26" fill="#c3c9cf" opacity=".5" filter="url(#blur14)" transform="rotate(-26.5 400 300)"/>
+      <ellipse class="c-shadow" cx="330" cy="330" rx="46" ry="18" fill="#c3c9cf" opacity=".4" filter="url(#blur14)" transform="rotate(-26.5 330 330)"/>
+
+      <!-- JFDI sign shadow (down-left) -->
+      <polygon class="c-shadow sh-sign" points="452,176 372,216 372,244 452,204" fill="#c3c9cf" opacity=".55" filter="url(#blur8)"/>
+      <!-- JFDI sign -->
+      <g>
+        <polygon points="458,168 378,208 378,236 458,196" fill="#17181c"/>
+        <text class="c-jfdi" x="418" y="222" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" text-anchor="middle" transform="skewY(-26.5) translate(0,0)" style="letter-spacing:2px" transform-origin="418 212">JFDI</text>
+      </g>
+    </g>
+
+    <!-- ======== RIGHT WALL (back-right, light gray) ======== -->
+    <g>
+      <polygon class="c-wallTop" points="500,150 740,270 748,266 508,146" fill="#c9ccd1"/>
+      <polygon class="c-wallEnd" points="740,270 740,420 748,416 748,266" fill="#eef0f2"/>
+      <polygon class="c-wallR" points="500,150 740,270 740,420 500,300" fill="#dcdfe2"/>
+      <polygon class="c-base" points="500,286 740,406 740,420 500,300" fill="#e3e6e9"/>
+
+      <!-- ===== window (near corner) ===== -->
+      <!-- wall dir: from corner toward right. window occupies x 530..650 in wall coords -->
+      <g>
+        <!-- sill shadow -->
+        <polygon class="c-shadow" points="540,262 660,322 660,330 540,270" fill="#b9bfc6" opacity=".5" filter="url(#blur8)"/>
+        <!-- glass -->
+        <polygon class="c-glass" points="536,168 652,226 652,300 536,242" fill="url(#glass)"/>
+        <!-- reflections -->
+        <polygon points="556,186 570,193 552,232 538,225" fill="#ffffff" opacity=".55"/>
+        <polygon points="580,198 590,203 572,242 562,237" fill="#ffffff" opacity=".4"/>
+        <!-- frame -->
+        <polygon class="c-frame" points="530,162 658,226 658,306 530,242" fill="none" stroke="#f2f4f6" stroke-width="7"/>
+        <!-- middle rail (upper third) -->
+        <line class="c-frame" x1="530" y1="189" x2="658" y2="253" stroke="#f2f4f6" stroke-width="5"/>
+        <!-- blinds (night only) : 11 slats -->
+        <g class="c-blinds">
+          <polygon points="530,166 658,230 658,238 530,174" fill="url(#slat)"/>
+          <polygon points="530,178 658,242 658,250 530,186" fill="url(#slat)"/>
+          <polygon points="530,190 658,254 658,262 530,198" fill="url(#slat)"/>
+          <polygon points="530,202 658,266 658,274 530,210" fill="url(#slat)"/>
+          <polygon points="530,214 658,278 658,286 530,222" fill="url(#slat)"/>
+          <polygon points="530,226 658,290 658,298 530,234" fill="url(#slat)"/>
+          <polygon points="530,238 658,302 658,310 530,246" fill="url(#slat)"/>
+          <polygon points="530,250 658,314 658,322 530,258" fill="url(#slat)"/>
+          <polygon points="530,262 658,326 658,334 530,270" fill="url(#slat)"/>
+          <polygon points="530,274 658,338 658,346 530,282" fill="url(#slat)"/>
+          <polygon points="530,286 658,350 658,358 530,294" fill="url(#slat)"/>
+        </g>
+        <!-- wooden sill sticking into room -->
+        <polygon class="c-sill" points="530,242 658,306 668,301 540,237" fill="#8a6543"/>
+        <polygon points="530,242 658,306 658,312 530,248" fill="#6e4f33"/>
+        <polygon class="c-sill" points="658,306 668,301 668,307 658,312" fill="#7a5a3c"/>
+      </g>
+
+      <!-- ===== shelf + cube lamp + plant ===== -->
+      <g>
+        <!-- shelf shadow -->
+        <polygon class="c-shadow" points="676,262 736,292 736,300 676,270" fill="#b9bfc6" opacity=".5" filter="url(#blur8)"/>
+        <!-- shelf -->
+        <polygon class="c-shelf" points="672,246 736,278 736,284 672,252" fill="#f2f4f6"/>
+        <polygon class="c-shelf" points="672,246 736,278 744,274 680,242" fill="#ffffff"/>
+        <polygon class="c-shelf" points="736,278 744,274 744,280 736,284" fill="#d7dade"/>
+
+        <!-- pink glow (night) -->
+        <circle class="c-glow" cx="700" cy="238" r="46" fill="url(#pink)"/>
+
+        <!-- cube lamp (rotated square, vertical edge outward) -->
+        <g>
+          <polygon class="c-cube" points="694,232 706,225 718,232 706,239" fill="#ffffff"/>
+          <polygon class="c-cube" points="694,232 706,239 706,257 694,250" fill="#e8eaec"/>
+          <polygon class="c-cube" points="718,232 706,239 706,257 718,250" fill="#d3d6da"/>
+        </g>
+
+        <!-- plant -->
+        <g>
+          <polygon class="c-pot" points="722,262 734,255 746,262 734,269" fill="#c97b5a"/>
+          <polygon class="c-pot" points="722,262 734,269 734,285 722,278" fill="#b96a49"/>
+          <polygon class="c-pot" points="746,262 734,269 734,285 746,278" fill="#a55a3c"/>
+          <polygon points="724,262 734,256.5 744,262 734,267.5" fill="#2b2118"/>
+          <!-- layered broad leaves -->
+          <g class="c-leaf" fill="#3f7a4d">
+            <ellipse cx="734" cy="248" rx="12" ry="5" transform="rotate(-20 734 248)"/>
+            <ellipse cx="726" cy="240" rx="11" ry="4.6" transform="rotate(-38 726 240)"/>
+            <ellipse cx="742" cy="238" rx="11" ry="4.6" transform="rotate(-8 742 238)"/>
+            <ellipse cx="730" cy="228" rx="10" ry="4.2" transform="rotate(-30 730 228)"/>
+            <ellipse cx="740" cy="224" rx="9" ry="4" transform="rotate(-12 740 224)"/>
+            <ellipse cx="734" cy="214" rx="8" ry="3.6" transform="rotate(-22 734 214)"/>
+            <ellipse cx="736" cy="204" rx="6.5" ry="3" transform="rotate(-16 736 204)"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- ===== bear art under shelf ===== -->
+      <g>
+        <polygon class="c-shadow" points="684,306 748,338 748,376 684,344" fill="#b9bfc6" opacity=".5" filter="url(#blur8)" transform="translate(6,6)"/>
+        <polygon class="c-artbg" points="680,300 744,332 744,372 680,340" fill="#f6f7f8"/>
+        <!-- bear head -->
+        <g class="c-bear" fill="#9aa0a6">
+          <circle cx="700" cy="322" r="6"/>
+          <circle cx="724" cy="334" r="6"/>
+          <circle cx="712" cy="336" r="15"/>
+        </g>
+        <ellipse cx="712" cy="341" rx="7" ry="5" fill="#f6f7f8"/>
+        <circle cx="712" cy="339" r="2" fill="#3a3d42"/>
+        <!-- sunglasses -->
+        <rect x="700" y="330" width="10" height="6" rx="1" fill="#17181c" transform="rotate(26.5 705 333)"/>
+        <rect x="714" y="337" width="10" height="6" rx="1" fill="#17181c" transform="rotate(26.5 719 340)"/>
+        <line x1="710" y1="334" x2="715" y2="336.5" stroke="#17181c" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- ================= DESK ================= -->
+    <!-- desk along left wall, centered. top at z=100 (wall h 150 -> 1/3 ~ 100? use 96) -->
+    <!-- desk plan: wall-coords x from 320 to 500 (length 180 = 3/4 of 240), depth 72 -->
+    <g id="desk">
+      <!-- legs : T shape -->
+      <g class="c-leg" fill="#1d1f24">
+        <!-- left leg (near open side) -->
+        <polygon points="330,402 342,408 342,414 330,408"/>
+        <polygon points="318,396 354,414 354,420 318,402"/>
+        <!-- right leg -->
+        <polygon points="470,472 482,478 482,484 470,478"/>
+        <polygon points="458,466 494,484 494,490 458,472"/>
+      </g>
+      <!-- PC box under right end -->
+      <polygon class="c-pc" points="452,428 492,448 492,472 452,452" fill="#c6cacf"/>
+      <polygon class="c-pc" points="452,428 492,448 498,445 458,425" fill="#d8dce0"/>
+
+      <!-- desk top -->
+      <polygon class="c-desk" points="320,300 500,390 428,426 248,336" fill="url(#stone)"/>
+      <polygon class="c-desk" points="248,336 428,426 428,434 248,344" fill="#1b1b20"/>
+      <polygon class="c-desk" points="428,426 500,390 500,398 428,434" fill="#232329"/>
+
+      <!-- ===== desk lamp (left end, against wall) ===== -->
+      <g>
+        <polygon class="c-lampP" points="300,318 306,321 306,326 300,323" fill="#8b9096"/>
+        <line class="c-lampP" x1="303" y1="318" x2="303" y2="238" stroke="#8b9096" stroke-width="5"/>
+        <polygon class="c-lampH" points="282,232 326,210 334,214 290,236" fill="#3a3d42"/>
+        <polygon class="c-lampH" points="290,236 334,214 334,219 290,241" fill="#2c2f34"/>
+      </g>
+      <!-- warm light on wall (night) -->
+      <ellipse class="c-glow" cx="330" cy="215" rx="120" ry="70" fill="url(#warm)" transform="rotate(-26.5 330 215)"/>
+
+      <!-- ===== main ultrawide monitor ===== -->
+      <g>
+        <!-- stand -->
+        <polygon class="c-stand" points="392,352 400,355 400,359 392,356" fill="#9aa0a6"/>
+        <line class="c-stand" x1="396" y1="352" x2="396" y2="306" stroke="#9aa0a6" stroke-width="5"/>
+        <!-- screen body: width 120, height 50 (2.4:1) -->
+        <polygon points="336,282 456,342 456,392 336,332" fill="#2c2f34"/>
+        <polygon class="c-screen" points="340,285 452,341 452,387 340,331" fill="#6d7278"/>
+      </g>
+
+      <!-- ===== vertical monitor (right end, angled) ===== -->
+      <g>
+        <polygon class="c-stand" points="470,382 478,386 478,390 470,386" fill="#9aa0a6"/>
+        <line class="c-stand" x1="474" y1="382" x2="474" y2="330" stroke="#9aa0a6" stroke-width="5"/>
+        <!-- rotated slightly toward chair -->
+        <g transform="translate(474,330) rotate(12)">
+          <rect x="-4" y="-64" width="46" height="74" fill="#2c2f34"/>
+          <rect class="c-screen" x="0" y="-60" width="38" height="66" fill="#6d7278"/>
+        </g>
+      </g>
+
+      <!-- ===== mouse pad / keyboard / mouse ===== -->
+      <polygon class="c-mat" points="330,352 430,402 396,419 296,369" fill="#17181c"/>
+      <!-- keyboard -->
+      <g>
+        <polygon points="330,366 372,387 364,391 322,370" fill="#3a3d42"/>
+        <!-- keycaps -->
+        <g class="c-keyW" fill="#e8eaec">
+          <polygon points="326,369 332,372 329,373.5 323,370.5"/>
+          <polygon points="334,373 340,376 337,377.5 331,374.5"/>
+          <polygon points="342,377 348,380 345,381.5 339,378.5"/>
+          <polygon points="350,381 356,384 353,385.5 347,382.5"/>
+        </g>
+        <g class="c-keyP" fill="#e8b7c4">
+          <polygon points="358,385 364,388 361,389.5 355,386.5"/>
+          <polygon points="366,389 371,391.5 368,393 363,390.5"/>
+        </g>
+        <polygon points="322,367 327,369.5 324,371 319,368.5" fill="#c23b3b"/>
+        <!-- mouse -->
+        <polygon class="c-mouse" points="392,392 402,397 402,403 392,398" fill="#9aa0a6"/>
+        <polygon class="c-mouse" points="392,392 402,397 397,399.5 387,394.5" fill="#b4b9be"/>
+        <circle cx="396" cy="395" r="1.6" fill="#7ee06a"/>
+      </g>
+    </g>
+
+    <!-- ================= CHAIR ================= -->
+    <g id="chairG">
+      <!-- base : 5 spokes -->
+      <g stroke="#c6cacf" stroke-width="5" stroke-linecap="round">
+        <line x1="500" y1="500" x2="500" y2="528"/>
+        <line x1="500" y1="500" x2="472" y2="516"/>
+        <line x1="500" y1="500" x2="528" y2="516"/>
+        <line x1="500" y1="500" x2="478" y2="486"/>
+        <line x1="500" y1="500" x2="522" y2="486"/>
+      </g>
+      <g fill="#17181c">
+        <rect x="495" y="524" width="10" height="8"/>
+        <rect x="467" y="512" width="10" height="8"/>
+        <rect x="523" y="512" width="10" height="8"/>
+        <rect x="473" y="482" width="10" height="8"/>
+        <rect x="517" y="482" width="10" height="8"/>
+      </g>
+      <!-- gas lift -->
+      <rect x="495" y="462" width="10" height="40" fill="#1d1f24"/>
+
+      <!-- seat -->
+      <polygon class="c-cush" points="500,428 544,450 500,472 456,450" fill="#23262b"/>
+      <polygon class="c-chairW" points="456,450 500,472 500,484 456,462" fill="#f2f4f6"/>
+      <polygon class="c-chairW" points="544,450 500,472 500,484 544,462" fill="#e2e5e8"/>
+      <!-- side bolsters with red trim -->
+      <g>
+        <polygon class="c-cush" points="452,442 470,433 478,437 460,446" fill="#23262b"/>
+        <polygon class="c-chairW" points="452,442 460,446 460,456 452,452" fill="#f2f4f6"/>
+        <polyline class="c-red" points="452,442 470,433 478,437" fill="none" stroke="#d43a3a" stroke-width="1.6"/>
+        <polygon class="c-cush" points="548,442 530,433 522,437 540,446" fill="#23262b"/>
+        <polygon class="c-chairW" points="548,442 540,446 540,456 548,452" fill="#e2e5e8"/>
+        <polyline class="c-red" points="548,442 530,433 522,437" fill="none" stroke="#d43a3a" stroke-width="1.6"/>
+      </g>
+
+      <!-- armrests -->
+      <g class="c-arm" fill="#3a3d42">
+        <rect x="452" y="424" width="6" height="22"/>
+        <polygon points="446,420 470,408 476,411 452,423"/>
+        <rect x="542" y="424" width="6" height="22"/>
+        <polygon points="524,411 548,420 554,417 530,408"/>
+      </g>
+
+      <!-- backrest (tilted back slightly) -->
+      <g>
+        <polygon class="c-back" points="472,428 472,352 528,352 528,428 500,442" fill="#3a3d42"/>
+        <polygon points="472,352 500,338 528,352 500,366" fill="#2c2f34"/>
+        <!-- side edges near-black with red trim -->
+        <polygon points="472,352 472,428 466,424 466,348" fill="#17181c"/>
+        <polygon points="528,352 528,428 534,424 534,348" fill="#17181c"/>
+        <line class="c-red" x1="466" y1="348" x2="466" y2="424" stroke="#d43a3a" stroke-width="1.6"/>
+        <line class="c-red" x1="534" y1="348" x2="534" y2="424" stroke="#d43a3a" stroke-width="1.6"/>
+        <!-- bear logo on back upper -->
+        <g fill="#c6cacf">
+          <circle cx="493" cy="368" r="3.4"/>
+          <circle cx="507" cy="368" r="3.4"/>
+          <circle cx="500" cy="374" r="7"/>
+        </g>
+        <!-- headrest -->
+        <polygon points="478,352 478,330 522,330 522,352 500,360" fill="#17181c"/>
+        <line class="c-red" x1="478" y1="330" x2="478" y2="352" stroke="#d43a3a" stroke-width="1.6"/>
+        <line class="c-red" x1="522" y1="330" x2="522" y2="352" stroke="#d43a3a" stroke-width="1.6"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</div>
+
+<!-- ================= BUTTONS ================= -->
+<button id="btnZoom" aria-label="zoom">
+  <svg viewBox="0 0 24 24">
+    <g class="zoom-plus">
+      <path class="ic" d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.9-1.9-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-1 3v2H7v2h2v2h2v-2h2V9h-2V7H9z"/>
+    </g>
+    <g class="zoom-minus">
+      <path class="ic" d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.9-1.9-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM7 9h6v2H7V9z"/>
+    </g>
+  </svg>
+</button>
+
+<button id="btnLight" aria-label="light">
+  <svg viewBox="0 0 24 24">
+    <g class="moon-icon">
+      <path class="ic" d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5z"/>
+    </g>
+    <g class="sun-icon">
+      <path class="ic" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-6 1.2 3h-2.4L12 1zm0 22-1.2-3h2.4L12 23zM1 12l3-1.2v2.4L1 12zm22 0-3 1.2v-2.4l3 1.2zM4.2 4.2l3 1.5-1.6 1.6-1.4-3.1zm15.6 15.6-3-1.5 1.6-1.6 1.4 3.1zM19.8 4.2l-1.4 3.1-1.6-1.6 3-1.5zM4.2 19.8l1.4-3.1 1.6 1.6-3 1.5z"/>
+    </g>
+  </svg>
+</button>
+
+<script>
+  const stage = document.getElementById('stage');
+  function fit() {
+    const s = Math.min(window.innerWidth, window.innerHeight);
+    const size = s * 0.6;
+    stage.style.width = size + 'px';
+    stage.style.height = (size * 0.76) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  document.getElementById('btnLight').addEventListener('click', () => {
+    document.body.classList.toggle('night');
+  });
+  document.getElementById('btnZoom').addEventListener('click', () => {
+    document.body.classList.toggle('zoomed');
+  });
+</script>
+</body>
+</html>
