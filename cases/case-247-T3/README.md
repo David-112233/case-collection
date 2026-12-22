@@ -1,6 +1,6 @@
 # CSS 3D Studio Room (Mine! 😅)
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json`、规则草稿、`input_problem.md` 和 `review_20261124/` 已于 2026-12-22 按用户要求删除（git 历史可查），确认 GT 的新记录见 [review_20261222/gt_check.md](review_20261222/gt_check.md)。
 
 来源：<https://codepen.io/jh3y/pen/XWdQBRx>（作者 jh3y，CodePen 公开作品，默认 MIT 许可）
 
@@ -21,7 +21,7 @@
 
 ## GT 相对来源的改动（2026-11-24，duet）
 
-`ground_truth.html` 以 `source.html` 为基础，房间里所有物体的结构、三维数值、配色和外部图片都不动。完整差异见 [review_20261124/source_to_gt.diff](review_20261124/source_to_gt.diff)。
+`ground_truth.html` 以 `source.html` 为基础，房间里所有物体的结构、三维数值、配色和外部图片都不动。完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
 
 | 改动 | 原因 |
 |---|---|
@@ -30,22 +30,18 @@
 | 删除“椅子旋转”按钮（`#spin` 及其标签、`#spin:checked` 规则、`--index` 规则）和 `.chair__top` 上的无限旋转动画及 `@keyframes spin` | 打开后椅子持续自转，是循环动画，不是可静止的状态切换 |
 | 剩下的两个按钮重新编号：`[for='dark']` 的 `--index` 1 → 0，`[for='zoom']` 3 → 1 | 删掉两个按钮后右下角的按钮列不留空位，“灯光”在最下，“缩放”在其上，相对顺序与来源相同 |
 | 夜间模式下台灯方块、墙上光斑、书架光斑的 `fade` 循环变色动画（10 秒一轮，粉 → 蓝 → 紫 → 绿）改为固定 `background: var(--fade-one)`，并删除 `@keyframes fade` | 准静态要求去掉循环动画 |
-| 删除两块显示器屏幕里的 `<iframe>`（分别嵌入 css-tricks.com 和 jhey.dev 两个外站首页）；`.monitor iframe` 样式保留 | 嵌入的是实时外站网页：一个拒绝被嵌入，显示浏览器的错误页；另一个显示作者个人站，内容随时间变化（含实时天气、正在播放的歌曲等），不是准静态，也无法写进题目。删除后屏幕显示显示器自身的灰色面（白天 #808080，夜间 #404040）。**待用户确认**，见 input_problem.md |
+| 删除两块显示器屏幕里的 `<iframe>`（分别嵌入 css-tricks.com 和 jhey.dev 两个外站首页）；`.monitor iframe` 样式保留 | 嵌入的是实时外站网页：一个拒绝被嵌入，显示浏览器的错误页；另一个显示作者个人站，内容随时间变化（含实时天气、正在播放的歌曲等），不是准静态，也无法写进题目。删除后屏幕显示显示器自身的灰色面（白天 #808080，夜间 #404040）。**待用户确认**，见 review_20261222/gt_check.md |
 | `--transition: 0.2s` 改为 `0s` | 来源所有过渡（缩放、开关灯、百叶窗翻转、海报阴影、背景色）都用这个变量，改为 0 后点击直接到终态，只改一处数值 |
 
 - **静止状态：** 循环变色固定在 0%/100% 帧的粉色 `#f7baba`（关键帧的起止帧，变量里排第一，也是开灯瞬间的颜色）；椅子固定在不转时的朝向，即来源未开旋转时的样子。
 - **保留的交互：** 右下角两个圆形图标按钮。“灯光”：点击进入夜间模式并保持（墙面、地板、家具变暗，背景变深蓝，百叶窗合上，台灯、墙面和书架亮起粉色光），再点回到白天。“缩放”：点击后镜头拉近到正对书桌的视角并隐藏椅子和另一个按钮，再点回到默认视角。两者都瞬时切换。
 - **保留但无作用的代码：** `audio { display: none; }` 和 `.dg.ac` 两条样式（元素已删除或来源本就没有），不影响画面，按最小修改不删。
-- **保留的外部资源：** normalize.css 5.0.0；pexels 的三张照片（窗外景色、桌面木纹、地毯）；assets.codepen.io 的盆栽 PNG 和椅背头像 PNG。
+- **保留的外部资源：** normalize.css 5.0.0；pexels 的四张照片（地板、桌面石纹、地毯、窗外景色）；assets.codepen.io 的盆栽、键盘键帽和熊头像 PNG（熊头像同时用于墙上海报和椅背）。
 
 ## GT 自检
 
-见 [review_20261124/static_check.md](review_20261124/static_check.md)。经 raw.githack.com 在云端浏览器打开 GT，在 1280 和 500 宽、默认、夜间、缩放、夜间加缩放四种状态截图核对，截图未入库；本地可运行 `review_20261124/shot_gt.py` 重新得到截图和测量。
+2026-12-22 重新确认，见 [review_20261222/gt_check.md](review_20261222/gt_check.md)，其中两项待用户决定（外链 normalize.css、灰色屏幕与缩放画面）。
 
 ## 档位复核
 
 GT 保留两个“点击切换并保持状态”的开关（灯光、缩放），按难度模型 v2.1 仍为 **T3**，与目录名一致，不需要 retier。
-
-## input
-
-[input.json](input.json) 由 GT 写出，问题与取舍见 [input_problem.md](input_problem.md)。外观已按截图核对。阶段 `input_draft`：等用户审核 GT 与 input，规则草稿和 `generation_prompt.txt` 尚未写。
