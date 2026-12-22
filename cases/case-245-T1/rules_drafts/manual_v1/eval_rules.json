@@ -1,0 +1,3446 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-245",
+  "tier": "T1",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "input_sha256": "526178cfa4a8d8c04ccef5b4c9a1d54239369c6f4e381221c686d71cd3012a39",
+  "input_source": {
+    "path": "input_full.json",
+    "status": "input_full_draft",
+    "note": "依据第一步的完整版 input_full.json（各条 input_full_refs）；第四步一致性检查后来源改为最终 input.json。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html（2026-12-22 加了视口放不下时整块等比缩小）只用于第四步自测，不作要求来源。",
+    "model_outputs": "草稿阶段，尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "large": {
+        "width": 1920,
+        "height": 1080
+      },
+      "short": {
+        "width": 1280,
+        "height": 800
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024
+      },
+      "phone": {
+        "width": 375,
+        "height": 667
+      },
+      "note": "1280×900 是轮次的评测视口，图案在这里保持原大；其余视口只用于大小、缩放、居中和滚动条件。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "格子细节很小（一格宽约 84px），给 Judge 附第 5–8 排一整组和四条边的 4 倍放大截图，并标出格子编号（组内 a-b）。",
+    "resources": "本案没有外部资源。"
+  },
+  "measure_policy": {
+    "left_right": "本案的左墙、右墙、左侧面、右侧面都按画面方向（页面左侧、右侧），input_full 2.4 已写明。",
+    "cell_ids": "格子编号 a-b 指组内第 a 排第 b 格；组从矩形左上角起算（input_full 2.6），按出现的所有组判，任一组出错即该成员出错。",
+    "approximate": "input_full 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第四步再按最终 input 的说法放宽。",
+    "program_first": "尺寸、位置、居中、滚动和动画由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "members": "同一要求作用在多个格子、多个视口或多处窗洞上时合为一条，任一成员不满足即不满足，按出错成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面背景、图案区的位置大小与滚动",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.1"
+          ],
+          "source_quote": "纯色深炭灰",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "视口背景为单一的深炭灰色（近黑、略带蓝灰）；渐变、纹理、浅色或明显的彩色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.2"
+          ],
+          "source_quote": "只有一块矩形图案区",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "页面上有一块矩形图案区；没有图案或图案不成一块矩形（如铺满整个视口、圆形）不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.2"
+          ],
+          "source_quote": "没有文字、标题、按钮、链接或其他元素",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "页面上除图案区外没有明显多出来的内容：标题、说明文字、按钮、链接或第二块图案。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.3"
+          ],
+          "source_quote": "水平、垂直都居中",
+          "target": "page",
+          "applies_when": "1280×900、1920×1080、1280×800、768×1024、375×667 五个视口的默认状态。",
+          "check": "图案区在视口中水平、垂直都居中，左右两边露出的背景大致相等，上下两边也大致相等。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "large",
+            "short",
+            "tablet",
+            "phone"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "1280×800",
+            "768×1024",
+            "375×667"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "宽约为高的 1.36 倍",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "图案区宽约为高的 1.36 倍；接近正方形（不到 1.2 倍）或宽于 1.6 倍不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "图案区宽约占视口宽度的九成多",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "1280×900 下图案区保持原大，宽约占视口宽度的九成多，左右各露出约为视口宽度 4% 的背景；铺满视口宽度或宽度不到视口的四分之三不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出",
+          "note": "上下只露出很窄一条背景由宽度和宽高比必然带来，不另设条件。"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "视口再大，图案区也不再放大",
+          "target": "page",
+          "applies_when": "1280×900 与 1920×1080 两个视口的默认状态，对比图案区尺寸。",
+          "check": "1920×1080 下图案区的宽高与 1280×900 下相同，没有随视口放大。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "large"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "整块等比缩小（格子数、比例和花样都不变）",
+          "target": "page",
+          "applies_when": "放不下原大图案的三个视口：1280×800（高度不够）、768×1024 与 375×667（宽度不够），默认状态。",
+          "check": "视口放不下时图案区整块等比缩小：宽高比不变，每排仍约 14 个格子、花样相同；只压窄宽度、改变格子数或重新排布不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "short",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "short",
+            "tablet",
+            "phone"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×800",
+            "768×1024",
+            "375×667"
+          ]
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "保持居中并完整显示，不被裁掉",
+          "target": "page",
+          "applies_when": "放不下原大图案的三个视口：1280×800（高度不够）、768×1024 与 375×667（宽度不够），默认状态。",
+          "check": "这些视口里图案区四条边都在视口内，图案完整可见，没有被裁掉。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "short",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "short",
+            "tablet",
+            "phone"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×800",
+            "768×1024",
+            "375×667"
+          ]
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "缩到正好放下为止",
+          "target": "page",
+          "applies_when": "放不下原大图案的三个视口：1280×800（高度不够）、768×1024 与 375×667（宽度不够），默认状态。",
+          "check": "缩小的程度正好放下：受限的方向上只留窄边（宽度不够时左右各约与 1280 宽时同样宽、约 50px；高度不够时上下各很窄一条）；贴满视口边缘，或缩得过小、受限方向上也留出大片背景不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "short",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "short",
+            "tablet",
+            "phone"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×800",
+            "768×1024",
+            "375×667"
+          ]
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "图案区四角是直角",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "图案区四角是直角，没有圆角。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "没有边框",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "图案区四周没有边框或描边，格子被切断的边缘直接贴着背景。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "阴影",
+          "target": "page",
+          "applies_when": "1280×900 默认状态，指针停在页面空白处。",
+          "check": "图案区没有投影或外发光。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.6"
+          ],
+          "source_quote": "不出现滚动条",
+          "target": "page",
+          "applies_when": "1280×900、1920×1080、1280×800、768×1024、375×667 五个视口的默认状态。",
+          "check": "页面不能滚动，不出现横向或纵向滚动条。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "large",
+            "short",
+            "tablet",
+            "phone"
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "1280×800",
+            "768×1024",
+            "375×667"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "element",
+      "description": "格子的形状与排列、边缘裁切",
+      "target": "pattern.grid",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.1"
+          ],
+          "source_quote": "大小相同的正六边形格子",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "图案区由大小相同的正六边形格子密铺而成；没有六边形格子、格子大小不一或明显不是正六边形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.1"
+          ],
+          "source_quote": "格子之间没有间隙和描边线",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "格子之间没有间隙，也没有描边线；格子之间露出背景色的缝或画出轮廓线不满足（亚像素的抗锯齿浅线不算）。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.1"
+          ],
+          "source_quote": "六边形的尖角朝上、朝下，左右两条边竖直",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "六边形尖角朝上、朝下，左右两条边竖直；尖角朝左右（平边朝上）不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.2"
+          ],
+          "source_quote": "上下相邻两排左右错开半个格子",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "格子成横排，上下相邻两排左右错开半个格子，下一排的上尖角嵌在上一排两格之间。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.2"
+          ],
+          "source_quote": "每排在图案区宽度内约 14 个格子",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "每排在图案区宽度内约 14 个格子（12 到 16 个可接受）。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出",
+          "note": "排距约为图案区高度的十二分之一由正六边形、每排 14 格和宽高比必然带来，不另设条件。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.3",
+            "1.5"
+          ],
+          "source_quote": "图案铺满整块矩形",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "图案铺满整块矩形，边上的格子被矩形边直接切断；矩形内留出空白、或只放完整格子留下锯齿边不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3",
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.3"
+          ],
+          "source_quote": "上边穿过第 1 排格子的中心",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "矩形上边穿过最上面一排格子的中心，这一排只露出下半部分（地面）。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.3"
+          ],
+          "source_quote": "下边穿过第 13 排格子的中心",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "矩形下边穿过最下面一排格子的中心，这一排只露出上半部分（两面墙）。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.3",
+            "2.7"
+          ],
+          "source_quote": "奇数排最左、最右两个格子被左右两边从中间切开",
+          "target": "pattern.grid",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "从上数第 1、3、5……奇数排两端的格子被矩形边从中间切开、各露出一半，偶数排两端的格子完整。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.grid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3",
+            "2.7"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边",
+            "右边"
+          ],
+          "note": "2.7 的“第 1、3 排比第 2、4 排向左错开半格”与此是同一事实，不另设条件。"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "每个格子的基本构成与配色",
+      "target": "pattern.cells",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.4"
+          ],
+          "source_quote": "三个面在格子中心的一点相交",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "每个格子由三块组成：从格子中心向上尖角是一条竖直棱线，棱线左右两块平行四边形是左墙和右墙，中心以下是一块菱形地面，三块在格子中心相交。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5",
+            "3.5.1"
+          ],
+          "source_quote": "左墙近黑色，比背景还略黑一点",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "除 1-3、1-6（左墙位置是退后的浅驼色墙）和 3-3、3-6（条纹左墙）外，左墙都是近黑色，接近纯黑；明显的灰色、彩色或比背景浅不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.5",
+            "3.5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5",
+            "3.5.6"
+          ],
+          "source_quote": "右墙浅驼色（米棕色）",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "右墙都是浅驼色（米棕色）；白色、黄色、灰色或其他颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.5",
+            "3.5.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5"
+          ],
+          "source_quote": "地面是暗红色",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "暗红地面是偏暗的砖红色；鲜红、粉红、橙色或棕色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5"
+          ],
+          "source_quote": "条纹由深、浅两种灰褐色的极细条交替组成",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "条纹地面由深、浅两种灰褐色的极细条交替组成，远看是均匀的灰褐色；粗条纹、明显别的颜色或纯色平涂不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5"
+          ],
+          "source_quote": "条纹方向从左下斜向右上",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "地面条纹从左下斜向右上，与地面菱形的左上边平行；横条、竖条或另一个斜向不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5"
+          ],
+          "source_quote": "所有面都是均匀平涂",
+          "target": "pattern.cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "所有面都是均匀平涂，没有渐变、阴影或高光。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "花样按 4 排 × 6 格重复",
+      "target": "pattern.repeat",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.6"
+          ],
+          "source_quote": "横向每 6 格重复一次",
+          "target": "pattern.repeat",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "花样横向每 6 个格子重复一次：同一排里相隔 6 格的格子样子相同，相隔 1–5 格的不全相同。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.repeat"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.6"
+          ],
+          "source_quote": "纵向每 4 排重复一次",
+          "target": "pattern.repeat",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "花样纵向每 4 排重复一次：相隔 4 排、同一位置的格子样子相同。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.repeat"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.6"
+          ],
+          "source_quote": "图案区的第 1 排是组内第 1 排",
+          "target": "pattern.repeat",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "花样的起点：矩形最上面一排是组内第 1 排，每排最左边的格子是组内第 1 格（例如最上面一排从左数第 2 格是退后右墙的格子）。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.repeat"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.6"
+          ],
+          "source_basis": "明确写出",
+          "note": "横向两组完整再接下一组的开头、纵向正好 3 组，由起点、每排约 14 格和矩形大小必然带来，不另设条件。"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "各格的地面颜色",
+      "target": "pattern.floor_colors",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.1.1",
+            "3.1.2",
+            "3.1.3",
+            "3.1.4"
+          ],
+          "source_quote": "1-1 至 1-4 暗红",
+          "target": "pattern.floor_colors",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "以下格子的地面是暗红色：1-1、1-2、1-3、1-4、2-3、2-5、3-2、3-5、4-2、4-4、4-5、4-6。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.floor_colors"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1",
+            "3.1.2",
+            "3.1.3",
+            "3.1.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "2-3",
+            "2-5",
+            "3-2",
+            "3-5",
+            "4-2",
+            "4-4",
+            "4-5",
+            "4-6"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.1.1",
+            "3.1.2",
+            "3.1.3",
+            "3.1.4"
+          ],
+          "source_quote": "1-5、1-6 条纹",
+          "target": "pattern.floor_colors",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "以下格子的地面是灰褐条纹：1-5、1-6、2-1、2-2、2-4、2-6、3-1、3-3、3-4、3-6、4-1、4-3。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.floor_colors"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1",
+            "3.1.2",
+            "3.1.3",
+            "3.1.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-5",
+            "1-6",
+            "2-1",
+            "2-2",
+            "2-4",
+            "2-6",
+            "3-1",
+            "3-3",
+            "3-4",
+            "3-6",
+            "4-1",
+            "4-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "普通格",
+      "target": "pattern.plain_cells",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.2"
+          ],
+          "source_quote": "只有两面墙和平整的地面，没有其他部件",
+          "target": "pattern.plain_cells",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "以下格子只有两面墙和平整的地面，没有小方块、缺口、窗洞或其他部件：2-2、2-3、2-5、2-6、3-1、3-2、3-4、3-5、4-1。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.plain_cells"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "2-2",
+            "2-3",
+            "2-5",
+            "2-6",
+            "3-1",
+            "3-2",
+            "3-4",
+            "3-5",
+            "4-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "element",
+      "description": "地面前角的小缺口",
+      "target": "pattern.notches",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.3.1",
+            "3.3",
+            "3.4.4"
+          ],
+          "source_quote": "尖角处缺了一块小菱形",
+          "target": "pattern.notches",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "1-1、1-4、2-1、4-4 的地面前角各有一个缺口。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.notches"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1",
+            "3.3",
+            "3.4.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-1",
+            "1-4",
+            "2-1",
+            "4-4"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.3.1"
+          ],
+          "source_quote": "下尖角与地面的下尖角重合",
+          "target": "pattern.notches",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "缺口在地面最靠前（最下方）的尖角处，缺口的下尖角与地面的下尖角重合。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.notches"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-1",
+            "1-4",
+            "2-1",
+            "4-4"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.3.1"
+          ],
+          "source_quote": "宽约为地面宽度的一半",
+          "target": "pattern.notches",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "缺口是一块小菱形，宽约为地面宽度的一半（面积约为地面的四分之一）；小到几乎看不见或超过地面的一半不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.notches"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-1",
+            "1-4",
+            "2-1",
+            "4-4"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.3.2"
+          ],
+          "source_quote": "左半是近黑色三角，右半是浅驼色三角",
+          "target": "pattern.notches",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "缺口被过下尖角的竖直线分成左右两半：左半近黑色三角，右半浅驼色三角；左右颜色相反或单色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.notches"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-1",
+            "1-4",
+            "2-1",
+            "4-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "element",
+      "description": "墙角的小方块",
+      "target": "pattern.corner_cubes",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4.1",
+            "3.5.7",
+            "3.6.4"
+          ],
+          "source_quote": "墙角处放着一个小立方体",
+          "target": "pattern.corner_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "2-1、2-4、1-3、1-6 的墙角处各有一个小立方体。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.corner_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.1",
+            "3.5.7",
+            "3.6.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "2-1",
+            "2-4",
+            "1-3",
+            "1-6"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4.1",
+            "3.5.7"
+          ],
+          "source_quote": "贴着左墙、右墙和地面，把墙角点挡住",
+          "target": "pattern.corner_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "小方块贴着两面墙和地面放在墙角，把墙角点挡住：顶面菱形的下尖角落在格子中心，前面的竖棱从格子中心向下通到地面。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.corner_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.1",
+            "3.5.7"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "2-1",
+            "2-4",
+            "1-3",
+            "1-6"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4.2",
+            "3.5.7"
+          ],
+          "source_quote": "边长约为墙宽的一半",
+          "target": "pattern.corner_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "小方块边长约为墙宽的一半，顶面菱形的宽约为地面宽度的一半；小到不足墙宽的四分之一或大到占满墙角不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.corner_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.2",
+            "3.5.7"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "2-1",
+            "2-4",
+            "1-3",
+            "1-6"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4.3",
+            "3.6.4"
+          ],
+          "source_quote": "顶面暗红",
+          "target": "pattern.corner_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "小方块的顶面是暗红色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.corner_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.3",
+            "3.6.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "2-1",
+            "2-4",
+            "1-3",
+            "1-6"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4.3",
+            "3.5.7"
+          ],
+          "source_quote": "左侧面浅驼色，右侧面近黑色",
+          "target": "pattern.corner_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "小方块的左侧面浅驼色、右侧面近黑色（1-3、1-6 的左侧面与身后的浅驼色墙连成一片，也算满足）；左右颜色相反或与墙同为一色看不出方块不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.corner_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.3",
+            "3.5.7"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "2-1",
+            "2-4",
+            "1-3",
+            "1-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-09",
+      "dimension": "static",
+      "type": "element",
+      "description": "退后的右墙与加长的地面（1-2 与 1-3、1-5 与 1-6）",
+      "target": "pattern.recessed_walls",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.5.2",
+            "3.6"
+          ],
+          "source_quote": "在墙宽的一半处向后退进去一截",
+          "target": "pattern.recessed_walls",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "1-2（1-5）的右墙在墙宽一半处退进去：紧挨竖直棱线的左半是浅驼色墙面，右半是同样宽的近黑色窄面（转角面），两条都从地面通到格子上沿；整面浅驼右墙不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.recessed_walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.2",
+            "3.6"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-2 与 1-3",
+            "1-5 与 1-6"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.5.2",
+            "3.6.2",
+            "3.2"
+          ],
+          "source_quote": "伸进上方 4-2 格（上一组第 4 排第 2 格）的地面前角",
+          "target": "pattern.recessed_walls",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近黑色窄面越过格子上沿，伸进上方 4-2（4-5）格的地面前角，在那里与退后墙的顶端形成一个左黑右浅驼的三角缺口。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.recessed_walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.2",
+            "3.6.2",
+            "3.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-2 与 1-3",
+            "1-5 与 1-6"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.5.5"
+          ],
+          "source_quote": "从 1-2 延伸过来的退后浅驼色墙面",
+          "target": "pattern.recessed_walls",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "1-3（1-6）左墙的位置是退后的浅驼色墙面，与 1-2（1-5）的退后墙连在一起，不是近黑墙。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.recessed_walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.5"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-2 与 1-3",
+            "1-5 与 1-6"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.5.5"
+          ],
+          "source_quote": "只在上半部紧挨竖直棱线处有一块近黑色平行四边形",
+          "target": "pattern.recessed_walls",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "1-3（1-6）左墙位置的上半部、紧挨竖直棱线处有一块近黑色平行四边形，约为左墙面积的四分之一。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.recessed_walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.5"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-2 与 1-3",
+            "1-5 与 1-6"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.5.3",
+            "3.5.4",
+            "3.6.1"
+          ],
+          "source_quote": "向页面右侧加长一倍",
+          "target": "pattern.recessed_walls",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "1-2（1-5）的地面向右加长一倍，与 1-3（1-6）的地面连成一整片，中间没有分界；右墙退进去的墙脚下也铺着同样的地面。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.recessed_walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.3",
+            "3.5.4",
+            "3.6.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-2 与 1-3",
+            "1-5 与 1-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-10",
+      "dimension": "static",
+      "type": "element",
+      "description": "条纹左墙与带门洞的长方块（3-3、3-6）",
+      "target": "pattern.long_blocks",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.1"
+          ],
+          "source_quote": "灰褐细条纹（不是近黑色）",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "3-3、3-6 的左墙是灰褐细条纹，不是近黑色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.1"
+          ],
+          "source_quote": "条纹与墙的上下边平行",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "左墙的条纹与墙的上下边平行，从左下斜向右上；竖条、横条或另一个斜向不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.4"
+          ],
+          "source_quote": "长方块的位置和大小",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "3-3、3-6 的地面上各立着一个长方块。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.4",
+            "3.7.3"
+          ],
+          "source_quote": "立在地面的右半边，从右墙脚一直伸到地面最前端",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "长方块立在地面的右半边，后端贴着右墙脚，前端到地面最前端；地面只在长方块左边露出窄窄一条。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.4",
+            "3.7.3"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.4"
+          ],
+          "source_quote": "高约为墙高的一半",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "长方块高约为墙高的一半；与墙一样高或矮到不足四分之一不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.4"
+          ],
+          "source_quote": "宽约为地面宽度的一半",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "长方块宽约为地面宽度的一半；占满整个地面宽度或细到不足四分之一不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.4"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ],
+          "note": "顶面是向页面左下伸长的平行四边形，由位置和大小必然带来，不另设条件。"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.5"
+          ],
+          "source_quote": "顶面暗红",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "长方块的顶面是暗红色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.5"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.5"
+          ],
+          "source_quote": "朝页面右下的长侧面近黑色",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "长方块朝页面右下的长侧面近黑色，最前端朝页面左下的小端面浅驼色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.5"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.6"
+          ],
+          "source_quote": "小端面上开着一个门洞，近黑色",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "长方块的小端面上有一个近黑色的门洞。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.6"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.6"
+          ],
+          "source_quote": "在端面中部偏左，从端面一半高处一直通到端面底边",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "门洞在端面中部偏左，从端面一半高处一直通到端面底边。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.6"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.7.6"
+          ],
+          "source_quote": "宽约为端面宽度的五分之二",
+          "target": "pattern.long_blocks",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "门洞宽约为端面宽度的五分之二；细成一条线或占满端面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.long_blocks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7.6"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "3-3",
+            "3-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-11",
+      "dimension": "static",
+      "type": "element",
+      "description": "左前方的小方块（4-3、4-6）",
+      "target": "pattern.front_cubes",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.8.1"
+          ],
+          "source_quote": "地面左前方放着一个小立方体",
+          "target": "pattern.front_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "4-3、4-6 的地面左前方各有一个小立方体。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.front_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.8.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "4-3",
+            "4-6"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.8.1",
+            "3.8.2"
+          ],
+          "source_quote": "贴着左墙和地面，左边与格子的左竖边对齐",
+          "target": "pattern.front_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "小方块贴着左墙和地面，左边与格子的左竖边对齐，右边的竖棱与格子中心在同一条竖线上；右墙不被挡住。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.front_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.8.1",
+            "3.8.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "4-3",
+            "4-6"
+          ],
+          "note": "边长约为墙宽一半（3.8.2）由左右两边的位置必然带来，不另设条件。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.8.3"
+          ],
+          "source_quote": "4-3 的小方块顶面暗红",
+          "target": "pattern.front_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "4-3 的小方块顶面是暗红色。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.front_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.8.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.8.3"
+          ],
+          "source_quote": "4-6 的小方块顶面是灰褐条纹（方向同地面条纹）",
+          "target": "pattern.front_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "4-6 的小方块顶面是灰褐条纹，条纹方向与地面条纹相同。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.front_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.8.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.8.3"
+          ],
+          "source_quote": "左侧面浅驼色；右侧面近黑色",
+          "target": "pattern.front_cubes",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "小方块左侧面浅驼色，右侧面近黑色（与上方近黑左墙连成一片也算满足）。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.front_cubes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.8.3"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "4-3",
+            "4-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-12",
+      "dimension": "static",
+      "type": "element",
+      "description": "窗洞（1-6、3-3、3-6）",
+      "target": "pattern.windows",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9",
+            "3.6.3",
+            "3.7.2"
+          ],
+          "source_quote": "窗洞的样子（1-6、3-3、3-6）",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "1-6 左墙位置的退后浅驼色墙上、3-3 和 3-6 的右墙上各有一个近黑色的窗洞。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9",
+            "3.6.3",
+            "3.7.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9.1"
+          ],
+          "source_quote": "竖长小开口，形状是随墙面倾斜的平行四边形",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "窗洞是竖长的小开口，形状是随墙面倾斜的平行四边形；圆形、正放的矩形或横长不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9.1"
+          ],
+          "source_quote": "宽约为墙宽的五分之一",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "窗洞宽约为墙宽的五分之一；细成一条线或宽过墙宽的一半不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9.1"
+          ],
+          "source_quote": "高约为墙高的五分之二",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "窗洞高约为墙高的五分之二；矮到不足五分之一或高过墙高的四分之三不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9.1"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9.1",
+            "3.6.3",
+            "3.7.2"
+          ],
+          "source_quote": "上沿离墙顶约为墙高的四分之一",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "窗洞在墙的上部：上沿离墙顶约为墙高的四分之一；贴着墙顶或在墙的下半部不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9.1",
+            "3.6.3",
+            "3.7.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9.1",
+            "3.6.3",
+            "3.7.2"
+          ],
+          "source_quote": "左沿离墙左边约为墙宽的八分之一",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "窗洞靠墙的左边：左沿离墙左边约为墙宽的八分之一（1-6 的窗洞因此在近黑色平行四边形左边，3-3、3-6 的窗洞靠近竖直棱线）；在墙的中间或右半不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9.1",
+            "3.6.3",
+            "3.7.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.9.2"
+          ],
+          "source_quote": "下端靠右有一小块灰褐色三角",
+          "target": "pattern.windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附整幅截图，以及第 5–8 排一整组和四条边的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "窗洞下端靠右有一小块灰褐色三角；没有或颜色明显不同不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "pattern.windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.9.2"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1-6 退后的浅驼色墙",
+            "3-3 右墙",
+            "3-6 右墙"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "页面静止，没有交互",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M"
+          ],
+          "source_quote": "画面始终静止，没有任何动画",
+          "target": "page",
+          "applies_when": "1280×900；页面加载后指针停在空白处，间隔 2 秒连续截图。",
+          "check": "页面加载后间隔 2 秒的两张截图相同，没有入场动画、自动播放或循环的动画。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M"
+          ],
+          "source_quote": "没有交互",
+          "target": "page",
+          "applies_when": "1280×900；指针悬停在图案区中部、再点击一次，每次采证后移回空白处。",
+          "check": "指针悬停在图案区上、点击它之后，画面没有变化。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_click",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "悬停",
+            "点击"
+          ]
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动悬停/点击或连续采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求作用在几个格子（如四个有缺口的格子）、几个视口或三处窗洞上时合为一条，只判一次、定一档；成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小（宽和高分开）、形状、颜色分开；一条条件里只判一个事实，并列合一只合并同一事实的多个成员。",
+    "floor_colors": "24 格的地面颜色按颜色分两条：暗红的 12 格一条、条纹的 12 格一条，每条只判“这些格子是这种颜色”这一个事实。",
+    "consequences": "由另一条件必然带来的结果不重复设条件：上下露出的窄背景（宽度加宽高比）、约 12 排（正六边形加每排 14 格加宽高比）、横纵组数（起点加格子数）、长方块顶面形状（位置加大小）、左前方小方块的大小（左右两边的位置）。"
+  },
+  "score_modules": {
+    "status": "提议，待用户定。模块按 input_full 1.2 的组成部分（只有一块图案区）划分，页面整体与背景单列。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面整体与背景",
+        "cap": 1.0,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "图案区",
+        "cap": 9.0,
+        "requirements": [
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "SR-12"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "upstream": "SR-01.C2",
+        "object": "page",
+        "viewport": "wide",
+        "downstream": [
+          "SR-01.C4",
+          "SR-01.C5",
+          "SR-01.C6",
+          "SR-01.C7",
+          "SR-01.C8",
+          "SR-01.C9",
+          "SR-01.C10",
+          "SR-01.C11",
+          "SR-01.C12",
+          "SR-01.C13"
+        ],
+        "when": "确认页面上没有图案区时，阻断图案区的位置、大小、缩放和外形条件"
+      },
+      {
+        "upstream": "SR-02.C1",
+        "object": "pattern.grid",
+        "viewport": "wide",
+        "downstream": [
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-02.C9",
+          "SR-03.C1",
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C5",
+          "SR-03.C6",
+          "SR-03.C7",
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-06.C1",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-09.C1",
+          "SR-09.C2",
+          "SR-09.C3",
+          "SR-09.C4",
+          "SR-09.C5",
+          "SR-10.C1",
+          "SR-10.C2",
+          "SR-10.C3",
+          "SR-10.C4",
+          "SR-10.C5",
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "SR-10.C11",
+          "SR-11.C1",
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-12.C1",
+          "SR-12.C2",
+          "SR-12.C3",
+          "SR-12.C4",
+          "SR-12.C5",
+          "SR-12.C6",
+          "SR-12.C7"
+        ],
+        "when": "确认图案区里没有六边形格子时，阻断依赖格子的条件；只是格子大小不一或不是正六边形时，照常判其余条件"
+      },
+      {
+        "upstream": "SR-07.C1",
+        "object": "pattern.notches",
+        "viewport": "wide",
+        "downstream": [
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4"
+        ],
+        "when": "确认某格没有缺口时，只阻断该格"
+      },
+      {
+        "upstream": "SR-08.C1",
+        "object": "pattern.corner_cubes",
+        "viewport": "wide",
+        "downstream": [
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5"
+        ],
+        "when": "确认某格没有小方块时，只阻断该格"
+      },
+      {
+        "upstream": "SR-09.C1",
+        "object": "pattern.recessed_walls",
+        "viewport": "wide",
+        "downstream": [
+          "SR-09.C2"
+        ],
+        "when": "确认 1-2（1-5）的右墙没有退进去时，阻断窄面伸进上方格子这一条"
+      },
+      {
+        "upstream": "SR-10.C3",
+        "object": "pattern.long_blocks",
+        "viewport": "wide",
+        "downstream": [
+          "SR-10.C4",
+          "SR-10.C5",
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "SR-10.C11"
+        ],
+        "when": "确认某格没有长方块时，只阻断该格"
+      },
+      {
+        "upstream": "SR-10.C9",
+        "object": "pattern.long_blocks",
+        "viewport": "wide",
+        "downstream": [
+          "SR-10.C10",
+          "SR-10.C11"
+        ],
+        "when": "确认长方块端面没有门洞时，只阻断该格"
+      },
+      {
+        "upstream": "SR-11.C1",
+        "object": "pattern.front_cubes",
+        "viewport": "wide",
+        "downstream": [
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5"
+        ],
+        "when": "确认某格没有小方块时，只阻断该格"
+      },
+      {
+        "upstream": "SR-12.C1",
+        "object": "pattern.windows",
+        "viewport": "wide",
+        "downstream": [
+          "SR-12.C2",
+          "SR-12.C3",
+          "SR-12.C4",
+          "SR-12.C5",
+          "SR-12.C6",
+          "SR-12.C7"
+        ],
+        "when": "确认某处没有窗洞时，只阻断该处"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "多余元素": "页面上多出的内容只由 SR-01.C3 判；格子里多出的部件由 SR-06.C1（普通格）判。",
+      "左墙颜色": "普通的近黑左墙由 SR-03.C2 判；1-3、1-6 由 SR-09.C3/C4 判；3-3、3-6 由 SR-10.C1 判。",
+      "地面颜色": "暗红的色调由 SR-03.C4 判，条纹的样子与方向由 SR-03.C5/C6 判，哪一格用哪种由 SR-05 判。",
+      "4-2、4-5 的三角缺口": "由下方格子的退后墙造成，只由 SR-09.C2 判，不算 SR-07 的缺口，也不让 4-2、4-5 判为多出部件。",
+      "缩放": "SR-01.C8 判等比（比例与花样不变），C9 判完整显示，C10 判缩小的程度；C4 的居中在各视口照常判。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C4",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C5",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C6",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C7",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C8",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C9",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C10",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C11",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C12",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C13",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C14",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "page",
+        "state": "idle"
+      },
+      {
+        "evidence_id": "DR-01.C2",
+        "target": "page",
+        "state": "hover_click"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C7",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C8",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C9",
+        "target": "pattern.grid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "pattern.cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "pattern.repeat",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "pattern.repeat",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "pattern.repeat",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "pattern.floor_colors",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "pattern.floor_colors",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "pattern.plain_cells",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "pattern.notches",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "pattern.notches",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "pattern.notches",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C4",
+        "target": "pattern.notches",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "pattern.corner_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "pattern.corner_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "pattern.corner_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "pattern.corner_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "pattern.corner_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C1",
+        "target": "pattern.recessed_walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C2",
+        "target": "pattern.recessed_walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C3",
+        "target": "pattern.recessed_walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C4",
+        "target": "pattern.recessed_walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C5",
+        "target": "pattern.recessed_walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C1",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C2",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C3",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C4",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C5",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C6",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C7",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C8",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C9",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C10",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C11",
+        "target": "pattern.long_blocks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C1",
+        "target": "pattern.front_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C2",
+        "target": "pattern.front_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C3",
+        "target": "pattern.front_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C4",
+        "target": "pattern.front_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C5",
+        "target": "pattern.front_cubes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C1",
+        "target": "pattern.windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C2",
+        "target": "pattern.windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C3",
+        "target": "pattern.windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C4",
+        "target": "pattern.windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C5",
+        "target": "pattern.windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C6",
+        "target": "pattern.windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C7",
+        "target": "pattern.windows",
+        "state": "default"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-22",
+    "checked": [
+      "source quotes are literal substrings of input_full.json items",
+      "every input_full item is covered by at least one rule",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "consistency review (step 4)",
+      "GT self-test",
+      "Judge run",
+      "freeze",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 73,
+    "dynamic": 2,
+    "total": 75
+  }
+}

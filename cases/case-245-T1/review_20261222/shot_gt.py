@@ -14,11 +14,13 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1280, 900), (1280, 800), (1440, 1100), (500, 800)]
+VIEWPORTS = [(1280, 900), (1440, 1100), (1280, 800), (768, 1024), (500, 800), (375, 667)]
 PROBE = """() => {
   const f = document.querySelector('.frame').getBoundingClientRect();
-  const bw = 120;  // .frame border, same colour as the page background
+  const s = f.width / 1416;  // 1176 + 2 × 120 border; the frame is scaled down when the viewport is small
+  const bw = 120 * s;  // .frame border, same colour as the page background
   return {
+    scale: Math.round(s * 1000) / 1000,
     scroll_w: document.documentElement.scrollWidth,
     scroll_h: document.documentElement.scrollHeight,
     running_animations: document.getAnimations().length,

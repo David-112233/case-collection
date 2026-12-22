@@ -1,6 +1,6 @@
 # MC Escher Cube 23150 with CSS only
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对无问题，未改动，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已写，等用户审核；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，2026-12-22 按用户决定加了视口放不下时整块等比缩小（见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已通过（2026-12-22），第二步规则草稿在 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，等用户审核并定模块上限；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
 
 来源：<https://codepen.io/HunorMarton/pen/BazeOpE>（作者 HunorMarton，CodePen 公开作品，默认 MIT 许可）
 
@@ -43,8 +43,21 @@ GT 无任何动态：入场动画已去掉，唯一的悬停交互（YouTube 推
 
 ## GT 核对（2026-12-22）
 
-按 case-construction 准备步重新核对，结论是不需要改 GT：无外部资源、无动画和交互、无滚动条；在评测视口 1280×900 里图案完整居中，视口更小时四边等量裁掉（来源的固定尺寸设计）；格子拼接无可见缝。记录见 [review_20261222/static_check.md](review_20261222/static_check.md)。
+按 case-construction 准备步重新核对：无外部资源、无动画和交互、无滚动条；在评测视口 1280×900 里图案完整居中；格子拼接无可见缝。原来视口更小时四边被裁掉（来源的固定尺寸），用户同意改成整块等比缩小（“可以，按照以上建议改GT”）：
+
+| 改动 | 原因 |
+|---|---|
+| `.frame` 加 `transform: scale()`，缩放比取 (视口宽 − 104px)/1176px 与 (视口高 − 36px)/864px 中较小的一个，最大为 1 | 视口放不下时整块等比缩小、保持居中，不再裁掉；1280×900 及更大的视口不变 |
+| `.frame` 加 `overflow: hidden`、`flex-shrink: 0` | transform 后同色边框不再盖住伸出的格子，改用 overflow 裁切；防止弹性布局把它压窄 |
+
+记录与各视口结果见 [review_20261222/static_check.md](review_20261222/static_check.md)。
 
 ## 第一步：input_full.json（2026-12-22）
 
 [input_full.json](input_full.json) 按“页面整体 → 图案区整体 → 组内各格”写：每格是一个房间墙角（左黑墙、右浅驼墙、暗红或条纹地面），花样按 4 排 × 6 格重复，组内 24 格逐一写到。取舍留给用户在审核和第三步决定。
+GT 改成整块等比缩小后，1.4 同步改为“视口放得下时保持原大，放不下时整块等比缩小、完整显示”。
+
+## 第二步：规则草稿（2026-12-22）
+
+[rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json)：13 条 Requirement、75 条条件，每个能独立失败的事实一条，并列对象（几个格子、几个视口、三处窗洞）只合并同一事实。合并清单、没有合并的和较难判定的见 [review.md](rules_drafts/manual_v1/review.md)。模块按 input_full 1.2 分“页面整体与背景”“图案区”两个，上限待用户定。阶段未改。
+

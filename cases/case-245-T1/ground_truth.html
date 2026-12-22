@@ -37,6 +37,13 @@ body {
   border: 120px solid #141518;
   width: 1176px;
   height: 864px;
+  /* 视口放不下图案（1176×864，左右各留 52px、上下各留 18px）时整块等比缩小；放得下时保持原大 */
+  --fit-w: tan(atan2(100vw - 104px, 1176px));
+  --fit-h: tan(atan2(100vh - 36px, 864px));
+  transform: scale(clamp(0.05, min(var(--fit-w), var(--fit-h)), 1));
+  /* transform 会让 .frame 自成层叠上下文，同色边框不再盖住伸出的格子，改用 overflow 裁切；overflow 会让弹性项目可以被压窄，所以禁止收缩 */
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .row {
