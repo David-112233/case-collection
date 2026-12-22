@@ -14,6 +14,8 @@ Scoring (rules eval_rules.json score_modules; caps M1 0.5 / M2 1 / M3 0.5 / M4 8
 - Dependency policy model-dependency-fail/1.0 (DEC-029): a downstream condition fails when its upstream object is
   confirmed missing (rules dependency_policy); such rows take the light floor 0.25. One fact is charged once.
 - D = sum over modules of max(0, cap - module deductions); Final = max(0, D - 2 x ordinary gate violations).
+- First pass 10:12Z (kimi 1.7, qwen 0, deepseek 0.5). Rong 10:13Z "再复核一遍": second pass (one fact charged once -> DUPLICATE,
+  consequences of an already charged fact at the light floor 0.25, Judge PASS re-checked against the source geometry).
 - Status AGENT_ADJUDICATED_PENDING_USER_CONFIRMATION until Rong confirms.
 """
 import json
@@ -52,8 +54,8 @@ KIMI = {
     'SR-02.C6': F('light', 0.25, K_BTN),
     'SR-04.C6': P('500×800 下房间宽约 150px（0.3×500），1280×800 下约 240px（0.3×800），按较短一边等比缩放，形状不变'),
     'SR-04.C7': P('两个视口下房间都完整显示在页面内，没有被裁掉'),
-    'SR-04.C11': F('light', 0.5, '复核：Judge 判 PASS 过松。左墙端面竖向约 290px（4 倍图），地板前边约 516px，墙高只有地板边长的 0.56，'
-                                 '不是“略小于地板边长”。没有矮到一半以下，轻档 0.5'),
+    'SR-04.C11': F('light', 0.5, '复核：Judge 判 PASS 过松。源码左墙竖边 150、地板前边在屏幕上长 268，墙高只有地板边长的 0.56'
+                                 '（GT 同样量法约 1.1），按投影折算约为地板边长的一半，不是“略小于地板边长”。轻档 0.5'),
     'SR-05.C5': F('light', 0.5, '复核：Judge 判 PASS 过松。地板木条画成屏幕上的水平线（接缝是竖线），不沿左墙方向（屏幕上约 −27°），'
                                 '也不沿右墙，属于斜铺。木条和接缝本身都有，轻档 0.5'),
     **{e: P(K_OK) for e in ids('SR-17.C2', 'SR-17.C3', 'SR-17.C4', 'SR-17.C5', 'SR-18', 'SR-19')},
@@ -61,7 +63,7 @@ KIMI = {
     **{e: P(K_OK) for e in ids('SR-20.C1', 'SR-20.C2', 'SR-20.C3', 'SR-20.C4', 'SR-20.C5', 'SR-20.C6', 'SR-20.C7')},
     'SR-20.C8': F('light', 0.5, '灯板是一块水平的扁平长方板（源码 c-lampH 两块平行四边形，与墙同向平放），看不出向墙和上方倾斜'),
     'SR-21.C1': P(K_OK), 'SR-21.C2': P(K_OK), 'SR-21.C5': P(K_OK),
-    'SR-21.C3': F('light', 0.5, '椅子在书桌靠右墙一端的前方（4 倍图椅子中心 x≈560，书桌中点约 x≈380），不在书桌中部前方'),
+    'SR-21.C3': F('light', 0.5, '椅子在书桌远离左墙那一端之外（按源码坐标沿书桌长边投影，椅子中心在书桌末端再往外约四成桌长），不在书桌中部前方'),
     'SR-21.C4': F('light', 0.5, '椅子朝着房间后方墙角（靠背背面和熊头标志正对观者），不朝向沿左墙摆放的书桌'),
     **{e: P(K_OK) for e in ids('SR-22')},
     'SR-22.C9': F('light', 0.25, '靠背画成竖直的平面，看不出后仰'),
@@ -75,8 +77,13 @@ KIMI = {
     'DR-04.C8': P(K_NIGHT + '：源码注释“11 slats”，11 条木条'),
     'DR-05.C1': F('medium', 1.0, '点缩放后只是把整间房按 2.05 倍放大并下移（#stage scale(2.05)），仍看到整间房，书桌和显示器远没有横向铺满画面'),
     'DR-05.C2': F('medium', 1.0, '缩放后仍是 45 度斜视的同一视角，没有转成正对左墙'),
-    'DR-05.C3': F('light', 0.5, '缩放后主显示器在画面左上方的房间里，不在画面中部'),
-    'DR-05.C4': F('light', 0.5, '缩放后看不到横贯画面下部的桌面前沿，画面下部是地板和投影'),
+    'DR-05.C3': F('light', 0.25, '缩放后主显示器在画面左上方的房间里，不在画面中部。这是没有做出正对书桌的近景（C1、C2）的直接结果，第二遍复核取轻档下沿 0.25'),
+    'DR-05.C4': F('light', 0.25, '缩放后看不到横贯画面下部的桌面前沿，画面下部是地板和投影。同样是没做出近景的结果，第二遍复核取轻档下沿 0.25'),
+    'SR-14.C1': F('medium', 1.0, '第二遍复核：Judge 判 PASS 过松，第一遍也漏看。源码书桌台面四角 (320,300)(500,390)(428,426)(248,336)，'
+                                 '长边沿 (2,1) 方向，与右墙平行；左墙沿 (−2,1)。书桌只有一个短边挨着左墙，整张桌子从左墙伸进房间，'
+                                 '不是“长边贴着左墙”。中档 1.0'),
+    **{e: ('DUPLICATE', None, 0, '第二遍复核：书桌垂直于左墙（SR-14.C1 已扣），本条的偏差是同一事实的结果，不再重复扣分')
+       for e in ('SR-14.C2', 'SR-14.C12', 'SR-16.C4', 'SR-16.C5')},
     'DR-05.C5': P('缩放时 #chairG display:none，椅子消失'),
     'DR-05.C6': P(K_NIGHT + '：夜间进入缩放仍是夜间配色，台灯光晕可见'),
     'DR-05.C7': P('再点缩放回到默认视角，椅子重新出现'),
@@ -89,6 +96,9 @@ Q_BTN = ('默认状态 qwen 的图标没有画出来（绘图函数的参数遮�
          '右下角看不到按钮（SR-02.C1 已判 FAIL），按依赖政策判 FAIL，轻档下沿 0.25；M2 已扣到 0')
 QWEN = {
     'SR-01.C2': P('页面上没有标题、说明文字或额外控件；Judge 因画面看不清判 UNRESOLVED，按源码和截图判 PASS'),
+    'SR-01.C1': F('light', 0.25, '第二遍复核：源码背景确实是浅天蓝 #87CEEB，但比例算错的画面盖满了整页，两个视口里浅天蓝像素为 0，'
+                                 '看到的是深色斜面。页面上确实看不到浅天蓝背景，按未满足计；原因是同一个比例错误（已在 M4 扣），'
+                                 '由 Judge 的 1.3 降到轻档下沿 0.25'),
     **{e: F('light', 0.25, Q_BTN) for e in ids('SR-02.C6', 'SR-02.C10', 'SR-02.C11', 'SR-02.C12', 'SR-02.C13', 'SR-02.C14', 'SR-02.C15')},
     **{e: F('light', 0.25, Q_GONE) for e in ids('SR-03', 'SR-04', 'SR-05', 'SR-06', 'SR-07', 'SR-08', 'SR-09', 'SR-10',
                                                'SR-11', 'SR-12', 'SR-13', 'SR-14', 'SR-15', 'SR-16', 'SR-17', 'SR-18',
@@ -187,13 +197,13 @@ def main():
             records.append({'evidence_id': eid, 'pipeline': {**final[eid], 'verdict': rows[eid]['verdict']},
                             'verdict': verdict, 'band': band, 'deduction': value, 'reason': reason})
             final[eid] = {'verdict': verdict, 'band': band, 'deduction': value, 'source': 'agent_review'}
-        unresolved = [k for k, v in final.items() if v['verdict'] not in ('PASS', 'FAIL')]
+        unresolved = [k for k, v in final.items() if v['verdict'] not in ('PASS', 'FAIL', 'DUPLICATE')]
         assert not unresolved, (model, unresolved)
         unpriced = [k for k, v in final.items() if v['verdict'] == 'FAIL' and not v['deduction']]
         assert not unpriced, (model, unpriced)
         pipe_modules, pipe_d = module_scores(pipe_table)
         modules, d = module_scores(final)
-        counts = lambda table: {k: sum(v['verdict'] == k for v in table.values()) for k in ('PASS', 'FAIL', 'UNRESOLVED')}
+        counts = lambda table: {k: sum(v['verdict'] == k for v in table.values()) for k in ('PASS', 'FAIL', 'DUPLICATE', 'UNRESOLVED')}
         out['subjects'][model] = {
             'pipeline': {'counts': counts({k: {'verdict': r['verdict']} for k, r in rows.items()}),
                          'failed_gates': failed_gates,

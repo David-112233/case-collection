@@ -7,4 +7,4 @@
 - GT：门禁全过（normalize.css 已内嵌，G4 通过）。接口第一批 HTTP 400，运行时把 0.739 元按未知计费保留并停下；同一请求单独重发一次正常（0.153 元，见 `diagnostics/gt_batch001_transport_400.json`），确认是偶发。按用户原话“剩余没判完的条件你亲自做Judge来评”，GT 程序判 6 条、Claude 判 236 条，全部通过（`agent_judge_gt/gt_supplement.json`）。release_ready 未写（GT 运行记录是 PARTIAL）。
 - 模型 Judge：每份 3 元上限。运行时把每个 16 条的固定批拆成 10+6 两次请求，三份分别在 2.46 / 2.50 / 2.28 元时到上限，kimi 52、qwen 44、deepseek 45 条没送出。用户 10:06Z 选“我来判”，没有补判运行。
 - kimi 的按钮没有 `.btn` 类，落在页面左上角且无图标；定位器只在右下角找按钮，44 条动态条件采证被挡（评测侧缺口），由 Claude 点 kimi 自己的按钮补判。
-- 裁定：`adjudicate_round_score.py` → `round_final_score.json`。待用户确认。
+- 裁定：`adjudicate_round_score.py` → `round_final_score.json`。第一遍 kimi 1.7、qwen 0、deepseek 0.5；用户 10:13Z “再复核一遍”，第二遍：kimi 书桌垂直于左墙（SR-14.C1 中档 1.0，四条连带偏差记 DUPLICATE），kimi 缩放 DR-05.C3/C4 作为近景缺失的结果降到 0.25，qwen SR-01.C1 由 1.3 降到 0.25（背景色源码正确、被同一比例错误盖住）→ kimi 1.2、qwen 0.25、deepseek 0.5。已扣满的模块里 Judge 给的档值没有逐条压低，不影响分数。待用户确认。
