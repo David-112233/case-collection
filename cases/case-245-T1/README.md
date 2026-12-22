@@ -1,6 +1,6 @@
 # MC Escher Cube 23150 with CSS only
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对无问题，未改动，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已写，等用户审核；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
 
 来源：<https://codepen.io/HunorMarton/pen/BazeOpE>（作者 HunorMarton，CodePen 公开作品，默认 MIT 许可）
 
@@ -41,8 +41,10 @@ GT 无任何动态：入场动画已去掉，唯一的悬停交互（YouTube 推
 
 见 [review_20261124/static_check.md](review_20261124/static_check.md)。经 raw.githack.com 在云端浏览器打开 GT，在 1280×800、1280×992、500×800 截图并放大核对，截图未入库；本地可运行 `review_20261124/shot_gt.py` 重新得到截图和测量。
 
-## input
+## GT 核对（2026-12-22）
 
-[input.json](input.json) 由 GT 写出，问题与取舍见 [input_problem.md](input_problem.md)。外观已按截图核对。阶段 `input_draft`：等用户审核 GT 与 input，规则草稿和 `generation_prompt.txt` 尚未写。
+按 case-construction 准备步重新核对，结论是不需要改 GT：无外部资源、无动画和交互、无滚动条；在评测视口 1280×900 里图案完整居中，视口更小时四边等量裁掉（来源的固定尺寸设计）；格子拼接无可见缝。记录见 [review_20261222/static_check.md](review_20261222/static_check.md)。
 
-注意：这幅图案由十几种不同的格子按 4 排 × 6 格的单元重复组成，文字只能写到花样类别一层，是否可评测待用户定（见 input_problem.md 第 2 节）。
+## 第一步：input_full.json（2026-12-22）
+
+[input_full.json](input_full.json) 按“页面整体 → 图案区整体 → 组内各格”写：每格是一个房间墙角（左黑墙、右浅驼墙、暗红或条纹地面），花样按 4 排 × 6 格重复，组内 24 格逐一写到。取舍留给用户在审核和第三步决定。
