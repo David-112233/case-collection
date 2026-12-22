@@ -40,3 +40,8 @@
 - 第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)（2026-12-22）：9 条 Requirement、98 条 Evidence（按“取值不同要拆开”复查后由 83 条拆到 98 条），由 `build_rules.py` 生成，`check_rules.py` 通过；合并与未合并的条件、模块上限建议见 review.md。
 - 第三步（2026-12-22，用户原话“可以开始第三步”）：最终 [input.json](input.json)（功能 8 段、动效 1 段），删句与改写对照见 [input_condense.md](input_condense.md)；规则 98 条未改，第四步再把来源改到最终 input。
 - 第四步（2026-12-22）：一致性检查见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，用户“可以”后已改 input 三处、input_full 4.8.3、规则 16 条判定文字和全部来源；GT 未改。等用户冻结。
+
+## 冻结与评测（2026-12-22，duet）
+
+- 用户 09:11Z 原话“可以，请你继续进行完整的自动化评测流程”，规则 manual_v1（98 条）在生成之前冻结。
+- R02 评测见 [评测报告](../../evaluations/R02_20261117_static-v3/cases/case-252-T1/评测报告.md)：复核后 kimi-k3 8.5、qwen3.8-max 1.5、deepseek-v4-pro-0813 0.5，GT 10.0；生成 0.39 元，Judge 3.83 元。改判和得分等用户确认。
