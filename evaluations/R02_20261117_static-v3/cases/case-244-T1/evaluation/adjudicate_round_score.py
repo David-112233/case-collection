@@ -92,7 +92,7 @@ ADJ = {
 
 NOTES = {
     'GT': 'GT 门禁 G4 FAIL：冻结的 GT 沿用了源文件里嵌套的 <html><head><body> 骨架，判成“不是一个完整 HTML 文档”。GT 已冻结，没有改；'
-          '因此 validation_01 / release_ready_01 未写，待用户决定。下面的 GT 分只作对照。',
+          '用户 12-22 09:11Z：“照现状记录： 和 case-237 一样，不写 release_ready_01。”validation_01 / release_ready_01 不写。下面的 GT 分只作对照。',
     'deepseek-v4-pro-0813': '门禁 G4 FAIL：<style> 写在 <head> 之外。上排三环的圆心放在 SVG 的 y=0，上半圈被 SVG 顶边裁掉，蓝环只剩约四分之一；'
                             '这一事实只在 SR-02.C1 扣一次，其余因“残缺”判 FAIL 的条件按各自要看的事实重判。',
 }

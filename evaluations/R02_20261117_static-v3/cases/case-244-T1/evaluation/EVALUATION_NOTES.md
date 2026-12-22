@@ -6,7 +6,7 @@
 
 - 规则：`rules_drafts/manual_v1`，5 条 Requirement、27 条证据，用户 2026-12-22 08:34Z 冻结。模块上限（用户确认）：M1 页面与背景 1.5，M2 五环 8.5。
 - 本目录的 input.json、ground_truth.html、rules_drafts 是案例目录的原样副本。
-- 发布包只有 `runtime/release_candidate_01.json`（RUNNABLE_CANDIDATE）。GT 门禁 G4 不过（见下），validation_01 和 release_ready_01 没有写，等用户决定。
+- 发布包只有 `runtime/release_candidate_01.json`（RUNNABLE_CANDIDATE）。GT 门禁 G4 不过（见下），按用户决定照现状记录，validation_01 和 release_ready_01 不写。
 - 得分在 `round_final_score.json`，报告在 `../评测报告.md`。
 
 ## 时间顺序（UTC，2026-12-22）
@@ -47,7 +47,7 @@
 
 ## GT 门禁 G4
 
-冻结的 GT 保留了源文件里嵌套的 `<html><head><body>` 骨架，G4 判“不是一个完整 HTML 文档”。GT 冻结后不改，所以 release_ready_01 没出。可选：用户同意后去掉嵌套骨架（画面不变）再重跑 GT；或记录为 GT 自身问题照现状保留。
+冻结的 GT 保留了源文件里嵌套的 `<html><head><body>` 骨架，G4 判“不是一个完整 HTML 文档”。用户 12-22 09:11Z 定：“照现状记录： 和 case-237 一样，不写 release_ready_01。” GT 不改，validation_01、release_ready_01 不写。
 
 ## 复核
 
@@ -56,4 +56,3 @@
 ## 未完成
 
 - 用户确认改判和得分。
-- GT G4 的处理与 release_ready_01。
