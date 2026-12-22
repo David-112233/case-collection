@@ -21,13 +21,14 @@ def norm(text: str) -> str:
 
 
 def all_parts_in_order(quote: str, text: str) -> bool:
-    """A quote may elide the middle with the Chinese ellipsis; every part must occur, in order."""
-    pos = 0
-    for part in [x for x in re.split(r"……|\.\.\.|…", quote) if x]:
-        i = text.find(part, pos)
-        if i < 0:
-            return False
-        pos = i + len(part)
+    """；joins separate passages (each must occur anywhere); …… elides inside one passage (parts must occur in order)."""
+    for passage in [x for x in re.split(r"；|;", quote) if x]:
+        pos = 0
+        for part in [x for x in re.split(r"……|\.\.\.|…", passage) if x]:
+            i = text.find(part, pos)
+            if i < 0:
+                return False
+            pos = i + len(part)
     return True
 
 
@@ -40,6 +41,12 @@ def main() -> int:
     rel = args[args.index("--rules") + 1] if "--rules" in args else "rules_drafts/manual_v1/eval_rules.json"
     errors, warnings = [], []
     input_path, rules_path = case / "input.json", case / rel
+    full_path = case / "input_full.json"
+    if rules_path.is_file() and full_path.is_file():
+        wanted = json.loads(rules_path.read_text(encoding="utf-8")).get("input_sha256")
+        if hashlib.sha256(full_path.read_bytes()).hexdigest() == wanted:
+            input_path = full_path  # step 2: the rules are still based on the full version
+            print("rules are based on input_full.json")
     for p in (input_path, rules_path):
         if not p.is_file():
             print(f"FAIL missing file: {p}")

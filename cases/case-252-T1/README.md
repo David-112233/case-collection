@@ -1,8 +1,10 @@
 # Responsive banners (clean markup, CSS grid & variables)
 
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+
 来源：<https://codepen.io/thebabydino/pen/pBmMaJ>（作者 thebabydino，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`input_draft`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`gt_ready`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C041；档位：T1（入库时暂定，GT 完成后复核仍为 T1）。
 - 特色：斜切编号条、圆标压层
@@ -15,7 +17,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步由 duet 按顺序做（见 [cases/README.md](../README.md)）：① 以 `source.html` 为基础改造 `ground_truth.html`（尽量尊重源码，改成准静态、无动画、只保留简单交互）并自检；② 由 GT 写出 `input.json`；③ 停下，等用户审核 GT 与 input；④ 用户通过后才写 `rules_drafts/manual_v1/`。
+下一步按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做，每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-11-24，duet）
 

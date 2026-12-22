@@ -11,11 +11,11 @@
 | `evaluations/` | 评测轮次，每轮一个文件夹，含本轮的输入副本、生成记录、模型输出、准备、发布包、运行和汇总 | 跨轮次通用的代码 |
 | `scripts/` | 按流水线阶段分子目录的代码 | 某一轮专用的一次性脚本（放进该轮） |
 | `tests/` | 跨模块测试 | — |
-| `docs/` | 现行规范与研究笔记 | 历史版本（放 `archive/small_scale_evals/docs_legacy/`） |
+| `docs/` | 现行规范与研究笔记 | 历史版本（放 `archive/`） |
 | `project_state/` | 任务板、决策、交接、独立审查 | 评测产物 |
 | `data_intake/` | 新案例采集批次的中间材料 | 已建成的案例 |
 | `calibration/` | 不属于任何轮次的校准材料：选题清单、input 改造总结、外观评分草稿 | 某一轮的结果（放进该轮 `results/`） |
-| `archive/` | 只供查阅的历史材料：旧评分链、48×8 之前的小规模评测 | 新评分要用的东西 |
+| `archive/` | 只供查阅的历史材料：旧评分链、旧流程文件、48×8 之前的小规模评测 | 新评分要用的东西 |
 | `tmp/` | 测试和脚本的临时目录（如 `tmp/audit_repository_tests/`），可随时清空 | 任何需要保留的结果 |
 | `待办事项/` | 用户个人的汇报材料和草稿 | 流水线依赖的文件 |
 
@@ -39,6 +39,8 @@
 ```
 case-NNN-TX/
   input.json                    当前 input
+  input_full.json               完整版 input，规则的依据（新案例）
+  input_condense.md             完整版到最终版的删句与改写对照（新案例）
   ground_truth.html             当前 GT
   README.md                     来源与说明（可选）
   source.*、compiled.*、source_original.html     来源代码（扩展名按原项目）
@@ -51,7 +53,7 @@ case-NNN-TX/
   review_<YYYYMMDD>/            改造时的截图、探针和辅助脚本
 ```
 
-改版 input 时按 [input-sharpening](../skills/input-sharpening/SKILL.md) 的步骤：旧版先复制到 `versions/v<旧>/`，再在根目录写新版 input、GT、`rules_drafts/manual_v<新>/`、`FREEZE_v<新>.json`。不要在根目录另存 `input_v2.json` 之类的副本。
+新案例按[案例构建流程](../skills/case-construction/SKILL.md)。旧案例改版 input 时按 [input-sharpening](../skills/input-sharpening/SKILL.md) 的步骤：旧版先复制到 `versions/v<旧>/`，再在根目录写新版 input、GT、`rules_drafts/manual_v<新>/`、`FREEZE_v<新>.json`。不要在根目录另存 `input_v2.json` 之类的副本。
 
 案例目录里**不再新建**模型输出、`evaluation_preparation/`、`evaluation_runtime*/`；这些都放进评测轮次。
 
@@ -93,7 +95,7 @@ R02_20261110_rerun/
 | 任务说明（Task Packet） | `project_state/tasks/<任务ID>.md` |
 | 跨会话交接 | `project_state/handoffs/<任务ID或主题>-<YYYYMMDD>.md` |
 | 独立审查 | `project_state/reviews/<YYYYMMDD>-<主题>.md` |
-| 现行规范 | `docs/<名称>_v<主>_<次>.md`，如 `scoring_rubric_v6.md`；被取代的版本移到 `archive/small_scale_evals/docs_legacy/` |
+| 现行规范 | `docs/<名称>_v<主>_<次>.md`，如 `scoring_rubric_v6.md`；被取代的版本移到 `archive/legacy_workflow_<YYYYMMDD>/` |
 | 研究笔记 | `docs/research/<主题>_<YYYYMMDD>.md` |
 | 采集批次 | `data_intake/<批次名或主题_YYYYMMDD>/` |
 | 通用代码 | `scripts/<阶段>/`；新模型的生成入口 `scripts/model_output_generation/generate_<模型>_output.py` |

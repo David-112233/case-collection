@@ -6,7 +6,9 @@
 >
 > 改变的只有计分：**计分单位从 Requirement 改为 Evidence**（每条 mandatory 条件），失败的 Evidence 按轻 0.5 / 中 1 / 重 1.5 扣分；退役“每条失败 Requirement 扣 2 分”的旧公式。Requirement 划分、Evidence 检测方法、门禁、运行环境和 eval_rules 生成方法沿用 v5.2。
 >
-> 执行步骤见 [评测流程 v6](evaluation_pipeline_v6.md)。Judge 与人工的一致性验证、外观评分不在当前评分范围内。v5.2 原文保留在 `docs/scoring_rubric_v5_2.md`，只用于复现历史结果。
+> 执行步骤见 [评测流程 v6](evaluation_pipeline_v6.md)。Judge 与人工的一致性验证、外观评分不在当前评分范围内。v5.2 原文已归档到 `archive/legacy_workflow_20261222/docs/`，只用于复现历史结果。
+>
+> 按[案例构建流程](../skills/case-construction/SKILL.md)新建的案例用模块封底、单一总分（DEC-050/053），不使用 §1.2、§6.3、§6.4 的 D1/D2 加权；档内连续取值见 DEC-051/052。
 
 ---
 
@@ -1355,7 +1357,7 @@ tier
 允许使用的 Evidence / Predicate / Driver / Assertion 词表
 ```
 
-**阶段 A 不得读取 `ground_truth.html`。**
+**阶段 A 不得读取 `ground_truth.html`。** 新案例按[案例构建流程](../skills/case-construction/SKILL.md)，以经用户审核的 `input_full.json` 为输入，规则由 Agent 起草，不走本节的 API 抽取。
 
 输出：
 

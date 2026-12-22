@@ -6,15 +6,13 @@
     python data_intake/tools/registry.py set-user-review CASE_ID pending|accepted|rejected --by-user "<the user's own words>"
     python data_intake/tools/registry.py retier CASE_ID T1..T6 [--apply]
 
-Order of work: source.html -> quasi-static ground_truth.html -> input.json (written from the GT) -> user reviews GT and input
--> eval rules -> user reviews rules -> freeze -> sync. Stages (they only move forward):
-  admitted -> gt_ready -> input_draft (duet stops, waits for the user) -> input_approved (user only) -> rules_draft
-  -> ready_for_review (duet stops, waits for the user) -> frozen (the user freezes rules and the evaluation package)
-  -> generated (three model outputs saved) -> evaluated (all subjects scored) -> reported (评测报告 written) -> synced.
-Moving backward requires --note with the reason. input_approved needs --by-user "<the user's words>"; frozen and synced need
---local; rules_draft and later cannot be reached before input_approved; generated and later cannot be reached before frozen. user_review may only be changed on the user's
-explicit instruction. The tier in the directory name is provisional until the GT exists: retier renames the case directory
-and is allowed only while the stage is admitted, gt_ready or input_draft (dry run unless --apply).
+Order of work (case-construction, DEC-054): GT -> input_full.json -> rules -> input.json -> consistency check -> freeze.
+  admitted -> gt_ready -> full_draft -> rules_draft -> input_draft -> consistency_review -> frozen
+  -> generated -> evaluated -> reported -> synced
+Stages move forward one step at a time; backward needs --note with the reason. Leaving gt_ready, full_draft,
+rules_draft or input_draft needs the user's approval: --by-user "<the user's own words>". frozen and synced are done
+by the user or Claude locally: --local. The tier is provisional until the GT is final; retier renames the case
+directory and is allowed only before the rules step (dry run unless --apply).
 """
 import csv
 import json
@@ -26,10 +24,11 @@ REPO = Path(__file__).resolve().parents[2]
 CASES = REPO / "cases"
 REGISTRY = CASES / "registry.csv"
 FIELDS = ["case_id", "source_key", "tier", "owner", "stage", "updated", "note", "user_review"]
-STAGES = ["admitted", "gt_ready", "input_draft", "input_approved", "rules_draft", "ready_for_review", "frozen",
+STAGES = ["admitted", "gt_ready", "full_draft", "rules_draft", "input_draft", "consistency_review", "frozen",
           "generated", "evaluated", "reported", "synced"]
+NEEDS_APPROVAL = {"gt_ready", "full_draft", "rules_draft", "input_draft"}  # leaving these needs --by-user
 LOCAL_ONLY = {"frozen", "synced"}
-RETIER_OK = {"admitted", "gt_ready", "input_draft"}
+RETIER_OK = {"admitted", "gt_ready", "full_draft"}
 OWNERS = {"duet", "dot", "claude", "codex"}
 REVIEWS = {"pending", "accepted", "rejected"}
 
@@ -138,18 +137,16 @@ def main() -> int:
         if new not in STAGES:
             sys.exit(f"stage must be one of {STAGES}")
         note = args[args.index("--note") + 1] if "--note" in args else ""
-        cur_i, new_i, gate = STAGES.index(row["stage"]), STAGES.index(new), STAGES.index("input_approved")
+        cur_i, new_i = STAGES.index(row["stage"]), STAGES.index(new)
         if new_i < cur_i and not note:
             sys.exit("moving a stage backward needs --note with the reason")
-        if new == "input_approved":
+        if new_i > cur_i + 1:
+            sys.exit(f"refused: one step at a time; the next stage after {row['stage']} is {STAGES[cur_i + 1]}")
+        if new_i == cur_i + 1 and row["stage"] in NEEDS_APPROVAL:
             if "--by-user" not in args or not args[args.index("--by-user") + 1].strip():
-                sys.exit("input_approved can only be set on the user's explicit instruction: pass --by-user \"<user's words>\"")
-            note = (note + " | " if note else "") + "用户通过 GT 与 input：" + args[args.index("--by-user") + 1].strip()
-        if new_i > gate and cur_i < gate:
-            sys.exit("refused: the user has not approved the GT and input yet (stage input_approved comes first)")
-        if new_i > STAGES.index("frozen") and cur_i < STAGES.index("frozen"):
-            sys.exit("refused: the user has not frozen the rules and evaluation package yet (stage frozen comes first)")
-        if new in LOCAL_ONLY and "--local" not in args:
+                sys.exit(f"refused: the user has to approve {row['stage']} first: pass --by-user \"<user's words>\"")
+            note = (note + " | " if note else "") + f"用户通过 {row['stage']}：" + args[args.index("--by-user") + 1].strip()
+        if new in LOCAL_ONLY and new_i > cur_i and "--local" not in args:
             sys.exit(f"{new} is done locally by the user or Claude: pass --local")
         row.update(stage=new, updated=today())
         if note:

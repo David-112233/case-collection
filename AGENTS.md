@@ -23,22 +23,28 @@
 
 两者共同禁止：改 `reference/`；改对方的案例目录或批次文件；重判对方认领的作品。认领规则见 [data_intake/README.md](data_intake/README.md)：先认领并推送，成功后才抓取和判断，先到先得。工具都在 `data_intake/tools/`（`claim.py`、`decide.py`、`peek.py`、`triage.py`、`shot.py`、`registry.py`、`admit_case.py`）。
 
-## 4. 案例加工（duet）
+## 4. 案例构建（duet）
 
-**顺序（用户确认的正确流程）：来源源码 → 准静态的 GT → 由 GT 写出 input → 用户审核 → 规则草稿 → 用户审核 → 本地冻结。** 不是先写 input 再做 GT。
+**按 [case-construction](reference/skills/case-construction/SKILL.md) 执行（DEC-054）。这份 skill 是正本，先完整读它。** 顺序：
 
-1. **`ground_truth.html`**：以案例目录里的 `source.html` 为基础，**尽量尊重源码**（结构、样式、文案、素材与字体引用、版式都不动），改造成**准静态**：
-   - 没有动画：持续或自动播放的 CSS 动画与过渡、JS 动画循环、自动轮播、跑马灯、自动播放的视频或 GIF 都去掉；动画元素固定在一个有代表性的静止状态，写明选了哪个状态、为什么。
-   - 只保留简单交互：悬停、聚焦、点击展开或折叠、菜单与开关、简单的状态切换。
-   - 如果这个作品的价值主要在动画或复杂交互（拖拽、物理、游戏规则、实时或随机数据），**不要硬改**，在案例 README 报告并停下问用户。
-   - 每处改动和原因写进案例 README 的“GT 相对来源的改动”；GT 自检（Playwright 双视口截图与测量）放 `review_<日期>/`。
-2. **复核档位**：入库时的档位是按来源源码暂定的。GT 完成后按 GT 的驱动方式重新判定（无动态 T1；悬停只改自身 T2；点击保持状态或悬停驱动其他元素 T3…）。与目录名不同就用 `registry.py retier`（只在用户通过 input 之前允许）。
-3. **`input.json`**：由 GT 写出（方法和自检清单见 [input-creator](reference/skills/input-creator/SKILL.md)，参照案例 case-213、224、226 在 `reference/examples/`），只写 GT 里确实有的、可判定的效果；只写结果，不写实现手段；部件清单进 `functional_requirements`，视角、位置、外观进 `layout_constraints`。
-4. **停下**：把阶段设为 `input_draft`，等用户审核 GT 与 input。用户通过后由用户指示；阶段 `input_approved` 只能在用户原话下设置。
-5. **规则草稿**（用户通过 input 之后才做）：`rules_drafts/manual_v1/eval_rules.json` 与生成 Prompt，格式见 `reference/examples_finished/`，写完运行 `python scripts/case_tools/check_rules.py cases/case-NNN-TX` 自检。规则的来源是 `input.json` 加基本常识（DEC-037），常识条目标 `source: common_sense` 和理由，不得引入新的业务内容或具体样式数值；**规则不得直接以 GT 为来源**，GT 只用于锚点绑定与自测。完成后阶段设为 `ready_for_review`，停下等用户。
-6. 之后进入第 4.5 节的评测流程；冻结由用户做。
+**定稿 GT → 完整版 `input_full.json` → 规则 → 精简改写的 `input.json` → 三方一致性检查 → 冻结。**
 
-方法可参考 [input-sharpening](reference/skills/input-sharpening/SKILL.md)、[eval-rules-refinement](reference/skills/eval-rules-refinement/SKILL.md)，但前者写的是“改写已有 input”的流程，**新案例的顺序以本节为准**。
+| 步 | 做什么 | 产物 | 做完后的台账阶段 |
+|---|---|---|---|
+| 准备 | 确认 GT | `ground_truth.html`、`review_<日期>/` | `gt_ready` |
+| 第一步 | 由 GT 写完整版 | `input_full.json` | `full_draft` |
+| 第二步 | 由完整版写规则 | `rules_drafts/manual_v1/eval_rules.json`、`review.md` | `rules_draft` |
+| 第三步 | 精简改写 | `input.json`、`input_condense.md` | `input_draft` |
+| 第四步 | 三方一致性检查（先列问题，用户确认后再改） | 检查清单与修改 | `consistency_review` |
+| 冻结 | **用户做** | 冻结记录 | `frozen` |
+
+- **每一步做完就停下**，说明结果和要用户看的地方。用户通过后才做下一步；进入下一阶段要在 `registry.py set-stage` 里带用户原话（`--by-user`）。
+- **准备 GT**：以案例目录的 `source.html` 为基础，尽量尊重源码，改成准静态：没有动画，只保留简单交互（悬停、聚焦、点击展开折叠、菜单与开关）。价值主要在动画或复杂交互的作品不要硬改，报告后停下。改动写进案例 README。已有 GT 的案例直接用现有 GT。
+- **档位**：GT 定稿后按 GT 的驱动方式复核，不同就用 `registry.py retier`（只在第二步之前）。
+- **字段分工**：静态内容全写进 `functional_requirements`，`layout_constraints` 留空字符串，`forbidden` 只写题目明确禁止的事（可为空数组）。
+- 自检：`python scripts/case_tools/check_rules.py cases/case-NNN-TX`（第二步时规则对应 `input_full.json`，第四步后对应 `input.json`，脚本按哈希自动识别）。
+- 样板：`reference/examples_finished/case-231-T3/`（本流程的范例，含完整版、删句对照表、最终版、规则；它的模块分值等是单案决定，不照搬）。
+- **已停用，不要用：** `input-creator`（仓库里的 `reference/skills/input-creator/` 和你那边装的插件技能）。它的字段分工、数值和 `forbidden` 要求与本流程相反。`input-sharpening` 只用于改造旧案例，新案例不用。
 
 ## 4.5 评测（duet，用户冻结之后）
 
@@ -51,6 +57,7 @@
 - **预算与授权（用户 2026-12-07 授权，沿用主仓库 R02 的口径）：** 允许调用 Kimi-K3、Qwen3.8-max、DeepSeek-V4-Pro-0813 生成，允许把规则、截图、证据发送到 Judge 接口。额度沿用本地 R02：单案例 20 元，GT 与各模型的单对象上限按样板里 `run_paid_evaluation.py` 的常量（常量未变）；**Judge 已关闭思考模式**（`enable_thinking` 默认 False，不要打开），每次调用比以前便宜；请求前预留、记录 usage，出现未知计费时保留占用并停止。**超过上限或需要更改额度，停下问用户。**
 - **云端环境：** 与本地不同（系统、浏览器版本、字体），用户已说明不要求一致，评分有出入由用户在本地复核。如实把云端实际环境记进 `environment_check.json`，不要伪造成与本地相同。
 - **共享代码不改：** `scripts/eval_rules_generation/`、`scripts/model_output_generation/`、`scripts/evaluation_rounds/` 与主仓库逐字节一致，发布包会记录它们的指纹。发现缺陷时记进 `EVALUATION_NOTES.md` 并告诉用户。你可以新增案例自己的 `evaluation/preparation/` 脚本。测试说明见 [scripts/CLOUD_TESTS.md](scripts/CLOUD_TESTS.md)。
+- **判定必须走 Judge 接口和发布包流程。** 不得由你自己逐条判定来代替 Judge（同一批次各模型必须用同一种 Judge，否则分数不可比）。接口或发布包走不通时停下报告用户，不要换做法出分。
 - **不要：** 人工修补模型 HTML 后当原始输出；在冻结后改 input、GT、规则；把 GT 的外观当成新要求；失败的生成尝试要保留，不要删；GT 被 Judge 误判时先查提示词，无误则记为 Judge 问题，不反复重跑。
 
 **duet 不做：** 写冻结记录（`FREEZE_v*.json`、发布包的冻结动作）、宣布 accepted、改 `reference/`、改 `user_review`、改他人案例目录、超出预算的付费调用。

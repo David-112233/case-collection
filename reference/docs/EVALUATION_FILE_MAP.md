@@ -6,8 +6,8 @@
 
 | # | 步骤 | 谁 | 产物（相对路径） |
 |---|---|---|---|
-| 1 | 做 GT、写 input | Duet | `cases/<案例>/ground_truth.html`、`input.json` |
-| 2 | 用户审核，写规则草稿 | 用户 / Duet | `cases/<案例>/rules_drafts/manual_vN/eval_rules.json`、`review.md` |
+| 1 | 按 `case-construction` 依次做：确认 GT → `input_full.json` → 规则 → `input.json` | Duet，每步用户审核 | `cases/<案例>/` 下同名文件与 `rules_drafts/manual_vN/` |
+| 2 | 三方一致性检查（先列问题，确认后改） | Duet / 用户 | 改后的 input、规则 |
 | 3 | **规则冻结**：用户确认并设 `frozen` | **用户** | 规则里 `rule_status`、`freeze`；台账阶段 `frozen` |
 | 4 | **语义冻结**（先于生成）：固定 input、条件、生成 Prompt、计分口径 | 用户 | `evaluations/<轮次>/generation/` 下的冻结记录 |
 | 5 | 把案例材料复制进本轮 | Duet | `evaluations/<轮次>/cases/<案例>/`（input、GT、规则原样复制） |
@@ -105,7 +105,7 @@ python scripts/model_output_generation/generate_kimi_k3_output.py <案例> --rou
 
 ## 7. 复制再改：新案例怎么起步
 
-新案例的 `preparation/` 脚本**不是从零写**：选一个最相近的样板（静态单页选 case-227/230，完整网页选 case-221/222，有悬停交互的选 case-232），把 `evaluation/preparation/`、`runtime/` 复制到新案例对应路径，改案例编号、目标、状态和程序判定，再跑 `test_program_proofs.py`。复制来源要在新脚本文件头注明。
+新案例的 `preparation/` 脚本**不是从零写**：选一个最相近的样板（静态单页选 case-227/230，有悬停交互的选 case-232；input 与规则写法看 case-231），把 `evaluation/preparation/`、`runtime/` 复制到新案例对应路径，改案例编号、目标、状态和程序判定，再跑 `test_program_proofs.py`。复制来源要在新脚本文件头注明。
 
 ## 8. 与本地环境相关的两点
 

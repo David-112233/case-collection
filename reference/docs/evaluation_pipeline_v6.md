@@ -4,6 +4,8 @@
 - 来源：用户与 Codex 商定的 16 步链路（全文与执行记录见 EVAL-PIPELINE-HANDOFF-20261003），去掉第 8 步中的人工一致性验证和外观评分后形成。该交接文件是历史记录，里面的旧公式、外观分和 DEC-030 实验权重**不属于本流程**。
 - 计分细节：[评分细则 v6](scoring_rubric_v6.md)。任务输入输出：[任务定义 v5.2](TASK_DEFINITION_v5_2_synced.md)。
 
+- 新案例的 input 与规则怎么写：[案例构建流程](../skills/case-construction/SKILL.md)（DEC-054）。本文件从规则定稿后开始；这类案例用模块封底、单一总分，公式见该流程，下文的 D1/D2 公式用于其余案例。
+
 ## 一、总原则
 
 新案例与新轮次的实现范围按 [输出契约 v2](output_contract_v2.md)（DEC-048），允许 JS、外部字体、图片和 HTML style 属性。通用新政策为 `scripts/eval_rules_generation/preparation/evaluation_policy_v2.json`，原 `evaluation_policy.json` 保留历史受限版本；计分公式相同。2026-11-17 已接入并定向验证新版 JS/网络策略，准备配置须显式绑定本轮 policy/contract；通用测试通过不等于具体案例可发布，仍需完整 GT 自测和当前执行包验证。
@@ -100,7 +102,7 @@ GT通过记录由 `runtime.validation_record` 从实际运行生成，并复核�
 
 - `scripts/eval_rules_generation/aggregate_requirement_scores.py`、`run_complete_case_scoring.py`、`case004_evaluate.py` 及 pilot56 系列脚本；
 - `scripts/case135_rebuild/`、`scripts/case156_rebuild/`（已移入 `archive/small_scale_evals/2026-09_pilot56/scripts/`）；
-- `docs/scoring_rubric_v5_2.md` 及更早的评分细则；
+- v5.2 及更早的评分细则（已归档）；
 - 已归档的 `temporary-scoring` 技能。
 
 ## 七、按轮次组织（2026-11-03 起）

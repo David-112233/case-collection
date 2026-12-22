@@ -1,0 +1,4115 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-231",
+  "tier": "T3",
+  "rule_status": "USER_CONFIRMED_FROZEN",
+  "input_sha256": "1643e1b3033f5a6e479f3084fa51e7b72b04cf927b5df70487cee5e8c7f314e1",
+  "input_source": {
+    "path": "input.json",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效）。"
+  },
+  "freeze": {
+    "date": "2026-12-22",
+    "by": "user",
+    "record": "用户逐条答复第四步一致性检查，并指示“按照我的回复进行修改，然后开始进行完整的自动化流程”。冻结早于任何模型输出生成。",
+    "changes": [
+      "SR-01.C2 放宽：只判页面级多余内容",
+      "SR-03.C5、SR-04.C7、SR-04.C12、SR-06.C4、SR-09.C4、DR-02.C1 去掉最终 input 没有写的数值",
+      "接缝条件和 input 保持不变"
+    ]
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。",
+    "gt": "ground_truth.html（2026-12-21 已删除音频）是最初提取 input_full.json 的来源；规则冻结后只用于绑定与自测。",
+    "model_outputs": "No model output exists or was read when drafting these rules."
+  },
+  "render_baseline": {
+    "status": "FROZEN",
+    "viewports": {
+      "wide": {
+        "width": 1440,
+        "height": 900
+      },
+      "narrow": {
+        "width": 720,
+        "height": 900
+      },
+      "note": "半宽视口只用于等比缩放和一屏显示；其余在宽屏核对。"
+    },
+    "resources": "JS 开启。环境或采证失败记 UNRESOLVED。"
+  },
+  "measure_policy": {
+    "left_right": "收音机及其部件的左右以收音机自身为准（正面朝前，它的左手边为左）；检查文字同时注明画面上的位置。喇叭图标和投影按页面方向。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；看得出接近即满足。",
+    "program_first": "颜色、几何、像素对比、滚动和动画由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "detail_crops": "部件较小，给 Judge 附机身区域的放大裁图（由 1 倍截图放大，GT 在高分辨率下顶面有绘制伪影）。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面与背景",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面是暖黄色的纯色背景",
+          "target": "page",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "页面背景为单一的暖黄色（偏橙的黄）；渐变、花纹或其他色系不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "正中间摆着一台立体的卡带收音机，顶部居中有一个小小的喇叭图标，两者之间留出大片空白",
+          "target": "page",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "页面上没有明显多出来的内容：标题、说明文字、其他控件或第二台收音机。收音机本身多出的小装饰（旋钮、标识、天线等）不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "推断：由“正中间摆着一台立体的卡带收音机，顶部居中有一个小小的喇叭图标，两者之间留出大片空白”推出，页面内容已逐一列出，页面级的标题、说明和其他控件不在其中"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "所有内容一屏放下，不出现滚动条",
+          "target": "page",
+          "applies_when": "宽屏与半宽两个视口的默认状态。",
+          "check": "两个视口下全部内容都在一屏内，没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "宽屏",
+            "半宽屏"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "element",
+      "description": "喇叭图标",
+      "target": "icon",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "顶部居中有一个小小的喇叭图标，两者之间留出大片空白",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "页面顶部有一个喇叭图标，与收音机之间留有大片空白；没有图标或紧挨收音机不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "顶部居中",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "图标在页面中水平居中。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "小小的喇叭图标",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "图标明显小于收音机，是一个小图标。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "图标大小不变",
+          "target": "icon",
+          "applies_when": "宽屏与半宽两个视口的默认状态。",
+          "check": "页面宽度减半后，图标大小不变。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "用白色细线画成",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "图标为白色。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "用白色细线画成",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "图标由细线条勾出，不是实心填充。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "一个小方块接着朝右张开的喇叭口",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "图标是喇叭的形状：左边小方块连着向右张开的喇叭口。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "右边打着一个小“×”，表示静音",
+          "target": "icon",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "默认状态喇叭口右侧有一个小“×”，此时不显示声波。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "投影",
+      "target": "shadow",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "收音机在地上拖出一道黄褐色的影子，伸向页面右侧",
+          "target": "shadow",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "地面上有投影，向页面右侧伸出；没有投影或方向相反不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "收音机在地上拖出一道黄褐色的影子",
+          "target": "shadow",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "投影从机身底部起，与机身底部相接；与机身脱开不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "推断：由“收音机在地上拖出一道黄褐色的影子”推出，收音机立在地上，影子从机身底部开始"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "越远越窄，最后收成一个尖角",
+          "target": "shadow",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "投影离机身越远越窄，末端收成尖角；椭圆形、等宽条形不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "边缘清晰",
+          "target": "shadow",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "投影边缘清晰，没有模糊或渐隐。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "露出来的部分比半台收音机还长一点",
+          "target": "shadow",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "投影伸出机身的长度比半台收音机长一点；只露出一小圈或长过整台收音机不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "一道黄褐色的影子",
+          "target": "shadow",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "投影为比背景深的黄褐色；黑色、灰色或冷色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "机身底边下面还压着一条更深的细影",
+          "target": "shadow.edge",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "机身底边下方能看到一条很细的深色阴影，比主投影更深。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "shadow.edge"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "region",
+      "description": "收音机的位置、大小、形状与视角",
+      "target": "radio",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "正中间摆着一台立体的卡带收音机",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "收音机机身在页面中水平、竖直都大致居中（投影不计入外接框）。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "收音机大约占页面宽度的四分之一",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "机身在画面上的宽度约为页面宽度的四分之一；明显接近一半或不到八分之一不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "跟着页面一起缩放",
+          "target": "radio",
+          "applies_when": "宽屏与半宽两个视口的默认状态。",
+          "check": "页面宽度减半后，收音机整体大致同比例缩小，形状和部件位置关系不变；尺寸固定、只缩一个方向或部件散开不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3",
+            "F3"
+          ],
+          "source_quote": "它的正面朝着页面左前方，我们从略高一点的位置看过去；看到的主要是正面，左侧面较窄，顶面只露出窄窄一条",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "收音机是立体长方体，正面朝向页面左前方：画面上同时看到顶面、正面和收音机自身的左侧面，左侧面在画面上位于正面的右边。平面图形、纯正视或看到另一侧面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.2",
+            "4.1.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "棱角分明",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "机身棱角分明，没有圆角。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "宽差不多是高的两倍",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "机身是扁长的，正面宽度接近高度的 2 倍；接近正方形或长条形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "正面在画面上因转角变窄，按还原后的比例判。",
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "厚度不到高的一半",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "机身厚度不到高度的一半，但不是薄片。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "看到的主要是正面，左侧面较窄",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "画面上正面占大部分、左侧面窄；两面差不多宽，或左侧面窄到几乎看不见，都不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "顶面只露出窄窄一条",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "能看到顶面，但只露出窄窄一条；看不到顶面或顶面露出一大片不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "几乎没有近大远小",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "同方向的棱边大致平行，没有明显的近大远小。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "立在地上的扁长方体",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "机身直立，竖直的棱边在画面上保持竖直，没有歪倒。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1.3",
+            "4.1.1"
+          ],
+          "source_basis": "推断：由“立在地上的扁长方体”推出，立着的长方体几乎没有近大远小时，竖棱在画面上竖直"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "我们从略高一点的位置看过去",
+          "target": "radio",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "沿画面从左到右，正面上下边缘略微下斜，左侧面上下边缘略微上斜；方向相反、完全水平或斜得很陡不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "正面边缘",
+            "左侧面边缘"
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "推断：由“我们从略高一点的位置看过去”推出，朝向、略高的视线和各面露出多少定下后，边缘的倾斜方向随之确定"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "收音机的颜色",
+      "target": "radio.color",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "机身是米白色的，正面最亮",
+          "target": "radio.front",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "正面为米白色，是三个面里最亮的。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio.front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "顶面稍暗",
+          "target": "radio.top",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "顶面为米白色，比正面稍暗，能区分开。差别较小，以像素采样为准。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio.top"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "背光的左侧面是中灰色",
+          "target": "radio.side",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "左侧面为中灰色，是三个面里最暗的。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio.side"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "每个面都是干净的纯色",
+          "target": "radio.faces",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "三个面各自是均匀的纯色，没有明显渐变或纹理。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "radio.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "正面",
+            "顶面",
+            "左侧面"
+          ],
+          "input_full_refs": [
+            "4.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7",
+            "F5",
+            "F10",
+            "F10"
+          ],
+          "source_quote": "黑色小方孔；黑色小滑块；一圈深灰近黑的外框；深灰近黑的圆形卷轴",
+          "target": "parts.dark",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "以下部件都是近黑色或近黑的深灰色：扬声器小孔、侧面滑块、磁带正面外框、两个卷轴。只判已出现的部件。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "speaker.holes",
+            "slider.knob",
+            "tape.frame",
+            "tape.reels"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "扬声器小孔",
+            "侧面滑块",
+            "磁带外框",
+            "卷轴"
+          ],
+          "input_full_refs": [
+            "4.6.3",
+            "4.4.3",
+            "4.10.3",
+            "4.10.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8",
+            "F9",
+            "F10"
+          ],
+          "source_quote": "其余三个和机身同色；米白色边框；米白色的横向窗口",
+          "target": "parts.light",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "以下部件都是与机身接近的米白色：橙色按键以外的三个按键、仓门边框、磁带窗口。只判已出现的部件。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "buttons.light",
+            "door.frame",
+            "tape.window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "三个浅色按键",
+            "仓门边框",
+            "磁带窗口"
+          ],
+          "input_full_refs": [
+            "4.7.4",
+            "4.9.2",
+            "4.10.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8",
+            "F10"
+          ],
+          "source_quote": "最左边的是橙色；一条橙色细条",
+          "target": "parts.orange",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "以下部件为橙色：以收音机自身为准最左边的按键（画面上看是最靠近扬声器孔阵的那个）、磁带窗口里的细带。只判已出现的部件。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "buttons.play",
+            "tape.line"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "最左边的按键",
+            "磁带细带"
+          ],
+          "input_full_refs": [
+            "4.7.4",
+            "4.10.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "顶面与左侧面的部件",
+      "target": "radio.details",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "机身由前后两半外壳拼成，顶面和左侧面的正中间都能看到一条细细的拼缝",
+          "target": "seams",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "顶面和左侧面的前后居中处各有一条贯穿整个面的细接缝，颜色比所在面略深。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "seam.top",
+            "seam.side"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "顶面接缝",
+            "左侧面接缝"
+          ],
+          "note": "GT 的接缝在 1440 宽下很淡、有时断续；用户确认能看到，保留。",
+          "input_full_refs": [
+            "4.3.1",
+            "4.4.2",
+            "4.4.1"
+          ],
+          "source_basis": "推断：由“机身由前后两半外壳拼成，顶面和左侧面的正中间都能看到一条细细的拼缝”推出，部分推断：两半外壳的拼缝贯穿到底；能看见就比面的颜色深"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "左侧面靠前的上方有一个竖着的黑色小滑块",
+          "target": "slider.knob",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "左侧面上部、靠正面的一半里有一个竖直的小滑块。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.knob"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.3",
+            "4.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "凸出来一点",
+          "target": "slider.knob",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "滑块是凸出于侧面的小长方体，看得出厚度；平贴的色块不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.knob"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "黑色小滑块",
+          "target": "slider.knob",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "滑块是个小滑块；高度超过机身高度的五分之一不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.knob"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "下面接着一条深灰色的滑槽",
+          "target": "slider.track",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "有一条竖槽从滑块下端竖直向下延伸。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.track"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.4",
+            "4.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "滑槽比滑块细一点",
+          "target": "slider.track",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "竖槽比滑块略窄。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.track"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "深灰色的滑槽",
+          "target": "slider.track",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "竖槽为深灰色，比侧面深。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.track"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "露出的长度大约是滑块的三倍",
+          "target": "slider.track",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "竖槽露出的长度约为滑块高度的 3 倍；与滑块差不多长或贯穿整个侧面不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "slider.track"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.4.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "region",
+      "description": "正面布局",
+      "target": "front",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "正面左半边是扬声器，右半边上面是磁带仓，下面是一排按键",
+          "target": "front",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "以收音机自身为准，扬声器孔阵在正面左半、按键和磁带仓在右半；即画面上看，孔阵在靠近左侧面的那一半，按键和磁带仓在另一半。左右对调不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.5.2",
+            "4.5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "右半边上面是磁带仓，下面是一排按键",
+          "target": "front",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "右半部分从上到下依次为留白、磁带仓、留白、按键。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "磁带仓的上方和下方各空出大约半个仓的高度",
+          "target": "front",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "磁带仓上方和下方的留白高度都约为磁带仓高度的一半。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "仓上方留白",
+            "仓下方留白"
+          ],
+          "input_full_refs": [
+            "4.5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "磁带仓和按键左右对齐",
+          "target": "front",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "按键组与磁带仓的左右两端大致对齐。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左端",
+            "右端"
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "离机身右边缘留一条窄边",
+          "target": "front",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "按键组和磁带仓与机身右边缘（画面上正面的左边缘）之间留有一条窄边。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "按键组",
+            "磁带仓"
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "element",
+      "description": "扬声器孔阵",
+      "target": "speaker",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "一片整齐的黑色小方孔",
+          "target": "speaker",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "有一片由大小相同的小孔横竖对齐、等距排成的孔阵；错位、同心圆、条纹或随机散点不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "speaker"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "小方孔",
+          "target": "speaker",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "孔是小方形；圆孔或长条不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "speaker"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "九列八行",
+          "target": "speaker",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "孔阵为 9 列 8 行。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "speaker"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "程序从宽屏截图放大图数行列。行列数、方孔和等距共同决定整体接近正方形，不另设条件。",
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "孔和孔之间的空隙跟孔一样宽",
+          "target": "speaker",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "孔的间距与孔的边长大致相同；孔几乎相连或非常稀疏不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "speaker"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "大约有机身的一半高",
+          "target": "speaker",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "孔阵高度约为机身高度的一半。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "speaker"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "在左半边居中",
+          "target": "speaker",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "孔阵在所在半边内左右、上下大致居中，四周留有边距。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "speaker"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.6.1"
+          ],
+          "source_basis": "推断：由“在左半边居中”推出，部分推断：孔阵只有半个机身高又居中，四周有边距"
+        }
+      ]
+    },
+    {
+      "id": "SR-09",
+      "dimension": "static",
+      "type": "element",
+      "description": "按键",
+      "target": "buttons",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8",
+            "F8"
+          ],
+          "source_quote": "按键有四个；排成一行",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "正面有横向一行共四个按键。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "贴着机身底边",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "按键在正面最下方，下端接近机身底边。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "一样大",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "四个按键大小相同。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "四个按键"
+          ],
+          "input_full_refs": [
+            "4.7.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "都是横着的长方形",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "按键是宽大于高的横向长方形；竖长、圆形或很扁的长条不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "四个按键"
+          ],
+          "note": "按键在画面上因转角变窄，按还原后的比例判。",
+          "input_full_refs": [
+            "4.7.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "高度大约是机身的八分之一",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "按键高度约为机身高度的八分之一。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "四个按键"
+          ],
+          "input_full_refs": [
+            "4.7.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "彼此之间、和上方机身之间都紧挨着，只留细细的灰色缝隙",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "按键之间、按键与上方机身之间紧挨着，只有很细的灰色缝隙。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "按键之间的三处缝隙",
+            "按键与上方机身的缝隙"
+          ],
+          "input_full_refs": [
+            "4.7.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "平时四个都是齐平的",
+          "target": "buttons",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "默认状态四个按键齐平，没有哪个陷入或凸出。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "buttons"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "四个按键"
+          ],
+          "input_full_refs": [
+            "4.7.5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-10",
+      "dimension": "static",
+      "type": "element",
+      "description": "磁带仓与仓门",
+      "target": "bay",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "正面上凹进去的一个横向长方形",
+          "target": "bay",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "磁带仓是正面上向机身内凹进的开口，看得出深度；画在表面的平面图形不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bay"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.8.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "宽是高的两倍左右",
+          "target": "bay",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "开口是横向长方形，宽约为高的 2 倍。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bay"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.8.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "大约占正面的五分之一",
+          "target": "bay",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "开口面积约为正面的五分之一。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bay"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.8.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "正面上凹进去的一个横向长方形",
+          "target": "bay",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "默认状态能看到开口右侧（画面上看是开口的左侧）的灰色内壁。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bay"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.8.3"
+          ],
+          "source_basis": "推断：由“正面上凹进去的一个横向长方形”推出，从左前方斜看凹槽，看到的是右侧内壁；与左侧面朝向相同，同为灰色"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "四周是一圈一样宽的米白色边框",
+          "target": "door",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "仓口前有一扇仓门，四周是等宽的边框。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.9.1",
+            "4.8.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "仓口有一扇同样大小的门",
+          "target": "door",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "仓门与磁带仓开口大小相同。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.9.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "外沿带一道浅灰色细线",
+          "target": "door",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "仓门外缘有细的浅灰色轮廓，能与机身区分开。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.9.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "中间是透明的，能看到里面的磁带",
+          "target": "door",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "仓门中间是透明的长方形区域，能看到后面的磁带。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.9.2",
+            "4.9.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "下沿不动，上沿向外翻开",
+          "target": "door",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "默认状态仓门打开：下沿留在仓口下沿，上沿离开机身向外翻出。贴合仓口、向内倒、上沿固定下沿翻起或整块平移不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "上边框挡住窗口上部是打开的结果，不另设条件。方向由程序报告门板上下沿与仓口的偏移供 Judge 参考（case-228、230 中 Judge 误判过空间方向）。",
+          "input_full_refs": [
+            "4.9.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "大约倾斜 20 度",
+          "target": "door",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "打开的角度约为 20 度；几乎合上或翻到接近水平不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.9.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-11",
+      "dimension": "static",
+      "type": "element",
+      "description": "磁带",
+      "target": "tape",
+      "source_fields": [
+        "functional_requirements",
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "仓里竖着放了一盒磁带",
+          "target": "tape",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "磁带仓内竖直放着一盒磁带。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.1",
+            "4.8.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "几乎把仓填满",
+          "target": "tape",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "磁带几乎占满仓口；明显过小或超出仓口不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "磁带仓的门合上，和机身正面齐平",
+          "target": "tape",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "磁带正面略低于机身正面，没有凸出。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.1"
+          ],
+          "source_basis": "推断：由“磁带仓的门合上，和机身正面齐平”推出，门合上后与机身齐平，磁带在门后，不会凸出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "上沿向外翻开",
+          "target": "tape",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "磁带有厚度：默认状态能看到它的顶面和左侧面（画面上看在磁带正面的右边）。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "tape"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "磁带顶面",
+            "磁带左侧面"
+          ],
+          "input_full_refs": [
+            "4.10.2"
+          ],
+          "source_basis": "推断：由“上沿向外翻开”推出，磁带有厚度，门开着时能看到与机身相同的两个面"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "光从页面左侧照过来",
+          "target": "tape",
+          "applies_when": "宽屏默认状态，指针停在页面空白处。",
+          "check": "磁带的顶面和左侧面颜色比正面外框更深。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "tape"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "磁带顶面",
+            "磁带左侧面"
+          ],
+          "input_full_refs": [
+            "4.10.2"
+          ],
+          "source_basis": "推断：由“光从页面左侧照过来”推出，与机身受同一束光，顶面和左侧面比正面暗"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "磁带正面是一圈深灰近黑的外框，中间是米白色的横向窗口",
+          "target": "tape",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "磁带正面是一圈边框围着一块横向长方形窗口。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "卷轴下方居中有一条橙色细条",
+          "target": "tape.line",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "窗口下部居中有一条横向细条。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape.line"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "两头是圆的",
+          "target": "tape.line",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "细条两端为圆头。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape.line"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "大约有半个窗口长",
+          "target": "tape.line",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "细条长度约为窗口宽度的一半。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape.line"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.10.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "窗口里左右各有一个深灰近黑的圆形卷轴",
+          "target": "tape.reels",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "窗口内、细带上方左右各有一个实心圆卷轴，大小和高度相同。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape.reels"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左卷轴",
+            "右卷轴"
+          ],
+          "input_full_refs": [
+            "4.10.5"
+          ],
+          "source_basis": "推断：由“窗口里左右各有一个深灰近黑的圆形卷轴”推出，部分推断：两个直径都是窗口高度的一半，左右成对，大小和高度相同"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "直径大约是窗口高度的一半",
+          "target": "tape.reels",
+          "applies_when": "宽屏；默认与打开两张截图合看，任一状态下能看清即按看清的结果判；点击不起作用时只按默认状态判。",
+          "check": "卷轴直径约为窗口高度的一半。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default_and_playing",
+          "required_objects": [
+            "tape.reels"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左卷轴",
+            "右卷轴"
+          ],
+          "input_full_refs": [
+            "4.10.5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "页面静止",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "除了这些变化，画面一直是静止的",
+          "target": "page",
+          "applies_when": "宽屏；默认与点击后两种状态各间隔 2 秒连续采证，指针停在空白处。",
+          "check": "默认与打开两种状态下，间隔 2 秒的截图相同，没有自动播放或循环的动画。切换瞬间的一次性过渡不算。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "默认状态",
+            "打开状态"
+          ],
+          "input_full_refs": [
+            "M4.1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-02",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "喇叭图标的交互",
+      "target": "icon",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "鼠标放到喇叭图标上，图标稍微变大一点",
+          "target": "icon",
+          "applies_when": "宽屏默认状态；指针分别移到喇叭图标和橙色按键上采证，再移到空白处采证。",
+          "check": "悬停喇叭图标时图标略微放大；不变、缩小或放大到 1.5 倍以上不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "鼠标移开就恢复原样",
+          "target": "icon",
+          "applies_when": "宽屏默认状态；指针分别移到喇叭图标和橙色按键上采证，再移到空白处采证。",
+          "check": "指针移开后图标大小还原。按字面判：悬停时本就没有变化的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2",
+            "M2"
+          ],
+          "source_quote": "点击喇叭图标或者橙色按键，收音机切换到播放的样子；再点一次图标或者橙色按键，全部恢复原样",
+          "target": "icon",
+          "applies_when": "宽屏默认状态；点击入口一次、等待 1 秒采证，再点同一入口一次、等待 1 秒采证，整个过程做两遍。",
+          "check": "点击喇叭图标能打开，再点（换样后的）图标能还原，并可反复切换。图标、仓门、按键任一有变化即算切换，变化是否正确由对应条件判。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "toggle_sequence",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.1",
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "图标上的“×”换成三道由小到大的声波",
+          "target": "icon",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "打开后图标的“×”消失，喇叭口右侧变为三条由小到大的弧形声波。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "再点一次图标或者橙色按键，全部恢复原样",
+          "target": "icon",
+          "applies_when": "宽屏；点击后再次点击可用入口，指针移到空白处，等待 1 秒后采证，与初始默认状态对比。",
+          "check": "再次点击后图标换回初始的静音样式。按字面判：打开时本就没变的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "back_to_default",
+          "required_objects": [
+            "icon"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-03",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "收音机的交互",
+      "target": "radio",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "放到橙色按键上，按键的橙色稍微变深一点",
+          "target": "buttons.play",
+          "applies_when": "宽屏默认状态；指针分别移到喇叭图标和橙色按键上采证，再移到空白处采证。",
+          "check": "悬停橙色按键时，正面的橙色变深；变化很小，以前后像素为准，可测的变深即满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "鼠标移开就恢复原样",
+          "target": "buttons.play",
+          "applies_when": "宽屏默认状态；指针分别移到喇叭图标和橙色按键上采证，再移到空白处采证。",
+          "check": "指针移开后橙色按键的颜色还原。按字面判：悬停时本就没有变化的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2",
+            "M2"
+          ],
+          "source_quote": "点击喇叭图标或者橙色按键，收音机切换到播放的样子；再点一次图标或者橙色按键，全部恢复原样",
+          "target": "buttons.play",
+          "applies_when": "宽屏默认状态；点击入口一次、等待 1 秒采证，再点同一入口一次、等待 1 秒采证，整个过程做两遍。",
+          "check": "点击橙色按键能打开，再点橙色按键能还原，并可反复切换。判法同点击喇叭图标。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "toggle_sequence",
+          "required_objects": [
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.1",
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "磁带仓的门合上，和机身正面齐平",
+          "target": "door",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "打开后仓门合上：门板竖直，盖住仓口并与机身正面基本齐平；仍前倾、消失、陷到磁带后面或错位不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "由程序报告门板与仓口的偏移供 Judge。",
+          "input_full_refs": [
+            "M2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "透过门正好能看到磁带的整个窗口",
+          "target": "door",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "仓门合上后，磁带窗口、橙色细带和两个卷轴都完整可见，没有被边框挡住。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "磁带窗口",
+            "橙色细带",
+            "两个卷轴"
+          ],
+          "input_full_refs": [
+            "M2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "橙色按键按进机身里",
+          "target": "buttons.play",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "橙色按键陷入机身，明显低于其他三个按键；没有位移、向外凸出或只变色不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "下沿陷得比上沿更深",
+          "target": "buttons.play",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "按下的橙色按键是倾斜的，下端比上端陷得更深；整块平移或上端更深不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "note": "按键很小，角度只看方向和有无倾斜。露出相邻按键侧面和地面阴影是按下的结果，不另设条件。",
+          "input_full_refs": [
+            "M2.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "颜色也更深",
+          "target": "buttons.play",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "按下后橙色按键的橙色比默认状态深。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "除了这些变化，画面一直是静止的",
+          "target": "buttons.light",
+          "applies_when": "宽屏；从默认状态点击一次可用入口，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
+          "check": "打开后其他三个按键的位置和颜色不变。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "playing",
+          "required_objects": [
+            "buttons.light"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "三个浅色按键"
+          ],
+          "input_full_refs": [
+            "M2.4"
+          ],
+          "source_basis": "推断：由“除了这些变化，画面一直是静止的”推出，没有列出的部分都不变"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "再点一次图标或者橙色按键，全部恢复原样",
+          "target": "radio",
+          "applies_when": "宽屏；点击后再次点击可用入口，指针移到空白处，等待 1 秒后采证，与初始默认状态对比。",
+          "check": "再次点击后，仓门和橙色按键的外观都与初始默认状态相同。按字面判：打开时本就没变的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "back_to_default",
+          "required_objects": [
+            "door",
+            "buttons.play"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "仓门",
+            "橙色按键"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动悬停/点击采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一检查模板作用在并列对象、视口或状态上的条件合为一条，只判一次、定一档；成员见各条 members。部件颜色按近黑、米白、橙色三组合并；缺失的部件由其存在条件判，颜色条只判已出现的部件，某组部件全部缺失时该条判 FAIL。",
+    "facts": "能独立失败的事实各写一条：有无与位置、形状、比例、大小、颜色、状态分开。",
+    "consequences": "由另一条件必然带来的结果不重复设条件（孔阵整体接近正方形、上边框挡住窗口上部、按下后露出相邻侧面和阴影）。",
+    "entries": "两个点击入口各一条；打开和还原的结果经任一可用入口采证，不按入口重复。"
+  },
+  "score_modules": {
+    "status": "用户 2026-12-21 按 input 1.2 的组成部分指定划分与上限；在任何模型输出生成前设定。悬停和点击条件按所属对象归入模块。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与背景",
+        "cap": 0.5,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "喇叭图标",
+        "cap": 0.5,
+        "requirements": [
+          "SR-02",
+          "DR-02"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "投影",
+        "cap": 2,
+        "requirements": [
+          "SR-03"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "收音机",
+        "cap": 7,
+        "requirements": [
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "DR-03"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C1",
+        "object": "icon",
+        "viewport": "wide",
+        "downstream": [
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-02.C4",
+          "DR-02.C5"
+        ],
+        "when": "确认没有喇叭图标；只是位置不对时照常判"
+      },
+      {
+        "upstream": "SR-03.C1",
+        "object": "shadow",
+        "viewport": "wide",
+        "downstream": [
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C5",
+          "SR-03.C6"
+        ],
+        "when": "确认没有任何投影；只是方向不对时照常判"
+      },
+      {
+        "upstream": "SR-06.C2",
+        "object": "slider.knob",
+        "viewport": "wide",
+        "downstream": [
+          "SR-06.C3",
+          "SR-06.C4"
+        ],
+        "when": "确认没有滑块"
+      },
+      {
+        "upstream": "SR-06.C5",
+        "object": "slider.track",
+        "viewport": "wide",
+        "downstream": [
+          "SR-06.C6",
+          "SR-06.C7",
+          "SR-06.C8"
+        ],
+        "when": "确认没有竖槽"
+      },
+      {
+        "upstream": "SR-08.C1",
+        "object": "speaker",
+        "viewport": "wide",
+        "downstream": [
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6"
+        ],
+        "when": "确认没有任何孔阵；只是排列不对时照常判"
+      },
+      {
+        "upstream": "SR-09.C1",
+        "object": "buttons",
+        "viewport": "wide",
+        "downstream": [
+          "SR-09.C2",
+          "SR-09.C3",
+          "SR-09.C4",
+          "SR-09.C5",
+          "SR-09.C6",
+          "SR-09.C7",
+          "DR-03.C1",
+          "DR-03.C2",
+          "DR-03.C3",
+          "DR-03.C6",
+          "DR-03.C7",
+          "DR-03.C8",
+          "DR-03.C9"
+        ],
+        "when": "确认没有按键；只有橙色按键缺失才阻断橙色按键相关条件"
+      },
+      {
+        "upstream": "SR-10.C1",
+        "object": "bay",
+        "viewport": "wide",
+        "downstream": [
+          "SR-10.C2",
+          "SR-10.C3",
+          "SR-10.C4",
+          "SR-11.C3"
+        ],
+        "when": "确认没有磁带仓；只是没有深度时仅阻断内壁和磁带靠里两条"
+      },
+      {
+        "upstream": "SR-10.C5",
+        "object": "door",
+        "viewport": "wide",
+        "downstream": [
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "DR-03.C4",
+          "DR-03.C5"
+        ],
+        "when": "确认没有仓门"
+      },
+      {
+        "upstream": "SR-10.C9",
+        "object": "door",
+        "viewport": "wide",
+        "downstream": [
+          "SR-10.C10"
+        ],
+        "when": "确认默认状态仓门没有打开"
+      },
+      {
+        "upstream": "SR-11.C1",
+        "object": "tape",
+        "viewport": "wide",
+        "downstream": [
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-11.C6",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9",
+          "SR-11.C10",
+          "SR-11.C11",
+          "SR-10.C8",
+          "DR-03.C5"
+        ],
+        "when": "确认没有磁带"
+      },
+      {
+        "upstream": "SR-11.C7",
+        "object": "tape.line",
+        "viewport": "wide",
+        "downstream": [
+          "SR-11.C8",
+          "SR-11.C9"
+        ],
+        "when": "确认没有细条"
+      },
+      {
+        "upstream": "SR-11.C10",
+        "object": "tape.reels",
+        "viewport": "wide",
+        "downstream": [
+          "SR-11.C11"
+        ],
+        "when": "确认没有卷轴"
+      },
+      {
+        "upstream": "DR-02.C3",
+        "object": "icon",
+        "viewport": "wide",
+        "downstream": [
+          "DR-02.C4",
+          "DR-03.C4",
+          "DR-03.C5",
+          "DR-03.C6",
+          "DR-03.C7",
+          "DR-03.C8"
+        ],
+        "when": "仅当点击喇叭图标与点击橙色按键都确认无法打开；有一个入口可用就经它采证"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "机身厚度 / 画面上两面宽度比": "机身实际厚度与转角是两件事。",
+      "默认打开 / 点击后合上": "仓门的两个状态分别判。",
+      "悬停变深 / 按下变深": "两个状态；按下采证时指针已移开。",
+      "多余元素": "只由 SR-01.C2 判；缺少部件由该部件的存在条件判。",
+      "部件颜色": "只由 SR-05 的三条颜色组判，部件自身条件不看颜色。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C7",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C8",
+        "target": "icon",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "shadow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "shadow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "shadow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "shadow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "shadow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "shadow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "shadow.edge",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C7",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C8",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C9",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C10",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C11",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C12",
+        "target": "radio",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "radio.front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "radio.top",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "radio.side",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "radio.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "parts.dark",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "parts.light",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "parts.orange",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "seams",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "slider.knob",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "slider.knob",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "slider.knob",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "slider.track",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C6",
+        "target": "slider.track",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C7",
+        "target": "slider.track",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C8",
+        "target": "slider.track",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C4",
+        "target": "front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C5",
+        "target": "front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "speaker",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "speaker",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "speaker",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "speaker",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "speaker",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C6",
+        "target": "speaker",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C1",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C2",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C3",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C4",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C5",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C6",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C7",
+        "target": "buttons",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C1",
+        "target": "bay",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C2",
+        "target": "bay",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C3",
+        "target": "bay",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C4",
+        "target": "bay",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C5",
+        "target": "door",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-10.C6",
+        "target": "door",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-10.C7",
+        "target": "door",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-10.C8",
+        "target": "door",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-10.C9",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C10",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C1",
+        "target": "tape",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C2",
+        "target": "tape",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C3",
+        "target": "tape",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C4",
+        "target": "tape",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C5",
+        "target": "tape",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C6",
+        "target": "tape",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C7",
+        "target": "tape.line",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C8",
+        "target": "tape.line",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C9",
+        "target": "tape.line",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C10",
+        "target": "tape.reels",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "SR-11.C11",
+        "target": "tape.reels",
+        "state": "default_and_playing"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "page",
+        "state": "idle"
+      },
+      {
+        "evidence_id": "DR-02.C1",
+        "target": "icon",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-02.C2",
+        "target": "icon",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-02.C3",
+        "target": "icon",
+        "state": "toggle_sequence"
+      },
+      {
+        "evidence_id": "DR-02.C4",
+        "target": "icon",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-02.C5",
+        "target": "icon",
+        "state": "back_to_default"
+      },
+      {
+        "evidence_id": "DR-03.C1",
+        "target": "buttons.play",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-03.C2",
+        "target": "buttons.play",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-03.C3",
+        "target": "buttons.play",
+        "state": "toggle_sequence"
+      },
+      {
+        "evidence_id": "DR-03.C4",
+        "target": "door",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-03.C5",
+        "target": "door",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-03.C6",
+        "target": "buttons.play",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-03.C7",
+        "target": "buttons.play",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-03.C8",
+        "target": "buttons.play",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-03.C9",
+        "target": "buttons.light",
+        "state": "playing"
+      },
+      {
+        "evidence_id": "DR-03.C10",
+        "target": "radio",
+        "state": "back_to_default"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "Claude implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-22",
+    "checked": [
+      "source quotes are literal substrings of final input.json paragraphs",
+      "every input_full item is covered by at least one rule",
+      "module and dependency IDs resolve"
+    ],
+    "not_performed": [
+      "independent review",
+      "pipeline GT self-test"
+    ]
+  },
+  "evidence_count": {
+    "static": 84,
+    "dynamic": 16,
+    "total": 100
+  }
+}

@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | [项目背景](../reference/docs/PROJECT_BACKGROUND.md) | 明白基准测什么、为什么只要难题、什么作品能改成案例 |
 | 2 | 本页 | 步骤、标准、协作规则 |
-| 3 | [reference/examples/](../reference/examples/) | 看 4 个 input 写法样例；完成态样板（GT、input、规则一起）见 [reference/examples_finished/](../reference/examples_finished/) |
+| 3 | [reference/examples_finished/](../reference/examples_finished/) | 看完成态样板（GT、input、规则），知道成品长什么样 |
 | 4 | [archive/screening.csv](archive/screening.csv) | 看 265 条早期判断的写法，尤其是 7 条 accept 和被用户否掉的 U1、U2 |
 | 5 | [reference/dedupe_index.csv](../reference/dedupe_index.csv) | 主仓库全部 227 例的档位、来源链接和一句话背景，避免题材重复（链接级去重由脚本自动完成） |
 
@@ -62,8 +62,8 @@ git commit -m "认领：dot 第01轮" && git push origin main          # 4 立�
 | 4 筛选 | 读源码、看渲染，定档位、难度特征、JS 处理、去留 | `batches/<批次>/screening.csv` | 做 |
 | **检查点 A** | **用户从“建议入库”里挑选** | — | **停在这里** |
 | 5 入库 | 分配案例编号（从 `case-228` 起），生成案例目录，写台账 | `cases/case-NNN-TX/`、`cases/registry.csv` | **dot 执行，由用户触发** |
-| 6 加工 | 先把 `source.html` 改造成准静态 GT，再由 GT 写 input | 案例目录 | **duet 执行**，见 [cases/README.md](../cases/README.md) |
-| **检查点 B** | **用户在本地审核 GT 与 input**，通过后 duet 才写规则草稿，规则再由用户审核 | — | 停在这里 |
+| 6 加工 | 按案例构建流程：GT → 完整版 → 规则 → input → 一致性检查 | 案例目录 | **duet 执行**，见 [cases/README.md](../cases/README.md) |
+| **检查点 B** | **加工的每一步都由用户审核**，通过后 duet 才做下一步 | — | 停在这里 |
 
 采集区只做第 1—4 步；第 5、6 步在 `cases/` 工作区进行。**入库后的参考答案（GT）会被改造成准静态：没有动画，只保留简单交互**，所以选题时要看“去掉动画之后还剩下多少难点”（空间关系、排版、遮挡、对齐、复杂布局、简单交互里的状态逻辑），难点只在动画里的作品价值有限，筛选备注里要写明。入库只在用户标 1 之后执行，不自行入库。
 
@@ -242,7 +242,7 @@ JS、外部字体、外部图片、普通链接都已放开，**原样保留**�
 
 - 小游戏不是不收，只是少收：**每轮建议入库的清单里，小游戏类最多 1 例**，而且要是库里没有的玩法。
 - 在 `decide.py` 的备注开头标明题材：`[网页]`、`[动画]`、`[游戏]`，方便用户按题材挑选。
-- 题材偏好不改变阈值。网页类也必须够难，普通的登录页、定价表、营销落地页照样拒收。各类样例见 [reference/examples/](../reference/examples/)。
+- 题材偏好不改变阈值。网页类也必须够难，普通的登录页、定价表、营销落地页照样拒收。成品样例见 [reference/examples_finished/](../reference/examples_finished/)。
 
 ## 7. 交付
 

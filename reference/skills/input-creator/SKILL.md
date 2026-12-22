@@ -3,6 +3,8 @@ name: input-creator
 description: 为 case-collection 仓库的案例生成或优化 input.json，使它像产品写给前端开发的需求：只写结果，写得短，按整体→部件→位置→外观表达。不用于写评测规则或打分。
 ---
 
+> **已停用（2026-12-22）：不要使用。** 新案例按 [case-construction](../case-construction/SKILL.md) 执行；本文件的字段分工、数值和 `forbidden` 要求与新流程冲突，仅为追溯保留。
+
 # input 编写与优化
 
 input 是写给前端开发的需求：这是什么、由什么组成、各在哪、长什么样。只写判得出对错的结果，不写做法。

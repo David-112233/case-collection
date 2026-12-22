@@ -22,10 +22,11 @@
 
 ## 对 Duet 写规则的影响
 
-1. 规则文件要有 `score_modules`（模块名、上限、所含 Requirement），上限合计 10，**草稿阶段先提议上限和理由，等用户在冻结时确认**。
+1. 规则文件要有 `score_modules`（模块名、上限、所含 Requirement），上限合计 10，**上限由用户定**，不要自行再拆小上限。
 2. 同一检查模板作用在多屏或多对象上的条件，写成一条，不要拆成每个对象一条。各对象内容不同的文字、图片地址、各自的顺序不算并列。
 3. 交互条件写在对应对象的 Requirement 里，不要单开动态部分。
-4. 样板见 `reference/examples_finished/`，最新写法看 case-232、case-227（并列合并后的 30 条）。
+4. 写规则按 `case-construction` 第二步：依据 `input_full.json`，能独立失败的事实各写一条；**模块分值由用户定**。第四步后规则来源改到最终 `input.json`，规则不得比 input 更细。
+5. 样板见 `reference/examples_finished/`，首选 case-231（本流程范例）。
 
 ## 对 Judge 的影响
 
