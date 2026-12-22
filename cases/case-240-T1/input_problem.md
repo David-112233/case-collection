@@ -55,3 +55,7 @@ v2 原样归档在 `versions/v2/input.json`。依据 GT 云端截图（1280×800
 - **forbidden 清空，motion 留空；** “静态”“正面平视”写进 business_background。字体仍只写风格，不写字体名（v1 有 Catamaran、Jura、Tulpen One，要点名可从 versions/v1 恢复）。
 
 规则草稿需跟着改：G5.1–G5.3 删除；SR-01 C3 改引 business 的“正面平视”；SR-02 C3、C7 删除，C4 改为“四周留窄边、边条稍宽”；所有“宽 N 个单位”的条件（SR-03 C2/C3/C4/C5/C8、SR-05 C1、SR-06 C1、SR-07 C1/C2）改为按 17 列 6 行的占格写，只保留清单里写明跨格的；SR-03 C2 删四角缺口；SR-04 C2 删辐条、小圆圈小方框；SR-06 C3 改为 3、2、3、2 分组；SR-08 C1 “2×2”改为“4 个点”；新增三条颜色（扬声器小孔、屏幕默认白、按钮默认深灰）。
+
+## v4 小改（2026-12-22，duet，Rong 授权“input.json 也可以修改”）
+
+v3 归档在 `versions/v3/input.json`。屏幕里的走带线 GT 是灰色，而 v3 写“屏幕里没说颜色的内容为白色”，两者冲突；改为“灰色走带线”（只加两个字）。规则 manual_v2 按此写。

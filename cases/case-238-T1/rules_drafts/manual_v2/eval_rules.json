@@ -1,0 +1,957 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-238",
+  "tier": "T1",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "revision": "manual_v2",
+  "revision_history": [
+    {
+      "revision": "manual_v1",
+      "date": "2026-12-08",
+      "note": "按旧 input（v1/v2）写的草稿，保留在 rules_drafts/manual_v1/。"
+    },
+    {
+      "revision": "manual_v2",
+      "date": "2026-12-22",
+      "note": "按 input v3 重写引文；删去用户 12-22 确认的“原文、常识和可查资料都推不出”的条件；删去“没有其他内容”这类废话条件；forbidden 清空后，无动画、无滚动条等改由 business/layout 的原文承担。"
+    }
+  ],
+  "input_sha256": "045fc7040399f4846f265137e8f56df088c6c43f16f8e35cba1106c70ba63483",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_approved",
+    "note": "input v3（2026-12-08 duet 按精简版 input-creator 改写），用户 2026-12-22 通过。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json v3，加上常识和真实磁带的公开知识（每处在 note 里写明）。forbidden 为空，没有门禁 G5.n；“静态呈现”写成 DR-01。",
+    "gt": "ground_truth.html = source.html 只删 CodePen 样板。GT 只用于自测，不作要求来源。",
+    "model_outputs": "Frozen before any model output of this case was read."
+  },
+  "render_baseline": {
+    "status": "FROZEN",
+    "states": [
+      "default",
+      "idle",
+      "hover",
+      "click"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ]
+    },
+    "note": "所有条件在 1280×800 采证；页面比视口高时采整页截图。",
+    "resources": "外部字体加载失败影响判定的记 UNRESOLVED。"
+  },
+  "member_policy": {
+    "cassette": "磁带指左边的部件：外壳、标签区、长条（含卷轴孔与窗）、磁头区、螺丝。",
+    "card": "歌单卡指右边的部件：表头、横线纸、三栏内容、投影。",
+    "columns": "左中右三栏按位置识别，不依赖 DOM 结构或类名。"
+  },
+  "granularity_policy": {
+    "members": "同一句里并列、谓语相同的成员合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "facts": "部件的存在、位置、颜色分开；文字的字体与颜色分开（SR-09.C5/C6）。",
+    "same_fact": "功能与布局对同一部件各说一次的合为一条。"
+  },
+  "measure_policy": {
+    "judge": "本轮由 Claude 看截图、读 DOM 计算样式与几何逐条判定（用户 2026-12-22 指示，不调用 Judge API）。",
+    "qualitative_words": "“差不多大”“窄缝”“靠近顶部”“大部分”“略微伸出”“低一点”只按明显偏离判不满足；色名只判色系。",
+    "visibility": "被其他部件挡住、看不清的成员按看得见的部分判，看不见的不因此判不满足。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "description": "页面背景",
+      "target": "page",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "页面背景为白色",
+          "target": "page.background",
+          "check": "页面背景是白色（纯白或几乎纯白）。灰色、米色、彩色，或带渐变、纹理、图案的背景不满足。歌单卡的投影不算背景。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page.background"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "description": "两个部件的排列",
+      "target": "layout",
+      "source_fields": [
+        "business_background",
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background",
+            "functional_requirements"
+          ],
+          "source_quote": "页面左边是磁带，右边是歌单卡，两者并排",
+          "target": "layout.order",
+          "check": "页面上左右并排两个部件：左边是磁带，右边是歌单卡；磁带是正面平视的平面图（正对观者、没有透视）。缺任一部件、左右颠倒、上下排列或磁带不是正面平视的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette",
+            "card"
+          ],
+          "note": "“正面平视”来自 business_background。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "磁带和歌单卡差不多大",
+          "target": "layout.size",
+          "check": "磁带与歌单卡的可见宽度和高度都相近，没有一个明显比另一个大（投影不计入）。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette",
+            "card"
+          ],
+          "note": "manual_v1 的“宽度相同”“高度相近”两条合为一条。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "顶端对齐，中间留一道窄缝",
+          "target": "layout.align",
+          "check": "磁带与歌单卡的顶边在同一水平线上，二者之间有一道窄的空隙：既不相接或重叠，也没有宽到超过一个部件宽度的几分之一。顶边明显错开、相接重叠或间距很宽的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette",
+            "card"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "整体水平居中、靠近页面顶部",
+          "target": "layout.position",
+          "check": "两个部件合起来的包围盒在 1280 宽视口中水平居中（左右留白基本相等），顶边靠近页面顶部（上方只有较小的留白）。明显偏左或偏右、或在页面竖直中部及以下的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette",
+            "card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "description": "磁带外壳与螺丝",
+      "target": "cassette.shell",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "圆角矩形外壳",
+          "target": "cassette.shell.shape",
+          "check": "磁带外壳是横向（宽大于高）的圆角矩形。竖向、正方形、直角或圆形的不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.shell"
+          ],
+          "note": "横向由真实磁带的形状推出。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "四角各有一颗螺丝",
+          "target": "cassette.screws",
+          "check": "外壳四个角上各有一颗圆形螺丝，每颗都贴近所在的角。少于或多于四颗、不是圆形、明显离开角落的，不满足，按出错的螺丝数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.shell"
+          ],
+          "note": "螺丝是圆形由常识推出。"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "description": "标签区",
+      "target": "cassette.label",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "标签区占外壳上部的大部分",
+          "target": "cassette.label.box",
+          "check": "外壳上部有一块标签区，占据外壳上部的大部分。没有标签区、只占一小块或不在上部的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.label",
+            "cassette.shell"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "上半部写着标题“Cassette tape & label box”，标题下有一条虚线",
+          "target": "cassette.label.title",
+          "check": "标签区上半部写着标题“Cassette tape & label box”，在标签区内大致水平居中；标题下方有一条虚线，横过标签区的大部分宽度。缺标题、文字不对、明显偏到一侧、缺虚线、虚线是实线或很短的，不满足，按出错的项数在档内取值。大小写不计。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.label"
+          ],
+          "note": "标题居中、虚线横过大部分宽度是标签上标题加书写线的常规排法；颜色由 SR-09 负责。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "下半部为深灰色，白色与深灰色之间以几道横条纹过渡",
+          "target": "cassette.label.lower",
+          "check": "标签区下半部是深灰色；白色上半部与深灰色下半部之间有几道横向条纹，条纹的宽窄变化让颜色从白逐渐过渡到深灰（越往下深色越多、白色越少）。下半部不是深灰、没有条纹、只有一条或宽窄不变看不出过渡的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.label"
+          ],
+          "note": "“过渡”即宽窄渐变；条数不计。"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "description": "长条、卷轴孔与窗",
+      "target": "cassette.reel_band",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "横在标签区中部的一条两端为半圆的长条，长条里左右各有一个卷轴孔，中间是一扇窗",
+          "target": "cassette.reel_band.parts",
+          "check": "标签区中部横着一条两端为半圆的长条，长条里从左到右依次是左卷轴孔、窗、右卷轴孔。缺长条、两端不是半圆、缺任一部分或顺序不对的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.reel_band"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "长条压在标签区白色与深灰色的交界处",
+          "target": "cassette.reel_band.position",
+          "check": "长条在标签区内大致水平居中，并且横跨白色上半部与深灰色下半部的交界：上部在白色区、下部在深灰色区。明显偏左偏右、整条落在白色区或深灰色区内的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.reel_band",
+            "cassette.label"
+          ],
+          "note": "水平居中来自“横在标签区中部”。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "两端离标签区边缘各留一段，露出条纹",
+          "target": "cassette.reel_band.width",
+          "check": "长条比标签区窄，左右两端离标签区边缘各留一段距离，条纹在长条左右两侧都看得到。与标签区同宽或更宽、两侧看不到条纹的，不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.reel_band",
+            "cassette.label"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "长条里左右各有一个卷轴孔",
+          "target": "cassette.reels.look",
+          "check": "两个卷轴孔都是圆孔，孔里有一圈沿圆周排列的小齿（真实磁带卷轴孔的样子），两孔大小基本相同，相对长条左右对称。任一孔不是圆形、看不出小齿、两孔大小明显不同或明显不对称的，不满足，按出错的项数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.reels"
+          ],
+          "note": "小齿、等大、对称由真实磁带推出；齿数不计。manual_v1 的“深色圆环与浅色外环”已删。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "中间是一扇窗",
+          "target": "cassette.window.shape",
+          "check": "两个卷轴孔中间有一扇带边框的横向矩形窗（真实磁带的观察窗）。不是矩形、竖向、没有边框或明显偏向一个卷轴孔的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.window"
+          ],
+          "note": "形状和边框由真实磁带推出。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "透过窗能看到磁带大多绕在左边一卷上",
+          "target": "cassette.window.tape",
+          "check": "透过窗能看到磁带：左边一大卷占窗的大部分，边缘是弧形；右边只有很薄的一卷（窗的右端露出一段弧边或很窄的一条）。窗里看不到磁带、大卷在右边、两卷一样大的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.window"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "description": "磁头区",
+      "target": "cassette.head",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "磁头区底边略微伸出外壳下沿",
+          "target": "cassette.head.shape",
+          "check": "外壳底部正中有一块上窄下宽的梯形磁头区，明显窄于外壳；它的底边略微伸出外壳下沿。不是梯形、上宽下窄、不居中、与外壳差不多宽、底边没有伸出或伸出很多的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.head",
+            "cassette.shell"
+          ],
+          "note": "梯形、居中来自功能“外壳底部居中的一块梯形磁头区”；上窄下宽、窄于外壳由真实磁带推出。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "4个小圆孔中，外侧两个比内侧两个低一点",
+          "target": "cassette.head.holes",
+          "check": "磁头区上有 4 个小圆孔，左右对称，外侧两个比内侧两个低一点。孔数不是 4、不是圆孔、明显不对称、外侧不比内侧低的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.head"
+          ],
+          "note": "左右对称由真实磁带推出。"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "description": "歌单卡内容",
+      "target": "card",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左边是黑底白字的方块“A”和“Side A”，右边是黑底白字的方块“B”和“Side B”，表头下有一条粗横线",
+          "target": "card.header",
+          "check": "歌单卡顶部有表头：左边是黑底白字的方块“A”，紧跟文字“Side A”；右边是黑底白字的方块“B”，紧跟文字“Side B”，B 这一组在卡片右半边；表头下方有一条粗横线。任一方块不是黑底白字、字母或文字不对、B 组不在右半边、缺粗横线的，不满足，按出错的项数在档内取值。大小写不计。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card.header"
+          ],
+          "note": "B 组在右半边与圆点列在中线附近一致（manual_v1 SR-07.C2 并入）；横线颜色由 SR-09 负责。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左栏写着“Demo —”，下一行写着“I'm not good at lorem ipsum”",
+          "target": "card.left",
+          "check": "表头以下的左栏有一行“Demo —”，其下一行是“I'm not good at lorem ipsum”。缺行、文字不对、两行顺序颠倒的，不满足。标点的直弯引号和破折号写法不计。",
+          "kind": "text",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card.body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "右栏写着“Any text — Not just song names”",
+          "target": "card.right",
+          "check": "表头以下的右栏写着“Any text — Not just song names”（可以折成两行）。缺失或文字不对的不满足。破折号写法不计。",
+          "kind": "text",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card.body"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "歌单卡的圆点列在卡片中线附近，从表头下一直排到卡片底部",
+          "target": "card.dots",
+          "check": "卡片中线附近有一列竖向排列的小圆点，每行一个，从表头下方一直排到卡片底部。没有圆点、不在中线附近、一行多个或只排到一半的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card.body"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "左右两栏的文字从表头下第二行写起，落在横线上",
+          "target": "card.text_on_lines",
+          "check": "左右两栏的文字都从表头下方第二行开始（第一行空着），每行文字的底部落在一条横线上，像写在横线纸上。从第一行开始、文字压在横线中间或悬在两线之间的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card.body"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "description": "歌单卡外观",
+      "target": "card.look",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "歌单卡为白底浅灰横线，表头一行没有横线",
+          "target": "card.paper",
+          "check": "表头以下的卡片是白底的横线纸：每行一条浅灰色横线，从表头下排到卡片底部；表头这一行是白色，没有横线。没有横线、横线是深色或彩色、表头也画了横线的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "卡片四周有淡淡的投影",
+          "target": "card.shadow",
+          "check": "卡片四周有一圈淡淡的、柔和的投影。没有投影、投影很重很硬或只在一侧的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "card"
+          ],
+          "note": "manual_v1 的“细灰边和白色内框”已删。"
+        }
+      ]
+    },
+    {
+      "id": "SR-09",
+      "dimension": "static",
+      "description": "线条、配色与字体",
+      "target": "colors",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "磁带用黑色细线勾勒",
+          "target": "cassette.lines",
+          "check": "磁带各部分的轮廓线都是黑色细线。没有轮廓线、线条是灰色或彩色、线条很粗的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "外壳、标签区上半部、长条和磁头区为白色",
+          "target": "cassette.white_parts",
+          "check": "外壳、标签区上半部、长条和磁头区都是白色。任一成员是灰色、彩色或深色即不满足，按出错的成员数在档内取值。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette"
+          ],
+          "note": "manual_v1 把“卷轴孔”列为白色，与 input 冲突，已删。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "螺丝、卷轴孔、窗和窗里的磁带为深浅不一的灰色",
+          "target": "cassette.grey_parts",
+          "check": "螺丝、卷轴孔（孔的边圈和小齿；孔中透出的底色不算）、窗和窗里的磁带都是灰色，各处的灰有深有浅、不全一样。任一成员是白色、纯黑或彩色即不满足，按出错的成员数在档内取值；所有灰色都同一种深浅的也不满足。被其他部件挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "标题下的虚线为灰色，表头下的粗横线和圆点为黑色",
+          "target": "lines.color",
+          "check": "磁带标题下的虚线是灰色；歌单卡表头下的粗横线和中栏的圆点是黑色。任一颜色不对即不满足，按出错的项数在档内取值。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.label",
+            "card"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "除“A”“B”外，文字都是黑色、圆润随意的手写体",
+          "target": "text.font",
+          "check": "除“A”“B”两个方块里的字母外，页面上所有文字（磁带标题、“Side A”“Side B”、两栏文字）都是同一种笔画圆润、随意的手写体。印刷体（普通无衬线、衬线、等宽）或不同部分用了不同字体的，不满足，按用错字体的文字块数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.label",
+            "card"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "除“A”“B”外，文字都是黑色",
+          "target": "text.color",
+          "check": "除“A”“B”两个方块里的白字外，页面上所有文字都是黑色（或近黑）。灰色、彩色文字不满足，按出错的文字块数在档内取值。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "cassette.label",
+            "card"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "description": "静态呈现",
+      "target": "page",
+      "source_fields": [
+        "business_background"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background"
+          ],
+          "source_quote": "静态呈现",
+          "target": "page.static",
+          "check": "页面加载 1 秒后静置 2 秒，前后截图相同；鼠标悬停在磁带、歌单卡上，以及各点击一次，画面都不变化（光标除外）。有持续或循环动画、悬停或点击引起可见变化的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "idle,hover,click",
+          "required_objects": [
+            "page"
+          ],
+          "note": "manual_v1 的门禁 G5.3 改由 business_background“静态呈现”承担，作为普通条件计分。"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C1",
+        "downstream": [
+          "SR-02.C2",
+          "SR-02.C3"
+        ],
+        "when": "确认缺磁带或缺歌单卡时，两者之间的比较条件无法成立。"
+      },
+      {
+        "upstream": "SR-04.C1",
+        "downstream": [
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-05.C2",
+          "SR-05.C3"
+        ],
+        "when": "确认没有标签区时，标签区及长条相对标签区的条件无法成立。"
+      },
+      {
+        "upstream": "SR-05.C1",
+        "downstream": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6"
+        ],
+        "when": "确认没有长条时，只阻断涉及缺失部分的条件。"
+      },
+      {
+        "upstream": "SR-07.C1",
+        "downstream": [
+          "SR-09.C4"
+        ],
+        "when": "确认没有表头时，粗横线颜色无法成立。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "duet 2026-12-08 提议，用户 2026-12-22 要求直接完整评测、未另定，按提议冻结；看到输出后不改",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面、排列与静态",
+        "cap": 1,
+        "requirements": [
+          "SR-01",
+          "SR-02",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "磁带（外壳、标签区、长条与窗、磁头区）",
+        "cap": 5,
+        "requirements": [
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "歌单卡（内容与外观）",
+        "cap": 2.5,
+        "requirements": [
+          "SR-07",
+          "SR-08"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "线条、配色与字体",
+        "cap": 1.5,
+        "requirements": [
+          "SR-09"
+        ]
+      }
+    ],
+    "cap_basis": "磁带是主体、细节最多，给 5；歌单卡 2.5；线条、配色与字体横跨两个部件，单列 1.5；页面、排列与静态 1（duet 2026-12-08 提议，静态条件并入 M1）。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-22",
+    "checked": [
+      "source quotes are exact substrings of input v3",
+      "every condition traceable to input text, common sense or public knowledge",
+      "parallel-member merging",
+      "module caps sum to 10",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "release package / target binding (user: Claude judges directly)",
+      "Judge API (user: not used)"
+    ]
+  },
+  "evidence_count": 32,
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-22",
+    "user_words": "好，按这16条修改规则草稿，其他条件和input.json也可以修改，修改的最终目的就是让规则检验模型是否能够通过需求、常识和可以通过查找资料获取的知识来完成任务。然后开始进行完整的自动化评测流程。",
+    "before_outputs": true,
+    "note": "按用户原话冻结后才读取任何模型输出；模块上限用 duet 2026-12-08 的提议（用户未另定），看到输出后不改。本轮 Judge 由 Claude（Agent）逐条担任，不调用 Judge API（用户原话）。"
+  }
+}

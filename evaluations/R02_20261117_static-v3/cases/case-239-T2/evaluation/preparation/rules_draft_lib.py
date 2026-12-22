@@ -49,7 +49,9 @@ def req(rid, dim, desc, target, evs):
 
 def build(case_dir, tier, S, D, modules, cap_basis, *, input_note, source_policy, render_baseline,
           granularity_policy, measure_policy, prerequisites, member_policy=None, forbidden_gates=None,
-          merge_notes=(), open_points=(), input_status="input_draft"):
+          merge_notes=(), open_points=(), input_status="input_draft", revision="manual_v1", rule_status="DRAFT_PENDING_USER_REVIEW",
+          revision_history=(), cap_status="duet 2026-12-08 提议，待用户定；冻结时确认", review_intro=None, review_date="2026-12-08",
+          freeze=None, draft_checked=None, draft_not_performed=None):
     """forbidden_gates: one dict per input.forbidden item, in order: {"check": how it is checked, "overlap": ...}."""
     case = REPO / 'cases' / case_dir
     inp = json.loads((case / 'input.json').read_text())
@@ -79,7 +81,7 @@ def build(case_dir, tier, S, D, modules, cap_basis, *, input_note, source_policy
     n_ev = sum(len(r["mandatory_evidence"]) for r in allreq)
     rules = {
         "schema_version": "semantic-eval-rules/3.0", "case_id": case_id, "tier": tier,
-        "rule_status": "DRAFT_PENDING_USER_REVIEW", "revision": "manual_v1", "revision_history": [],
+        "rule_status": rule_status, "revision": revision, "revision_history": list(revision_history),
         "input_sha256": hashlib.sha256((case / 'input.json').read_bytes()).hexdigest(),
         "input_source": {"path": "input.json", "status": input_status, "note": input_note},
         "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
@@ -98,27 +100,29 @@ def build(case_dir, tier, S, D, modules, cap_basis, *, input_note, source_policy
         "scoring": {"note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
                     "gates": {"fatal": {"gate_ids": ["G1"]}, "ordinary": {"gate_ids": gate_ids}}},
         "score_modules": {
-            "status": "duet 2026-12-08 提议，待用户定；冻结时确认",
+            "status": cap_status,
             "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
             "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
             "modules": modules, "cap_basis": cap_basis, "timing": "规则草稿阶段提议，尚无模型输出。"},
-        "draft_review": {"reviewer": "duet (Claude) implementer self-review", "independent_review": False, "date": "2026-12-08",
-                         "checked": ["source quotes are exact substrings of input", "parallel-member merging", "same-fact ownership",
+        "draft_review": {"reviewer": "duet (Claude) implementer self-review", "independent_review": False, "date": review_date,
+                         "checked": draft_checked or ["source quotes are exact substrings of input", "parallel-member merging", "same-fact ownership",
                                      "module caps sum to 10", "check_rules.py structural check"],
-                         "not_performed": ["target registry / binding", "GT self-test against rules", "Judge run", "release freeze",
+                         "not_performed": draft_not_performed or ["target registry / binding", "GT self-test against rules", "Judge run", "release freeze",
                                            "API calls for rules", "model generation or scoring", "user acceptance"]},
         "evidence_count": n_ev,
     }
-    out = case / 'rules_drafts/manual_v1'
+    if freeze:
+        rules["freeze"] = freeze
+    out = case / 'rules_drafts' / revision
     out.mkdir(parents=True, exist_ok=True)
     (out / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + "\n")
 
     names = {r["id"]: r["description"] for r in allreq}
     warn = "" if input_status == "input_approved" else "**input 尚未经用户审核（阶段 input_draft），本草稿按当前 input 写；input 改动后规则要跟着改。** "
-    lines = [f"# {case_id} manual_v1 采分点审核稿", "",
-             f"2026-12-08，duet 起草，等用户审核。{warn}未冻结、未对 GT 跑规则自测、未调用 Judge、未生成或评分。", "",
+    intro = review_intro or f"2026-12-08，duet 起草，等用户审核。{warn}未冻结、未对 GT 跑规则自测、未调用 Judge、未生成或评分。"
+    lines = [f"# {case_id} {revision} 采分点审核稿", "", intro, "",
              f"**{len(allreq)} 条 Requirement，{n_ev} 条 mandatory Evidence。** 依据 [input.json](../../input.json)。规则：[eval_rules.json](eval_rules.json)。", "",
-             "## 模块与上限（duet 提议，待用户定）", "", "| 模块 | 上限 | Requirement |", "|---|---:|---|"]
+             f"## 模块与上限（{cap_status}）", "", "| 模块 | 上限 | Requirement |", "|---|---:|---|"]
     for m in modules:
         lines.append(f"| {m['id']} {m['name']} | {m['cap']:g} | " + "、".join(f"{x} {names[x]}" for x in m["requirements"]) + " |")
     lines += ["", f"依据：{cap_basis}", "", "## 并列条件的合并", ""]
@@ -141,6 +145,6 @@ def build(case_dir, tier, S, D, modules, cap_basis, *, input_note, source_policy
             lines.append(f"  - 判定：{e['decider']}；视口：{vp}；状态：{e['state']}；来源：{src}" + (f"。备注：{e['note']}" if e.get('note') else ""))
         lines.append("")
     (out / 'review.md').write_text("\n".join(lines))
-    res = subprocess.run([sys.executable, str(REPO / 'scripts/case_tools/check_rules.py'), str(case)], capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(REPO / 'scripts/case_tools/check_rules.py'), str(case), '--rules', f'rules_drafts/{revision}/eval_rules.json'], capture_output=True, text=True)
     print(res.stdout.strip())
     return res.returncode

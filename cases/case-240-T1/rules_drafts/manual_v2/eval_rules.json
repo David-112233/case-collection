@@ -1,0 +1,1036 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-240",
+  "tier": "T1",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "revision": "manual_v2",
+  "revision_history": [
+    {
+      "revision": "manual_v1",
+      "date": "2026-12-08",
+      "note": "按旧 input（v1/v2）写的草稿，保留在 rules_drafts/manual_v1/。"
+    },
+    {
+      "revision": "manual_v2",
+      "date": "2026-12-22",
+      "note": "按 input v3 重写引文；删去用户 12-22 确认的“原文、常识和可查资料都推不出”的条件；删去“没有其他内容”这类废话条件；forbidden 清空后，无动画、无滚动条等改由 business/layout 的原文承担。"
+    }
+  ],
+  "input_sha256": "5183dea23546ad9fe9852247ed0991356ca7c4925cd7a3ce292cf6516e6b6e25",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_approved",
+    "note": "input v4（v3 + “灰色走带线”，2026-12-22），用户 2026-12-22 通过。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "source_policy": {
+    "requirements": "input.json v4，加上常识和 OP-1 实物的公开外观（每处在 note 里写明）。forbidden 为空，没有门禁 G5.n；“静态呈现”写成 DR-01。",
+    "gt": "GT 只用于自测，不作要求来源。",
+    "model_outputs": "Frozen before any model output of this case was read."
+  },
+  "render_baseline": {
+    "status": "FROZEN",
+    "states": [
+      "default",
+      "idle",
+      "hover",
+      "click"
+    ],
+    "viewports": {
+      "desktop": [
+        1280,
+        800
+      ]
+    },
+    "note": "所有条件在 1280×800 采证；小部件多，另采机身左右两半的 2 倍放大图。",
+    "resources": "外部字体加载失败影响判定的记 UNRESOLVED。"
+  },
+  "member_policy": {
+    "grid": "控制区 17 列 6 行：列宽以第 3 行 17 个按钮格为准，部件“占几列几行”只判明显偏离。",
+    "rows": "第 1–6 行按控制区内从上到下的位置识别，不依赖 DOM 结构或类名。",
+    "buttons": "“小圆按钮”指第 1–6 行所有带图标或文字的圆形按钮，不含大旋钮、小旋钮、黑键、白键。"
+  },
+  "granularity_policy": {
+    "members": "同一句里并列、谓语相同的成员合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "facts": "部件的存在、位置、颜色分开。",
+    "same_fact": "功能与布局对同一部件各说一次的合为一条。"
+  },
+  "measure_policy": {
+    "judge": "本轮由 Claude 看截图（含放大图）、读 DOM 计算样式与几何逐条判定（用户 2026-12-22 指示，不调用 Judge API）。",
+    "qualitative_words": "“窄边”“稍宽”“偏左”“较大”“柔和”只按明显偏离判不满足；色名只判色系。",
+    "visibility": "被其他部件挡住、看不清的成员按看得见的部分判，看不见的不因此判不满足。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML forms a valid evaluable DOM; parser/environment failure alone is not model fatal failure.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "JS is allowed by the shared v2 policy; no blanket script/event-attribute violation.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "External fonts, font stylesheets, images and ordinary links are allowed; resource availability is checked separately.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "One complete HTML; page CSS embedded in head/style or style attributes; required JS embedded.",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden is empty; no case-specific prohibition is invented.",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "description": "页面与视角",
+      "target": "page",
+      "source_fields": [
+        "layout_constraints",
+        "business_background"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "页面背景为白色",
+          "target": "page.background",
+          "check": "页面背景是白色（纯白或几乎纯白）。灰色、米色、彩色，或带渐变、纹理、图案的背景不满足。机身的投影不算背景。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "page.background"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "位于视口正中",
+          "target": "body.position",
+          "check": "机身（不含投影）可见包围盒的中心与 1280×800 视口中心基本重合，水平和竖直都没有明显偏移。明显靠向一侧或一角的不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background"
+          ],
+          "source_quote": "正面平视",
+          "target": "view",
+          "check": "合成器以正面平视呈现：面板正对观者，看不到机身侧面厚度，没有透视汇聚或倾斜。斜视、侧视、带 3D 透视的不满足。按键、旋钮的浮雕阴影不算透视。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "description": "机身、控制区与通用质感",
+      "target": "body",
+      "source_fields": [
+        "layout_constraints",
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "机身是横向的圆角矩形",
+          "target": "body.shape",
+          "check": "机身是横向（宽明显大于高）的圆角矩形。竖向、正方形、直角或圆形的不满足。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "机身为浅冷灰色",
+          "target": "body.color",
+          "check": "机身主色是浅冷灰色（明度高、略偏蓝的灰）。白色、暖灰、深灰或彩色的不满足。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "下方有柔和的投影",
+          "target": "body.depth",
+          "check": "机身下方有柔和的投影；机身边缘看得出一圈细微的高光与暗边（铝制机身倒角在左上光下的样子）。缺投影、投影很重很硬或不在下方、边缘完全没有明暗变化的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "边缘高光与暗边：依据 Teenage Engineering OP-1 实物（input 点名该产品，外观可查）。光源方向来自 layout“光从左上方照来”。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "控制区四周留窄边，右侧边条稍宽",
+          "target": "control.area",
+          "check": "机身左侧大部分是控制区，右侧是一条边条：控制区上、下、左三边离机身边缘各留一道窄边，右侧的边条比这些窄边宽。没有控制区、控制区居中或偏右、右侧没有边条或与窄边一样宽的，不满足，按出错的项数在档内取值。",
+          "kind": "geometry",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "控制区是17列、6行的方格，格与格之间有细缝",
+          "target": "control.grid",
+          "check": "控制区是一块深色底板（四角圆角，与机身一致），被细窄的深色缝分成 17 列、6 行的方格，缝是底板在格子之间露出的部分。行数不是 6、列格明显不对、没有深色缝、缝很宽、底板不是深色的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "底板与格缝为深色来自 layout；底板圆角由机身圆角推出。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "格子为浅灰色，像微微凸起的键帽",
+          "target": "control.cells",
+          "check": "各格是浅灰色方块，看起来像微微凸起的键帽（左上略亮）。格子是深色、彩色，或完全平涂看不出凸起的，不满足。被旋钮、屏幕、按钮占满的格子按看得见的格子判。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "小圆按钮和白键为浅灰色，它们和大旋钮都带浮雕般的立体阴影，光从左上方照来",
+          "target": "control.buttons",
+          "check": "所有小圆按钮都是浅灰色圆形，带浮雕般的立体阴影（左上亮、右下暗），看起来凸出于所在的格子；按钮上的图标和文字小而居中。任一按钮不是圆形、不是浅灰、没有明暗与阴影、图标文字偏到一边或撑满按钮的，不满足，按出错的按钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "图标文字小而居中是按钮的常识；白键的外观由 SR-07.C3 判。"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "description": "第 1、2 行部件",
+      "target": "rows12",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "第1、2行从左到右：扬声器格栅……黑色屏幕（占4列2行）；蓝、绿、白、橙4个大旋钮（各占2列2行）；最右一列上下两个小圆按钮",
+          "target": "rows12.order",
+          "check": "控制区第 1、2 行从左到右依次是：扬声器格栅；白色小旋钮及其下方的两个小圆按钮；黑色屏幕；四个大旋钮；最右一列上下两个小圆按钮。缺部件或顺序不对的，不满足，按出错的部件数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "扬声器格栅（小圆孔排成的方阵，占2列2行）",
+          "target": "rows12.speaker",
+          "check": "扬声器格栅是深灰色小圆孔排成的方阵，占 2 列、跨第 1、2 两行；点阵四个角缺几个孔，整体轮廓呈圆角。不是圆孔点阵、占格明显不对、孔不是深灰、四角是直角的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "小孔深灰来自 layout；四角圆角：依据 Teenage Engineering OP-1 实物（input 点名该产品，外观可查）。"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "白色小旋钮在格子里偏左，表面有一个小凹点",
+          "target": "rows12.small_knob",
+          "check": "第 1 行有一个白色小旋钮，所在格占 2 列，旋钮在格内偏左，带立体阴影，表面有一个小凹点。缺旋钮、不是白色、格宽明显不对、旋钮居中或偏右、没有阴影或凹点的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "占 2 列来自功能；立体阴影来自“光从左上方照来”。"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "其下两个小圆按钮（第2行，图标为对话气泡和节拍器）",
+          "target": "rows12.two_buttons",
+          "check": "小旋钮下方的第 2 行有两个小圆按钮，各占 1 列：左边是对话气泡图标，右边是节拍器图标。缺按钮、图标不对或左右颠倒、占格明显不对的，不满足，按出错的成员数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "各占 1 列由小旋钮占 2 列推出。"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "左上有一道斜向的淡白色反光",
+          "target": "rows12.screen",
+          "check": "有一块黑色屏幕，占 4 列、跨第 1、2 两行；屏幕左上方有一道斜向的淡白色（半透明）反光。屏幕不是黑色、占格明显不对、没有反光、反光不是斜向或不透明遮住内容的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "黑色、占 4 列 2 行来自功能“黑色屏幕（占4列2行）”。"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "蓝、绿、白、橙4个大旋钮（各占2列2行）",
+          "target": "rows12.knobs",
+          "check": "屏幕右侧有四个大旋钮，从左到右依次是蓝、绿、白、橙色，各占 2 列 2 行的格子，旋钮在格内居中。数量不对、颜色或顺序不对、格子大小明显不对、旋钮明显不居中的，不满足，按出错的旋钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "大旋钮外有一圈深灰细环，中间有一道横向的胶囊形凹槽",
+          "target": "rows12.knob_look",
+          "check": "四个大旋钮都是：外围一圈深灰色细环，里面是带浮雕阴影的彩色圆盘，圆盘中间有一道横向的胶囊形凹槽。任一旋钮缺细环、没有浮雕阴影、缺凹槽或凹槽是竖向的，不满足，按出错的旋钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "最右一列上下两个小圆按钮（上为橙色斜线加圆点图标，下为“⦿”和小字“COM”）",
+          "target": "rows12.right_buttons",
+          "check": "第 1、2 行最右一列有上下两个小圆按钮，各占 1 列：上面是橙色斜线加圆点的图标，下面是“⦿”配小字“COM”。缺按钮、图标或文字不对、上下颠倒的，不满足，按出错的成员数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "description": "屏幕内容",
+      "target": "screen",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "左上角方框里的“4”，上方中部的时间“0:05:13”和其下一排短刻度",
+          "target": "screen.top",
+          "check": "屏幕上显示：左上角一个方框，框内是数字“4”；上方中部是时间“0:05:13”，下方有一排短刻度；这些都是白色。缺任一项、文字不对、位置明显不对或不是白色的，不满足，按出错的成员数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "screen"
+          ],
+          "note": "白色来自 layout“屏幕里没说颜色的内容为白色”。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "左右两个磁带卷轴，卷轴之间一个绿色循环箭头，下方连着两个卷轴的灰色走带线，底部的红、蓝、绿细线，右侧一条红色竖线和一个红点",
+          "target": "screen.tape",
+          "check": "屏幕上画着磁带录音界面：左右两个白色磁带卷轴（大圆圈内有辐条和同心小圆，像 OP-1 磁带模式的卷轴）；两卷轴之间一个绿色循环箭头；下方一条连接两卷轴的灰色走带线，线上有导轮小圆圈和磁头小方框；底部有红、蓝、绿三色细线；右侧有一条红色竖线和一个红色小圆点。任一成员缺失、形状或颜色明显不对、位置明显不对的，不满足，按出错的成员数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "screen"
+          ],
+          "note": "卷轴辐条与同心圆、走带线上的小圆圈和小方框：依据 Teenage Engineering OP-1 实物（input 点名该产品，外观可查）。"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "description": "第 3 行按钮",
+      "target": "row3",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "第3行17个小圆按钮",
+          "target": "row3.count",
+          "check": "控制区第 3 行是 17 个小圆按钮，等宽排满整行。数量不是 17、宽度明显不等、没有排满一行的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "从左到右：蓝色波浪、绿色圆点加竖线、橙色磁带、柱状图四个图标按钮……最后是一个蓝色小圆点图案按钮",
+          "target": "row3.icons",
+          "check": "第 3 行最左边四个按钮依次是：蓝色波浪、绿色圆点加竖线、橙色磁带、柱状图图标；最右一个是蓝色小圆点组成的图案。任一按钮图标缺失、形状或颜色不对、顺序不对的，不满足，按出错的按钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "“1”到“4”四个数字较大",
+          "target": "row3.numbers",
+          "check": "柱状图标之后的四个按钮依次写着“1”“2”“3”“4”，字号明显大于其他按钮上的小字。缺数字、顺序不对、字号与小字差不多的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "8个上下两层标记的按钮，上层为数字1到8，下层依次为绿色“IN”、绿色“OUT”、绿色循环箭头、橙色磁带、橙色“Я”、橙色一大三小圆点、“M1”、“M2”",
+          "target": "row3.eight",
+          "check": "数字“4”之后的八个按钮各有上下两层标记：上层依次是数字 1 至 8；下层依次是绿色“IN”、绿色“OUT”、绿色循环箭头、橙色磁带、橙色“Я”、橙色一大三小的圆点、“M1”、“M2”。任一按钮缺一层、内容或颜色不对、顺序不对的，不满足，按出错的按钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "description": "第 4 行按钮与黑键",
+      "target": "row4",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "第4行左边三个按钮：橙色上箭头配“1-4”、橙色下箭头配小圆点、橙色剪刀配“JOIN”",
+          "target": "row4.buttons",
+          "check": "第 4 行左侧有三个按钮，各占 1 列，依次是：橙色向上箭头配“1-4”、橙色向下箭头配一个小圆点、橙色剪刀配“JOIN”。任一按钮缺失、图标或文字不对、顺序不对的，不满足，按出错的按钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "右边是10个圆形黑键",
+          "target": "row4.black_keys",
+          "check": "第 4 行三个按钮右侧有 10 个黑色圆形黑键，排在白键正上方的这一行。数量不是 10、不是黑色、不是圆形、不在白键上方一行的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "10个黑键在白键分缝的正上方，从左到右分成3、2、3、2四组",
+          "target": "row4.black_key_groups",
+          "check": "每个黑键都正对下方相邻两个白键之间的分缝；从左到右分成 3、2、3、2 四组，即第 4 与第 5、第 7 与第 8、第 11 与第 12 个白键之间的分缝上方没有黑键，其余分缝上方各有一个。黑键落在白键中间、分组不是 3-2-3-2、空缺位置不对的，不满足，按出错的黑键数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "14 个白键共 13 条分缝，10 个黑键按 3、2、3、2 连续排，空缺位置唯一确定。"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "description": "第 5、6 行按钮与白键",
+      "target": "row56",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "第5、6行左边六个按钮：第5行为橙色圆形录音键、播放三角、停止方块，第6行为“<”“>”“Shift”",
+          "target": "row56.buttons",
+          "check": "第 5、6 行左侧有六个按钮，各占 1 列，排成 2 行 3 列：第 5 行依次是橙色圆形录音键、播放三角、停止方块；第 6 行依次是“<”“>”“Shift”。任一按钮缺失、图标或文字不对、位置不对的，不满足，按出错的按钮数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_quote": "右边是14个白键，各占1列2行",
+          "target": "row56.white_keys",
+          "check": "六个按钮右侧有 14 个白键，各占 1 列、跨第 5、6 两行，紧挨着并排。数量不是 14、占格或跨行明显不对、键与键之间留大空隙的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "白键为竖向的胶囊形",
+          "target": "row56.white_key_look",
+          "check": "每个白键都是竖向的浅灰色胶囊形（上下两端为半圆），带浮雕阴影。任一白键是矩形、横向、不是浅灰（如深色、彩色）、没有浮雕阴影的，不满足，按出错的白键数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "浅灰与浮雕阴影来自 SR-02.C7 同一句 layout。"
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "description": "右侧边条",
+      "target": "strip",
+      "source_fields": [
+        "functional_requirements",
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "边条上从上到下依次是4个点、5个点和“OP-1”",
+          "target": "strip.dots",
+          "check": "机身右侧边条上有两组深灰色小圆点：上面一组 4 个排成方形，下面一组 5 个竖排成一列，两组都在“OP-1”上方。缺组、点数或排列不对、位置明显不对、颜色不是深灰的，不满足，按出错的组数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "颜色来自 layout“边条上的小点和“OP-1”为深灰色”。"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "layout_constraints"
+          ],
+          "source_quote": "“OP-1”自下而上读",
+          "target": "strip.logo",
+          "check": "边条下部有深灰色文字“OP-1”，竖排、自下而上读（文字逆时针转 90°）。缺文字、文字不对、横排、自上而下、不在下部或颜色不是深灰的，不满足，按出错的项数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "manual_v1 的“右下部”改为“下部”。"
+        }
+      ]
+    },
+    {
+      "id": "SR-09",
+      "dimension": "static",
+      "description": "字体与按钮文字颜色",
+      "target": "fonts",
+      "source_fields": [
+        "layout_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "屏幕时间和按钮上的小数字为窄高字体",
+          "target": "fonts.narrow",
+          "check": "屏幕上的时间“0:05:13”和按钮上的小数字（如第 3 行上层的 1 至 8）都是窄高（字形瘦高、明显压窄）的字体。普通宽度或宽体字体的不满足，按出错的成员数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "其他文字为细体",
+          "target": "fonts.light",
+          "check": "其余文字（如“1”至“4”、“COM”“JOIN”“1-4”“Shift”“IN”“OUT”“M1”“M2”“OP-1”）都是笔画细的细体。粗体或明显偏粗的不满足，按出错的文字块数在档内取值。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "layout_constraints"
+          ],
+          "source_quote": "按钮上没说颜色的图标和文字为深灰色",
+          "target": "fonts.color",
+          "check": "按钮上 input 没有指定颜色的图标和文字（如柱状图标、“1”至“4”、上层数字、“M1”“M2”、播放、停止、“<”“>”“Shift”、对话气泡、节拍器、“⦿”“COM”）都是深灰色。黑色以外的彩色或浅色的，不满足，按出错的按钮数在档内取值；近黑也算深灰。",
+          "kind": "computed_color",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "default",
+          "required_objects": [
+            "body"
+          ],
+          "note": "manual_v2 新增，来自 input 原文；manual_v1 没有这条。"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "description": "静态呈现",
+      "target": "page",
+      "source_fields": [
+        "business_background"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "business_background"
+          ],
+          "source_quote": "静态呈现",
+          "target": "page.static",
+          "check": "页面加载 1 秒后静置 2 秒，前后截图相同；鼠标悬停在屏幕、一个大旋钮、一个小圆按钮、一个白键上并各点击一次，画面都不变化（光标除外）。有持续或循环动画、悬停或点击引起可见变化（含高亮、按下效果）的，不满足。",
+          "kind": "visual",
+          "decider": "judge",
+          "viewport": "desktop",
+          "state": "idle,hover,click",
+          "required_objects": [
+            "page"
+          ],
+          "note": "manual_v1 的门禁 G5.3 改为普通条件，来源“静态呈现”。"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分 D。DR 的 dimension: dynamic 只表示要驱动交互、换视口或静置采证。"
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "已确认模型缺失前置对象并实际阻断下游条件时，上下游都判 FAIL、各自判档（DEC-029）；定位、网络或采证失败记 UNRESOLVED；不受阻的成员继续检查。",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C4",
+        "downstream": [
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-03.*",
+          "SR-05.*",
+          "SR-06.*",
+          "SR-07.*"
+        ],
+        "when": "确认没有控制区时，只阻断涉及缺失部分的条件。"
+      },
+      {
+        "upstream": "SR-03.C5",
+        "downstream": [
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-09.C1"
+        ],
+        "when": "确认没有屏幕时，屏幕内容与时间字体无法成立。"
+      },
+      {
+        "upstream": "SR-03.C6",
+        "downstream": [
+          "SR-03.C7"
+        ],
+        "when": "确认没有大旋钮时，大旋钮外观无法成立。"
+      },
+      {
+        "upstream": "SR-07.C2",
+        "downstream": [
+          "SR-06.C3",
+          "SR-07.C3"
+        ],
+        "when": "确认没有白键时，白键外观与黑键对位无法成立。"
+      },
+      {
+        "upstream": "SR-06.C2",
+        "downstream": [
+          "SR-06.C3"
+        ],
+        "when": "确认没有黑键时，黑键对位无法成立。"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "Routing IDs only; per-Evidence deductions come from the shared scoring policy; module caps from score_modules.",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "score_modules": {
+    "status": "duet 2026-12-08 提议，用户 2026-12-22 要求直接完整评测、未另定，按提议冻结；看到输出后不改",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；合并组不跨模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面、视角与静态",
+        "cap": 1,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "机身、控制区与通用质感",
+        "cap": 2,
+        "requirements": [
+          "SR-02"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "第 1、2 行部件与屏幕",
+        "cap": 3,
+        "requirements": [
+          "SR-03",
+          "SR-04"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "第 3–6 行按钮与琴键",
+        "cap": 3,
+        "requirements": [
+          "SR-05",
+          "SR-06",
+          "SR-07"
+        ]
+      },
+      {
+        "id": "M5",
+        "name": "右侧边条、字体与按钮文字颜色",
+        "cap": 1,
+        "requirements": [
+          "SR-08",
+          "SR-09"
+        ]
+      }
+    ],
+    "cap_basis": "duet 2026-12-08 提议：机身与控制区 2，第 1、2 行与屏幕 3，第 3–6 行 3，边条与字体 1，页面与视角 1；静态条件并入 M1。",
+    "timing": "规则草稿阶段提议，尚无模型输出。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-22",
+    "checked": [
+      "source quotes are exact substrings of input v3",
+      "every condition traceable to input text, common sense or public knowledge",
+      "parallel-member merging",
+      "module caps sum to 10",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "release package / target binding (user: Claude judges directly)",
+      "Judge API (user: not used)"
+    ]
+  },
+  "evidence_count": 36,
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-22",
+    "user_words": "好，按这16条修改规则草稿，其他条件和input.json也可以修改，修改的最终目的就是让规则检验模型是否能够通过需求、常识和可以通过查找资料获取的知识来完成任务。然后开始进行完整的自动化评测流程。",
+    "before_outputs": true,
+    "note": "按用户原话冻结后才读取任何模型输出；模块上限用 duet 2026-12-08 的提议（用户未另定），看到输出后不改。本轮 Judge 由 Claude（Agent）逐条担任，不调用 Judge API（用户原话）。"
+  }
+}
