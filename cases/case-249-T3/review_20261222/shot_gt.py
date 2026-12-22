@@ -4,7 +4,7 @@
     python cases/case-249-T3/review_20261222/shot_gt.py [输出目录]
 
 用软件渲染 3D 的参数启动 Chromium，在多个视口下截默认态，再用真实鼠标点击播放键截播放态；
-在 1280×800 下核对：播放期间再点无反应、音乐播完自动复原、复原后可再次播放。
+在 1280×800 下核对：再点一次恢复默认态，第三次点击再次进入播放态。
 截图和 measure.json 写到输出目录（默认 /tmp/case-249-gt），不入库。
 """
 import json
@@ -15,13 +15,12 @@ from playwright.sync_api import sync_playwright
 
 GT = (Path(__file__).resolve().parent.parent / "ground_truth.html").as_uri()
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/case-249-gt")
-GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
-      "--autoplay-policy=no-user-gesture-required"]
+GL = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 VIEWPORTS = [(1280, 900), (1280, 800), (1280, 640), (1920, 1080), (768, 1024), (500, 800), (375, 667)]
 
-STATE = """() => { const q = s => document.querySelector(s), a = q('#a');
+STATE = """() => { const q = s => document.querySelector(s);
   return {button: q('.button5').className, lid: q('.c').className, waves: q('.waves').className,
-          paused: a.paused, t: +a.currentTime.toFixed(2), duration: a.duration,
+          audio_elements: document.querySelectorAll('audio').length,
           animations: document.getAnimations().length,
           scroll: [document.documentElement.scrollWidth, document.documentElement.scrollHeight]}; }"""
 
@@ -53,14 +52,12 @@ def main():
             rec["playing"] = pg.evaluate(STATE)
             if (w, h) == (1280, 800):
                 pg.mouse.click(*pt)
-                pg.wait_for_timeout(300)
-                rec["click_again_while_playing"] = pg.evaluate(STATE)
-                pg.evaluate("document.querySelector('#a').currentTime = document.querySelector('#a').duration - 1")
-                pg.wait_for_timeout(2500)
-                rec["after_music_ends"] = pg.evaluate(STATE)
+                pg.wait_for_timeout(500)
+                pg.screenshot(path=str(OUT / f"gt_{w}x{h}_click2.png"))
+                rec["click_again"] = pg.evaluate(STATE)
                 pg.mouse.click(*pt)
                 pg.wait_for_timeout(500)
-                rec["play_again"] = pg.evaluate(STATE)
+                rec["click_third"] = pg.evaluate(STATE)
             rec["errors"] = errors
             rec["external_requests"] = sorted({u for u in requests if not u.startswith("file:")})
             result[f"{w}x{h}"] = rec
