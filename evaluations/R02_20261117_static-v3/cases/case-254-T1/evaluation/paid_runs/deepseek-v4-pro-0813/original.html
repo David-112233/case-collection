@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夜晚海边灯塔</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0e1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* 主画布：固定比例，铺满一屏，无滚动条 */
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to bottom,
+          #0a0d24 0%,
+          #1b1f4a 28%,
+          #3a3f7a 48%,
+          #6b6fa8 68%,
+          #9fb4d8 82%,
+          #b8d4e8 100%);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 海面区域：固定高度，底部约五分之一 */
+    .sea {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 20%;
+      background: linear-gradient(to bottom,
+          #7fd4e8 0%,
+          #4a6fa5 18%,
+          #2e3a6e 45%,
+          #1b1f4a 75%,
+          #0a0d24 100%);
+      z-index: 5;
+    }
+
+    /* 海平线亮青色细线 */
+    .sea::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #a8e6f0;
+      opacity: 0.9;
+      z-index: 2;
+    }
+
+    /* 星星容器：铺满天空，位于海面、远山、灯塔之后 */
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: #c9b8e8;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    /* 远山组：靠右边缘，山脚被海面遮挡 */
+    .mountains {
+      position: absolute;
+      bottom: 20%;
+      right: 0;
+      width: 38%;
+      height: 32%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .mountain {
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-color: transparent transparent #4a4f8a transparent;
+      filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.2));
+    }
+
+    /* 四座山：等腰三角形，直角顶角，笔直斜边 */
+    .mountain-1 {
+      left: 0%;
+      border-width: 0 18% 26% 18%;
+      border-bottom-color: #3d3f6e;
+      z-index: 1;
+    }
+
+    .mountain-2 {
+      left: 16%;
+      border-width: 0 16% 22% 16%;
+      border-bottom-color: #4a4f8a;
+      z-index: 2;
+    }
+
+    .mountain-3 {
+      left: 32%;
+      border-width: 0 17% 24% 17%;
+      border-bottom-color: #3f4270;
+      z-index: 1;
+    }
+
+    .mountain-4 {
+      left: 42%;
+      border-width: 0 8% 10% 8%;
+      border-bottom-color: #5a5f9e;
+      z-index: 3;
+    }
+
+    /* 月亮 */
+    .moon {
+      position: absolute;
+      top: 22%;
+      right: 10%;
+      width: 7%;
+      aspect-ratio: 1/1;
+      background: #e6e0f0;
+      border-radius: 50%;
+      box-shadow: 0 0 30px 12px rgba(220, 230, 255, 0.5),
+        0 0 60px 25px rgba(180, 210, 240, 0.3);
+      z-index: 3;
+    }
+
+    /* 帆船 */
+    .sailboat {
+      position: absolute;
+      bottom: 20%;
+      left: 48%;
+      width: 12%;
+      height: 12%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .sail-left {
+      position: absolute;
+      bottom: 18%;
+      left: 0;
+      width: 45%;
+      height: 70%;
+      background: linear-gradient(to bottom, #cbb8e8, #3a2f6e);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      opacity: 0.95;
+    }
+
+    .sail-right {
+      position: absolute;
+      bottom: 18%;
+      right: 0;
+      width: 40%;
+      height: 60%;
+      background: linear-gradient(to bottom, #cbb8e8, #3a2f6e);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      opacity: 0.95;
+    }
+
+    .hull {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 18%;
+      background: #2e2a5e;
+      clip-path: polygon(0% 0%, 85% 0%, 100% 100%, 0% 100%);
+      z-index: 2;
+    }
+
+    /* 船底倒影 */
+    .reflection {
+      position: absolute;
+      bottom: -8%;
+      left: 5%;
+      width: 90%;
+      height: 12%;
+      background: linear-gradient(to bottom, #1a1c3a, transparent);
+      transform: skewX(-15deg);
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    /* 水痕 */
+    .wake {
+      position: absolute;
+      bottom: 2%;
+      left: 100%;
+      width: 200%;
+      height: 4px;
+      background: linear-gradient(to right, rgba(220, 220, 240, 0.5), transparent);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* 水波纹 */
+    .ripples {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 20%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ripple {
+      position: absolute;
+      height: 2px;
+      background: #d8d0f0;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    /* 礁石 */
+    .rock {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30%;
+      height: 6.5%;
+      background: #1a1c3a;
+      border-radius: 0 12px 0 0;
+      box-shadow: inset 0 2px 0 #5a5f9e;
+      z-index: 8;
+    }
+
+    /* 灯塔整体容器 */
+    .lighthouse {
+      position: absolute;
+      bottom: 6.5%;
+      left: 8%;
+      width: 12%;
+      height: 60%;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    /* 塔身 */
+    .tower {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 75%;
+      background: repeating-linear-gradient(
+        40deg,
+        #e8e0f0 0px,
+        #e8e0f0 12px,
+        #2e2a5e 12px,
+        #2e2a5e 24px
+      );
+      clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+      box-shadow: inset -8px 0 12px rgba(255, 255, 255, 0.2),
+        inset 4px 0 8px rgba(0, 0, 0, 0.5);
+      border-radius: 4px 4px 0 0;
+    }
+
+    /* 塔身明暗叠加 */
+    .tower::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right,
+          rgba(0, 0, 0, 0.5) 0%,
+          rgba(0, 0, 0, 0.1) 20%,
+          rgba(255, 255, 255, 0.1) 70%,
+          rgba(255, 255, 255, 0.25) 100%);
+      border-radius: 4px 4px 0 0;
+    }
+
+    /* 窗户 */
+    .window {
+      position: absolute;
+      width: 14%;
+      height: 10%;
+      background: #1a1c3a;
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 2px 0 #b8a8d0;
+      z-index: 5;
+    }
+
+    .window-1 { bottom: 22%; }
+    .window-2 { bottom: 38%; }
+    .window-3 { bottom: 54%; }
+    .window-4 { bottom: 70%; }
+
+    /* 门和台阶 */
+    .door {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 25%;
+      height: 12%;
+      background: #1a1c3a;
+      border-radius: 4px 4px 0 0;
+      z-index: 6;
+    }
+
+    .steps {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 25%;
+      height: 4%;
+      background: repeating-linear-gradient(
+        to bottom,
+        #b8a8d0 0px,
+        #b8a8d0 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      z-index: 7;
+    }
+
+    /* 栏杆 */
+    .railing {
+      position: absolute;
+      bottom: 75%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 6%;
+      background: #1a1c3a;
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 8;
+    }
+
+    .railing span {
+      width: 8%;
+      height: 70%;
+      background: #e8d890;
+      border-radius: 1px;
+    }
+
+    /* 灯室 */
+    .lantern {
+      position: absolute;
+      bottom: 81%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50%;
+      height: 8%;
+      background: #f5e6b0;
+      box-shadow: 0 0 20px 8px rgba(255, 240, 180, 0.7);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+      z-index: 9;
+    }
+
+    .lantern-glass {
+      width: 18%;
+      height: 80%;
+      background: linear-gradient(to bottom, #fdf5d0, #b0a0c0);
+      border-right: 2px solid #1a1c3a;
+      border-left: 2px solid #1a1c3a;
+    }
+
+    /* 屋顶 */
+    .roof {
+      position: absolute;
+      bottom: 89%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 10%;
+      background: #1a1c3a;
+      clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+      z-index: 10;
+    }
+
+    .roof-ball {
+      position: absolute;
+      bottom: 99%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6%;
+      height: 3%;
+      background: #1a1c3a;
+      border-radius: 50%;
+      z-index: 11;
+    }
+
+    .roof-spike {
+      position: absolute;
+      bottom: 102%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 4%;
+      background: #1a1c3a;
+      z-index: 12;
+    }
+
+    /* 光束 */
+    .beam {
+      position: absolute;
+      bottom: 81%;
+      left: 50%;
+      width: 300%;
+      height: 8%;
+      background: linear-gradient(to right,
+          rgba(255, 240, 160, 0.9) 0%,
+          rgba(255, 240, 160, 0.5) 30%,
+          rgba(220, 220, 200, 0.2) 70%,
+          rgba(200, 200, 180, 0.05) 100%);
+      clip-path: polygon(0% 0%, 100% 15%, 100% 85%, 0% 100%);
+      transform-origin: left center;
+      transform: translateX(-50%) rotate(3deg);
+      z-index: 7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <!-- 星星 -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- 月亮 -->
+    <div class="moon"></div>
+
+    <!-- 远山 -->
+    <div class="mountains">
+      <div class="mountain mountain-1"></div>
+      <div class="mountain mountain-2"></div>
+      <div class="mountain mountain-3"></div>
+      <div class="mountain mountain-4"></div>
+    </div>
+
+    <!-- 海面 -->
+    <div class="sea"></div>
+
+    <!-- 水波纹 -->
+    <div class="ripples" id="ripplesContainer"></div>
+
+    <!-- 帆船 -->
+    <div class="sailboat">
+      <div class="sail-left"></div>
+      <div class="sail-right"></div>
+      <div class="hull"></div>
+      <div class="reflection"></div>
+      <div class="wake"></div>
+    </div>
+
+    <!-- 礁石 -->
+    <div class="rock"></div>
+
+    <!-- 灯塔 -->
+    <div class="lighthouse">
+      <div class="tower">
+        <div class="window window-1"></div>
+        <div class="window window-2"></div>
+        <div class="window window-3"></div>
+        <div class="window window-4"></div>
+        <div class="door"></div>
+        <div class="steps"></div>
+      </div>
+      <div class="railing">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="lantern">
+        <div class="lantern-glass"></div>
+        <div class="lantern-glass"></div>
+        <div class="lantern-glass"></div>
+        <div class="lantern-glass"></div>
+      </div>
+      <div class="roof"></div>
+      <div class="roof-ball"></div>
+      <div class="roof-spike"></div>
+      <!-- 光束 -->
+      <div class="beam"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 生成星星：数十颗大小不一的浅紫色小圆点，不规则分布
+      const starsContainer = document.getElementById('starsContainer');
+      const starCount = 70;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random() * 4 + 1.5; // 最大约月亮直径1/20 (月亮直径约7%宽度，约90px，1/20约4.5px)
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 80 + '%'; // 只在天空区域
+        star.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2);
+        starsContainer.appendChild(star);
+      }
+
+      // 生成水波纹：约30条水平细线，半透明，长短不一
+      const ripplesContainer = document.getElementById('ripplesContainer');
+      const rippleCount = 32;
+      for (let i = 0; i < rippleCount; i++) {
+        const ripple = document.createElement('div');
+        ripple.classList.add('ripple');
+        const width = Math.random() * 80 + 40; // 塔身宽度约12%*0.7=8.4%，0.6~1.5倍约5%~12.6%
+        ripple.style.width = width + 'px';
+        ripple.style.left = Math.random() * 90 + '%';
+        ripple.style.top = Math.random() * 90 + '%';
+        ripple.style.opacity = (Math.random() * 0.5 + 0.1).toFixed(2);
+        ripple.style.height = (Math.random() * 2 + 1) + 'px';
+        ripplesContainer.appendChild(ripple);
+      }
+    })();
+  </script>
+</body>
+</html>
