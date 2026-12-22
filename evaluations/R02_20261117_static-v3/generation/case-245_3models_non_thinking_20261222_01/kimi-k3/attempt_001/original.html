@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #1a1d22;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  svg {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<svg id="art" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+(function(){
+  var svg = document.getElementById('art');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // ---- geometry ----
+  var S = 40;                       // hex circumradius
+  var W = Math.sqrt(3) * S;         // hex width (flat-to-flat horizontally)
+  var H = 2 * S;                    // hex height (pointy top/bottom)
+  var ROWS = 12;
+  var COLS = 14;
+  var PW = COLS * W;                // pattern width
+  var PH = (ROWS - 1) * 1.5 * S + S; // pattern height
+  var RATIO = PW / PH;              // ~1.36
+
+  // ---- colors ----
+  var C = {
+    bg:    '#1a1d22',
+    black: '#101216',
+    tan:   '#c9a97e',
+    red:   '#8a3a30',
+    stripeA: '#7a6a58',
+    stripeB: '#5f5245'
+  };
+
+  // ---- helpers ----
+  function el(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function pts(list){
+    return list.map(function(p){ return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' ');
+  }
+  function poly(parent, list, fill, extra){
+    var a = { points: pts(list), fill: fill };
+    if (extra) for (var k in extra) a[k] = extra[k];
+    parent.appendChild(el('polygon', a));
+  }
+  function line(parent, x1, y1, x2, y2, stroke, w, extra){
+    var a = { x1:x1, y1:y1, x2:x2, y2:y2, stroke:stroke, 'stroke-width':w };
+    if (extra) for (var k in extra) a[k] = extra[k];
+    parent.appendChild(el('line', a));
+  }
+
+  // hex vertices relative to center (cx, cy)
+  function V(cx, cy){
+    return {
+      T:  [cx, cy - S],
+      UR: [cx + W/2, cy - S/2],
+      LR: [cx + W/2, cy + S/2],
+      B:  [cx, cy + S],
+      LL: [cx - W/2, cy + S/2],
+      UL: [cx - W/2, cy - S/2]
+    };
+  }
+
+  // ---- defs: clip paths & patterns ----
+  var defs = el('defs', {});
+  svg.appendChild(defs);
+
+  // pattern clip (rectangle)
+  var patClip = el('clipPath', { id: 'patClip' });
+  patClip.appendChild(el('rect', { x:0, y:0, width:PW, height:PH }));
+  defs.appendChild(patClip);
+
+  // per-hex clip paths
+  var centers = [];
+  for (var r = 0; r < ROWS; r++){
+    centers.push([]);
+    for (var c = 0; c < COLS; c++){
+      var cx = (c + 0.5) * W + (r % 2 === 0 ? -W/2 : 0);
+      var cy = r * 1.5 * S;
+      centers[r].push([cx, cy]);
+      var v = V(cx, cy);
+      var cp = el('clipPath', { id: 'hex_' + r + '_' + c });
+      cp.appendChild(el('polygon', { points: pts([v.T, v.UR, v.LR, v.B, v.LL, v.UL]) }));
+      defs.appendChild(cp);
+    }
+  }
+
+  // stripe pattern (thin alternating gray-brown lines, parallel to floor's upper-left edge)
+  var pat = el('pattern', {
+    id: 'stripes', patternUnits: 'userSpaceOnUse',
+    width: 6, height: 6, patternTransform: 'rotate(30)'
+  });
+  pat.appendChild(el('rect', { x:0, y:0, width:6, height:6, fill: C.stripeA }));
+  pat.appendChild(el('rect', { x:0, y:0, width:6, height:2.2, fill: C.stripeB }));
+  defs.appendChild(pat);
+
+  // ---- pattern data ----
+  // red floors: 1-1..1-4, 2-3, 2-5, 3-2, 3-5, 4-2, 4-4, 4-5, 4-6
+  var redSet = {};
+  [[1,1],[1,2],[1,3],[1,4],[2,3],[2,5],[3,2],[3,5],[4,2],[4,4],[4,5],[4,6]]
+    .forEach(function(p){ redSet[p[0] + '-' + p[1]] = true; });
+
+  var pitSet = { '1-1':1, '1-4':1, '2-1':1, '4-4':1 };       // floor pits
+  var cubeCornerSet = { '2-1':1, '2-4':1 };                   // corner cubes
+  var cubeLeftSet = { '4-3':'red', '4-6':'stripes' };         // left cubes
+  var recessSet = { '1-2':'1-3', '1-5':'1-6' };               // recessed walls
+  var blockSet = { '3-3':1, '3-6':1 };                        // long blocks
+  var windowSet = { '1-6':1, '3-3':1, '3-6':1 };              // windows
+
+  // ---- build ----
+  var root = el('g', { 'clip-path': 'url(#patClip)' });
+  svg.appendChild(root);
+
+  function cellGroup(r, c){
+    var g = el('g', { 'clip-path': 'url(#hex_' + r + '_' + c + ')' });
+    root.appendChild(g);
+    return g;
+  }
+
+  function drawBase(g, cx, cy, opts){
+    opts = opts || {};
+    var v = V(cx, cy);
+    var C0 = [cx, cy];
+    // left wall (near black)
+    if (!opts.skipLeftWall) poly(g, [v.UL, v.T, C0, v.LL], C.black);
+    // right wall (tan)
+    if (!opts.skipRightWall) poly(g, [v.T, v.UR, v.LR, C0], C.tan);
+    // floor
+    if (!opts.skipFloor){
+      var fill = opts.floor === 'red' ? C.red : 'url(#stripes)';
+      poly(g, [v.LL, C0, v.LR, v.B], fill);
+    }
+    return v;
+  }
+
+  function drawPit(g, cx, cy){
+    // small diamond notch at front corner of floor
+    var B = [cx, cy + S];
+    var L = [cx - W/4, cy + 3*S/4];
+    var R = [cx + W/4, cy + 3*S/4];
+    var T = [cx, cy + S/2];
+    poly(g, [T, L, B], C.black);
+    poly(g, [T, B, R], C.tan);
+  }
+
+  function drawCornerCube(g, cx, cy, leftFill){
+    // small cube sitting in the corner, top's lowest vertex at cell center
+    var topC = [cx, cy - S/2];
+    var topL = [cx - W/4, cy - 3*S/4];
+    var topT = [cx, cy - S];
+    var topR = [cx + W/4, cy - 3*S/4];
+    var bL = [cx - W/4, cy - S/4];
+    var bR = [cx + W/4, cy - S/4];
+    poly(g, [topC, topL, topT, topR], C.red);            // top
+    poly(g, [topC, topL, bL, [cx, cy]], leftFill || C.tan); // left face
+    poly(g, [topC, [cx, cy], bR, topR], C.black);         // right face
+  }
+
+  function drawLeftCube(g, cx, cy, topKind){
+    // cube at front-left of floor, left edge flush with cell left, right edge at center
+    var topC = [cx, cy + S/2];
+    var topL = [cx - W/2, cy + S/2];
+    var topT = [cx - W/4, cy + S/4];
+    var topR = [cx - W/4, cy + 3*S/4];
+    var bL = [cx - W/2, cy + S];
+    var bR = [cx - W/4, cy + 5*S/4];
+    var topFill = topKind === 'red' ? C.red : 'url(#stripes)';
+    poly(g, [topC, topL, topT, topR], topFill);
+    poly(g, [topC, topL, bL, [cx, cy + S]], C.tan);
+    poly(g, [topC, [cx, cy + S], bR, topR], C.black);
+  }
+
+  function drawWindow(g, cx, cy){
+    // window on right wall, upper-left area
+    var x1 = cx + 3*W/16, x2 = cx + 7*W/16;
+    var y1 = cy - 13*S/16, y2 = cy - 7*S/16;
+    var y1b = cy - 11*S/16, y2b = cy - 5*S/16;
+    poly(g, [[x1,y1],[x2,y1b],[x2,y2b],[x1,y2]], C.black);
+    // sill: small gray-brown triangle at lower-right of window
+    poly(g, [[x2,y2b],[x1,y2],[x2,y2b + S/8]], C.stripeA);
+  }
+
+  function drawBlock(g, cx, cy){
+    // long block on right half of floor
+    var topC = [cx, cy + S/2];
+    var topL = [cx, cy];
+    var topT = [cx + W/4, cy + S/4];
+    var topR = [cx + W/4, cy + 3*S/4];
+    var bL = [cx, cy + S/2];
+    var bR = [cx + W/4, cy + 5*S/4];
+    var bB = [cx, cy + S];
+    poly(g, [topC, topL, topT, topR], C.red);          // top
+    poly(g, [topC, topR, bR, bB], C.black);            // long side (facing page right-down)
+    poly(g, [topC, bB, bL], C.tan);                    // small end face (facing page left-down)
+    // door on end face: near-black, 2/5 of end width, centered-left, from half height to bottom
+    var d1 = [cx - W/20, cy + 3*S/4];
+    var d2 = [cx - 3*W/20, cy + 17*S/20];
+    var d3 = [cx - 3*W/20, cy + 19*S/20];
+    var d4 = [cx - W/20, cy + 9*S/10];
+    poly(g, [d1, d2, d3, d4], C.black);
+  }
+
+  function drawRecess(g, cx, cy){
+    // right wall recessed at half width; floor extended to the right
+    var v = V(cx, cy);
+    var C0 = [cx, cy];
+    // left wall
+    poly(g, [v.UL, v.T, C0, v.LL], C.black);
+    // near half of right wall (tan)
+    poly(g, [v.T, [cx + W/4, cy - 3*S/4], [cx + W/4, cy - S/4], C0], C.tan);
+    // recessed narrow face (near black), extends upward beyond cell top
+    poly(g, [[cx + W/4, cy - 3*S/4], [cx + W/2, cy - S/2], [cx + W/2, cy - 2*S], [cx + W/4, cy - 2*S]], C.black);
+    // extended floor (double width)
+    var fill = redSet[keyOf(cx, cy)] ? C.red : 'url(#stripes)';
+    poly(g, [v.LL, C0, [cx + W/2, cy], [cx + W, cy + S/2], [cx + W, cy + S], [cx + W/2, cy + 3*S/2], v.B], fill);
+  }
+
+  // map center -> pattern key (for recess floor color)
+  var keyMap = {};
+  function keyOf(cx, cy){ return keyMap[cx.toFixed(1) + '_' + cy.toFixed(1)]; }
+
+  // first pass: record keys
+  for (var r0 = 0; r0 < ROWS; r0++){
+    for (var c0 = 0; c0 < COLS; c0++){
+      var cx0 = centers[r0][c0][0], cy0 = centers[r0][c0][1];
+      var pr0 = (r0 % 4) + 1, pc0 = (c0 % 6) + 1;
+      keyMap[cx0.toFixed(1) + '_' + cy0.toFixed(1)] = pr0 + '-' + pc0;
+    }
+  }
+
+  // second pass: draw
+  for (var r = 0; r < ROWS; r++){
+    for (var c = 0; c < COLS; c++){
+      var cx = centers[r][c][0], cy = centers[r][c][1];
+      var pr = (r % 4) + 1, pc = (c % 6) + 1;
+      var key = pr + '-' + pc;
+      var g = cellGroup(r, c);
+      var v = V(cx, cy);
+
+      if (recessSet[key]){
+        drawRecess(g, cx, cy);
+        continue;
+      }
+
+      var isRecessTarget = (key === '1-3' || key === '1-6');
+      var opts = { floor: redSet[key] ? 'red' : 'stripes' };
+      if (isRecessTarget) opts.skipFloor = true; // floor drawn by neighbor
+      drawBase(g, cx, cy, opts);
+
+      if (isRecessTarget){
+        // recessed tan wall covering most of this cell's black wall
+        poly(g, [[cx - W/2, cy - S/2], [cx - W/4, cy - 3*S/4], [cx - W/4, cy - S/4], [cx - W/2, cy]], C.tan);
+        // corner cube, left face merges with tan wall
+        drawCornerCube(g, cx, cy, C.tan);
+        if (windowSet[key]) drawWindow(g, cx, cy);
+        continue;
+      }
+
+      // striped left wall for 3-3, 3-6
+      if (blockSet[key]){
+        poly(g, [v.UL, v.T, [cx, cy], v.LL], 'url(#stripes)');
+      }
+
+      if (pitSet[key]) drawPit(g, cx, cy);
+      if (cubeCornerSet[key]) drawCornerCube(g, cx, cy, C.tan);
+      if (cubeLeftSet[key]) drawLeftCube(g, cx, cy, cubeLeftSet[key]);
+      if (blockSet[key]) drawBlock(g, cx, cy);
+      if (windowSet[key]) drawWindow(g, cx, cy);
+
+      // pit illusion at top of 4-2 / 4-5 (pierced by recess strip from below)
+      if (key === '4-2' || key === '4-5'){
+        poly(g, [[cx + W/4, cy + S/2], [cx + W/2, cy + S/2], [cx + W/4, cy + S]], C.black);
+        poly(g, [[cx + W/4, cy + S/2], [cx + W/4, cy + S], [cx, cy + S]], C.tan);
+      }
+    }
+  }
+
+  // ---- sizing ----
+  function resize(){
+    var ww = window.innerWidth, wh = window.innerHeight;
+    var w, h;
+    if (ww >= 1280 && wh >= 900){
+      w = PW; h = PH; // original size, never upscale
+    } else {
+      var maxW = Math.max(ww - 102, ww * 0.92);
+      var maxH = Math.max(wh - 40, wh * 0.9);
+      w = Math.min(PW, maxW, maxH * RATIO);
+      h = w / RATIO;
+    }
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.setAttribute('viewBox', '0 0 ' + PW + ' ' + PH);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+})();
+</script>
+</body>
+</html>
