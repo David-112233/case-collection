@@ -11,7 +11,7 @@ Scoring (rules eval_rules.json score_modules):
 - UNRESOLVED rows are decided in ADJ; none may remain.
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01, DR-01) cap 1.5, M2 (SR-02..04) cap 8.5;
   Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
-- Status PENDING_USER_CONFIRMATION: the adjudications wait for Rong.
+- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed the adjudications and scores on 2026-12-22 09:12Z ("确认").
 """
 import json
 from pathlib import Path
@@ -151,7 +151,7 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'REFERENCE_ONLY' if model == 'GT' else 'PENDING_USER_CONFIRMATION'}
+            'status': 'REFERENCE_ONLY' if model == 'GT' else 'USER_CONFIRMED_ADJUDICATIONS'}
         if model in NOTES:
             out['subjects'][model]['note'] = NOTES[model]
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

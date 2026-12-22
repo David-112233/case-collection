@@ -1,6 +1,6 @@
 # case-244 R02 评测记录
 
-执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。改判和得分待用户确认（`round_final_score.json` 状态 PENDING_USER_CONFIRMATION）。
+执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。用户 12-22 09:12Z 确认改判和得分（“确认”）：qwen 8.0、kimi 6.45、deepseek 2.65（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
 
 ## 现状
 
@@ -55,4 +55,4 @@
 
 ## 未完成
 
-- 用户确认改判和得分。
+无。
