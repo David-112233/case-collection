@@ -1,0 +1,260 @@
+{
+ "case_id": "case-242",
+ "round": "R02_20261117_static-v3",
+ "run": "agent_judge_01（2026-12-22）",
+ "judge": "Claude（Agent）逐条件判定与判档；未调用 Judge API（用户 2026-12-22 要求）",
+ "rules": "rules_drafts/manual_v2/eval_rules.json（revision manual_v2，26 条 Evidence，FROZEN_BY_USER_INSTRUCTION）",
+ "evidence_basis": "evaluation/agent_judge_01/<subject>/ 截图与 facts.json，及输出源码；理由见 evaluation/agent_verdicts.py",
+ "render_environment": "云端 Chromium 152 headless，Playwright 1.62.0，无 GPU，ANGLE SwiftShader（见 facts.json 的 launch_args）",
+ "scoring": "DEC-050/053：模块分 = max(0, 上限 − 模块内 FAIL 扣分之和)；D = Σ；Final = max(0, D − 2 × 普通门禁违规数)；G1 致命 → 0。UNRESOLVED 不扣分，分数标为暂定。",
+ "modules": [
+  {
+   "id": "M1",
+   "name": "页面、视角与静态",
+   "cap": 1.5,
+   "requirements": [
+    "SR-01",
+    "DR-01"
+   ]
+  },
+  {
+   "id": "M2",
+   "name": "房间各面与踢脚线",
+   "cap": 2.5,
+   "requirements": [
+    "SR-02",
+    "SR-03"
+   ]
+  },
+  {
+   "id": "M3",
+   "name": "窗洞与窗框",
+   "cap": 2,
+   "requirements": [
+    "SR-04"
+   ]
+  },
+  {
+   "id": "M4",
+   "name": "吊扇（组成、位置与外观）",
+   "cap": 4,
+   "requirements": [
+    "SR-05",
+    "SR-06"
+   ]
+  }
+ ],
+ "subjects": {
+  "GT": {
+   "counts": {
+    "PASS": 26,
+    "FAIL": 0,
+    "UNRESOLVED": 0
+   },
+   "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "FAIL",
+    "G5": "PASS"
+   },
+   "gate_note": "G4 不过：GT 外链 codepen.io 的一个样式表和一个脚本（来源作品自带），违反单文件约定。外链脚本返回的不是 JS（控制台报 Unexpected identifier 'Not'），页面内嵌脚本照常运行，画面完整。",
+   "failed_fatal_gates": [],
+   "failed_ordinary_gates": [
+    "G4"
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "name": "页面、视角与静态",
+     "cap": 1.5,
+     "deductions": 0.0,
+     "score": 1.5
+    },
+    {
+     "id": "M2",
+     "name": "房间各面与踢脚线",
+     "cap": 2.5,
+     "deductions": 0.0,
+     "score": 2.5
+    },
+    {
+     "id": "M3",
+     "name": "窗洞与窗框",
+     "cap": 2,
+     "deductions": 0.0,
+     "score": 2.0
+    },
+    {
+     "id": "M4",
+     "name": "吊扇（组成、位置与外观）",
+     "cap": 4,
+     "deductions": 0.0,
+     "score": 4.0
+    }
+   ],
+   "dimension_score": 10.0,
+   "final_score": 8.0,
+   "provisional": false,
+   "unresolved": [],
+   "summary": "26 条全部通过（用 SwiftShader 渲染后画面完整）；门禁 G4 因外链 codepen 样式表和脚本不过（来源作品自带）。"
+  },
+  "kimi-k3": {
+   "counts": {
+    "PASS": 23,
+    "FAIL": 3,
+    "UNRESOLVED": 0
+   },
+   "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+   },
+   "gate_note": "无外部资源。",
+   "failed_fatal_gates": [],
+   "failed_ordinary_gates": [],
+   "modules": [
+    {
+     "id": "M1",
+     "name": "页面、视角与静态",
+     "cap": 1.5,
+     "deductions": 0.0,
+     "score": 1.5
+    },
+    {
+     "id": "M2",
+     "name": "房间各面与踢脚线",
+     "cap": 2.5,
+     "deductions": 0.0,
+     "score": 2.5
+    },
+    {
+     "id": "M3",
+     "name": "窗洞与窗框",
+     "cap": 2,
+     "deductions": 0.75,
+     "score": 1.25
+    },
+    {
+     "id": "M4",
+     "name": "吊扇（组成、位置与外观）",
+     "cap": 4,
+     "deductions": 1.25,
+     "score": 2.75
+    }
+   ],
+   "dimension_score": 8.0,
+   "final_score": 8.0,
+   "provisional": false,
+   "unresolved": [],
+   "summary": "房间、墙面明暗、木地板、踢脚线、窗框和白光都对。窗是贴在墙上的平框，没有墙厚；扇叶画在竖直平面里像风车；吊扇挂在天花板最前端而不是纵深中部。"
+  },
+  "qwen3.8-max": {
+   "counts": {
+    "PASS": 1,
+    "FAIL": 25,
+    "UNRESOLVED": 0
+   },
+   "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+   },
+   "gate_note": "无外部资源。页面自己的脚本报错（Assignment to constant variable，第 33 行把 const 变量重新赋值），之后的绘制没有执行，整页黑屏。这是模型代码错误，不是环境问题；HTML 本身能解析，G1 不判致命。",
+   "failed_fatal_gates": [],
+   "failed_ordinary_gates": [],
+   "modules": [
+    {
+     "id": "M1",
+     "name": "页面、视角与静态",
+     "cap": 1.5,
+     "deductions": 2.5,
+     "score": 0.0
+    },
+    {
+     "id": "M2",
+     "name": "房间各面与踢脚线",
+     "cap": 2.5,
+     "deductions": 5.0,
+     "score": 0.0
+    },
+    {
+     "id": "M3",
+     "name": "窗洞与窗框",
+     "cap": 2,
+     "deductions": 3.5,
+     "score": 0.0
+    },
+    {
+     "id": "M4",
+     "name": "吊扇（组成、位置与外观）",
+     "cap": 4,
+     "deductions": 5.5,
+     "score": 0.0
+    }
+   ],
+   "dimension_score": 0.0,
+   "final_score": 0.0,
+   "provisional": false,
+   "unresolved": [],
+   "summary": "页面脚本报错，整页黑屏，所有房间条件不成立，计 0 分。"
+  },
+  "deepseek-v4-pro-0813": {
+   "counts": {
+    "PASS": 12,
+    "FAIL": 14,
+    "UNRESOLVED": 0
+   },
+   "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+   },
+   "gate_note": "无外部资源。",
+   "failed_fatal_gates": [],
+   "failed_ordinary_gates": [],
+   "modules": [
+    {
+     "id": "M1",
+     "name": "页面、视角与静态",
+     "cap": 1.5,
+     "deductions": 3.25,
+     "score": 0.0
+    },
+    {
+     "id": "M2",
+     "name": "房间各面与踢脚线",
+     "cap": 2.5,
+     "deductions": 2.75,
+     "score": 0.0
+    },
+    {
+     "id": "M3",
+     "name": "窗洞与窗框",
+     "cap": 2,
+     "deductions": 0.75,
+     "score": 1.25
+    },
+    {
+     "id": "M4",
+     "name": "吊扇（组成、位置与外观）",
+     "cap": 4,
+     "deductions": 3.75,
+     "score": 0.25
+    }
+   ],
+   "dimension_score": 1.5,
+   "final_score": 1.5,
+   "provisional": false,
+   "unresolved": [],
+   "summary": "房间只是画面中间一个小盒子，没有地板，天花板伸出墙外，踢脚线悬空；吊扇挂在天花板外面，只露出一片扇叶。墙面颜色和明暗、窗框和白光是对的。"
+  }
+ },
+ "status": "AGENT_JUDGED_PENDING_USER_REVIEW"
+}
