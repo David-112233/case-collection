@@ -1,0 +1,140 @@
+{
+  "case_id": "case-252",
+  "state_templates": {
+    "wide": {
+      "scenario": "initial_wide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "wide_xl": {
+      "scenario": "initial_wide_xl",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "narrow": {
+      "scenario": "initial_narrow",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_0": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_still_0",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_2s": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_still_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_wide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 640
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_wide_xl": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_narrow": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_still_and_pointer": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_still_0",
+        "dr_still_2s"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 640
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_0"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_2s"
+          ],
+          "observation_label": "after 2 s idle"
+        }
+      ],
+      "restore": "isolated page; pointer outside; disposed afterwards",
+      "pointer_note": "Hover and click over the banners are performed by the program probe only."
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x640, 1920x1080, 375x667 (rules render_baseline); wide_xl only feeds SR-01.C8; narrow feeds the narrow members and SR-08.",
+      "Each static state adds one full-document image plus one 2x zoom of its content area; supplemental scroll views disabled to avoid duplicate images.",
+      "DR-01: collector captures load and 2 s idle; hover and click over the banners only in the program probe."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "9e087d8d5d449894f6b22c9ff8eb8867461614ac8f825ec8d09b2613ac2ac38c",
+  "auxiliary_states": []
+}
