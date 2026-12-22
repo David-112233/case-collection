@@ -17,7 +17,7 @@ Scoring (rules eval_rules.json score_modules; caps M1 0.5 / M2 0.5 / M3 0.5 / M4
 - 2026-12-22 09:16Z Rong confirmed the first review ("确认"); 09:22Z asked for a second full pass ("请你复核一遍，确认各条件判定是合理的，避免出现过松或过紧的现象").
   Second pass principle: a condition whose text says "看不见的不因此判不满足" is not charged for a feature that cannot be seen;
   downstream conditions fail only when the upstream object is confirmed missing (DEC-029); one fact is charged once (DUPLICATE).
-- Status PENDING_USER_CONFIRMATION (second pass).
+- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed the second pass on 2026-12-22 09:33Z ("定下").
 """
 import json
 from pathlib import Path
@@ -247,7 +247,8 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'PENDING_USER_CONFIRMATION'}
+            'status': 'USER_CONFIRMED_ADJUDICATIONS',
+            'confirmation': '用户 2026-12-22 09:33Z 回复“定下”，确认第二遍复核的改判和分数'}
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for m, s in out['subjects'].items():
         print(m, [(x['id'], x['score'], x['deductions']) for x in s['modules']], 'D', s['D'], 'gates', s['pipeline']['failed_gates'],

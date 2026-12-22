@@ -60,4 +60,4 @@ Judge 这次明显偏宽：qwen 是 canvas 上的等轴平行投影、隔板离�
 - 与第一遍相比：放宽 51 条（kimi 31、deepseek 20、qwen 0），收紧 13 条（qwen 8、kimi 4、deepseek 1）。
 - 范围：qwen 150 条逐条核对；deepseek、kimi 核对全部改判、M2 各条和明显的事实错误，M1、M3、M4 已远超上限的模块里其余通过项没有逐条复查。
 
-得分（第二遍复核后 / 只看流水线，UNRESOLVED 记 0）：kimi 0 / 0.5，qwen 0 / 8.0，deepseek 0.5 / 7.2。第一遍（用户 09:16Z 确认）是 kimi 0、qwen 0.25、deepseek 0.5。门禁 G1–G5 三份都过。状态：等用户确认第二遍。
+得分（第二遍复核后 / 只看流水线，UNRESOLVED 记 0）：kimi 0 / 0.5，qwen 0 / 8.0，deepseek 0.5 / 7.2。第一遍（用户 09:16Z 确认）是 kimi 0、qwen 0.25、deepseek 0.5。门禁 G1–G5 三份都过。用户 09:33Z 回复“定下”，第二遍的改判和分数定稿。
