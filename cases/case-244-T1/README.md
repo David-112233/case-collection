@@ -4,7 +4,7 @@
 
 来源：<https://codepen.io/kevinleclair1/pen/XJgQrr>（作者 kevinleclair1，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（2026-12-22；入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（2026-12-22；入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C032；档位：T1（**暂定**，依据入库时的来源源码；`ground_truth.html` 完成后按 GT 的驱动方式重新判定，必要时用 `registry.py retier` 改名）。
 - 特色：交织五环、前后交替
@@ -58,7 +58,8 @@
 | 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/)（`eval_rules.json`、`review.md`、`build_rules.py`） | 用户通过：“可以，进入第四步……”；模块上限页面 1.5、五环 8.5（用户：“对”） |
 | 第四步（预查） | 对 input_full 先查了一遍：GT 无不一致，SR-04.C2 写清交点位置（已改） | 用户要求先做第三步：“可以” |
 | 第三步 | [input.json](input.json)、[input_condense.md](input_condense.md) | 用户转入第四步：“第四步是做一致性检查……” |
-| 第四步 | 6 处问题与方案（宽屏占比、上排等距、三条规则界限、套扣方向不改）；改后规则来源换到最终 input | 用户：“可以，按照你的方案修改”；已改，待用户检查与冻结 |
+| 第四步 | 6 处问题与方案（宽屏占比、上排等距、三条规则界限、套扣方向不改）；改后规则来源换到最终 input | 用户：“可以，按照你的方案修改”；已改 |
+| 冻结 | 规则 manual_v1（27 条）`rule_status: FROZEN_BY_USER_INSTRUCTION`，台账 `frozen`；删除旧流程的 input_problem.md | 用户 08:34Z：“删掉 然后可以开始完整的自动化评测流程。注意：1. GT自测花费不得超过1元。超过后你来亲自担任Judge。2. 注意我们之前探讨过的提示词冗余问题” |
 
 ## GT 自检
 
