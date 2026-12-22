@@ -39,3 +39,4 @@
 - 第一步 [input_full.json](input_full.json)：宽屏、窄屏两种版式都写了（窄屏是作品“Responsive banners”的一部分），窄屏一节按用户原话“留着”保留。
 - 第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)（2026-12-22）：9 条 Requirement、98 条 Evidence（按“取值不同要拆开”复查后由 83 条拆到 98 条），由 `build_rules.py` 生成，`check_rules.py` 通过；合并与未合并的条件、模块上限建议见 review.md。
 - 第三步（2026-12-22，用户原话“可以开始第三步”）：最终 [input.json](input.json)（功能 8 段、动效 1 段），删句与改写对照见 [input_condense.md](input_condense.md)；规则 98 条未改，第四步再把来源改到最终 input。
+- 第四步（2026-12-22）：一致性检查见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，用户“可以”后已改 input 三处、input_full 4.8.3、规则 16 条判定文字和全部来源；GT 未改。等用户冻结。
