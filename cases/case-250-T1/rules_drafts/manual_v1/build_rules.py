@@ -128,13 +128,11 @@ ev('2.2', '从横幅下沿向下露出', '投影从横幅下沿向下露出；�
 ev('2.2', '01、03 的投影偏向页面左侧', '01、03 的投影偏向页面左侧；居中或偏向右侧不满足。', J, members=ODD)
 ev('2.2', '02、04 的投影偏向页面右侧', '02、04 的投影偏向页面右侧；居中或偏向左侧不满足。', J, members=EVEN)
 ev('2.2', '基本不越过横幅的左右两端', '投影基本不越过横幅的左右两端；明显伸出横幅端部之外不满足。', J, members=B4)
-ev('2.3', '约为横幅宽度的四分之三', '投影比横幅窄，约为横幅宽度的四分之三；与横幅一样宽或更宽、窄到不足一半不满足。', PJ, members=B4)
-ev('2.3', '略微倾斜', '投影略微倾斜，不是与横幅平行的端正长条。', J, members=B4,
-   note='投影边缘模糊，倾斜只看整体走向是否歪向一侧，不估角度。')
+ev('2.3', '比横幅窄', '投影比横幅窄；与横幅一样宽或更宽不满足。', PJ, members=B4)
 ev('2.3', '边缘非常模糊，看不出清晰的轮廓', '投影边缘非常模糊，看不出清晰轮廓；边界清楚的实色块不满足。', J, members=B4,
    note='“靠近横幅处最深、向外逐渐淡到白色”是边缘模糊的结果，不另设条件。')
 ev('2.3', '从横幅下沿向下露出的高度约为横幅高度的四分之一', '投影从横幅下沿向下露出的高度约为横幅高度的四分之一；只露一条细线或露出超过横幅高度的一半不满足。', PJ, members=B4)
-ev('2.4', '半透明的浅灰黑色', '投影是很淡的半透明灰黑色；浓黑、彩色或与横幅同色不满足。', PJ, members=B4)
+ev('2.4', '半透明的浅灰黑色', '投影是很淡的灰黑色；浓黑、彩色或与横幅同色不满足。', PJ, members=B4)
 ev('5.5+6.5', '投影', '中等宽度和窄屏下每条横幅下方仍能看到偏向外侧的模糊投影；投影消失不满足。', J, 'mid_narrow', members=['中等宽度', '窄屏'], key='shadow_other')
 
 # ================================================================ M3 横幅
@@ -143,7 +141,7 @@ ev('3.1.1', '圆片在横幅的一端，标题和说明文字在另一端', '每
 ev('3.1.2+4.1.1+4.3.1', '向页面左侧错开的 01、03，圆片在横幅右端，文字在左边', '01、03 的圆片在横幅右端、文字在左边；左右对调不满足。', PJ, members=ODD)
 ev('3.1.2+4.2.1+4.4.1', '向页面右侧错开的 02、04，圆片在横幅左端，文字在右边', '02、04 的圆片在横幅左端、文字在右边；左右对调不满足。', PJ, members=EVEN)
 ev('3.1.3', '横向的圆角长方形', '横幅是横向的长方形；竖长、圆形、梯形或其他形状不满足。', PJ, members=B4)
-ev('3.1.3', '四个圆角的半径约为横幅高度的十分之一', '横幅四角是圆角，半径约为横幅高度的十分之一；直角或圆到两端成半圆不满足。', PJ, members=B4)
+ev('3.1.3', '四个圆角的半径约为横幅高度的十分之一', '横幅四角是不大的圆角；直角或圆到两端成半圆不满足。', PJ, members=B4)
 ev('3.1.3', '没有边框', '横幅没有边框。', PJ, members=B4)
 ev('3.1.4', '左右两端颜色较深，中间较浅', '每条横幅是横向渐变，左右两端较深、中间较浅；纯色、单向渐变或竖向渐变不满足。', PJ, members=B4,
    note='input_full 4.1.2 写明红色横幅的渐变很不明显：01 只要不是中间更深、不是其他方向的明显渐变即满足。')
@@ -206,7 +204,7 @@ ev('3.4.2', '圆片不会被别的横幅挡住', '圆片与上方相邻横幅重
 ev('1.4', '圆片直径约为横幅高度的 1.25 倍', '圆片直径约为横幅高度的 1.25 倍；比横幅高度小或超过 2 倍不满足。', PJ, members=B4)
 ev('3.4.3', '正圆', '圆片是正圆；椭圆或多边形不满足。', PJ, members=B4)
 ev('3.4.3', '外围有一圈很细的浅米色描边', '圆片外围有一圈描边；没有描边不满足。', PJ, members=B4, key='ring')
-ev('3.4.3', '宽度约为直径的百分之一', '描边很细，约为直径的百分之一；粗到超过直径的二十分之一不满足。只判已有描边的圆片。', PJ, members=B4)
+ev('3.4.3', '宽度约为直径的百分之一', '描边很细；像一圈宽边框那样粗不满足。只判已有描边的圆片。', PJ, members=B4)
 ev('3.4.3', '浅米色描边', '描边是浅米色，与圆片底色接近；黑色、深色或彩色描边不满足。只判已有描边的圆片。', PJ, members=B4)
 ev('3.4.4', '米白色', '圆片底色是米白色；纯白、灰色或与横幅同色不满足。', PJ, members=B4)
 ev('3.4.4', '从上到下略微变暗成浅灰米色', '圆片底色从上到下略微变暗；均匀纯色或下浅上深不满足。', PJ, members=B4)
@@ -224,7 +222,7 @@ ev('4.1.2+3.4.6', '编号为深红色', '01 的编号是深红色，与本条横
 ev('4.2.2+3.4.6', '编号为深金黄色', '02 的编号是深金黄色，与本条横幅两端的颜色相同；其他颜色不满足。', PJ, target='number.02', key='num_color2')
 ev('4.3.2+3.4.6', '编号为青绿色', '03 的编号是青绿色，与本条横幅两端的颜色相同；其他颜色不满足。', PJ, target='number.03', key='num_color3')
 ev('4.4.2+3.4.6', '编号为灰褐色', '04 的编号是灰褐色，与本条横幅两端的颜色相同；其他颜色不满足。', PJ, target='number.04', key='num_color4')
-ev('3.4.7', '圆片上除编号外没有图标、文字或其他装饰', '圆片上除编号外没有图标、文字或其他装饰。', J, members=B4)
+ev('3.4.7', '圆片上除编号外没有图标、文字或其他装饰', '圆片上除编号外没有明显多出的文字或图标；细小的装饰不影响本条。', J, members=B4)
 
 req('SR-10', '中等宽度下的横幅与圆片', 'banners.mid')
 ev('5.1', '大小不变', '中等宽度下横幅宽高与宽屏相同，没有缩小。', P, 'mid_wide')
@@ -290,6 +288,163 @@ prerequisites = [
     pre(KEYS['number'], [KEYS[k] for k in ('number_fmt', 'num_center', 'num_h', 'num_thin', 'num_color', 'num_color2', 'num_color3', 'num_color4', 'n_num_pos', 'n_num_white', 'n_num_size')],
         '确认某条横幅没有编号'),
 ]
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {}
+for f, tag in ((FR, 'F'), (MC, 'M')):
+    for block in final[f].split('\n\n'):
+        n, body = block.split('. ', 1)
+        PARA[tag + n] = (f, body)
+SRC = {
+    'SR-01.C1': [('F1', '白底页面')],
+    'SR-01.C2': [('F1', '白底页面上只有四条一样大的横幅')],
+    'SR-01.C3': [('F2', '页面任何宽度下都不会左右滚动')],
+    'SR-01.C4': [('F2', '1280×900 这样的窗口里整摞完整显示，不出现滚动条')],
+    'SR-01.C5': [('F2', '窗口矮了放不下时可以上下滚动')],
+    'SR-02.C1': [('F1', '只有四条一样大的横幅')],
+    'SR-02.C2': [('F1', '竖着叠成一摞')],
+    'SR-02.C3': [('F1', '从下到上依次是 01、02、03、04'), ('F11', '顺序不变')],
+    'SR-02.C4': [('F1', '相邻两条之间只留一道很窄的缝，大约是横幅高度的二十分之一')],
+    'SR-02.C5': [('F1', '01 和 03 偏向页面左边')],
+    'SR-02.C6': [('F1', '02 和 04 偏向页面右边')],
+    'SR-02.C7': [('F1', '两边错开的距离大约是横幅宽度的三成')],
+    'SR-02.C8': [('F1', '整摞连同圆片在页面里左右居中')],
+    'SR-02.C9': [('F1', '上下也大致居中'), ('F11', '页面够高时整摞上下居中')],
+    'SR-02.C10': [('F1', '页面足够宽时（大约比横幅宽 1.3 倍以上，常见的桌面窗口都是）')],
+    'SR-03.C1': [('F10', '不再错开，左右对齐'), ('F11', '横幅铺满页面宽度')],
+    'SR-03.C2': [('F10', '左右对齐后整摞居中')],
+    'SR-03.C3': [('F10', '缝隙拉大到横幅高度的三成左右')],
+    'SR-03.C4': [('F11', '相邻之间还是一道窄缝')],
+    'SR-03.C5': [('F11', '最上面留一段空白')],
+    'SR-04.C1': [('F4', '每条横幅背后都有一片很淡的灰黑色投影')],
+    'SR-04.C2': [('F4', '每条横幅背后都有一片')],
+    'SR-04.C3': [('F4', '从横幅下沿往下露出一小截')],
+    'SR-04.C4': [('F4', '01、03 的偏左')],
+    'SR-04.C5': [('F4', '02、04 的偏右')],
+    'SR-04.C6': [('F4', '但基本不越过横幅两端')],
+    'SR-04.C7': [('F4', '投影比横幅窄')],
+    'SR-04.C8': [('F4', '边缘糊开看不出轮廓')],
+    'SR-04.C9': [('F4', '大约是横幅高度的四分之一')],
+    'SR-04.C10': [('F4', '很淡的灰黑色投影')],
+    'SR-04.C11': [('F10', '其余的颜色、圆片样子、编号、投影和文字内容都和宽屏一样'), ('F11', '横幅的颜色、渐变、投影和文字内容都不变')],
+    'SR-05.C1': [('F5', '另一头放标题和说明文字')],
+    'SR-05.C2': [('F5', '01、03 在右端')],
+    'SR-05.C3': [('F5', '02、04 在左端')],
+    'SR-05.C4': [('F2', '宽差不多是高的 3 倍')],
+    'SR-05.C5': [('F3', '圆角不大的长方形')],
+    'SR-05.C6': [('F3', '没有边框')],
+    'SR-05.C7': [('F3', '颜色是横向渐变，两头深、中间浅'), ('F3', '渐变几乎看不出来')],
+    'SR-05.C8': [('F3', '01 是红色')],
+    'SR-05.C9': [('F3', '02 是金黄色，中间是明亮的柠檬黄')],
+    'SR-05.C10': [('F3', '03 是青绿色，中间是浅青绿')],
+    'SR-05.C11': [('F3', '04 是灰褐色，中间是浅米灰')],
+    'SR-05.C12': [('F1', '四条一样大的横幅')],
+    'SR-05.C13': [('F2', '宽差不多是高的 3 倍')],
+    'SR-05.C14': [('F2', '在 1280 宽的页面上大约占八分之三的宽度')],
+    'SR-05.C15': [('F2', '横幅大小固定，不随页面缩放')],
+    'SR-06.C1': [('F8', '文字那一头的上部是标题')],
+    'SR-06.C2': [('F8', '一个去掉了颜色的灰色表情图标')],
+    'SR-06.C3': [('F8', '标题前面紧挨着一个'), ('F11', '图标仍在标题前面')],
+    'SR-06.C4': [('F8', '文字那一头的上部是标题，大约占横幅上面五分之二的高度')],
+    'SR-06.C5': [('F8', '大约是横幅宽度的十五分之一：01、03 从横幅左端算')],
+    'SR-06.C6': [('F8', '大约是横幅宽度的十五分之一'), ('F8', '02、04 从圆片右缘算')],
+    'SR-06.C7': [('F8', '标题字大约是说明文字的 1.75 倍')],
+    'SR-06.C8': [('F8', '和标题字差不多高')],
+    'SR-06.C9': [('F8', '去掉了颜色的灰色表情图标')],
+    'SR-06.C10': [('F8', '01 电脑鼠标图标')],
+    'SR-06.C11': [('F8', '02 对勾')],
+    'SR-06.C12': [('F8', '03 粗加号')],
+    'SR-06.C13': [('F8', '04 五角星')],
+    'SR-06.C14': [('F8', 'gingerbread'), ('F8', '标题都是小写')],
+    'SR-06.C15': [('F8', 'ice cream'), ('F8', '标题都是小写')],
+    'SR-06.C16': [('F8', 'lava cake'), ('F8', '标题都是小写')],
+    'SR-06.C17': [('F8', 'macaroon'), ('F8', '标题都是小写')],
+    'SR-07.C1': [('F9', '标题下面紧接着一段说明文字')],
+    'SR-07.C2': [('F9', '标题下面紧接着一段说明文字'), ('F11', '编号下面依次是标题和说明文字')],
+    'SR-07.C3': [('F9', '和标题左边对齐')],
+    'SR-07.C4': [('F9', '普通正文大小')],
+    'SR-07.C5': [('F9', '文字区大约是横幅宽度的五分之三')],
+    'SR-07.C6': [('F9', '01 和 03 写的是“Cake cookie lemon drops muffin sugar plum. Liquorice pudding sugar plum topping macaroon pie chocolate.”')],
+    'SR-07.C7': [('F9', '02 和 04 写的是“Cake muffin donut chocolate cake jelly sesame snaps wafer tart pie sweet roll muffin chupa chups.”')],
+    'SR-08.C1': [('F9', '标题和说明文字都是白色')],
+    'SR-08.C2': [('F9', '常规粗细的无衬线字'), ('F7', '无衬线数字')],
+    'SR-08.C3': [('F9', '常规粗细')],
+    'SR-08.C4': [('F9', '左对齐')],
+    'SR-09.C1': [('F6', '圆片是米白色的正圆')],
+    'SR-09.C2': [('F6', '上沿高出横幅大约五分之一个圆'), ('F10', '上沿照样高出横幅一截')],
+    'SR-09.C3': [('F6', '它的下沿和横幅下沿齐平')],
+    'SR-09.C4': [('F6', '横向大约有四成伸出横幅端头')],
+    'SR-09.C5': [('F6', '圆片总在最上层，不被任何横幅挡住')],
+    'SR-09.C6': [('F6', '大约是横幅高度的 1.25 倍')],
+    'SR-09.C7': [('F6', '正圆')],
+    'SR-09.C8': [('F6', '外圈有一道很细的浅米色描边')],
+    'SR-09.C9': [('F6', '很细的浅米色描边')],
+    'SR-09.C10': [('F6', '浅米色描边')],
+    'SR-09.C11': [('F6', '圆片是米白色的')],
+    'SR-09.C12': [('F6', '从上往下略微变暗')],
+    'SR-09.C13': [('F6', '投出一片柔和的浅灰阴影')],
+    'SR-09.C14': [('F6', '柔和的浅灰阴影')],
+    'SR-09.C15': [('F6', '浅灰阴影，让紧挨着它的那一小段横幅略深一点')],
+    'SR-09.C16': [('F6', '圆片往文字那一侧偏下'), ('F5', '01、03 在右端')],
+    'SR-09.C17': [('F6', '圆片往文字那一侧偏下'), ('F5', '02、04 在左端')],
+    'SR-09.C18': [('F7', '圆片正中是两位数编号 01 到 04')],
+    'SR-09.C19': [('F7', '两位数编号 01 到 04')],
+    'SR-09.C20': [('F7', '圆片正中')],
+    'SR-09.C21': [('F7', '数字高度大约占圆片直径的五分之二')],
+    'SR-09.C22': [('F7', '笔画细的无衬线数字')],
+    'SR-09.C23': [('F7', '颜色和本条横幅两头的深色一样'), ('F7', '01 深红')],
+    'SR-09.C24': [('F7', '颜色和本条横幅两头的深色一样'), ('F7', '02 深金黄')],
+    'SR-09.C25': [('F7', '颜色和本条横幅两头的深色一样'), ('F7', '03 青绿')],
+    'SR-09.C26': [('F7', '颜色和本条横幅两头的深色一样'), ('F7', '04 灰褐')],
+    'SR-09.C27': [('F7', '圆片正中是两位数编号')],
+    'SR-10.C1': [('F10', '横幅大小不变')],
+    'SR-10.C2': [('F10', '01、03 的圆片右缘对齐横幅右端')],
+    'SR-10.C3': [('F10', '02、04 的圆片左缘对齐横幅左端')],
+    'SR-10.C4': [('F10', '文字区随之变窄，大约是横幅宽度的四成多')],
+    'SR-10.C5': [('F10', '标题和说明文字都完整显示，不能被切掉'), ('F11', '文字完整显示')],
+    'SR-10.C6': [('F10', '其余的颜色、圆片样子、编号、投影和文字内容都和宽屏一样')],
+    'SR-11.C1': [('F11', '横幅铺满页面宽度')],
+    'SR-11.C2': [('F11', '四角变成直角')],
+    'SR-11.C3': [('F11', '高度随内容变化')],
+    'SR-11.C4': [('F11', '圆片不再显示，只留编号')],
+    'SR-11.C5': [('F11', '放在横幅左上角')],
+    'SR-11.C6': [('F11', '只留编号：白色')],
+    'SR-11.C7': [('F11', '大约是说明文字的 2.5 倍大')],
+    'SR-11.C8': [('F11', '编号下面依次是标题和说明文字')],
+    'SR-11.C9': [('F11', '标题大约是说明文字的 1.5 倍')],
+    'SR-11.C10': [('F11', '两侧只留很窄的边，大约是页面宽度的五十分之一')],
+    'SR-11.C11': [('F11', '横幅的颜色、渐变、投影和文字内容都不变')],
+    'SR-11.C12': [('F12', '版式和上一段一样')],
+    'SR-11.C13': [('F12', '编号、标题和说明文字再整体缩小到大约四分之三')],
+    'DR-01.C1': [('M1', '鼠标悬停或点击都不会有变化')],
+    'DR-01.C2': [('M1', '画面一直是静止的')],
+}
+INFER = {
+    'SR-01.C2': '页面内容已用“只有”说全，只判页面级明显多出的内容',
+    'SR-02.C10': '“大约比横幅宽 1.3 倍以上”时为错开的版式，1.5 倍宽仍在这个区间内',
+    'SR-03.C1': '部分推断：窄屏横幅都铺满页面宽度，必然左右对齐、不错开',
+    'SR-04.C2': '投影在横幅“背后”，所以被横幅挡住、不盖在横幅上',
+    'SR-05.C4': '宽是高的 3 倍，必然是横向长方形',
+    'SR-09.C16': '圆片往文字那一侧投阴影，01、03 的圆片在右端、文字在左边，所以阴影偏向页面左侧',
+    'SR-09.C17': '圆片往文字那一侧投阴影，02、04 的圆片在左端、文字在右边，所以阴影偏向页面右侧',
+    'SR-09.C27': '只写了圆片正中是编号；按用户选择（方案 2）放宽为只判明显多出的文字和图标',
+}
+for r in R:
+    r['source_fields'] = []
+    for e in r['mandatory_evidence']:
+        eid = f"{r['id']}.{e['id']}"
+        cites = SRC[eid]
+        for para, quote in cites:
+            assert quote in PARA[para][1], (eid, para, quote)
+        e['source_refs'] = [c[0] for c in cites]
+        e['source_quote'] = '；'.join(c[1] for c in cites)
+        e['source_fields'] = sorted({PARA[c[0]][0] for c in cites})
+        e['source_basis'] = '推断：由“' + e['source_quote'] + '”推出，' + INFER[eid] if eid in INFER else '明确写出'
+        r['source_fields'] += [x for x in e['source_fields'] if x not in r['source_fields']]
+assert set(SRC) == {f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']}, set(SRC) ^ {f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']}
+assert set(INFER) <= set(SRC)
+
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
 MODULES = [
@@ -305,15 +460,20 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-250',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'input_full_draft',
-                     'note': '依据第一步的完整版 input_full.json（各条 input_full_refs；S 指开头说明四种版式的一段）；第四步一致性检查后来源改为最终 input.json。'},
+    'rule_status': 'CONSISTENCY_REVIEWED_PENDING_FREEZE',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input_draft',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs；S 指开头说明四种版式的一段）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效），推断出的条件在 source_basis 写明依据。'},
+    'consistency_review': {'date': '2026-12-22', 'approved_by_user': '可以，按照这个方案改',
+                           'changes': ['input 第 4 段去掉投影“略微歪着”和“大约四分之三宽”，改为“比横幅窄”；删去投影倾斜条件，投影宽度只判比横幅窄',
+                                       'SR-05.C5 去掉圆角半径约为高度十分之一', 'SR-09.C9 去掉描边约为直径的百分之一',
+                                       'SR-09.C27 放宽为只判明显多出的文字和图标（用户选方案 2）', 'SR-04.C10 去掉 input 没有的“半透明”',
+                                       '全部条件的来源改到最终 input.json']},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'requirements': '每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；不加常识条件。forbidden 为空，没有题目专属门禁。',
         'gt': 'ground_truth.html（2026-12-22 修复中等宽度文字被切）只用于第四步自测，不作要求来源。',
         'model_outputs': '草稿阶段，尚无本案模型输出。',
     },
@@ -375,9 +535,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
+                     'checked': ['source quotes are literal substrings of input_full.json items and of the final input.json paragraphs', 'every input_full item is covered by at least one rule', 'consistency review against GT renders (step 4)',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -388,9 +548,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input 段落 | 来源 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['source_basis'] if e['source_basis'] != '明确写出' else e['source_quote']} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:
