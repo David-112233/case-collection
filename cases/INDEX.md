@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：consistency_review 1，frozen 7，generated 2，reported 9
+阶段分布：consistency_review 1，frozen 6，generated 3，reported 9
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-245_3models_non_thinking_20261222_01，0.799 元） |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | frozen | duet | 2026-12-22 | pending | 用户 08:56Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（78 条），在生成之前 |
 | [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | consistency_review | duet | 2026-12-22 | pending | 第四步：三方一致性检查，已列出不一致与修改方案，待用户确认后再改 / 用户通过 input_draft：开始第四步 |
-| [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | frozen | duet | 2026-12-22 | pending | 用户 08:49Z：好，开始进行完整的自动化评测流程……（GT 自测≤1 元、每份输出≤3 元）；规则 manual_v1（62 条）冻结于生成之前 |
+| [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（0.61 元）；评测准备完成（10 条程序判定，单测通过），release_candidate_01 |
 | [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-249_3models_non_thinking_20261222_01，1.138 元） |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | frozen | duet | 2026-12-22 | pending | 用户 09:13Z：可以，请你继续进行完整的自动化评测流程（GT 自测最多 1 元，剩余由 Claude 判；每份输出 Judge 3 元；注意提示词冗余） / 规则 manual_v1 按原话冻结（122 条），在生成之前 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | frozen | duet | 2026-12-22 | pending | 用户 09:14Z 原话：可以，请你继续进行完整的自动化评测流程……（GT 自测≤1 元，三份输出 Judge API 各≤3 元）；规则 manual_v1 120 条冻结于生成之前 |

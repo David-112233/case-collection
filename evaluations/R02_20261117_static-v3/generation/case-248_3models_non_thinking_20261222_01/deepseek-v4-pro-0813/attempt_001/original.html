@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>折叠海报 · 对照展示</title>
+  <style>
+    /* 全局重置与背景 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f7c8a8; /* 浅鲑鱼橙，偏粉的浅橙色 */
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+      overflow-x: auto;   /* 窄屏出现横向滚动条 */
+      overflow-y: auto;
+      font-size: 0;      /* 消除行内块间隙 */
+    }
+
+    /* 主容器：两列等宽，整体水平居中，内容不缩放 */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: max-content;   /* 宽度由内容撑开，不随视口缩放 */
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    /* 每一行：两列等宽，水平排列 */
+    .row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;   /* 同一行上下居中对齐 */
+      justify-content: center;
+      width: max-content;
+      margin: 0;
+    }
+
+    /* 列容器：左右两列等宽，图片在列内居中 */
+    .col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 256px;          /* 原图宽度 = 1280/5 = 256px */
+      flex-shrink: 0;
+    }
+
+    /* 原图样式：无圆角、无边框、无投影，保持原比例 */
+    .original-img {
+      display: block;
+      width: 256px;
+      height: auto;
+      object-fit: contain;   /* 完整显示，不裁剪不变形 */
+      background: transparent;
+    }
+
+    /* 折叠海报容器：纸宽比原图宽出五分之一左右，即 256 * 1.2 ≈ 307px */
+    .poster-wrapper {
+      width: 307px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 折叠海报纸：白纸，直角，无倾斜，带褪色效果与折痕、暗带、投影 */
+    .folded-poster {
+      position: relative;
+      width: 307px;
+      height: auto;
+      background-color: #e8e4df; /* 很浅的灰白色，模拟褪色白边 */
+      box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.08),   /* 四周柔和浅灰投影，稍微偏下 */
+        0 6px 14px rgba(0, 0, 0, 0.05);
+      /* 下边暗橙色阴影带通过伪元素实现 */
+      display: block;
+      line-height: 0;
+    }
+
+    /* 海报内部图片：褪色处理，饱和度降低约30%，对比度降低，四周留白边 */
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: saturate(0.7) contrast(0.85) brightness(1.05);
+      /* 饱和度降三成，对比度降低，整体略亮但暗部不再纯黑 */
+      background-color: #e8e4df; /* 与纸底色一致，避免透明区域 */
+    }
+
+    /* 纸的四周留白边：通过内边距实现，白边宽度约为纸宽的1/14 ≈ 22px */
+    .poster-inner {
+      padding: 22px; /* 307/14 ≈ 21.9，取22px */
+      background-color: #e8e4df;
+      display: block;
+      line-height: 0;
+    }
+
+    /* 折痕与暗带层：覆盖在图片上方，使用绝对定位 */
+    .fold-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* 折痕线：竖折痕在正中，横折痕在1/3和2/3处 */
+    .fold-line {
+      position: absolute;
+      background: transparent;
+      z-index: 6;
+    }
+
+    /* 竖折痕：左亮右暗，暗线在右边缘，左侧有稍亮细边 */
+    .fold-vertical {
+      left: 50%;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, 
+        rgba(255,255,255,0.25) 0%, 
+        rgba(255,255,255,0.1) 40%, 
+        rgba(80,80,80,0.35) 60%, 
+        rgba(60,60,60,0.5) 100%);
+      box-shadow: -1px 0 1px rgba(255,255,255,0.2);
+    }
+
+    /* 横折痕：上亮下暗，暗线在下边缘，上侧有稍亮细边 */
+    .fold-horizontal {
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to bottom, 
+        rgba(255,255,255,0.25) 0%, 
+        rgba(255,255,255,0.1) 40%, 
+        rgba(80,80,80,0.35) 60%, 
+        rgba(60,60,60,0.5) 100%);
+      box-shadow: 0 -1px 1px rgba(255,255,255,0.2);
+    }
+
+    .fold-h1 {
+      top: 33.333%;
+      transform: translateY(-50%);
+    }
+    .fold-h2 {
+      top: 66.666%;
+      transform: translateY(-50%);
+    }
+
+    /* 暗带：使用渐变模拟，每条暗带贴边，一头宽一头窄，渐隐 */
+    .shade-band {
+      position: absolute;
+      pointer-events: none;
+      z-index: 7;
+      opacity: 0.9;
+    }
+
+    /* 左上块：右边深暗带（上宽下窄），下边深暗带（左宽右窄） */
+    .band-tl-right {
+      top: 0;
+      left: 50%;
+      width: 10%; /* 最宽处约为块宽度的1/10，块宽约153.5px，约15px */
+      height: 100%;
+      background: linear-gradient(to bottom, 
+        rgba(70,70,70,0.45) 0%, 
+        rgba(70,70,70,0.25) 40%, 
+        rgba(70,70,70,0.08) 100%);
+      transform: skewY(-2deg); /* 上宽下窄效果 */
+      transform-origin: top left;
+      border-radius: 0 2px 2px 0;
+    }
+    .band-tl-bottom {
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 14%; /* 最宽处约为块高度的1/7，块高约1/3纸高 */
+      background: linear-gradient(to right, 
+        rgba(70,70,70,0.45) 0%, 
+        rgba(70,70,70,0.25) 40%, 
+        rgba(70,70,70,0.08) 100%);
+      transform: skewX(-2deg);
+      transform-origin: bottom left;
+      border-radius: 0 0 2px 0;
+    }
+
+    /* 右上块：下边较淡暗带，右宽左窄 */
+    .band-tr-bottom {
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 12%;
+      background: linear-gradient(to left, 
+        rgba(90,90,90,0.25) 0%, 
+        rgba(90,90,90,0.12) 50%, 
+        rgba(90,90,90,0.03) 100%);
+      transform: skewX(2deg);
+      transform-origin: bottom right;
+      border-radius: 0 0 0 2px;
+    }
+
+    /* 左中块：下边较淡暗带，左宽右窄 */
+    .band-lm-bottom {
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 12%;
+      background: linear-gradient(to right, 
+        rgba(90,90,90,0.25) 0%, 
+        rgba(90,90,90,0.12) 50%, 
+        rgba(90,90,90,0.03) 100%);
+      transform: skewX(-2deg);
+      transform-origin: bottom left;
+      border-radius: 0 0 2px 0;
+    }
+
+    /* 右中块：左边深暗带（上宽下窄），下边深暗带（右宽左窄） */
+    .band-rm-left {
+      top: 0;
+      left: 50%;
+      width: 10%;
+      height: 100%;
+      background: linear-gradient(to bottom, 
+        rgba(70,70,70,0.45) 0%, 
+        rgba(70,70,70,0.25) 40%, 
+        rgba(70,70,70,0.08) 100%);
+      transform: skewY(-2deg);
+      transform-origin: top left;
+      border-radius: 0 2px 2px 0;
+    }
+    .band-rm-bottom {
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 14%;
+      background: linear-gradient(to left, 
+        rgba(70,70,70,0.45) 0%, 
+        rgba(70,70,70,0.25) 40%, 
+        rgba(70,70,70,0.08) 100%);
+      transform: skewX(2deg);
+      transform-origin: bottom right;
+      border-radius: 0 0 0 2px;
+    }
+
+    /* 左下块：右边深暗带（上宽下窄） */
+    .band-bl-right {
+      top: 0;
+      left: 50%;
+      width: 10%;
+      height: 100%;
+      background: linear-gradient(to bottom, 
+        rgba(70,70,70,0.45) 0%, 
+        rgba(70,70,70,0.25) 40%, 
+        rgba(70,70,70,0.08) 100%);
+      transform: skewY(-2deg);
+      transform-origin: top left;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* 右下块无暗带 */
+
+    /* 下边暗橙色阴影带：紧贴纸下边，两头更宽更深，中间窄浅 */
+    .poster-shadow-bottom {
+      position: absolute;
+      bottom: -6px; /* 紧贴下边，稍微向下延伸 */
+      left: 8px;    /* 两头各比纸边往里收一点 */
+      right: 8px;
+      height: 12px; /* 最宽处约为纸高的1/40，纸高约400px，约10px，取12px */
+      background: radial-gradient(ellipse at 50% 0%, 
+        rgba(180, 90, 40, 0.35) 0%, 
+        rgba(180, 90, 40, 0.15) 40%, 
+        rgba(180, 90, 40, 0.05) 70%, 
+        transparent 100%);
+      filter: blur(2px);
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      transform: scaleX(0.9);
+    }
+
+    /* 间距控制：原图与海报之间、行与行之间、上下留白约为原图宽度的1/4 = 64px */
+    .row {
+      margin-bottom: 64px;
+    }
+    .row:first-child {
+      margin-top: 64px;
+    }
+    .row:last-child {
+      margin-bottom: 64px;
+    }
+    .col + .col {
+      margin-left: 64px; /* 原图与海报之间空隙 */
+    }
+
+    /* 确保图片不因flex压缩变形 */
+    img {
+      max-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery">
+    <!-- 第一组：Schitt's Creek -->
+    <div class="row">
+      <div class="col">
+        <img class="original-img" src="https://assets.codepen.io/1025350/schitts-creek.png" alt="the cast of Schitt’s Creek">
+      </div>
+      <div class="col poster-wrapper">
+        <div class="folded-poster">
+          <div class="poster-inner">
+            <img class="poster-img" src="https://assets.codepen.io/1025350/schitts-creek.png" alt="折叠海报：the cast of Schitt’s Creek">
+          </div>
+          <!-- 折痕与暗带覆盖层 -->
+          <div class="fold-overlay">
+            <div class="fold-line fold-vertical"></div>
+            <div class="fold-line fold-horizontal fold-h1"></div>
+            <div class="fold-line fold-horizontal fold-h2"></div>
+            <!-- 左上块暗带 -->
+            <div class="shade-band band-tl-right"></div>
+            <div class="shade-band band-tl-bottom"></div>
+            <!-- 右上块暗带 -->
+            <div class="shade-band band-tr-bottom"></div>
+            <!-- 左中块暗带 -->
+            <div class="shade-band band-lm-bottom"></div>
+            <!-- 右中块暗带 -->
+            <div class="shade-band band-rm-left"></div>
+            <div class="shade-band band-rm-bottom"></div>
+            <!-- 左下块暗带 -->
+            <div class="shade-band band-bl-right"></div>
+            <!-- 右下块无暗带 -->
+          </div>
+          <!-- 下边暗橙色阴影带 -->
+          <div class="poster-shadow-bottom"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二组：New Found Glory -->
+    <div class="row">
+      <div class="col">
+        <img class="original-img" src="https://assets.codepen.io/1025350/newfoundglory.png" alt="New Found Glory tour poster: 20 years of pop punk">
+      </div>
+      <div class="col poster-wrapper">
+        <div class="folded-poster">
+          <div class="poster-inner">
+            <img class="poster-img" src="https://assets.codepen.io/1025350/newfoundglory.png" alt="折叠海报：New Found Glory tour poster">
+          </div>
+          <div class="fold-overlay">
+            <div class="fold-line fold-vertical"></div>
+            <div class="fold-line fold-horizontal fold-h1"></div>
+            <div class="fold-line fold-horizontal fold-h2"></div>
+            <div class="shade-band band-tl-right"></div>
+            <div class="shade-band band-tl-bottom"></div>
+            <div class="shade-band band-tr-bottom"></div>
+            <div class="shade-band band-lm-bottom"></div>
+            <div class="shade-band band-rm-left"></div>
+            <div class="shade-band band-rm-bottom"></div>
+            <div class="shade-band band-bl-right"></div>
+          </div>
+          <div class="poster-shadow-bottom"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三组：Paper Heart -->
+    <div class="row">
+      <div class="col">
+        <img class="original-img" src="https://assets.codepen.io/1025350/paper-heart.png" alt="movie poster for Charlyne Yi’s Paper Heart">
+      </div>
+      <div class="col poster-wrapper">
+        <div class="folded-poster">
+          <div class="poster-inner">
+            <img class="poster-img" src="https://assets.codepen.io/1025350/paper-heart.png" alt="折叠海报：Paper Heart movie poster">
+          </div>
+          <div class="fold-overlay">
+            <div class="fold-line fold-vertical"></div>
+            <div class="fold-line fold-horizontal fold-h1"></div>
+            <div class="fold-line fold-horizontal fold-h2"></div>
+            <div class="shade-band band-tl-right"></div>
+            <div class="shade-band band-tl-bottom"></div>
+            <div class="shade-band band-tr-bottom"></div>
+            <div class="shade-band band-lm-bottom"></div>
+            <div class="shade-band band-rm-left"></div>
+            <div class="shade-band band-rm-bottom"></div>
+            <div class="shade-band band-bl-right"></div>
+          </div>
+          <div class="poster-shadow-bottom"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
