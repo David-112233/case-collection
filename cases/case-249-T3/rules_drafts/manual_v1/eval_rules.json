@@ -2,17 +2,30 @@
   "schema_version": "semantic-eval-rules/3.0",
   "case_id": "case-249",
   "tier": "T3",
-  "rule_status": "DRAFT_PENDING_USER_REVIEW",
-  "input_sha256": "70faf871fe3e486f861deea4485bcc03a98a60bf8b915ad5d23f2046923284ee",
+  "rule_status": "CONSISTENCY_REVIEWED_PENDING_USER_FREEZE",
+  "input_sha256": "d7c1687e5d98077fa8ab445eb82b37832fd8ab5e894b1b29484a21e2a86b20ca",
+  "input_full_sha256": "70faf871fe3e486f861deea4485bcc03a98a60bf8b915ad5d23f2046923284ee",
   "input_source": {
-    "path": "input_full.json",
-    "note": "第二步：条件依据用户审核通过的完整版 input_full.json（source_refs 为其条目编号，M 开头为 motion_constraints）。第四步后改为最终 input.json。"
+    "path": "input.json",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs、input_full_quote）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=交互），推断出的条件在 source_basis 写明依据。"
+  },
+  "consistency_review": {
+    "date": "2026-12-22",
+    "record": "consistency_review.md",
+    "user": "按照你的建议和方案改",
+    "changes": [
+      "input 改 5 处：影子远端尖角、标签高约四分之三、仓门左右和上边缘略浅、明暗句改为段内比较、顶面按键按中心量",
+      "SR-02.C4、SR-06.C2、SR-13.C6、SR-14.C7 随 input 同步",
+      "SR-03.C7、C12、C13 放宽：厚度不到宽的三分之一，边缘倾斜只判方向",
+      "左侧面细节用 2 倍像素裁图判",
+      "全部条件来源改为最终 input"
+    ]
   },
   "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
   "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
   "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
   "source_policy": {
-    "requirements": "每条条件来自 input_full.json 的条目；没有另加常识条件。",
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。",
     "gt": "ground_truth.html（2026-12-22 按用户要求删去音频后的版本）是写 input_full.json 的来源；规则草稿不从 GT 补条件。",
     "model_outputs": "No model output exists or was read when drafting these rules."
   },
@@ -45,13 +58,14 @@
       "--enable-unsafe-swiftshader"
     ],
     "device_scale_factor": 1,
+    "detail_crop_device_scale_factor": 2,
     "resources": "JS 开启。环境或采证失败记 UNRESOLVED。"
   },
   "measure_policy": {
     "left_right": "随身听及其部件的左右以随身听自身为准（有仓门和 SONY 字样的一面是正面，正面朝前，它的左手边为左）；检查文字同时注明画面方向。投影、声波条的序号和“页面左侧/右侧”按画面方向。",
     "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；看得出接近即满足。",
     "program_first": "颜色、几何、像素对比、滚动、显隐和动画由程序先判；程序不确定时交 Judge，不判 FAIL。",
-    "detail_crops": "顶面和左侧面的部件很小，给 Judge 附顶面、左侧面和仓门窗口的放大裁图。",
+    "detail_crops": "顶面和左侧面的部件很小，给 Judge 附顶面、左侧面和仓门窗口的放大裁图，裁图按 2 倍像素（device_scale_factor 2）另行渲染：左侧面的 MIC、EJECT、DC IN 3V、VOLUME 在 1280×800 的 1 倍截图里只有 5 到 7 像素高，认不出（用户 2026-12-22 同意保留这些细节、用 2 倍裁图判）。其余条件用 1 倍截图。",
     "play_key": "播放键在画面上很窄，采证先用命中测试找到落在它上面的点再点击（见 review_20261222/shot_gt.py）。",
     "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
   },
@@ -101,9 +115,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1"
+            "F1"
           ],
-          "source_quote": "整页为纯色浅天蓝",
+          "source_quote": "页面是浅天蓝色的纯色背景",
           "target": "page",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "页面背景为单一的浅天蓝色；白色、深蓝、渐变或花纹不满足。",
@@ -116,7 +130,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "input_full_quote": "整页为纯色浅天蓝",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -126,9 +145,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F1"
           ],
-          "source_quote": "没有标题、说明文字和其他元素",
+          "source_quote": "正中间立着一台立体的磁带随身听，地上有它的影子",
           "target": "page",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "页面上没有明显多出来的内容：标题、说明文字、按钮、其他物体或第二台随身听。随身听本身多出的小装饰不影响本条。",
@@ -142,7 +161,12 @@
           "sample_viewports": [
             "desktop"
           ],
-          "note": "随身听身上的文字（SONY、WALKMAN、侧面小字等）是 input 要求的，不算多余。"
+          "note": "随身听身上的文字（SONY、WALKMAN、侧面小字等）是 input 要求的，不算多余。",
+          "input_full_refs": [
+            "1.2"
+          ],
+          "input_full_quote": "没有标题、说明文字和其他元素",
+          "source_basis": "推断：由“正中间立着一台立体的磁带随身听，地上有它的影子”推出，页面内容已逐一列出（背景、随身听、影子），页面级的标题、说明和其他控件不在其中"
         },
         {
           "id": "C3",
@@ -152,9 +176,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "整个页面在一屏内完整显示，不出现滚动条",
+          "source_quote": "所有内容一屏放下，不出现滚动条",
           "target": "page",
           "applies_when": "宽屏 1280×800 与窄屏 500×800 两个视口的默认状态。",
           "check": "两个视口下全部内容都在一屏内，没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -173,7 +197,12 @@
           "members": [
             "宽屏",
             "窄屏"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "input_full_quote": "整个页面在一屏内完整显示，不出现滚动条",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -195,11 +224,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.1",
-            "1.2",
-            "1.3"
+            "F2",
+            "F2"
           ],
-          "source_quote": "从随身听底部沿地面向页面右侧伸出",
+          "source_quote": "随身听在地上投下一大片灰蓝色的影子；伸向页面右侧",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "地面上有随身听的投影，从随身听底部向页面右侧伸出；没有投影或伸向页面左侧不满足。",
@@ -212,7 +240,14 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.1",
+            "1.2",
+            "1.3"
+          ],
+          "input_full_quote": "从随身听底部沿地面向页面右侧伸出",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -222,9 +257,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.1"
+            "F2"
           ],
-          "source_quote": "与左侧面的底边相接",
+          "source_quote": "从随身听左侧面的底边伸向页面右侧",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "投影与随身听左侧面（画面上靠右的那个侧面）的底边相接；与机身脱开不满足。",
@@ -237,7 +272,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "input_full_quote": "与左侧面的底边相接",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -247,7 +287,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
           "source_quote": "越远越窄",
           "target": "shadow",
@@ -262,7 +302,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "input_full_quote": "越远越窄",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -272,12 +317,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "远端的角略圆",
+          "source_quote": "远端收成一个尖角",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "投影远端的角略圆，不是尖角或方角。",
+          "check": "投影远端收成一个尖角（边缘可以模糊）；方角或圆头不满足。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "desktop",
@@ -287,7 +332,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "note": "第四步按 GT 改：GT 的远端是尖角，input 原写“角略圆”，用户同意改为“远端收成一个尖角”。",
+          "input_full_refs": [
+            "2.2"
+          ],
+          "input_full_quote": "远端的角略圆",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -297,9 +348,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "边缘略模糊",
+          "source_quote": "边缘有点模糊",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "投影边缘略模糊；边缘像刀切一样锐利不满足。",
@@ -312,7 +363,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "input_full_quote": "边缘略模糊",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -322,9 +378,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "伸出的长度约为随身听高度的一半",
+          "source_quote": "伸出的长度大约是随身听高度的一半",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "投影伸出机身的长度约为随身听高度的一半；只露出窄窄一圈，或比随身听本身还长，不满足。",
@@ -337,7 +393,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "input_full_quote": "伸出的长度约为随身听高度的一半",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -347,9 +408,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "比背景深得多的灰蓝色",
+          "source_quote": "灰蓝色的影子，比背景深得多",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "投影为比背景深得多的灰蓝色；黑色、灰褐色或与背景几乎一样浅不满足。",
@@ -362,7 +423,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "input_full_quote": "比背景深得多的灰蓝色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -372,9 +438,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "靠近随身听处最深，越远越浅",
+          "source_quote": "越远越窄、越淡",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "投影靠近随身听处最深，越远越浅；均匀一色或越远越深不满足。",
@@ -387,7 +453,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "input_full_quote": "靠近随身听处最深，越远越浅",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -397,9 +468,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "随身听底边四周还有一圈很细的深色阴影",
+          "source_quote": "机身底边四周还压着一圈很细的深色阴影",
           "target": "shadow",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "随身听底边四周能看到一圈很细的深色阴影。",
@@ -412,7 +483,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "input_full_quote": "随身听底边四周还有一圈很细的深色阴影",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -434,9 +510,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F1"
           ],
-          "source_quote": "随身听位于页面正中，水平和垂直方向都大致居中",
+          "source_quote": "正中间立着一台立体的磁带随身听",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "随身听机身在页面中水平、垂直都大致居中（投影和声波条不计入外接框）。",
@@ -449,7 +525,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "input_full_quote": "随身听位于页面正中，水平和垂直方向都大致居中",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -459,9 +540,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "高度约为页面宽、高中较短一边的三分之二",
+          "source_quote": "随身听的高度大约是页面宽、高中较短那一边的三分之二",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 与窄屏 500×800 两个视口的默认状态。",
           "check": "随身听（不含投影）的高度约为页面宽、高中较短一边的三分之二；不到三分之一或超出页面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -480,7 +561,12 @@
           "members": [
             "宽屏",
             "窄屏"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "input_full_quote": "高度约为页面宽、高中较短一边的三分之二",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -490,9 +576,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "随页面大小等比缩放",
+          "source_quote": "跟着页面一起缩放",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 与窄屏 500×800 两个视口的默认状态。",
           "check": "页面从宽屏换到窄屏后，随身听整体大致同比例缩小，形状和部件位置关系不变；尺寸固定、只缩一个方向或部件散开不满足。",
@@ -506,7 +592,12 @@
           "sample_viewports": [
             "desktop",
             "narrow"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "input_full_quote": "随页面大小等比缩放",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -516,11 +607,11 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.3",
-            "3.1.1",
-            "1.2"
+            "F3",
+            "F3",
+            "F3"
           ],
-          "source_quote": "能看到顶面、正面和左侧面",
+          "source_quote": "有仓门、印着 SONY 的一面是正面；它的正面朝着页面左前方；看到的主要是正面，左侧面很窄",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "随身听是立体的长方体，正面（有仓门和 SONY 字样的一面）朝向页面左前方：画面上同时看到顶面、正面和随身听自身的左侧面，左侧面在画面上位于正面的右边。平面图形、纯正视或看到另一个侧面不满足。",
@@ -533,7 +624,14 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.3",
+            "3.1.1",
+            "1.2"
+          ],
+          "input_full_quote": "能看到顶面、正面和左侧面",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -543,9 +641,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F3"
           ],
-          "source_quote": "棱角分明，没有圆角",
+          "source_quote": "棱角分明",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "机身棱角分明，没有圆角。",
@@ -558,7 +656,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "input_full_quote": "棱角分明，没有圆角",
+          "source_basis": "推断：由“棱角分明”推出，棱角分明即没有圆角"
         },
         {
           "id": "C6",
@@ -568,9 +671,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F3"
           ],
-          "source_quote": "高度约为宽度的 1.3 倍",
+          "source_quote": "高比宽多出三成左右",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "机身竖立，高度大于宽度，约为宽度的 1.3 倍；横放、接近正方形或高是宽的两倍以上不满足。",
@@ -584,7 +687,12 @@
           "sample_viewports": [
             "desktop"
           ],
-          "note": "正面在画面上因转角变窄，按还原后的比例判。"
+          "note": "正面在画面上因转角变窄，按还原后的比例判。",
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "input_full_quote": "高度约为宽度的 1.3 倍",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -594,12 +702,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F3"
           ],
-          "source_quote": "厚度约为宽度的十分之三",
+          "source_quote": "厚度不到宽的三分之一",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "机身是扁的，厚度约为宽度的十分之三；薄片或厚度接近宽度不满足。",
+          "check": "机身是扁的，厚度不到宽的三分之一，但看得出厚度；薄片或厚度接近宽度不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -609,7 +717,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "input_full_quote": "厚度约为宽度的十分之三",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -619,7 +732,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.3"
+            "F3"
           ],
           "source_quote": "几乎没有近大远小",
           "target": "walkman",
@@ -634,7 +747,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.3"
+          ],
+          "input_full_quote": "几乎没有近大远小",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -644,9 +762,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.3"
+            "F3"
           ],
-          "source_quote": "正面在画面上的宽度约为左侧面的 5 倍",
+          "source_quote": "左侧面很窄，大约只有正面的五分之一宽",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "画面上正面宽、左侧面窄，正面宽度约为左侧面的 5 倍；两面差不多宽，或左侧面窄到几乎看不见，不满足。",
@@ -659,7 +777,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.3"
+          ],
+          "input_full_quote": "正面在画面上的宽度约为左侧面的 5 倍",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -669,7 +792,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.3"
+            "F3"
           ],
           "source_quote": "顶面只露出较窄的一条",
           "target": "walkman",
@@ -684,7 +807,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.3"
+          ],
+          "input_full_quote": "顶面只露出较窄的一条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -694,10 +822,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4",
-            "3.1.1"
+            "F3",
+            "F3"
           ],
-          "source_quote": "竖直的棱边在画面上保持竖直",
+          "source_quote": "竖着立在地上的扁盒子；几乎没有近大远小",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "机身竖立，竖直的棱边在画面上保持竖直，没有歪倒。",
@@ -710,7 +838,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.4",
+            "3.1.1"
+          ],
+          "input_full_quote": "竖直的棱边在画面上保持竖直",
+          "source_basis": "推断：由“竖着立在地上的扁盒子；几乎没有近大远小”推出，立着的盒子在几乎没有近大远小时，竖棱在画面上竖直"
         },
         {
           "id": "C12",
@@ -720,12 +854,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F3"
           ],
-          "source_quote": "正面的上下边缘向下斜，约 17 度",
+          "source_quote": "正面的上下边沿从左往右往下斜",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "沿画面从左到右，正面的上下边缘向下斜，约 17 度；向上斜、水平或斜得很陡不满足。",
+          "check": "沿画面从左到右，正面的上下边缘向下斜；向上斜或水平不满足。不判具体角度。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -735,7 +869,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.4"
+          ],
+          "input_full_quote": "正面的上下边缘向下斜，约 17 度",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -745,12 +884,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F3"
           ],
-          "source_quote": "左侧面的上下边缘向上斜，约 10 度",
+          "source_quote": "左侧面的则往上斜",
           "target": "walkman",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "沿画面从左到右，左侧面的上下边缘向上斜，约 10 度；向下斜、水平或斜得很陡不满足。",
+          "check": "沿画面从左到右，左侧面的上下边缘向上斜；向下斜或水平不满足。不判具体角度。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -760,7 +899,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.4"
+          ],
+          "input_full_quote": "左侧面的上下边缘向上斜，约 10 度",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -782,11 +926,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.2",
-            "3.3.1",
-            "3.5.2"
+            "F4"
           ],
-          "source_quote": "右边约四分之三是蓝色主体，左边约四分之一是浅色端块",
+          "source_quote": "右边大约四分之三是蓝色的主体，左边四分之一是浅色的端块",
           "target": "walkman.body",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "机身沿宽度分成两段：随身听自身的右边是蓝色主体，左边是浅色端块（画面上蓝色主体在页面左侧，浅色端块靠近左侧面）。只有一段或左右对调不满足。",
@@ -799,7 +941,14 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.2",
+            "3.3.1",
+            "3.5.2"
+          ],
+          "input_full_quote": "右边约四分之三是蓝色主体，左边约四分之一是浅色端块",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -809,10 +958,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.2",
-            "3.5.2"
+            "F4"
           ],
-          "source_quote": "右边约四分之三是蓝色主体，左边约四分之一是浅色端块",
+          "source_quote": "右边大约四分之三是蓝色的主体，左边四分之一是浅色的端块",
           "target": "walkman.body",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "蓝色主体约占宽度的四分之三，浅色端块约占四分之一；两段差不多宽或端块只是一条细边不满足。",
@@ -825,7 +973,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.2",
+            "3.5.2"
+          ],
+          "input_full_quote": "右边约四分之三是蓝色主体，左边约四分之一是浅色端块",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -835,9 +989,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.2"
+            "F4"
           ],
-          "source_quote": "两段等高",
+          "source_quote": "两段一样高",
           "target": "walkman.body",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "两段等高，顶面齐平。",
@@ -850,7 +1004,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.2"
+          ],
+          "input_full_quote": "两段等高",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -860,7 +1019,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.2"
+            "F4"
           ],
           "source_quote": "前后齐平，拼成一个整体",
           "target": "walkman.body",
@@ -875,7 +1034,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.2"
+          ],
+          "input_full_quote": "前后齐平，拼成一个整体",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -885,11 +1049,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2.1",
-            "3.5.3",
-            "3.6.2"
+            "F4",
+            "F8"
           ],
-          "source_quote": "正面为中蓝色",
+          "source_quote": "蓝色主体的正面是中蓝色；蓝色主体上部是一条横带",
           "target": "walkman.blue.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "蓝色主体的正面为中蓝色，横带和仓门都是。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -908,7 +1071,14 @@
           "members": [
             "横带",
             "仓门"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2.1",
+            "3.5.3",
+            "3.6.2"
+          ],
+          "input_full_quote": "正面为中蓝色",
+          "source_basis": "推断：由“蓝色主体的正面是中蓝色；蓝色主体上部是一条横带”推出，横带和仓门就是蓝色主体的正面"
         },
         {
           "id": "C6",
@@ -918,10 +1088,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2.1",
-            "3.6.2"
+            "F4"
           ],
-          "source_quote": "靠底部略深",
+          "source_quote": "越往下越深一点",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "蓝色主体的正面（仓门）靠底部颜色略深；上下完全一色或上深下浅不满足。",
@@ -934,7 +1103,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2.1",
+            "3.6.2"
+          ],
+          "input_full_quote": "靠底部略深",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -944,9 +1119,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2.1"
+            "F4"
           ],
-          "source_quote": "顶面为稍浅的蓝色",
+          "source_quote": "顶面是浅一些的蓝",
           "target": "walkman.blue.top",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "蓝色主体的顶面为蓝色，比正面稍浅。",
@@ -959,7 +1134,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2.1"
+          ],
+          "input_full_quote": "顶面为稍浅的蓝色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -969,10 +1149,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2.2",
-            "3.5.2"
+            "F4"
           ],
-          "source_quote": "正面为近白的淡青色",
+          "source_quote": "端块的正面是近白的淡青色",
           "target": "walkman.end.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "浅色端块的正面为近白的淡青色。",
@@ -985,7 +1164,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2.2",
+            "3.5.2"
+          ],
+          "input_full_quote": "正面为近白的淡青色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -995,9 +1180,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2.2"
+            "F4"
           ],
-          "source_quote": "顶面为白色",
+          "source_quote": "顶面是白色",
           "target": "walkman.end.top",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "浅色端块的顶面为白色。",
@@ -1010,7 +1195,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2.2"
+          ],
+          "input_full_quote": "顶面为白色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -1020,9 +1210,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2.2"
+            "F4",
+            "F4"
           ],
-          "source_quote": "左侧面为浅灰蓝色，三面中最暗",
+          "source_quote": "左侧面是浅灰蓝色；端块的左侧面在它三个面里最暗",
           "target": "walkman.end.side",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "左侧面为浅灰蓝色，是浅色端块三个面中最暗的。",
@@ -1035,7 +1226,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2.2"
+          ],
+          "input_full_quote": "左侧面为浅灰蓝色，三面中最暗",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -1045,9 +1241,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.5"
+            "F4"
           ],
-          "source_quote": "前后分成两块，中间有一条细接缝",
+          "source_quote": "端块的顶面前后分成两块，中间有一条细缝",
           "target": "walkman.end.top",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "浅色端块的顶面前后分成两块，中间有一条细接缝。",
@@ -1060,7 +1256,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.5"
+          ],
+          "input_full_quote": "前后分成两块，中间有一条细接缝",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1082,10 +1283,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2",
-            "3.3.1"
+            "F5"
           ],
-          "source_quote": "两个，大小相同，左右并排",
+          "source_quote": "两个一样大的圆形耳机插孔左右并排",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "顶面有两个耳机插孔，左右并排。",
@@ -1098,7 +1298,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2",
+            "3.3.1"
+          ],
+          "input_full_quote": "两个，大小相同，左右并排",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1108,9 +1314,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "大小相同",
+          "source_quote": "两个一样大",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "两个插孔大小相同。",
@@ -1123,7 +1329,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "大小相同",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1133,9 +1344,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "位于顶面前后居中略靠前处",
+          "source_quote": "插孔和按键都在顶面前后居中略靠前的位置",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "两个插孔都在顶面前后居中略靠前处。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1153,7 +1364,12 @@
           "members": [
             "左边的插孔",
             "右边的插孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "位于顶面前后居中略靠前处",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1163,7 +1379,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
           "source_quote": "在整个顶面宽度的中部略偏左",
           "target": "jacks",
@@ -1178,7 +1394,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "在整个顶面宽度的中部略偏左",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1188,9 +1409,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "都是圆形",
+          "source_quote": "圆形耳机插孔",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "插孔是圆形。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1208,7 +1429,12 @@
           "members": [
             "左边的插孔",
             "右边的插孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "都是圆形",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1218,9 +1444,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "直径约为随身听宽度的十二分之一",
+          "source_quote": "直径大约是机身宽度的十二分之一",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "插孔直径约为随身听宽度的十二分之一；大到占顶面一半或小到只剩一个点不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1238,7 +1464,12 @@
           "members": [
             "左边的插孔",
             "右边的插孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "直径约为随身听宽度的十二分之一",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -1248,7 +1479,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
           "source_quote": "中间是近黑的深蓝色圆孔",
           "target": "jacks",
@@ -1268,7 +1499,12 @@
           "members": [
             "左边的插孔",
             "右边的插孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "中间是近黑的深蓝色圆孔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -1278,9 +1514,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "外面一圈白色圆环",
+          "source_quote": "外面一圈白环",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "圆孔外面有一圈白色圆环。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1298,7 +1534,12 @@
           "members": [
             "左边的插孔",
             "右边的插孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "外面一圈白色圆环",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -1308,9 +1549,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "最外是一圈细的灰绿色边",
+          "source_quote": "最外是一圈细细的灰绿色边",
           "target": "jacks",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "白色圆环外面是一圈细的灰绿色边。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1328,7 +1569,12 @@
           "members": [
             "左边的插孔",
             "右边的插孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "input_full_quote": "最外是一圈细的灰绿色边",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1350,10 +1596,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3",
-            "3.3.1"
+            "F5"
           ],
-          "source_quote": "一个，在插孔右边",
+          "source_quote": "插孔右边有一个金黄色的按键",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "顶面有一个按键，在插孔的右边（随身听自身的右，画面上在插孔的页面左侧）。",
@@ -1366,7 +1611,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3",
+            "3.3.1"
+          ],
+          "input_full_quote": "一个，在插孔右边",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1376,12 +1627,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "距顶面右端约为随身听宽度的十分之三",
+          "source_quote": "按键中心离顶面右端大约是机身宽度的十分之三",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "按键距顶面右端（画面上靠页面左侧的一端）约为随身听宽度的十分之三。",
+          "check": "按键中心距顶面右端（画面上靠页面左侧的一端）约为随身听宽度的十分之三。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -1391,7 +1642,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "note": "第四步写明按中心量（近边约五分之一）。",
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "距顶面右端约为随身听宽度的十分之三",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1401,9 +1658,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "前后居中略靠前",
+          "source_quote": "插孔和按键都在顶面前后居中略靠前的位置",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "按键在顶面前后居中略靠前处。",
@@ -1416,7 +1673,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "前后居中略靠前",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1426,9 +1688,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "嵌在一个比它略大的深色长方形凹槽里",
+          "source_quote": "嵌在一个比它稍大的深色长方形凹槽里",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "按键嵌在一个比它略大的深色长方形凹槽里。",
@@ -1441,7 +1703,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "嵌在一个比它略大的深色长方形凹槽里",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1451,7 +1718,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
           "source_quote": "凸出顶面一小截",
           "target": "top_key",
@@ -1466,7 +1733,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "凸出顶面一小截",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1476,7 +1748,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
           "source_quote": "上窄下宽的扁方块",
           "target": "top_key",
@@ -1491,7 +1763,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "上窄下宽的扁方块",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -1501,9 +1778,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "宽度约为随身听宽度的六分之一",
+          "source_quote": "宽约为机身宽度的六分之一",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "按键宽度约为随身听宽度的六分之一。",
@@ -1516,7 +1793,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "宽度约为随身听宽度的六分之一",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -1526,9 +1808,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "金黄色",
+          "source_quote": "金黄色的按键",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "按键为金黄色。",
@@ -1541,7 +1823,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "金黄色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -1551,9 +1838,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "顶部布满整齐排列的小凹点",
+          "source_quote": "顶上布满整齐的小凹点",
           "target": "top_key",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "按键顶部布满整齐排列的小凹点。",
@@ -1566,7 +1853,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "input_full_quote": "顶部布满整齐排列的小凹点",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1588,10 +1880,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4",
-            "3.3.1"
+            "F5"
           ],
-          "source_quote": "紧挨在按键后方",
+          "source_quote": "按键后面紧挨着一块带小圆角的白色标签",
           "target": "top_label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "顶面上紧挨在按键后方有一块标签。",
@@ -1604,7 +1895,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4",
+            "3.3.1"
+          ],
+          "input_full_quote": "紧挨在按键后方",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1614,9 +1911,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F5"
           ],
-          "source_quote": "白色长方形",
+          "source_quote": "白色标签",
           "target": "top_label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签是白色长方形。",
@@ -1629,7 +1926,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4"
+          ],
+          "input_full_quote": "白色长方形",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1639,7 +1941,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F5"
           ],
           "source_quote": "带小圆角",
           "target": "top_label",
@@ -1654,7 +1956,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4"
+          ],
+          "input_full_quote": "带小圆角",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1664,9 +1971,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F5"
           ],
-          "source_quote": "上面是蓝色文字",
+          "source_quote": "写着蓝色的“HOT LINE”",
           "target": "top_label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签上的文字为蓝色。",
@@ -1679,7 +1986,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4"
+          ],
+          "input_full_quote": "上面是蓝色文字",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1689,7 +2001,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F5"
           ],
           "source_quote": "只露出末尾的“INE”",
           "target": "top_label",
@@ -1704,7 +2016,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4"
+          ],
+          "input_full_quote": "只露出末尾的“INE”",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1714,7 +2031,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F5"
           ],
           "source_quote": "大半被按键挡住",
           "target": "top_label",
@@ -1729,7 +2046,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4"
+          ],
+          "input_full_quote": "大半被按键挡住",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1751,9 +2073,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.1"
+            "F6"
           ],
-          "source_quote": "中间隔着一条贯穿上下的细竖槽",
+          "source_quote": "被一条从上通到下的细竖槽分成前后两列",
           "target": "side",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "左侧面沿前后分成两列，中间隔着一条贯穿上下的细竖槽。",
@@ -1766,7 +2088,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.1"
+          ],
+          "input_full_quote": "中间隔着一条贯穿上下的细竖槽",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1776,9 +2103,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.1"
+            "F6"
           ],
-          "source_quote": "靠前的一列较宽，约占侧面的一半多",
+          "source_quote": "前列略宽，占一半多",
           "target": "side",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "靠前（画面上靠近正面）的一列较宽，约占侧面的一半多；靠后的一列略窄。",
@@ -1791,7 +2118,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.1"
+          ],
+          "input_full_quote": "靠前的一列较宽，约占侧面的一半多",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1801,9 +2133,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.3"
+            "F6"
           ],
-          "source_quote": "从上到下依次为",
+          "source_quote": "前列从上到下",
           "target": "side",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "前列从上到下依次为 MIC 字样、话筒孔、弹出键和 EJECT 字样、电源插孔和 DC IN 3V 字样。",
@@ -1816,7 +2148,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.3"
+          ],
+          "input_full_quote": "从上到下依次为",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1826,9 +2163,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.3"
+            "F6"
           ],
-          "source_quote": "弹出键与电源插孔之间是大段空白",
+          "source_quote": "然后是大段空白",
           "target": "side",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "前列的弹出键与电源插孔之间是大段空白。",
@@ -1841,7 +2178,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.3"
+          ],
+          "input_full_quote": "弹出键与电源插孔之间是大段空白",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1851,9 +2193,11 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.8"
+            "F7",
+            "F7",
+            "F7"
           ],
-          "source_quote": "从上到下依次为",
+          "source_quote": "后列上部竖着排了三个格纹按键；按键下面是左右两列短横条孔；再下面是两根并排的竖长条音量滑块",
           "target": "side",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "后列从上到下依次为三个格纹按键、两列横向条孔、两个音量滑块和 VOLUME 字样。",
@@ -1866,7 +2210,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.8"
+          ],
+          "input_full_quote": "从上到下依次为",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1888,9 +2237,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.2"
+            "F6"
           ],
-          "source_quote": "深灰蓝色",
+          "source_quote": "侧面上的字都是深灰蓝色的小字",
           "target": "side.texts",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "侧面上的文字为深灰蓝色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1910,7 +2259,12 @@
             "EJECT",
             "DC IN 3V",
             "VOLUME"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.2"
+          ],
+          "input_full_quote": "深灰蓝色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1920,9 +2274,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.2"
+            "F6",
+            "F6",
+            "F6",
+            "F7"
           ],
-          "source_quote": "大写",
+          "source_quote": "顶端居中写着“MIC”；键下面写着“EJECT”；下面写着“DC IN 3V”；滑块下面写着“VOLUME”",
           "target": "side.texts",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "侧面上的文字都是大写字母。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1942,7 +2299,12 @@
             "EJECT",
             "DC IN 3V",
             "VOLUME"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.2"
+          ],
+          "input_full_quote": "大写",
+          "source_basis": "推断：由“顶端居中写着“MIC”；键下面写着“EJECT”；下面写着“DC IN 3V”；滑块下面写着“VOLUME””推出，四处文字都按原样写成大写"
         },
         {
           "id": "C3",
@@ -1952,9 +2314,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.2"
+            "F6"
           ],
-          "source_quote": "小字",
+          "source_quote": "深灰蓝色的小字",
           "target": "side.texts",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "侧面上的文字是小字，明显小于仓门上的标志。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1974,7 +2336,12 @@
             "EJECT",
             "DC IN 3V",
             "VOLUME"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.2"
+          ],
+          "input_full_quote": "小字",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1996,9 +2363,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.4"
+            "F6"
           ],
-          "source_quote": "在前列顶端",
+          "source_quote": "顶端居中写着“MIC”",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "前列顶端有“MIC”字样。",
@@ -2011,7 +2378,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.4"
+          ],
+          "input_full_quote": "在前列顶端",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2021,9 +2393,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.4"
+            "F6"
           ],
-          "source_quote": "左右居中",
+          "source_quote": "顶端居中写着“MIC”",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "MIC 字样在前列中左右居中。",
@@ -2036,7 +2408,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.4"
+          ],
+          "input_full_quote": "左右居中",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2046,9 +2423,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.5"
+            "F6"
           ],
-          "source_quote": "在 MIC 字样下方",
+          "source_quote": "下面是一片近黑的小方孔，6 列 6 行，横竖对齐、等距排开",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "MIC 字样下方有一片话筒孔，由小孔横竖对齐、等距排列而成。",
@@ -2061,7 +2438,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "input_full_quote": "在 MIC 字样下方",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -2071,9 +2453,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.5"
+            "F6"
           ],
-          "source_quote": "小方孔",
+          "source_quote": "一片近黑的小方孔",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "话筒孔是小方孔；圆孔或长条不满足。",
@@ -2086,7 +2468,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "input_full_quote": "小方孔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -2096,9 +2483,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.5"
+            "F6"
           ],
-          "source_quote": "近黑",
+          "source_quote": "近黑的小方孔",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "话筒孔是近黑色。",
@@ -2111,7 +2498,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "input_full_quote": "近黑",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -2121,9 +2513,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.5"
+            "F6"
           ],
-          "source_quote": "共 6 列 6 行",
+          "source_quote": "6 列 6 行",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "话筒孔为 6 列 6 行。",
@@ -2137,7 +2529,12 @@
           "sample_viewports": [
             "desktop"
           ],
-          "note": "行列数与等距共同决定整体接近正方形，不另设条件。"
+          "note": "行列数与等距共同决定整体接近正方形，不另设条件。",
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "input_full_quote": "共 6 列 6 行",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -2147,9 +2544,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.5"
+            "F6"
           ],
-          "source_quote": "宽度约为前列宽度的四分之三",
+          "source_quote": "宽度大约是前列的四分之三",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "话筒孔整体宽度约为前列宽度的四分之三。",
@@ -2162,7 +2559,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "input_full_quote": "宽度约为前列宽度的四分之三",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -2172,9 +2574,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "在话筒孔下方",
+          "source_quote": "再往下是弹出键",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "话筒孔下方有一个弹出键。",
@@ -2187,7 +2589,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "在话筒孔下方",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -2197,9 +2604,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "凸出侧面",
+          "source_quote": "一个凸出侧面的竖长方块",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "弹出键凸出侧面，看得出厚度；平贴的色块不满足。",
@@ -2212,7 +2619,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "凸出侧面",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -2222,9 +2634,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "竖长方体",
+          "source_quote": "竖长方块",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "弹出键是竖长的，高大于宽。",
@@ -2237,7 +2649,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "竖长方体",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -2247,9 +2664,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "高度约为侧面高度的五分之一",
+          "source_quote": "高约为侧面高度的五分之一",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "弹出键高度约为侧面高度的五分之一。",
@@ -2262,7 +2679,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "高度约为侧面高度的五分之一",
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -2272,9 +2694,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "表面是浅灰蓝色",
+          "source_quote": "浅灰蓝色，表面布满整齐的细小方格纹",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "弹出键表面是浅灰蓝色。",
@@ -2287,7 +2709,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "表面是浅灰蓝色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -2297,9 +2724,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "布满整齐的细小方格纹",
+          "source_quote": "表面布满整齐的细小方格纹",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "弹出键表面布满整齐的细小方格纹。",
@@ -2312,7 +2739,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "布满整齐的细小方格纹",
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -2322,7 +2754,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
           "source_quote": "朝前的窄面颜色更浅",
           "target": "side.front",
@@ -2337,7 +2769,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "朝前的窄面颜色更浅",
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -2347,9 +2784,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.6"
+            "F6"
           ],
-          "source_quote": "键的下方是“EJECT”字样",
+          "source_quote": "键下面写着“EJECT”",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "弹出键下方有“EJECT”字样。",
@@ -2362,7 +2799,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "input_full_quote": "键的下方是“EJECT”字样",
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -2372,9 +2814,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.7"
+            "F6"
           ],
-          "source_quote": "在前列底部附近",
+          "source_quote": "前列底部附近有一个圆形电源插孔",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "前列底部附近有一个电源插孔。",
@@ -2387,7 +2829,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.7"
+          ],
+          "input_full_quote": "在前列底部附近",
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -2397,9 +2844,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.7"
+            "F6"
           ],
-          "source_quote": "圆形插孔",
+          "source_quote": "圆形电源插孔",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "电源插孔是圆形。",
@@ -2412,7 +2859,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.7"
+          ],
+          "input_full_quote": "圆形插孔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -2422,7 +2874,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.7"
+            "F6"
           ],
           "source_quote": "近黑的圆孔",
           "target": "side.front",
@@ -2437,7 +2889,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.7"
+          ],
+          "input_full_quote": "近黑的圆孔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C19",
@@ -2447,7 +2904,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.7"
+            "F6"
           ],
           "source_quote": "外有一圈白边",
           "target": "side.front",
@@ -2462,7 +2919,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.7"
+          ],
+          "input_full_quote": "外有一圈白边",
+          "source_basis": "明确写出"
         },
         {
           "id": "C20",
@@ -2472,7 +2934,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.7"
+            "F6"
           ],
           "source_quote": "直径约为前列宽度的一半",
           "target": "side.front",
@@ -2487,7 +2949,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.7"
+          ],
+          "input_full_quote": "直径约为前列宽度的一半",
+          "source_basis": "明确写出"
         },
         {
           "id": "C21",
@@ -2497,9 +2964,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.7"
+            "F6"
           ],
-          "source_quote": "插孔下方是“DC IN 3V”字样",
+          "source_quote": "下面写着“DC IN 3V”",
           "target": "side.front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "电源插孔下方有“DC IN 3V”字样。",
@@ -2512,7 +2979,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.7"
+          ],
+          "input_full_quote": "插孔下方是“DC IN 3V”字样",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -2534,9 +3006,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
-          "source_quote": "竖向排着三个",
+          "source_quote": "竖着排了三个格纹按键",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "后列有三个格纹按键。",
@@ -2549,7 +3021,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "竖向排着三个",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2559,9 +3036,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
-          "source_quote": "后列上部竖向排着三个",
+          "source_quote": "后列上部竖着排了三个格纹按键",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "三个按键在后列上部竖向排成一列。",
@@ -2574,7 +3051,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "后列上部竖向排着三个",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2584,7 +3066,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
           "source_quote": "都凸出侧面",
           "target": "side.back",
@@ -2605,7 +3087,12 @@
             "第一个按键",
             "第二个按键",
             "播放键"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "都凸出侧面",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -2615,7 +3102,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
           "source_quote": "表面布满细小方格纹",
           "target": "side.back",
@@ -2636,7 +3123,12 @@
             "第一个按键",
             "第二个按键",
             "播放键"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "表面布满细小方格纹",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -2646,9 +3138,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
-          "source_quote": "颜色与侧面相近",
+          "source_quote": "颜色和侧面差不多",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "三个按键的颜色与侧面相近。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2667,7 +3159,12 @@
             "第一个按键",
             "第二个按键",
             "播放键"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "颜色与侧面相近",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -2677,7 +3174,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
           "source_quote": "上面两个是小方块",
           "target": "side.back",
@@ -2697,7 +3194,12 @@
           "members": [
             "第一个按键",
             "第二个按键"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "上面两个是小方块",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -2707,9 +3209,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
-          "source_quote": "第三个是播放键，是一根竖长条",
+          "source_quote": "第三个就是播放键，是一根竖长条",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "第三个按键（播放键）是一根竖长条。",
@@ -2722,7 +3224,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "第三个是播放键，是一根竖长条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -2732,9 +3239,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
-          "source_quote": "长度约为小方块的两倍多",
+          "source_quote": "长度是小方块的两倍多",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "播放键的长度约为小方块的两倍多。",
@@ -2747,7 +3254,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "长度约为小方块的两倍多",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -2757,7 +3269,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
           "source_quote": "顶端斜切",
           "target": "side.back",
@@ -2772,7 +3284,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "顶端斜切",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -2782,9 +3299,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.9"
+            "F7"
           ],
-          "source_quote": "三个键合起来约占侧面高度的上三分之一",
+          "source_quote": "三个键合起来大约占侧面的上三分之一",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "三个按键合起来约占侧面高度的上三分之一。",
@@ -2797,7 +3314,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.9"
+          ],
+          "input_full_quote": "三个键合起来约占侧面高度的上三分之一",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -2807,9 +3329,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.10"
+            "F7"
           ],
-          "source_quote": "左右两列短横条孔",
+          "source_quote": "按键下面是左右两列短横条孔",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "按键下方有左右两列短横条孔。",
@@ -2822,7 +3344,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.10"
+          ],
+          "input_full_quote": "左右两列短横条孔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -2832,7 +3359,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.10"
+            "F7"
           ],
           "source_quote": "每列 7 条",
           "target": "side.back",
@@ -2852,7 +3379,12 @@
           "members": [
             "左列条孔",
             "右列条孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.10"
+          ],
+          "input_full_quote": "每列 7 条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -2862,9 +3394,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.10"
+            "F7"
           ],
-          "source_quote": "等距排列",
+          "source_quote": "等距排开",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "每列条孔等距排列。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2882,7 +3414,12 @@
           "members": [
             "左列条孔",
             "右列条孔"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.10"
+          ],
+          "input_full_quote": "等距排列",
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -2892,7 +3429,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.10"
+            "F7"
           ],
           "source_quote": "颜色比侧面深",
           "target": "side.back",
@@ -2907,7 +3444,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.10"
+          ],
+          "input_full_quote": "颜色比侧面深",
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -2917,9 +3459,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.11"
+            "F7"
           ],
-          "source_quote": "两根并排的竖长条",
+          "source_quote": "再下面是两根并排的竖长条音量滑块",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "条孔下方有两根并排的竖长条音量滑块。",
@@ -2932,7 +3474,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.11"
+          ],
+          "input_full_quote": "两根并排的竖长条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -2942,9 +3489,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.11"
+            "F7"
           ],
-          "source_quote": "凸出侧面",
+          "source_quote": "音量滑块，凸出侧面",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "两根滑块都凸出侧面，看得出厚度。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2962,7 +3509,12 @@
           "members": [
             "左滑块",
             "右滑块"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.11"
+          ],
+          "input_full_quote": "凸出侧面",
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -2972,9 +3524,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.11"
+            "F7"
           ],
-          "source_quote": "长度约为侧面高度的六分之一",
+          "source_quote": "长约为侧面高度的六分之一",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "滑块长度约为侧面高度的六分之一。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2992,7 +3544,12 @@
           "members": [
             "左滑块",
             "右滑块"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.11"
+          ],
+          "input_full_quote": "长度约为侧面高度的六分之一",
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -3002,7 +3559,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.11"
+            "F7"
           ],
           "source_quote": "颜色比侧面略深",
           "target": "side.back",
@@ -3022,7 +3579,12 @@
           "members": [
             "左滑块",
             "右滑块"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.11"
+          ],
+          "input_full_quote": "颜色比侧面略深",
+          "source_basis": "明确写出"
         },
         {
           "id": "C19",
@@ -3032,9 +3594,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4.11"
+            "F7"
           ],
-          "source_quote": "滑块下方是“VOLUME”字样",
+          "source_quote": "滑块下面写着“VOLUME”",
           "target": "side.back",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "音量滑块下方有“VOLUME”字样。",
@@ -3047,7 +3609,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4.11"
+          ],
+          "input_full_quote": "滑块下方是“VOLUME”字样",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -3069,10 +3636,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.2",
-            "3.5.1"
+            "F8",
+            "F8"
           ],
-          "source_quote": "上部是一条横带，横带下面是仓门",
+          "source_quote": "蓝色主体上部是一条横带；下面是仓门",
           "target": "front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "蓝色主体的正面上部是一条横带，横带下面是仓门。",
@@ -3085,7 +3652,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.2",
+            "3.5.1"
+          ],
+          "input_full_quote": "上部是一条横带，横带下面是仓门",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -3095,9 +3668,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.3"
+            "F8",
+            "F8"
           ],
-          "source_quote": "横贯蓝色主体",
+          "source_quote": "蓝色主体上部是一条横带；和蓝色主体一样宽",
           "target": "front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "横带横贯整个蓝色主体的宽度。",
@@ -3110,7 +3684,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.3"
+          ],
+          "input_full_quote": "横贯蓝色主体",
+          "source_basis": "推断：由“蓝色主体上部是一条横带；和蓝色主体一样宽”推出，横带在与蓝色主体等宽的仓门上方，又是主体上部的一条，必然横贯"
         },
         {
           "id": "C3",
@@ -3120,9 +3699,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.3"
+            "F8"
           ],
-          "source_quote": "高度约为机身高度的七分之一",
+          "source_quote": "高约为机身高度的七分之一",
           "target": "front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "横带高度约为机身高度的七分之一。",
@@ -3135,7 +3714,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.3"
+          ],
+          "input_full_quote": "高度约为机身高度的七分之一",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -3145,9 +3729,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.3"
+            "F8"
           ],
-          "source_quote": "与下面的仓门之间有一条细缝",
+          "source_quote": "两者之间有一条细缝",
           "target": "front",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "横带与下面的仓门之间有一条细缝。",
@@ -3160,7 +3744,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.3"
+          ],
+          "input_full_quote": "与下面的仓门之间有一条细缝",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -3182,9 +3771,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1"
+            "F8"
           ],
-          "source_quote": "一块有一定厚度的竖长方形平板",
+          "source_quote": "下面是仓门",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "蓝色主体正面有一扇仓门。",
@@ -3197,7 +3786,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.1"
+          ],
+          "input_full_quote": "一块有一定厚度的竖长方形平板",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -3207,9 +3801,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1"
+            "F8"
           ],
-          "source_quote": "有一定厚度",
+          "source_quote": "仓门是一块有点厚度的竖长方形板子",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门是有一定厚度的平板；纸一样薄不满足。",
@@ -3222,7 +3816,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.1"
+          ],
+          "input_full_quote": "有一定厚度",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -3232,9 +3831,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1"
+            "F8"
           ],
-          "source_quote": "竖长方形",
+          "source_quote": "竖长方形板子",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门是竖长方形。",
@@ -3247,7 +3846,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.1"
+          ],
+          "input_full_quote": "竖长方形",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -3257,9 +3861,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1"
+            "F8"
           ],
-          "source_quote": "宽度与蓝色主体相同",
+          "source_quote": "和蓝色主体一样宽",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门宽度与蓝色主体相同。",
@@ -3272,7 +3876,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.1"
+          ],
+          "input_full_quote": "宽度与蓝色主体相同",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -3282,9 +3891,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.1"
+            "F8"
           ],
-          "source_quote": "高度约为机身高度的六分之五",
+          "source_quote": "高约为机身的六分之五",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门高度约为机身高度的六分之五。",
@@ -3297,7 +3906,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.1"
+          ],
+          "input_full_quote": "高度约为机身高度的六分之五",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -3307,12 +3921,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.2"
+            "F8"
           ],
-          "source_quote": "四周边缘略浅",
+          "source_quote": "左右和上边缘颜色略浅",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "仓门四周边缘的颜色比中间略浅。",
+          "check": "仓门左右和上边缘的颜色比中间略浅；底边不判（仓门靠底部变深，由 SR-04.C6 判）。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -3322,7 +3936,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "note": "第四步按 GT 改：GT 只有左、右、上三边略浅，底边变深。",
+          "input_full_refs": [
+            "3.6.2"
+          ],
+          "input_full_quote": "四周边缘略浅",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -3332,9 +3952,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F8"
           ],
-          "source_quote": "竖长方形的透空开口",
+          "source_quote": "门上开着一个竖长方形的透空窗口",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门上有一个透空的窗口，能看到后面的东西。",
@@ -3347,7 +3967,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.3"
+          ],
+          "input_full_quote": "竖长方形的透空开口",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -3357,9 +3982,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F8"
           ],
-          "source_quote": "竖长方形的透空开口",
+          "source_quote": "竖长方形的透空窗口",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "窗口是竖长方形。",
@@ -3372,7 +3997,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.3"
+          ],
+          "input_full_quote": "竖长方形的透空开口",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -3382,9 +4012,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F8"
           ],
-          "source_quote": "宽度约为仓门宽度的五分之二",
+          "source_quote": "宽约为门宽的五分之二",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "窗口宽度约为仓门宽度的五分之二。",
@@ -3397,7 +4027,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.3"
+          ],
+          "input_full_quote": "宽度约为仓门宽度的五分之二",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -3407,9 +4042,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F8"
           ],
-          "source_quote": "高度约为仓门高度的一半",
+          "source_quote": "高约为门高的一半",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "窗口高度约为仓门高度的一半。",
@@ -3422,7 +4057,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.3"
+          ],
+          "input_full_quote": "高度约为仓门高度的一半",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -3432,7 +4072,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F8"
           ],
           "source_quote": "上下居中",
           "target": "door",
@@ -3447,7 +4087,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.3"
+          ],
+          "input_full_quote": "上下居中",
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -3457,7 +4102,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.3"
+            "F8"
           ],
           "source_quote": "左右略偏右",
           "target": "door",
@@ -3472,7 +4117,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.3"
+          ],
+          "input_full_quote": "左右略偏右",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -3482,9 +4132,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8"
           ],
-          "source_quote": "窗口上方、仓门左右居中处是白色衬线粗体的“SONY”标志",
+          "source_quote": "窗口上方居中印着白色衬线粗体的“SONY”标志",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "窗口上方有“SONY”标志。",
@@ -3497,7 +4147,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "窗口上方、仓门左右居中处是白色衬线粗体的“SONY”标志",
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -3507,9 +4162,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8"
           ],
-          "source_quote": "仓门底部左右居中处是白色圆润粗线条的“WALKMAN”标志",
+          "source_quote": "门的底部居中印着白色圆润粗线条的“WALKMAN”标志",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门底部有“WALKMAN”标志。",
@@ -3522,7 +4177,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "仓门底部左右居中处是白色圆润粗线条的“WALKMAN”标志",
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -3532,9 +4192,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8",
+            "F8"
           ],
-          "source_quote": "左右居中",
+          "source_quote": "窗口上方居中；门的底部居中",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "两个标志在仓门上左右居中。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3552,7 +4213,12 @@
           "members": [
             "SONY",
             "WALKMAN"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "左右居中",
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -3562,9 +4228,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8",
+            "F8"
           ],
-          "source_quote": "白色",
+          "source_quote": "白色衬线粗体；白色圆润粗线条",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "两个标志都是白色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3582,7 +4249,12 @@
           "members": [
             "SONY",
             "WALKMAN"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "白色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -3592,9 +4264,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8"
           ],
-          "source_quote": "白色衬线粗体",
+          "source_quote": "衬线粗体",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "SONY 标志是衬线粗体。",
@@ -3607,7 +4279,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "白色衬线粗体",
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -3617,9 +4294,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8"
           ],
-          "source_quote": "宽度略大于仓门宽度的一半",
+          "source_quote": "宽度略大于门宽的一半",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "SONY 标志宽度略大于仓门宽度的一半。",
@@ -3632,7 +4309,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "宽度略大于仓门宽度的一半",
+          "source_basis": "明确写出"
         },
         {
           "id": "C19",
@@ -3642,9 +4324,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8"
           ],
-          "source_quote": "白色圆润粗线条",
+          "source_quote": "圆润粗线条",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "WALKMAN 标志是圆润的粗线条字形。",
@@ -3657,7 +4339,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "白色圆润粗线条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C20",
@@ -3667,9 +4354,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.4"
+            "F8"
           ],
-          "source_quote": "宽度约为仓门宽度的三分之二",
+          "source_quote": "宽约为门宽的三分之二",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "WALKMAN 标志宽度约为仓门宽度的三分之二。",
@@ -3682,7 +4369,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.4"
+          ],
+          "input_full_quote": "宽度约为仓门宽度的三分之二",
+          "source_basis": "明确写出"
         },
         {
           "id": "C21",
@@ -3692,9 +4384,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.5"
+            "F9",
+            "F9"
           ],
-          "source_quote": "以仓门右边（页面左侧）的竖边为轴向外转开",
+          "source_quote": "仓门平时是开着的：以右边的竖边为轴向外转开；左边缘离开机身伸向前方",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "默认状态仓门打开：以随身听自身右边（画面上靠页面左侧）的竖边为轴向外转开，左边缘离开机身向前伸出，右边缘留在机身上。合上、整块平移、以底边或顶边为轴翻开、或以另一条竖边为轴不满足。",
@@ -3708,7 +4401,12 @@
           "sample_viewports": [
             "desktop"
           ],
-          "note": "顶边和底边高度不变是绕竖边转开的结果，不另设条件。程序报告仓门四角相对机身正面的偏移供 Judge 参考。"
+          "note": "顶边和底边高度不变是绕竖边转开的结果，不另设条件。程序报告仓门四角相对机身正面的偏移供 Judge 参考。",
+          "input_full_refs": [
+            "3.6.5"
+          ],
+          "input_full_quote": "以仓门右边（页面左侧）的竖边为轴向外转开",
+          "source_basis": "明确写出"
         },
         {
           "id": "C22",
@@ -3718,9 +4416,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.5"
+            "F9"
           ],
-          "source_quote": "向外转开约 20 度",
+          "source_quote": "向外转开大约 20 度",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "仓门转开的角度约为 20 度；几乎贴着机身或转开到接近 90 度不满足。",
@@ -3733,7 +4431,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.5"
+          ],
+          "input_full_quote": "向外转开约 20 度",
+          "source_basis": "明确写出"
         },
         {
           "id": "C23",
@@ -3743,9 +4446,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.6.5"
+            "F9"
           ],
-          "source_quote": "仓门底边旁的地面上有一小块深色阴影",
+          "source_quote": "门底边旁的地上有一小块深色的影子",
           "target": "door",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "打开的仓门底边旁的地面上有一小块深色阴影。",
@@ -3758,7 +4461,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.6.5"
+          ],
+          "input_full_quote": "仓门底边旁的地面上有一小块深色阴影",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -3780,9 +4488,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.7.1"
+            "F9"
           ],
-          "source_quote": "露出磁带仓的内腔",
+          "source_quote": "门的左边缘和端块之间露出磁带仓近黑深蓝的内腔",
           "target": "cavity",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "默认状态仓门左边缘与浅色端块之间露出磁带仓的内腔。",
@@ -3795,7 +4503,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.7.1"
+          ],
+          "input_full_quote": "露出磁带仓的内腔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -3805,9 +4518,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.7.1"
+            "F9"
           ],
-          "source_quote": "近黑的深蓝色",
+          "source_quote": "近黑深蓝的内腔",
           "target": "cavity",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "内腔为近黑的深蓝色。",
@@ -3820,7 +4533,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.7.1"
+          ],
+          "input_full_quote": "近黑的深蓝色",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -3830,7 +4548,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.7.1"
+            "F9"
           ],
           "source_quote": "内腔底部边沿有一条浅蓝色细边",
           "target": "cavity",
@@ -3845,7 +4563,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.7.1"
+          ],
+          "input_full_quote": "内腔底部边沿有一条浅蓝色细边",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -3855,9 +4578,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "透过仓门窗口能看到磁带的灰色标签",
+          "source_quote": "透过门上的窗口，能看到磁带的灰色标签",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "默认状态透过仓门窗口能看到一块灰色标签。",
@@ -3870,7 +4593,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "透过仓门窗口能看到磁带的灰色标签",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -3880,9 +4608,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "标签是一块竖长方形",
+          "source_quote": "一块竖长方形",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签是竖长方形。",
@@ -3895,7 +4623,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "标签是一块竖长方形",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -3905,9 +4638,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "宽约为窗口宽度的一半",
+          "source_quote": "宽约为窗口的一半",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签宽约为窗口宽度的一半。",
@@ -3920,7 +4653,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "宽约为窗口宽度的一半",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -3930,12 +4668,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "高度约占窗口高度的五分之三",
+          "source_quote": "高约占窗口的四分之三",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
-          "check": "标签高度约占窗口高度的五分之三。",
+          "check": "标签高度约占窗口高度的四分之三；只占窗口一小段或比窗口还高不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "desktop",
@@ -3945,7 +4683,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "note": "第四步按 GT 改：GT 约占四分之三到五分之四，input 改为“四分之三”。",
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "高度约占窗口高度的五分之三",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -3955,9 +4699,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "靠窗口右侧（页面左侧）",
+          "source_quote": "靠窗口右侧",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签靠窗口右侧（随身听自身的右，画面上靠页面左侧）。",
@@ -3970,7 +4714,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "靠窗口右侧（页面左侧）",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -3980,9 +4729,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "“MIX TAPE”",
+          "source_quote": "竖着写着“MIX TAPE”",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签上的文字为“MIX TAPE”。",
@@ -3995,7 +4744,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "“MIX TAPE”",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -4005,9 +4759,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "竖排",
+          "source_quote": "竖着写着“MIX TAPE”，从上往下读，字头朝页面右侧",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "文字竖排，从上往下读，字头朝页面右侧。",
@@ -4020,7 +4774,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "竖排",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -4030,9 +4789,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "深色手写体文字",
+          "source_quote": "深色手写体",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签文字为深色。",
@@ -4045,7 +4804,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "深色手写体文字",
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -4055,9 +4819,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "深色手写体文字",
+          "source_quote": "深色手写体",
           "target": "tape.label",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "标签文字为手写体。",
@@ -4071,7 +4835,12 @@
           "sample_viewports": [
             "desktop"
           ],
-          "note": "云端没有手写字体时 GT 也显示为衬线体；评测前在本地核对 GT 的显示。"
+          "note": "云端没有手写字体时 GT 也显示为衬线体；评测前在本地核对 GT 的显示。",
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "深色手写体文字",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -4081,9 +4850,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.8.2"
+            "F9"
           ],
-          "source_quote": "窗口的其余部分为深色",
+          "source_quote": "窗口其余部分是深色的",
           "target": "window",
           "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
           "check": "默认状态窗口里标签以外的部分为深色。",
@@ -4096,7 +4865,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "3.8.2"
+          ],
+          "input_full_quote": "窗口的其余部分为深色",
+          "source_basis": "明确写出"
         }
       ]
     }
@@ -4120,10 +4894,10 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1",
-            "M1.5"
+            "M3",
+            "M3"
           ],
-          "source_quote": "没有自动播放或循环的动画",
+          "source_quote": "除了这些变化，画面一直是静止的；没有任何动画",
           "target": "page",
           "applies_when": "宽屏；默认和播放两种状态各间隔 2 秒连续采证，指针停在空白处。",
           "check": "默认与播放两种状态下，间隔 2 秒的截图相同，没有自动播放或循环的动画；播放状态下声波条长度固定。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4141,7 +4915,13 @@
           "members": [
             "默认状态",
             "播放状态"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1",
+            "M1.5"
+          ],
+          "input_full_quote": "没有自动播放或循环的动画",
+          "source_basis": "推断：由“除了这些变化，画面一直是静止的；没有任何动画”推出，部分推断：播放状态下声波条长度固定，由画面一直静止推出"
         },
         {
           "id": "C2",
@@ -4151,9 +4931,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
-          "source_quote": "不能拖动旋转",
+          "source_quote": "随身听不能拖动旋转",
           "target": "page",
           "applies_when": "宽屏默认状态；在随身听上按住鼠标横向拖动约 200 像素后松开，拖动前后各截图对比。",
           "check": "在随身听上按住拖动，视角不变，随身听不转动。",
@@ -4166,7 +4946,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "input_full_quote": "不能拖动旋转",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -4176,7 +4961,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
           "source_quote": "也没有声音",
           "target": "page",
@@ -4191,7 +4976,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "input_full_quote": "也没有声音",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -4201,9 +4991,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.2"
+            "M2"
           ],
-          "source_quote": "上述变化都是立即完成的",
+          "source_quote": "切换都是一下子完成的，没有过渡",
           "target": "page",
           "applies_when": "宽屏；点击播放键进入播放状态、再点击还原，每次点击后 0、100、200、400 毫秒连续采证。",
           "check": "点击后约 100 毫秒的截图已与终态相同，没有渐变过渡。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4221,7 +5011,12 @@
           "members": [
             "点击播放",
             "点击还原"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "input_full_quote": "上述变化都是立即完成的",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -4232,8 +5027,7 @@
       "description": "播放键、仓门与磁带的交互",
       "target": "walkman",
       "source_fields": [
-        "motion_constraints",
-        "functional_requirements"
+        "motion_constraints"
       ],
       "mandatory_evidence": [
         {
@@ -4244,10 +5038,10 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.1",
-            "M2.1"
+            "M1",
+            "M2"
           ],
-          "source_quote": "点击左侧面的播放键",
+          "source_quote": "点击侧面的播放键，随身听切换到播放的样子，并一直保持；再点一次播放键，全部恢复原样",
           "target": "play_key",
           "applies_when": "宽屏默认状态；点击播放键一次、等待 1 秒采证，再点一次、等待 1 秒采证，整个过程做两遍。",
           "check": "点击播放键能进入播放状态，再点能还原，并可反复切换。播放键、仓门、声波条任一有变化即算切换，变化是否正确由对应条件判。",
@@ -4260,7 +5054,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.1",
+            "M2.1"
+          ],
+          "input_full_quote": "点击左侧面的播放键",
+          "source_basis": "推断：由“点击侧面的播放键，随身听切换到播放的样子，并一直保持；再点一次播放键，全部恢复原样”推出，部分推断：恢复原样后再点就是重新开始，所以可以反复切换"
         },
         {
           "id": "C2",
@@ -4270,9 +5070,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
-          "source_quote": "向机身内缩进一小段",
+          "source_quote": "播放键按进机身里一小段",
           "target": "play_key",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下播放键被按下，向机身内缩进一小段；没有位移、向外凸出或只变色不满足。",
@@ -4285,7 +5085,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "input_full_quote": "向机身内缩进一小段",
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -4295,9 +5100,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M3"
           ],
-          "source_quote": "其他按键不动",
+          "source_quote": "除了这些变化，画面一直是静止的",
           "target": "keys.others",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下其他按键的位置和外观不变。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4317,7 +5122,12 @@
             "弹出键",
             "后列上面两个小方块按键",
             "两根音量滑块"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "input_full_quote": "其他按键不动",
+          "source_basis": "推断：由“除了这些变化，画面一直是静止的”推出，没有列出的部分都不变"
         },
         {
           "id": "C4",
@@ -4327,9 +5137,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "合上，变为竖直，盖住内腔",
+          "source_quote": "仓门合上，竖直盖住内腔",
           "target": "door",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下仓门合上，变为竖直，盖住内腔；仍然打开、消失或错位不满足。",
@@ -4342,7 +5152,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "合上，变为竖直，盖住内腔",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -4352,9 +5167,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "与正面齐平",
+          "source_quote": "和正面齐平",
           "target": "door",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "合上的仓门与机身正面齐平；陷进去或凸出来不满足。",
@@ -4367,21 +5182,24 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "与正面齐平",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
           "mandatory": true,
           "source": "input",
           "source_fields": [
-            "functional_requirements",
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3",
-            "3.8.1"
+            "M1"
           ],
-          "source_quote": "透过窗口能看到磁带正面：近黑的深蓝色",
+          "source_quote": "透过窗口看到的是磁带正面，近黑的深蓝色",
           "target": "tape",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下透过窗口能看到磁带正面，为近黑的深蓝色，与内腔颜色相近。",
@@ -4394,21 +5212,25 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3",
+            "3.8.1"
+          ],
+          "input_full_quote": "透过窗口能看到磁带正面：近黑的深蓝色",
+          "source_basis": "推断：由“透过窗口看到的是磁带正面，近黑的深蓝色”推出，部分推断：功能第 9 段把内腔也写成“近黑深蓝”，两者颜色相近"
         },
         {
           "id": "C7",
           "mandatory": true,
           "source": "input",
           "source_fields": [
-            "functional_requirements",
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3",
-            "3.8.1"
+            "M1"
           ],
-          "source_quote": "上下各一个卷轴",
+          "source_quote": "上下各有一个一样大的卷轴",
           "target": "tape.reels",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下窗口里能看到两个卷轴，上下各一个（磁带竖放）；左右排列或只有一个不满足。",
@@ -4421,7 +5243,13 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3",
+            "3.8.1"
+          ],
+          "input_full_quote": "上下各一个卷轴",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -4431,9 +5259,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "靠窗口左侧（页面右侧）",
+          "source_quote": "靠窗口左侧",
           "target": "tape.reels",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "卷轴靠窗口左侧（随身听自身的左，画面上靠页面右侧）。",
@@ -4446,7 +5274,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "靠窗口左侧（页面右侧）",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -4456,9 +5289,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "大小相同",
+          "source_quote": "一样大的卷轴",
           "target": "tape.reels",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "两个卷轴大小相同。",
@@ -4471,7 +5304,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "大小相同",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -4481,9 +5319,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "左右对齐",
+          "source_quote": "上下对齐",
           "target": "tape.reels",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "两个卷轴左右对齐，上下在同一竖线上。",
@@ -4496,7 +5334,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "左右对齐",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -4506,7 +5349,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
           "source_quote": "分别在窗口高度约四分之一和四分之三处",
           "target": "tape.reels",
@@ -4521,7 +5364,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "分别在窗口高度约四分之一和四分之三处",
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -4531,7 +5379,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
           "source_quote": "分别在窗口高度约四分之一和四分之三处",
           "target": "tape.reels",
@@ -4546,7 +5394,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "分别在窗口高度约四分之一和四分之三处",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -4556,9 +5409,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "卷轴是灰色粗圆环",
+          "source_quote": "卷轴是灰色的粗圆环",
           "target": "tape.reels",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "卷轴是粗圆环。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4576,7 +5429,12 @@
           "members": [
             "上卷轴",
             "下卷轴"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "卷轴是灰色粗圆环",
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -4586,9 +5444,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "卷轴是灰色粗圆环",
+          "source_quote": "卷轴是灰色的粗圆环",
           "target": "tape.reels",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "卷轴圆环为灰色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4606,7 +5464,12 @@
           "members": [
             "上卷轴",
             "下卷轴"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "卷轴是灰色粗圆环",
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -4616,7 +5479,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
           "source_quote": "中间是深色轴心",
           "target": "tape.reels",
@@ -4636,7 +5499,12 @@
           "members": [
             "上卷轴",
             "下卷轴"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "中间是深色轴心",
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -4646,7 +5514,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
           "source_quote": "轴心上有一道浅色斜纹",
           "target": "tape.reels",
@@ -4666,7 +5534,12 @@
           "members": [
             "上卷轴",
             "下卷轴"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "轴心上有一道浅色斜纹",
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -4676,9 +5549,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "窗口右边缘（页面左侧）露出一条灰色竖条",
+          "source_quote": "窗口右边缘露出一条灰色竖条",
           "target": "window",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下窗口右边缘（画面上靠页面左侧）露出一条灰色竖条。",
@@ -4691,7 +5564,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "input_full_quote": "窗口右边缘（页面左侧）露出一条灰色竖条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -4701,9 +5579,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.1"
+            "M2"
           ],
-          "source_quote": "播放键复位，仓门打开，声波条消失，恢复默认状态",
+          "source_quote": "再点一次播放键，全部恢复原样",
           "target": "walkman",
           "applies_when": "宽屏；进入播放状态后再点一次播放键，指针移到空白处，等待 1 秒后采证，与初始默认状态对比。",
           "check": "再次点击后，播放键、仓门、声波条都与初始默认状态相同。按字面判：播放时本就没变的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4724,7 +5602,12 @@
             "播放键",
             "仓门",
             "声波条"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.1"
+          ],
+          "input_full_quote": "播放键复位，仓门打开，声波条消失，恢复默认状态",
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -4746,9 +5629,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "正面前方的地面上出现 7 条声波条",
+          "source_quote": "正面前方的地上同时出现 7 条声波条",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "播放状态下正面前方的地面上出现一排声波条。",
@@ -4761,7 +5644,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "正面前方的地面上出现 7 条声波条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -4771,9 +5659,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "出现 7 条声波条",
+          "source_quote": "正面前方的地上同时出现 7 条声波条",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "默认状态下没有声波条，只在播放状态下出现。",
@@ -4786,7 +5674,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "出现 7 条声波条",
+          "source_basis": "推断：由“正面前方的地上同时出现 7 条声波条”推出，部分推断：声波条在点击后才“出现”，默认状态没有"
         },
         {
           "id": "C3",
@@ -4796,9 +5689,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "7 条",
+          "source_quote": "7 条声波条",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "声波条共 7 条。",
@@ -4811,7 +5704,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "7 条",
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -4821,7 +5719,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
           "source_quote": "平铺在地面上",
           "target": "waves",
@@ -4836,7 +5734,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "平铺在地面上",
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -4846,9 +5749,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "从正面底边沿地面向前（页面左下方）伸出",
+          "source_quote": "从正面底边向前（页面左下方）伸出",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "声波条从正面底边起，沿地面向前（画面上向页面左下方）伸出。",
@@ -4861,7 +5764,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "从正面底边沿地面向前（页面左下方）伸出",
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -4871,9 +5779,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "等宽",
+          "source_quote": "一样宽",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "7 条声波条等宽。",
@@ -4886,7 +5794,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "等宽",
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -4896,7 +5809,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
           "source_quote": "紧挨着排成一排",
           "target": "waves",
@@ -4911,7 +5824,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "紧挨着排成一排",
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -4921,9 +5839,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "合起来与正面等宽",
+          "source_quote": "合起来和正面一样宽",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "一排声波条合起来与正面等宽。",
@@ -4936,7 +5854,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "合起来与正面等宽",
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -4946,9 +5869,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "颜色与投影相同",
+          "source_quote": "颜色和影子相同",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "声波条颜色与投影相同。",
@@ -4961,7 +5884,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "颜色与投影相同",
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -4971,7 +5899,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
           "source_quote": "正中一条最长",
           "target": "waves",
@@ -4986,7 +5914,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "正中一条最长",
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -4996,7 +5929,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
           "source_quote": "约为机身厚度的九成",
           "target": "waves",
@@ -5011,7 +5944,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "约为机身厚度的九成",
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -5021,9 +5959,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "第 1、7 条约为最长一条的四分之三",
+          "source_quote": "第 1、7 条约为它的四分之三",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "从页面左侧数起第 1、7 条约为最长一条的四分之三。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5041,7 +5979,12 @@
           "members": [
             "第 1 条",
             "第 7 条"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "第 1、7 条约为最长一条的四分之三",
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -5051,9 +5994,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "第 2、3、6 条约为七成",
+          "source_quote": "第 2、3、6 条约七成",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "从页面左侧数起第 2、3、6 条约为最长一条的七成。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5072,7 +6015,12 @@
             "第 2 条",
             "第 3 条",
             "第 6 条"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "第 2、3、6 条约为七成",
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -5082,9 +6030,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.4"
+            "M1"
           ],
-          "source_quote": "第 5 条约为八成",
+          "source_quote": "第 5 条约八成",
           "target": "waves",
           "applies_when": "宽屏；从默认状态点击播放键一次，指针移到空白处，等待 1 秒后采证，与默认状态对比。",
           "check": "从页面左侧数起第 5 条约为最长一条的八成。",
@@ -5097,7 +6045,12 @@
           ],
           "sample_viewports": [
             "desktop"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "input_full_quote": "第 5 条约为八成",
+          "source_basis": "明确写出"
         }
       ]
     }
@@ -6646,12 +7599,14 @@
     "independent_review": false,
     "date": "2026-12-22",
     "checked": [
-      "source quotes are literal substrings of the cited input_full items",
+      "source quotes are literal substrings of the cited final input.json paragraphs",
+      "input_full quotes are literal substrings of the cited input_full items",
       "every input_full item except the section headings is covered by at least one rule",
-      "module and dependency IDs resolve"
+      "module and dependency IDs resolve",
+      "step-4 consistency check against GT rendering"
     ],
     "not_performed": [
-      "user review",
+      "user freeze",
       "independent review",
       "pipeline GT self-test"
     ]

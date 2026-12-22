@@ -1,6 +1,6 @@
 # 3D Walkman - Pure CSS Art
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，核对见 [review_20261222/static_check.md](review_20261222/static_check.md)；按用户要求删去了音频（见下表最后一行）。按用户要求删除了旧流程生成的文件：`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`（git 历史里仍可查到）。第一步 [input_full.json](input_full.json) 已由用户通过（原话：“可以，继续第二步”）。第二步规则草稿在 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)：17 条 Requirement、184 条条件，并列合并 33 条，用户通过并定上限 0.5、1、8.5（原话：“可以，继续进行第三步”）。第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已由用户通过（两处较弱推断不补）。第四步一致性检查清单见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，等用户确认后再改。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，核对见 [review_20261222/static_check.md](review_20261222/static_check.md)；按用户要求删去了音频（见下表最后一行）。按用户要求删除了旧流程生成的文件：`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`（git 历史里仍可查到）。第一步 [input_full.json](input_full.json) 已由用户通过（原话：“可以，继续第二步”）。第二步规则草稿在 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)：17 条 Requirement、184 条条件，并列合并 33 条，用户通过并定上限 0.5、1、8.5（原话：“可以，继续进行第三步”）。第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已由用户通过（两处较弱推断不补）。第四步一致性检查清单见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，已按用户确认的方案修改（原话：“按照你的建议和方案改”）：input 改 5 处，规则放宽 3 条、同步 4 条，来源全部改到最终 input。冻结由用户做。
 
 来源：<https://codepen.io/ricardoolivaalonso/pen/RwBZMGB>（作者 ricardoolivaalonso，CodePen 公开作品，默认 MIT 许可）
 
