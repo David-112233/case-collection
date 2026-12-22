@@ -1,10 +1,10 @@
 # Simple CSS/SCSS 3D Bookshelf
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。按用户要求删除了旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`），需要时到 git 历史里找。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），按用户决定删了外链 normalize.css、加长了墙和地板；第一步 [input_full.json](input_full.json) 用户已通过，第二步规则草稿见 `rules_drafts/manual_v1/`。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。按用户要求删除了旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`），需要时到 git 历史里找。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），按用户决定删了外链 normalize.css、加长了墙和地板；第一步 [input_full.json](input_full.json) 用户已通过，第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) 已写，等用户审核并定模块上限。
 
 来源：<https://codepen.io/ehckk/pen/WNzGYKy>（作者 ehckk，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`rules_draft`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C034；档位：T1（**暂定**，依据入库时的来源源码；`ground_truth.html` 完成后按 GT 的驱动方式重新判定，必要时用 `registry.py retier` 改名）。
 - 特色：彩虹书架、书脊深度
@@ -52,4 +52,5 @@ GT 无任何动态：无动画、无过渡、无悬停或点击效果，也没�
 |---|---|---|
 | 准备 | [review_20261222/](review_20261222/static_check.md) | 已核对；外链 normalize.css 按用户“删掉”已删，画面不变 |
 | 第一步 | [input_full.json](input_full.json) | 用户 2026-12-22 通过（原话：“可以，按照以上建议改GT，然后开始第二步。”）；按改后的 GT 删去 1.1 的格纹底色一句 |
-| 第二步起 | — | 未开始 |
+| 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) | 2026-12-22 写完：7 条 Requirement、81 条 Evidence；模块上限提议 1/1/3.5/4.5，待用户定 |
+| 第三步起 | — | 未开始 |
