@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2a2520}
+canvas{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const W=1400,H=900;
+const cv=document.getElementById('c');
+cv.width=W;cv.height=H;
+const cx=cv.getContext('2d');
+
+function fit(){
+  const s=Math.min(innerWidth/W,innerHeight/H);
+  cv.style.width=(W*s)+'px';
+  cv.style.height=(H*s)+'px';
+}
+fit();
+addEventListener('resize',fit);
+
+const FX=30,FY=-18;
+const BX=FX+100,BY=FY-60;
+const SW=700,SH=500,SD=100;
+const T=14,LH=20;
+
+const fBL=[FX,FY],fBR=[FX+SW,FY],fTL=[FX,FY-SH],fTR=[FX+SW,FY-SH];
+const bBL=[BX,BY],bBR=[BX+SW,BY],bTL=[BX,BY-SH],bTR=[BX+SW,BY-SH];
+
+function lp(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function pp(p,dx,dy){return[p[0]+dx,p[1]+dy]}
+
+function quad(pts,col){
+  cx.fillStyle=col;cx.beginPath();
+  cx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)cx.lineTo(pts[i][0],pts[i][1]);
+  cx.closePath();cx.fill();
+}
+
+// Room
+quad([[0,0],[W,0],[W,H],[0,H]],'#7a6e62');
+quad([[Math.round(W*.7),0],[W,0],[W,H],[Math.round(W*.7),H]],'#5e544a');
+quad([[0,620],[W*.7,540],[W,680],[W,H],[0,H]],'#c4a898');
+cx.strokeStyle='#4a4038';cx.lineWidth=2;
+cx.beginPath();cx.moveTo(Math.round(W*.7),0);cx.lineTo(Math.round(W*.7),540);cx.stroke();
+cx.beginPath();cx.moveTo(0,620);cx.lineTo(W*.7,540);cx.lineTo(W,680);cx.stroke();
+
+// Bookshelf back panel
+quad([bBL,bBR,bTR,bTL],'#1a1008');
+
+// Legs
+const legColF='#3d2515',legColR='#1a1008',legColT='#2a1a0e';
+const legs=[
+  {f:fBL,vis:[true,false,true]},
+  {f:fBR,vis:[false,true,true]},
+  {f:[fBL[0],fBL[1]-SH],vis:[true,false,false]},
+  {f:[fBR[0],fBR[1]-SH],vis:[false,true,false]}
+];
+for(const lg of legs){
+  const fl=lg.f,fr=pp(fl,LH,0),bl=pp(fl,BX-FX,BY-FY),br=pp(bl,LH,0);
+  const ft=pp(fl,0,-LH),frt=pp(fr,0,-LH),blt=pp(bl,0,-LH),brt=pp(br,0,-LH);
+  if(lg.vis[0])quad([fl,fr,frt,ft],legColF);
+  if(lg.vis[1])quad([fr,br,brt,frt],legColR);
+  if(lg.vis[2])quad([ft,frt,brt,blt],legColT);
+}
+
+// Right side panel
+quad([pp(fBR,0,-LH),fBR,bBR,pp(bBR,0,-LH)],'#6b4226');
+quad([fBR,fTR,bTR,bBR],'#6b4226');
+
+// Top panel
+quad([pp(fTL,0,T),pp(fTR,0,T),pp(bTR,0,T),pp(bTL,0,T)],'#3d2515');
+quad([fTR,pp(fTR,0,T),pp(bTR,0,T),bTR],'#6b4226');
+quad([fTL,fTR,pp(fTR,0,T),pp(fTL,0,T)],'#8b5a3a');
+
+// Shelves and books
+const cH=(SH-6*T)/5;
+const bkW=(SW-2*T)/24;
+const bkD=SD*.82;
+
+function hsl2rgb(h,s,l){
+  h/=360;s/=100;l/=100;
+  let r,g,b;
+  if(s===0){r=g=b=l}else{
+    const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;
+    const hue2rgb=(p,q,t)=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p};
+    r=hue2rgb(p,q,h+1/3);g=hue2rgb(p,q,h);b=hue2rgb(p,q,h-1/3);
+  }
+  return[Math.round(r*255),Math.round(g*255),Math.round(b*255)];
+}
+
+function adjCol(rgb,f){return`rgb(${Math.min(255,Math.round(rgb[0]*f))},${Math.min(255,Math.round(rgb[1]*f))},${Math.min(255,Math.round(rgb[2]*f))})`}
+
+let bookIdx=0;
+const seed=42;
+function srand(i){let x=Math.sin(i*127.1+seed)*43758.5453;return x-Math.floor(x)}
+
+for(let shelf=0;shelf<6;shelf++){
+  const yB=fBL[1]-LH-shelf*(cH+T);
+  const yT=yB-T;
+  const yBb=yB+(BY-FY);
+  const yTb=yT+(BY-FY);
+
+  // Shelf front face
+  quad([[fBL[0],yT],[fBR[0],yT],[fBR[0],yB],[fBL[0],yB]],'#8b5a3a');
+  // Shelf top face (visible inside compartment)
+  quad([[fBL[0],yT],[fBR[0],yT],[bBR[0],yTb],[bBL[0],yTb]],'#3d2515');
+  // Shelf right side edge
+  quad([[fBR[0],yT],[bBR[0],yTb],[bBR[0],yBb],[fBR[0],yB]],'#6b4226');
+
+  if(shelf<5){
+    const compBot=yT;
+    const compTop=fBL[1]-LH-(shelf+1)*(cH+T)+T; // wait...
+    // Actually the compartment above this shelf goes from yT up to the bottom of the next shelf
+    // Next shelf bottom = fBL[1] - LH - (shelf+1)*(cH+T) + T ... no
+    // Let me recalculate. The next shelf's yB = fBL[1] - LH - (shelf+1)*(cH+T)
+    // Compartment top = next shelf's yB (which is the bottom of the shelf above)
+    // Wait no. The compartment is between this shelf's top surface and the next shelf's bottom surface.
+    // This shelf top surface at yT. Next shelf bottom at yB_next = fBL[1] - LH - (shelf+1)*(cH+T).
+    // But actually I defined yB as the bottom of the shelf board. So the compartment height is:
+    // compTop = fBL[1] - LH - (shelf+1)*(cH+T)  (bottom of next shelf board)
+    // compBot = yT (top of this shelf board)
+    // Hmm wait, that gives compTop - compBot = [fBL[1]-LH-(shelf+1)*(cH+T)] - [fBL[1]-LH-shelf*(cH+T)-T]
+    // = -(cH+T) + T = -cH. So compTop < compBot by cH. That means compTop is ABOVE compBot (lower y value).
+    // Good, so the compartment goes from compBot (bottom, higher y) to compTop (top, lower y), height = cH.
+
+    const compTopY = fBL[1]-LH-(shelf+1)*(cH+T);
+    const compBotY = yT;
+
+    // Back panel visible in compartment
+    quad([[bBL[0],compTopY+(BY-FY)],[bBR[0],compTopY+(BY-FY)],[bBR[0],compBotY+(BY-FY)],[bBL[0],compBotY+(BY-FY)]],'#1a1008');
+    // Right inner wall
+    quad([[bBR[0],compTopY+(BY-FY)],[fBR[0],compTopY],[fBR[0],compBotY],[bBR[0],compBotY+(BY-FY)]],'#1a1008');
+
+    // Books
+    for(let i=0;i<24;i++){
+      const hue=(bookIdx/120)*360;
+      const baseRgb=hsl2rgb(hue,72,30);
+      const r1=srand(bookIdx*2);
+      const r2=srand(bookIdx*2+1);
+      const bkH=cH*(0.8+r1*0.1);
+      const pushIn=r2*SD/6;
+      const xL=fBL[0]+T+i*bkW;
+      const xR=xL+bkW;
+      const bkTop=compBotY-bkH;
+      const dx=BX-FX,dy=BY-FY;
+
+      // Spine (front face)
+      const spX=xL+pushIn*(dx/SD);
+      const spY=bkTop+pushIn*(dy/SD);
+      quad([[spX,spY],[spX+bkW,spY],[spX+bkW,compBotY+pushIn*(dy/SD)],[spX,compBotY+pushIn*(dy/SD)]],adjCol(baseRgb,1.0));
+
+      // Left side face (only for first book or when pushed out more than left neighbor)
+      if(i===0||r2<srand((bookIdx-1)*2+1)){
+        const depth=Math.min(bkD,SD-pushIn);
+        const ddx=depth*(dx/SD),ddy=depth*(dy/SD);
+        quad([[spX,spY],[spX-ddx,spY-ddy],[spX-ddx,compBotY+pushIn*(dy/SD)-ddy],[spX,compBotY+pushIn*(dy/SD)]],adjCol(baseRgb,0.65));
+      }
+
+      // Top face
+      const tdx=bkD*(dx/SD),tdy=bkD*(dy/SD);
+      quad([[spX,spY],[spX+bkW,spY],[spX+bkW-tdx,spY-tdy],[spX-tdx,spY-tdy]],adjCol(baseRgb,0.45));
+
+      bookIdx++;
+    }
+  }
+}
+
+// Left side panel
+quad([pp(fBL,0,-LH),fBL,bBL,pp(bBL,0,-LH)],'#6b4226');
+quad([fBL,fTL,bTL,bBL],'#6b4226');
+
+// Front frame
+quad([pp(fBL,0,-LH),pp(fBR,0,-LH),fBR,fBL],'#8b5a3a');
+quad([fTL,fTR,pp(fTR,0,T),pp(fTL,0,T)],'#8b5a3a');
+quad([pp(fBL,0,-LH),fBL,fTL,pp(fTL,0,-LH)],'#8b5a3a');
+quad([fBR,pp(fBR,0,-LH),pp(fTR,0,T),fTR],'#8b5a3a');
+
+</script>
+</body>
+</html>

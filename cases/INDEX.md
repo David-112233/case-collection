@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 6，generated 4，reported 9
+阶段分布：frozen 5，generated 4，evaluated 1，reported 9
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@
 | [case-243-T1](case-243-T1/) | T1 | [alvaromontoro__zxvqodP](https://codepen.io/alvaromontoro/pen/zxvqodP) | 四工位办公室、隔板交错 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 09:16Z 回复“确认”：87 处改判和复核分数定下（kimi 0、qwen 0.25、deepseek 0.5）；报告 evaluations/R02_20261117_static-v3/cases/case-243-T1/评测报告.md |
 | [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：确认。得分 qwen 8.0、kimi 6.45、deepseek 2.65；GT 门禁 G4 照现状记录（用户原话：照现状记录： 和 case-237 一样，不写 release_ready_01。），release_ready_01 未写 |
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-245_3models_non_thinking_20261222_01，0.799 元） |
-| [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | frozen | duet | 2026-12-22 | pending | 用户 08:56Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（78 条），在生成之前 |
+| [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | evaluated | duet | 2026-12-22 | pending | Judge 接口评测完成（GT 0.53 元+Claude 补判 43 条全过；kimi 1.35、qwen 0.99、deepseek 0.93 元）；流水线分 kimi 8.0 / qwen 1.0 / deepseek 3.0，复核建议分 5.75 / 0.75 / 1.0 待用户确认 |
 | [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | frozen | duet | 2026-12-22 | pending | 用户 2026-12-22 09:17Z：可以，请你继续进行完整的自动化评测流程……（GT 自测 ≤1 元，每份输出评测 ≤3 元） |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（0.61 元）；评测准备完成（10 条程序判定，单测通过），release_candidate_01 |
 | [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-249_3models_non_thinking_20261222_01，1.138 元） |
