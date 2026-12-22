@@ -432,7 +432,7 @@ rules = {
         'duplicates': 'input_full 里重复说的同一事实只设一条：端块正面淡青色（3.2.2 与 3.5.2）、仓门中蓝色与靠底部渐深（3.2.1 与 3.6.2）、端块顶面白色（3.2.2 与 3.3.5）、磁带近黑深蓝与竖放（3.8.1 与 M1.3）、播放状态静止（M1.5 与 M3.1）。',
     },
     'score_modules': {
-        'status': '待用户定上限。模块按 input_full 1.2 列出的组成部分（投影、随身听）划分，背景单列；点击后的变化按所属对象归入模块，声波条归随身听。上限为建议值：页面与背景 0.5、投影 1、随身听 8.5。',
+        'status': '用户 2026-12-22 定上限：问“模块上限按 0.5、1、8.5 定吗？”，用户答“可以，继续进行第三步”。页面与背景 0.5、投影 1、随身听 8.5。模块按 input_full 1.2 列出的组成部分（投影、随身听）划分，背景单列；点击后的变化按所属对象归入模块，声波条归随身听。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -470,7 +470,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 来源原文 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
