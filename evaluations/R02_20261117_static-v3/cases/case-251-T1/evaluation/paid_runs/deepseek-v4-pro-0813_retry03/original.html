@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>甜点信息图 · 折角卡片</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=KoHo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'KoHo', sans-serif;
+      background-color: #f2f2f0; /* fallback */
+      background-image: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/2017/kreator_rockharz_july_2018.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed; /* 背景铺满且滚动时保持 */
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 0 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* 白色半透明遮罩，约八成不透明 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.8);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 0 0;
+    }
+
+    /* 卡片容器：宽屏时固定宽度，窄屏时占满 */
+    .card-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+    }
+
+    /* 卡片基础样式 */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      background: transparent;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18), 0 6px 12px rgba(0, 0, 0, 0.12);
+      transition: none; /* 无动画 */
+      border-radius: 0;
+      margin: 0;
+    }
+
+    /* 宽屏卡片：胶囊形，固定宽度约为正文字号的39倍 */
+    .card--wide {
+      width: 39rem; /* 假设正文字号1rem，39倍 */
+      max-width: 100%;
+      height: calc(39rem / 4); /* 高度约为宽度的四分之一 */
+      border-radius: 999px; /* 胶囊形 */
+      display: flex;
+      align-items: stretch;
+      overflow: hidden; /* 保证圆角裁剪 */
+      background: transparent;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 窄屏卡片：直角长方形，顶部彩色横条 */
+    .card--narrow {
+      width: 100%;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 宽屏卡片内部布局 */
+    .card--wide .card-inner {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* 宽屏卡片底色分上下两半，中间分界线 */
+    .card--wide .card-inner::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: #d0d0d0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 宽屏卡片上半浅灰，下半稍深 */
+    .card--wide .card-inner {
+      background: linear-gradient(to bottom, #fafafa 0%, #fafafa 50%, #e8e8e8 50%, #e8e8e8 100%);
+    }
+
+    /* 窄屏卡片底色分界在标题下沿，通过内部元素实现 */
+    .card--narrow .narrow-top-strip {
+      width: 100%;
+      height: 3.2rem; /* 横条高度，约为标题区一半 */
+      background: linear-gradient(to right, var(--deep-color), var(--light-color));
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: white;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .card--narrow .narrow-top-strip .narrow-number {
+      font-weight: 600;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .card--narrow .narrow-top-strip .narrow-option {
+      font-weight: 300;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .card--narrow .narrow-body {
+      background: linear-gradient(to bottom, #fafafa 0%, #fafafa 50%, #e8e8e8 50%, #e8e8e8 100%);
+      padding: 0.8rem 0.8rem 1rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 窄屏标题区与图标 */
+    .narrow-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .narrow-title-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .narrow-title-text .delicious {
+      font-weight: 300;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--deep-color);
+      text-transform: uppercase;
+    }
+
+    .narrow-title-text .dessert-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--deep-color);
+      text-transform: uppercase;
+    }
+
+    .narrow-fruit-icon {
+      font-size: 2rem; /* 约为说明文字1.75倍 */
+      line-height: 1;
+      margin-left: 0.5rem;
+    }
+
+    /* 圆点行 */
+    .dots-row {
+      display: flex;
+      gap: 0.6rem;
+      margin: 0.4rem 0 0.6rem 0;
+      align-items: center;
+    }
+
+    .dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      background-color: var(--deep-color);
+    }
+
+    .dot:nth-child(2) { opacity: 0.7; }
+    .dot:nth-child(3) { opacity: 0.5; }
+    .dot:nth-child(4) { opacity: 0.3; }
+    .dot:nth-child(5) { opacity: 0.15; }
+
+    .description {
+      font-weight: 400;
+      color: #111;
+      font-size: 1rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    /* 宽屏卡片内部元素 */
+    .card--wide .color-block {
+      position: relative;
+      width: 33.333%; /* 顶边约占卡片宽度三分之一 */
+      height: 100%;
+      background: linear-gradient(to right, var(--deep-color), var(--light-color));
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    /* 斜边阴影效果：通过伪元素模拟 */
+    .card--wide .color-block::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(to left, rgba(0,0,0,0.15), transparent);
+      clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    /* 折角三角形：深色，位于斜边下半截里侧 */
+    .card--wide .fold-triangle {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 33.333%;
+      height: 50%;
+      background: var(--deep-color);
+      clip-path: polygon(0 100%, 100% 100%, 70% 0);
+      z-index: 4;
+      filter: brightness(0.6);
+      box-shadow: -4px 0 8px rgba(0,0,0,0.3);
+    }
+
+    /* 宽屏编号区域 */
+    .card--wide .number-block {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card--wide .number {
+      font-weight: 500;
+      font-size: 2.8rem; /* 比卡片高度三分之一大一点 */
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .card--wide .option {
+      font-weight: 300;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-top: 0.2rem;
+    }
+
+    /* 宽屏文字区 */
+    .card--wide .text-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 1.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card--wide .title-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .card--wide .delicious {
+      font-weight: 300;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: var(--deep-color);
+      text-transform: uppercase;
+    }
+
+    .card--wide .dessert-name {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: var(--deep-color);
+      text-transform: uppercase;
+    }
+
+    .card--wide .dots-row {
+      margin: 0.2rem 0 0.4rem 0;
+    }
+
+    .card--wide .description {
+      font-size: 1rem;
+      max-width: 100%;
+    }
+
+    /* 宽屏水果图标 */
+    .card--wide .fruit-icon {
+      font-size: 1.8rem; /* 约为说明文字1.5倍 */
+      align-self: center;
+      margin-left: 0.5rem;
+      z-index: 2;
+    }
+
+    /* 左右交替布局 */
+    .card--wide.left .color-block {
+      order: 1;
+    }
+    .card--wide.left .text-area {
+      order: 2;
+    }
+    .card--wide.left .fruit-icon {
+      order: 3;
+    }
+
+    .card--wide.right .color-block {
+      order: 3;
+    }
+    .card--wide.right .text-area {
+      order: 1;
+    }
+    .card--wide.right .fruit-icon {
+      order: 2;
+    }
+
+    /* 宽屏卡片间距：约为宽屏卡片高度的十分之一 */
+    .card-wrapper + .card-wrapper {
+      margin-top: calc(39rem / 4 / 10);
+    }
+
+    .card-wrapper:first-child {
+      margin-top: calc(39rem / 4 / 10);
+    }
+
+    .card-wrapper:last-child {
+      margin-bottom: calc(39rem / 4 / 10);
+    }
+
+    /* 窄屏间距调整 */
+    @media (max-width: 39rem) {
+      .card-wrapper + .card-wrapper {
+        margin-top: 1.2rem;
+      }
+      .card-wrapper:first-child {
+        margin-top: 1.2rem;
+      }
+      .card-wrapper:last-child {
+        margin-bottom: 1.2rem;
+      }
+    }
+
+    /* 断点切换：以卡片最大宽度39rem为界 */
+    @media (min-width: 39rem) {
+      .card--narrow {
+        display: none;
+      }
+    }
+
+    @media (max-width: 39rem) {
+      .card--wide {
+        display: none;
+      }
+    }
+
+    /* 确保窄屏卡片占满宽度 */
+    .card--narrow {
+      width: 100%;
+    }
+
+    /* 自定义颜色变量 */
+    .card-01 {
+      --deep-color: #D95B0C; /* 深橙 */
+      --light-color: #F5B041; /* 金黄 */
+    }
+    .card-02 {
+      --deep-color: #2E7D32; /* 深绿 */
+      --light-color: #9CCC65; /* 黄绿 */
+    }
+    .card-03 {
+      --deep-color: #0D4F5A; /* 深青蓝 */
+      --light-color: #4DB6AC; /* 青绿 */
+    }
+    .card-04 {
+      --deep-color: #C2185B; /* 玫红 */
+      --light-color: #F48FB1; /* 粉红 */
+    }
+
+    /* 窄屏横条渐变方向 */
+    .card--narrow.card-01 .narrow-top-strip,
+    .card--narrow.card-03 .narrow-top-strip {
+      background: linear-gradient(to right, var(--deep-color), var(--light-color));
+    }
+    .card--narrow.card-02 .narrow-top-strip,
+    .card--narrow.card-04 .narrow-top-strip {
+      background: linear-gradient(to left, var(--deep-color), var(--light-color));
+    }
+
+    /* 宽屏色块渐变方向 */
+    .card--wide.card-01 .color-block,
+    .card--wide.card-03 .color-block {
+      background: linear-gradient(to right, var(--deep-color), var(--light-color));
+    }
+    .card--wide.card-02 .color-block,
+    .card--wide.card-04 .color-block {
+      background: linear-gradient(to left, var(--deep-color), var(--light-color));
+    }
+
+    /* 折角三角形颜色加深 */
+    .card--wide .fold-triangle {
+      background: var(--deep-color);
+      filter: brightness(0.55);
+    }
+
+    /* 确保宽屏卡片文字区在右侧时左对齐 */
+    .card--wide.right .text-area {
+      text-align: left;
+    }
+    .card--wide.left .text-area {
+      text-align: left;
+    }
+
+    /* 窄屏说明文字自动换行 */
+    .card--narrow .description {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-content">
+    <!-- 卡片 01 -->
+    <div class="card-wrapper">
+      <!-- 宽屏版 -->
+      <div class="card card--wide card-01 left">
+        <div class="card-inner">
+          <div class="color-block">
+            <div class="fold-triangle"></div>
+            <div class="number-block">
+              <span class="number">01</span>
+              <span class="option">OPTION</span>
+            </div>
+          </div>
+          <div class="text-area">
+            <div class="title-block">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">GINGERBREAD</span>
+            </div>
+            <div class="dots-row">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="description">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</div>
+          </div>
+          <div class="fruit-icon">🍊</div>
+        </div>
+      </div>
+      <!-- 窄屏版 -->
+      <div class="card card--narrow card-01">
+        <div class="narrow-top-strip">
+          <span class="narrow-number">01</span>
+          <span class="narrow-option">OPTION</span>
+        </div>
+        <div class="narrow-body">
+          <div class="narrow-title-row">
+            <div class="narrow-title-text">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">GINGERBREAD</span>
+            </div>
+            <span class="narrow-fruit-icon">🍊</span>
+          </div>
+          <div class="dots-row">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="description">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 卡片 02 -->
+    <div class="card-wrapper">
+      <div class="card card--wide card-02 right">
+        <div class="card-inner">
+          <div class="color-block">
+            <div class="fold-triangle"></div>
+            <div class="number-block">
+              <span class="number">02</span>
+              <span class="option">OPTION</span>
+            </div>
+          </div>
+          <div class="text-area">
+            <div class="title-block">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">BROWNIE</span>
+            </div>
+            <div class="dots-row">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="description">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</div>
+          </div>
+          <div class="fruit-icon">🍐</div>
+        </div>
+      </div>
+      <div class="card card--narrow card-02">
+        <div class="narrow-top-strip">
+          <span class="narrow-number">02</span>
+          <span class="narrow-option">OPTION</span>
+        </div>
+        <div class="narrow-body">
+          <div class="narrow-title-row">
+            <div class="narrow-title-text">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">BROWNIE</span>
+            </div>
+            <span class="narrow-fruit-icon">🍐</span>
+          </div>
+          <div class="dots-row">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="description">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 卡片 03 -->
+    <div class="card-wrapper">
+      <div class="card card--wide card-03 left">
+        <div class="card-inner">
+          <div class="color-block">
+            <div class="fold-triangle"></div>
+            <div class="number-block">
+              <span class="number">03</span>
+              <span class="option">OPTION</span>
+            </div>
+          </div>
+          <div class="text-area">
+            <div class="title-block">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">ICE CREAM</span>
+            </div>
+            <div class="dots-row">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="description">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</div>
+          </div>
+          <div class="fruit-icon">🍇</div>
+        </div>
+      </div>
+      <div class="card card--narrow card-03">
+        <div class="narrow-top-strip">
+          <span class="narrow-number">03</span>
+          <span class="narrow-option">OPTION</span>
+        </div>
+        <div class="narrow-body">
+          <div class="narrow-title-row">
+            <div class="narrow-title-text">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">ICE CREAM</span>
+            </div>
+            <span class="narrow-fruit-icon">🍇</span>
+          </div>
+          <div class="dots-row">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="description">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 卡片 04 -->
+    <div class="card-wrapper">
+      <div class="card card--wide card-04 right">
+        <div class="card-inner">
+          <div class="color-block">
+            <div class="fold-triangle"></div>
+            <div class="number-block">
+              <span class="number">04</span>
+              <span class="option">OPTION</span>
+            </div>
+          </div>
+          <div class="text-area">
+            <div class="title-block">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">LAVA CAKE</span>
+            </div>
+            <div class="dots-row">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="description">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</div>
+          </div>
+          <div class="fruit-icon">🍓</div>
+        </div>
+      </div>
+      <div class="card card--narrow card-04">
+        <div class="narrow-top-strip">
+          <span class="narrow-number">04</span>
+          <span class="narrow-option">OPTION</span>
+        </div>
+        <div class="narrow-body">
+          <div class="narrow-title-row">
+            <div class="narrow-title-text">
+              <span class="delicious">DELICIOUS</span>
+              <span class="dessert-name">LAVA CAKE</span>
+            </div>
+            <span class="narrow-fruit-icon">🍓</span>
+          </div>
+          <div class="dots-row">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="description">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

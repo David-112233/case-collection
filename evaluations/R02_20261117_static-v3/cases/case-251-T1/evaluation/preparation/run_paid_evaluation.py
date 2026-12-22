@@ -9,6 +9,10 @@ no total cap since 08:55Z. case_cap() is the sum of the subject caps; other ledg
 Conditions left after the GT cap are judged by Claude and recorded at adjudication.
 Model outputs are admitted as existing files (DEC-030 subject identity); their chronology and
 input hash are checked against generation/case-251_3models_non_thinking_20261222_01.
+Release_candidate_02 (2026-12-22 09:40Z): ported case-251's retry run directories (<subject>_retryNN, same
+subject ledger) and --evidence-file (only the listed conditions go to the Judge; batches stay the frozen plan's
+batches), and dropped the total cap (user 08:55Z). Used after the provider answered HTTP 400 at 09:36-09:37 to the
+qwen3.8-max 5th batch and the deepseek-v4-pro-0813 1st batch; those holds stay in the subject ledgers.
 """
 from __future__ import annotations
 
@@ -32,9 +36,13 @@ from scripts.eval_rules_generation.runtime.light_batching import load_plan
 
 CASE = Path(__file__).resolve().parents[2]
 RUNS = CASE / "evaluation/paid_runs"
-SUBJECT_CAPS = {"GT": 1, "kimi-k3": 3, "deepseek-v4-pro-0813": 3, "qwen3.8-max": 3}   # user: GT self-test 1, each output 3
+SUBJECT_CAPS = {"GT": 1, "kimi-k3": 3, "deepseek-v4-pro-0813": 3, "qwen3.8-max": 3}
+# user 2026-12-22 09:14Z (case-251): GT self-test 1, each output 3 CNY of Judge evaluation
+EARLIER_CAPS = {}
 ACTIVE_SUBJECTS = tuple(SUBJECT_CAPS)
-TOTAL_CAP = Decimal(sum(SUBJECT_CAPS.values()))     # no total cap (user 08:55Z): only the subject caps
+TOTAL_CAP = None   # user 2026-12-22 08:55Z: "现在开始没有总额，只有GT自测和单份输出评测花费" (the earlier 20 CNY total no longer applies)
+# Supplementary runs (user 08:58Z: "不要整份重跑，只跑还没有判完的条件"): --evidence-file lists the conditions
+# the earlier run of that subject never got a Judge answer for; every other condition is left out of the API run.
 GENERATION = CASE.parents[1] / "generation/case-251_3models_non_thinking_20261222_01"
 GENERATION_BY_SUBJECT = {}
 RULES_WRITTEN_UTC = "2026-12-22T09:15:15+00:00"   # freeze commit e61cd80 (last manual_v1 change)
@@ -43,24 +51,17 @@ CLARIFIED_UTC = None                               # no Judge-visible wording cl
 
 
 def generation_cost():
-    path = GENERATION / "budget.json"
-    if not path.exists():
-        return Decimal(0)
-    budget = read(path)
-    return Decimal(budget.get("settled_cny", "0")) + Decimal(budget.get("held_unknown_cny", "0"))
-
-
-def other_ledgers_cost():
-    """Every other ledger under the shared 20 CNY cap (same set as case-243's generate_batch.py)."""
-    round_dir = CASE.parents[1]
+    """Every ledger under the shared cap except this case's Judge runs: all generation batches since
+    2026-12-08 (this case's included) and the other cases' Judge runs."""
+    rounds = CASE.parents[1]
     total = Decimal(0)
-    for path in sorted((round_dir / "generation").glob("*/budget.json")):
-        if path.parent == GENERATION or path.parent.name.startswith("case-230_"):
+    for path in sorted((rounds / "generation").glob("*/budget.json")):
+        if path.parent.name.startswith("case-230_"):
             continue
         budget = read(path)
-        total += sum((Decimal(a.get("cost_cny", "0")) for a in budget["attempts"]), Decimal(0))
-        total += sum((Decimal(a["reservation_cny"]) for a in budget["attempts"] if a["status"] == "SENT"), Decimal(0))
-    for path in sorted((round_dir / "cases").glob("*/evaluation/paid_runs/judge_budget_summary.json")):
+        total += sum((Decimal(str(a.get("cost_cny", "0"))) for a in budget["attempts"]), Decimal(0))
+        total += sum((Decimal(str(a["reservation_cny"])) for a in budget["attempts"] if a["status"] == "SENT"), Decimal(0))
+    for path in sorted((rounds / "cases").glob("*/evaluation/paid_runs/judge_budget_summary.json")):
         if "case-230" in path.as_posix() or path.resolve().is_relative_to(CASE.resolve()):
             continue
         summary = read(path)
@@ -69,7 +70,7 @@ def other_ledgers_cost():
 
 
 def case_cap():
-    return float(TOTAL_CAP)
+    return None if TOTAL_CAP is None else float(TOTAL_CAP - generation_cost())
 
 
 def budget_summary(directory=RUNS):
@@ -81,7 +82,7 @@ def budget_summary(directory=RUNS):
         if subject is None:
             raise ValueError("Unknown Judge ledger: " + str(ledger))
         state = read(ledger)
-        if state.get("budget_cny") != SUBJECT_CAPS[subject]:
+        if state.get("budget_cny") != SUBJECT_CAPS[subject] and state.get("budget_cny") not in EARLIER_CAPS.get(subject, set()):
             raise ValueError("Subject ledger allocation changed: " + subject)
         attempts = state["attempts"]
         settled = sum(row.get("cost_cny", 0) for row in attempts)
@@ -96,11 +97,10 @@ def budget_summary(directory=RUNS):
                               "settled_cny": settled, "unknown_reserved_cny": unknown})
     settled = sum(s["settled_cny"] for s in subjects.values())
     unknown = sum(s["unknown_reserved_cny"] for s in subjects.values())
-    return {"subjects": subjects, "case_cap_cny": case_cap(), "total_cap_cny": float(TOTAL_CAP),
+    return {"subjects": subjects, "case_cap_cny": case_cap(), "total_cap_cny": None if TOTAL_CAP is None else float(TOTAL_CAP),
             "generation_cost_cny": float(generation_cost()), "settled_cny": settled,
             "unknown_reserved_cny": unknown, "occupied_cny": settled + unknown,
-            "other_ledgers_cny": float(other_ledgers_cost()),
-            "generation_cost_included": "reported only; no total cap since 2026-12-22 08:55Z (user)",
+            "generation_cost_included": "reported only; the shared total cap was removed by the user at 08:55Z (per-subject caps remain)",
             "cost_basis": "Provider usage times repository local prices; not invoice. Unknown holds remain occupied."}
 
 
@@ -141,7 +141,7 @@ class SubjectCostClient(CostClient):
         occupied = subject.get("settled_cny", 0) + subject.get("unknown_reserved_cny", 0)
         if (Decimal(str(summary["unknown_reserved_cny"])) > self.unknown_baseline
                 or occupied + amount >= SUBJECT_CAPS[self.allocation_subject]
-                or summary["occupied_cny"] + amount >= case_cap()):
+                or (case_cap() is not None and summary["occupied_cny"] + amount >= case_cap())):
             self.halted = True
             raise BudgetExhausted()
         before = len(self.state["attempts"])
@@ -206,8 +206,11 @@ def preflight(release_path, subject):
     if subject != "GT":
         _, provenance = subject_output(subject)
     summary = budget_summary()
-    if summary["occupied_cny"] >= case_cap():
+    if case_cap() is not None and summary["occupied_cny"] >= case_cap():
         raise ValueError("Case budget exhausted")
+    occupied = summary["subjects"].get(subject, {})
+    if occupied.get("settled_cny", 0) + occupied.get("unknown_reserved_cny", 0) >= SUBJECT_CAPS[subject]:
+        raise ValueError("Subject budget exhausted")
     return {"status": "PREFLIGHT_VALID", "external_api_calls": 0, "subject": subject,
             "subject_cap_cny": SUBJECT_CAPS[subject], "case_cap_cny": case_cap(),
             "release_sha256": sha(release_path), "prompt_sha256": light.PROMPT_SHA256,
@@ -224,10 +227,42 @@ def select_run_directory(subject, directory=RUNS):
     return directory / (subject + "_retry" + str(max(indices, default=1) + 1).zfill(2))
 
 
-def run(release_path, subject, *, execute=False):
+def load_evidence_subset(path, subject):
+    """Conditions of an earlier run of this subject that never got a Judge answer (budget halt or batch never sent)."""
+    if path is None:
+        return None
+    data = read(path)
+    if data.get("subject") != subject or data.get("case_id") != "case-251":
+        raise ValueError("Evidence subset belongs to another subject or case")
+    ids = data["evidence_ids"]
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError("Empty or duplicate evidence subset")
+    return set(ids)
+
+
+def restrict_light_judge(subset):
+    """Keep only the listed conditions in the API Judge request set; batches stay the frozen plan's batches."""
+    original = light.prepare
+
+    def prepare(plan, packet, rows, packet_dir, config, max_evidence=None):
+        tasks, groups = original(plan, packet, rows, packet_dir, config, max_evidence)
+        groups = [g for g in groups if g["envelope"]["evidence_id"] in subset]
+        tasks = [t for g in groups for t in g["tasks"]]
+        missing = subset - {g["envelope"]["evidence_id"] for g in groups}
+        if missing:
+            raise ValueError("Subset conditions are not Judge requests: " + ", ".join(sorted(missing)))
+        return tasks, groups
+    light.prepare = prepare
+
+
+def run(release_path, subject, *, execute=False, evidence_file=None):
     check = preflight(release_path, subject)
+    subset = load_evidence_subset(evidence_file, subject)
     out = select_run_directory(subject)
     check.update(run_directory=str(out))
+    if subset is not None:
+        check.update(evidence_subset=str(evidence_file), evidence_subset_sha256=sha(evidence_file),
+                     evidence_subset_count=len(subset))
     if not execute:
         return check
     from scripts.eval_rules_generation.runtime import evaluate, release as releases
@@ -251,6 +286,8 @@ def run(release_path, subject, *, execute=False):
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import light_content_zoom
         light_content_zoom.install(read(ROOT / read(release_path)["paths"]["runtime"] / "judge_config.json"))
+        if subset is not None:
+            restrict_light_judge(subset)
         if subject == "GT":
             result = evaluate.run(release_path, out, cost_client_factory=factory)
         else:
@@ -273,7 +310,8 @@ if __name__ == "__main__":
     parser.add_argument("--release", type=Path, required=True)
     parser.add_argument("--subject", choices=list(ACTIVE_SUBJECTS), required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--evidence-file", type=Path, default=None)
     args = parser.parse_args()
-    result = run(args.release, args.subject, execute=args.execute)
+    result = run(args.release, args.subject, execute=args.execute, evidence_file=args.evidence_file)
     print(json.dumps(result, ensure_ascii=False))
     raise SystemExit(1 if result.get("result", {}).get("runtime_error") else 0)

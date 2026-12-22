@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desserts</title>
+<link href="https://fonts.googleapis.com/css2?family=KoHo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{
+  font-family:'KoHo',sans-serif;
+  min-height:100vh;
+  background:url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/2017/kreator_rockharz_july_2018.jpg') center/cover no-repeat fixed;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(255,255,255,0.8);z-index:0;pointer-events:none;
+}
+.container{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  padding:2.4rem 0;
+}
+.card{
+  --dark:#E65100;--light:#FFB300;
+  width:100%;max-width:39rem;height:9.75rem;
+  border-radius:4.875rem;position:relative;overflow:hidden;
+  box-shadow:5px 7px 18px rgba(0,0,0,0.18);
+  margin-bottom:0.975rem;
+}
+.card:last-child{margin-bottom:0}
+.card-top,.card-bottom{position:absolute;left:0;right:0;height:50%}
+.card-top{top:0;background:#f7f7f7}
+.card-bottom{bottom:0;background:#e4e4e4}
+.color-block{
+  position:absolute;top:0;bottom:0;width:33.333%;z-index:2;
+  background:linear-gradient(to right,var(--dark),var(--light));
+}
+.card-left .color-block{left:0;border-radius:4.875rem 0 0 4.875rem}
+.card-right .color-block{right:0;border-radius:0 4.875rem 4.875rem 0}
+.fold-svg{position:absolute;top:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.card-left .fold-svg{left:0}
+.card-right .fold-svg{right:0}
+.block-content{
+  position:absolute;top:0;bottom:0;width:33.333%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:4;pointer-events:none;
+}
+.card-left .block-content{left:0}
+.card-right .block-content{right:0}
+.num{
+  color:#fff;font-weight:500;font-size:3.5rem;line-height:1;
+  text-transform:uppercase;
+}
+.opt{
+  color:#fff;font-weight:300;font-size:1.167rem;line-height:1;
+  margin-top:0.15rem;text-transform:uppercase;letter-spacing:0.05em;
+}
+.text-area{
+  position:absolute;top:0;bottom:0;display:flex;flex-direction:column;
+  justify-content:center;z-index:1;
+}
+.card-left .text-area{left:calc(33.333% + 1.2rem);right:calc(12% + 0.5rem)}
+.card-right .text-area{left:calc(12% + 0.5rem);right:calc(33.333% + 1.2rem)}
+.title-wrap{display:flex;flex-direction:column;margin-bottom:0.35rem}
+.t-delicious{
+  font-weight:300;font-size:1.75rem;line-height:1.15;
+  color:var(--dark);text-transform:uppercase;
+}
+.t-name{
+  font-weight:700;font-size:1.75rem;line-height:1.15;
+  color:var(--dark);text-transform:uppercase;
+}
+.dots{display:flex;gap:0.75rem;margin-bottom:0.35rem}
+.dot{width:0.75rem;height:0.75rem;border-radius:50%}
+.desc{
+  font-weight:400;font-size:1rem;line-height:1.35;color:#000;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.icon-el{
+  position:absolute;top:0;height:4.875rem;width:12%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;z-index:1;
+}
+.card-left .icon-el{right:2%}
+.card-right .icon-el{left:2%}
+.narrow-bar,.narrow-body{display:none}
+
+@media(max-width:39rem){
+  .container{padding:2.4rem 0}
+  .card{
+    max-width:none;width:100%;height:auto;
+    border-radius:0;margin-bottom:2.4rem;
+  }
+  .card:last-child{margin-bottom:0}
+  .card-top,.card-bottom{display:none}
+  .color-block,.fold-svg,.block-content,.text-area,.icon-el{display:none!important}
+  .narrow-bar{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;height:2.2rem;position:relative;z-index:2;
+    background:linear-gradient(to right,var(--dark),var(--light));
+    box-shadow:0 3px 8px rgba(0,0,0,0.25);
+  }
+  .card-right .narrow-bar{
+    background:linear-gradient(to left,var(--dark),var(--light));
+  }
+  .narrow-num{color:#fff;font-weight:500;font-size:1.3rem;text-transform:uppercase}
+  .narrow-spacer{width:2em;display:inline-block}
+  .narrow-opt{color:#fff;font-weight:300;font-size:1.3rem;text-transform:uppercase;letter-spacing:0.05em}
+  .narrow-body{
+    display:block;position:relative;
+    background:linear-gradient(to bottom,#f7f7f7 0%,#f7f7f7 5.2rem,#e4e4e4 5.2rem,#e4e4e4 100%);
+    padding:0.6rem 0.8rem 0.8rem;
+  }
+  .narrow-title-row{
+    display:flex;align-items:center;justify-content:space-between;
+    height:4.2rem;
+  }
+  .narrow-title-wrap{display:flex;flex-direction:column}
+  .narrow-icon{font-size:1.75rem;flex-shrink:0;margin-left:0.5rem}
+  .narrow-dots{display:flex;gap:0.75rem;margin:0.3rem 0}
+  .narrow-desc{font-weight:400;font-size:1rem;line-height:1.35;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Card 01 -->
+  <div class="card card-left" style="--dark:#E65100;--light:#FFB300">
+    <div class="card-top"></div>
+    <div class="card-bottom"></div>
+    <div class="color-block"></div>
+    <svg class="fold-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+      <defs>
+        <filter id="fs1" x="-50%" y="-10%" width="200%" height="120%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+          <feOffset dx="2" dy="2" result="o"/>
+          <feFlood flood-color="#000" flood-opacity="0.22" result="c"/>
+          <feComposite in="c" in2="o" operator="in" result="s"/>
+          <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <polygon points="150,0 100,100 150,100" fill="#BF360C" filter="url(#fs1)"/>
+    </svg>
+    <div class="block-content">
+      <span class="num">01</span>
+      <span class="opt">OPTION</span>
+    </div>
+    <div class="text-area">
+      <div class="title-wrap">
+        <span class="t-delicious">DELICIOUS</span>
+        <span class="t-name">GINGERBREAD</span>
+      </div>
+      <div class="dots">
+        <span class="dot" style="background:#E65100"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.6)"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.35)"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.18)"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.07)"></span>
+      </div>
+      <p class="desc">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</p>
+    </div>
+    <div class="icon-el">🍊</div>
+    <div class="narrow-bar">
+      <span class="narrow-num">01</span><span class="narrow-spacer"></span><span class="narrow-opt">OPTION</span>
+    </div>
+    <div class="narrow-body">
+      <div class="narrow-title-row">
+        <div class="narrow-title-wrap">
+          <span class="t-delicious">DELICIOUS</span>
+          <span class="t-name">GINGERBREAD</span>
+        </div>
+        <span class="narrow-icon">🍊</span>
+      </div>
+      <div class="narrow-dots dots">
+        <span class="dot" style="background:#E65100"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.6)"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.35)"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.18)"></span>
+        <span class="dot" style="background:rgba(230,81,0,0.07)"></span>
+      </div>
+      <p class="narrow-desc desc">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</p>
+    </div>
+  </div>
+
+  <!-- Card 02 -->
+  <div class="card card-right" style="--dark:#2E7D32;--light:#9CCC65">
+    <div class="card-top"></div>
+    <div class="card-bottom"></div>
+    <div class="color-block"></div>
+    <svg class="fold-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+      <defs>
+        <filter id="fs2" x="-50%" y="-10%" width="200%" height="120%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+          <feOffset dx="2" dy="2" result="o"/>
+          <feFlood flood-color="#000" flood-opacity="0.22" result="c"/>
+          <feComposite in="c" in2="o" operator="in" result="s"/>
+          <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <polygon points="50,0 100,100 50,100" fill="#1B5E20" filter="url(#fs2)"/>
+    </svg>
+    <div class="block-content">
+      <span class="num">02</span>
+      <span class="opt">OPTION</span>
+    </div>
+    <div class="text-area">
+      <div class="title-wrap">
+        <span class="t-delicious">DELICIOUS</span>
+        <span class="t-name">BROWNIE</span>
+      </div>
+      <div class="dots">
+        <span class="dot" style="background:#2E7D32"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.6)"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.35)"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.18)"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.07)"></span>
+      </div>
+      <p class="desc">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</p>
+    </div>
+    <div class="icon-el">🍐</div>
+    <div class="narrow-bar">
+      <span class="narrow-num">02</span><span class="narrow-spacer"></span><span class="narrow-opt">OPTION</span>
+    </div>
+    <div class="narrow-body">
+      <div class="narrow-title-row">
+        <div class="narrow-title-wrap">
+          <span class="t-delicious">DELICIOUS</span>
+          <span class="t-name">BROWNIE</span>
+        </div>
+        <span class="narrow-icon">🍐</span>
+      </div>
+      <div class="narrow-dots dots">
+        <span class="dot" style="background:#2E7D32"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.6)"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.35)"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.18)"></span>
+        <span class="dot" style="background:rgba(46,125,50,0.07)"></span>
+      </div>
+      <p class="narrow-desc desc">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</p>
+    </div>
+  </div>
+
+  <!-- Card 03 -->
+  <div class="card card-left" style="--dark:#006064;--light:#26A69A">
+    <div class="card-top"></div>
+    <div class="card-bottom"></div>
+    <div class="color-block"></div>
+    <svg class="fold-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+      <defs>
+        <filter id="fs3" x="-50%" y="-10%" width="200%" height="120%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+          <feOffset dx="2" dy="2" result="o"/>
+          <feFlood flood-color="#000" flood-opacity="0.22" result="c"/>
+          <feComposite in="c" in2="o" operator="in" result="s"/>
+          <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <polygon points="150,0 100,100 150,100" fill="#004D40" filter="url(#fs3)"/>
+    </svg>
+    <div class="block-content">
+      <span class="num">03</span>
+      <span class="opt">OPTION</span>
+    </div>
+    <div class="text-area">
+      <div class="title-wrap">
+        <span class="t-delicious">DELICIOUS</span>
+        <span class="t-name">ICE CREAM</span>
+      </div>
+      <div class="dots">
+        <span class="dot" style="background:#006064"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.6)"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.35)"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.18)"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.07)"></span>
+      </div>
+      <p class="desc">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</p>
+    </div>
+    <div class="icon-el">🍇</div>
+    <div class="narrow-bar">
+      <span class="narrow-num">03</span><span class="narrow-spacer"></span><span class="narrow-opt">OPTION</span>
+    </div>
+    <div class="narrow-body">
+      <div class="narrow-title-row">
+        <div class="narrow-title-wrap">
+          <span class="t-delicious">DELICIOUS</span>
+          <span class="t-name">ICE CREAM</span>
+        </div>
+        <span class="narrow-icon">🍇</span>
+      </div>
+      <div class="narrow-dots dots">
+        <span class="dot" style="background:#006064"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.6)"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.35)"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.18)"></span>
+        <span class="dot" style="background:rgba(0,96,100,0.07)"></span>
+      </div>
+      <p class="narrow-desc desc">Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.</p>
+    </div>
+  </div>
+
+  <!-- Card 04 -->
+  <div class="card card-right" style="--dark:#AD1457;--light:#F06292">
+    <div class="card-top"></div>
+    <div class="card-bottom"></div>
+    <div class="color-block"></div>
+    <svg class="fold-svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+      <defs>
+        <filter id="fs4" x="-50%" y="-10%" width="200%" height="120%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+          <feOffset dx="2" dy="2" result="o"/>
+          <feFlood flood-color="#000" flood-opacity="0.22" result="c"/>
+          <feComposite in="c" in2="o" operator="in" result="s"/>
+          <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <polygon points="50,0 100,100 50,100" fill="#880E4F" filter="url(#fs4)"/>
+    </svg>
+    <div class="block-content">
+      <span class="num">04</span>
+      <span class="opt">OPTION</span>
+    </div>
+    <div class="text-area">
+      <div class="title-wrap">
+        <span class="t-delicious">DELICIOUS</span>
+        <span class="t-name">LAVA CAKE</span>
+      </div>
+      <div class="dots">
+        <span class="dot" style="background:#AD1457"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.6)"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.35)"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.18)"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.07)"></span>
+      </div>
+      <p class="desc">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</p>
+    </div>
+    <div class="icon-el">🍓</div>
+    <div class="narrow-bar">
+      <span class="narrow-num">04</span><span class="narrow-spacer"></span><span class="narrow-opt">OPTION</span>
+    </div>
+    <div class="narrow-body">
+      <div class="narrow-title-row">
+        <div class="narrow-title-wrap">
+          <span class="t-delicious">DELICIOUS</span>
+          <span class="t-name">LAVA CAKE</span>
+        </div>
+        <span class="narrow-icon">🍓</span>
+      </div>
+      <div class="narrow-dots dots">
+        <span class="dot" style="background:#AD1457"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.6)"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.35)"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.18)"></span>
+        <span class="dot" style="background:rgba(173,20,87,0.07)"></span>
+      </div>
+      <p class="narrow-desc desc">Cake cookie lemon muffin plum. Orange topping macaroon chocolate.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
