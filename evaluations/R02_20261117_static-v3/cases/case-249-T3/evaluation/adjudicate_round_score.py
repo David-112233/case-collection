@@ -18,7 +18,7 @@ parts placed consistently within the mirrored drawing are not charged again for 
 Scoring (rules eval_rules.json score_modules): FAIL keeps the Judge's in-band value (DEC-052) unless overridden;
 Claude's values use the same bands. D = sum over modules of max(0, cap - module deductions): M1 page 0.5,
 M2 shadow 1, M3 walkman 8.5; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
-Status PENDING_USER_CONFIRMATION.
+Status USER_CONFIRMED_ADJUDICATIONS: the user confirmed the second-pass scores ("确认", 2026-12-22 10:11Z).
 """
 import glob
 import json
@@ -296,7 +296,8 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'REFERENCE_ONLY' if model == 'GT' else 'PENDING_USER_CONFIRMATION'}
+            'status': 'REFERENCE_ONLY' if model == 'GT' else 'USER_CONFIRMED_ADJUDICATIONS',
+            'user_words': None if model == 'GT' else '确认（2026-12-22 10:11Z，第二遍复核后）'}
         if model in NOTES:
             out['subjects'][model]['note'] = NOTES[model]
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

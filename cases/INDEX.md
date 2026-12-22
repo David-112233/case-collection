@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 3，generated 4，evaluated 3，reported 15
+阶段分布：frozen 3，generated 4，evaluated 2，reported 16
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | reported | duet | 2026-12-22 | pending | 用户 09:40Z 确认二次复核：最终 kimi 8.95、qwen 6.9、deepseek 3.8（kimi 替代文字直引号按规则保留 FAIL） |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | evaluated | duet | 2026-12-22 | pending | GT 自测（接口 0.28 元 + Claude 判 41 条）全过；三份输出 Judge 接口 kimi 1.14、qwen 1.05、deepseek 0.90 元；复核后 kimi 9.35、qwen 9.0、deepseek 4.8，改判待用户确认 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（0.61 元）；评测准备完成（10 条程序判定，单测通过），release_candidate_01 |
-| [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | evaluated | duet | 2026-12-22 | pending | Judge 接口评测与 Claude 复核完成：kimi 4.7、qwen 0.5、deepseek 0（待用户确认）；生成 1.138 元，Judge GT 0.49、kimi 2.108、qwen 2.093、deepseek 1.684 元 |
+| [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 10:11Z“确认”第二遍复核得分：kimi 1.95、qwen 0.5、deepseek 0；生成 1.138 元，Judge GT 0.49、kimi 2.108、qwen 2.093、deepseek 1.684 元 |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | reported | duet | 2026-12-22 | pending | 第二遍复核定分 kimi 6.95、qwen 7.2、deepseek 3.15 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | reported | duet | 2026-12-22 | pending | 用户 09:56Z 原话：确认（第二遍复核定分 kimi 7.2、qwen 6.55、deepseek 5.5） |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | frozen | duet | 2026-12-22 | pending | 用户 09:14Z 原话：可以，请你继续进行完整的自动化评测流程……（GT 自测≤1 元，三份输出 Judge API 各≤3 元）；规则 manual_v1 120 条冻结于生成之前 |

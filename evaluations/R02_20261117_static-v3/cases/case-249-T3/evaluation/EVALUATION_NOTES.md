@@ -1,6 +1,6 @@
 # case-249 R02 评测记录
 
-执行：Claude，2026-12-22。规则冻结后生成、GT 自测、Judge 接口评测，再由 Claude 复核改判。得分待用户确认（`round_final_score.json` 状态 PENDING_USER_CONFIRMATION）。
+执行：Claude，2026-12-22。规则冻结后生成、GT 自测、Judge 接口评测，再由 Claude 复核改判。得分已由用户确认（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
 
 ## 现状
 
@@ -42,8 +42,8 @@
 
 ## 未完成
 
-- 用户确认改判和得分。
+- 无。
 
 ## 第二遍复核（用户 10:04Z “再复核一遍”）
 
-逐条重看 184 条，对照新截的默认、窄屏、播放、复原图和源码。改判写在 `adjudicate_round_score.py` 的 ADJ2（覆盖第一遍同条）。kimi 4.7 → 1.95；qwen 0.5、deepseek 0 不变（随身听模块扣分远超上限，投影各条改为同一事实只扣一次）。
+用户 10:11Z “确认”第二遍得分（kimi 1.95、qwen 0.5、deepseek 0）。逐条重看 184 条，对照新截的默认、窄屏、播放、复原图和源码。改判写在 `adjudicate_round_score.py` 的 ADJ2（覆盖第一遍同条）。kimi 4.7 → 1.95；qwen 0.5、deepseek 0 不变（随身听模块扣分远超上限，投影各条改为同一事实只扣一次）。
