@@ -18,6 +18,9 @@ Scoring (rules eval_rules.json score_modules; caps M1 0.5 / M2 1 / M3 0.5 / M4 8
   consequences of an already charged fact at the light floor 0.25, Judge PASS re-checked against the source geometry).
 - Second pass 10:20Z (kimi 1.2, qwen 0.25, deepseek 0.5). Rong 11:04Z "再复核一遍": third pass checked every kimi PASS against the
   SVG source coordinates (kimi is the only output whose score depends on it); qwen/deepseek module totals re-checked.
+- Third pass 11:06Z (kimi 0.5, qwen 0.25, deepseek 0.5). Rong 11:07Z "再复核一遍": fourth pass looked for over-tight verdicts
+  (kimi shadow measured pixel by pixel, invisible monitor stands charged once) and re-checked the PASS items that carry
+  qwen's and deepseek's points.
 - Status AGENT_ADJUDICATED_PENDING_USER_CONFIRMATION until Rong confirms.
 """
 import json
@@ -54,6 +57,8 @@ K_NIGHT = ('点 kimi 自己的灯光按钮（左上角那个）后的夜间画�
 KIMI = {
     'SR-01.C2': P('复核：Judge 说左上角两个白块是多余控件。那是 kimi 放错位置的两个必需按钮，已在 SR-02 扣分；同一事实只扣一次，本条改判 PASS'),
     'SR-02.C6': F('light', 0.25, K_BTN),
+    'SR-03.C2': F('light', 0.25, '第四遍复核：Judge 的 0.5 偏紧。整页图逐像素看，阴影从地板前角正下方（y≈436）就开始变暗，'
+                                 '和地板连着，主要在前面两条边下方，不是“远离地板”；只是椭圆比地板宽约四成，比“略大”大了一些。取轻档下沿 0.25'),
     'SR-04.C6': P('500×800 下房间宽约 150px（0.3×500），1280×800 下约 240px（0.3×800），按较短一边等比缩放，形状不变'),
     'SR-04.C7': P('两个视口下房间都完整显示在页面内，没有被裁掉'),
     'SR-04.C11': F('light', 0.25, '第三遍复核：源码墙高 150、地板边长 240（墙沿坐标 260→500），墙高约为地板边长的 0.63，'
@@ -100,8 +105,9 @@ KIMI = {
     'SR-14.C13': F('light', 0.25, '第三遍复核：横脚长 40（沿墙坐标），桌面进深 80，约为进深的一半，不是约四分之三。轻档下沿 0.25'),
     'SR-16.C6': F('light', 0.5, '第三遍复核：Judge 判 PASS 过松。源码主显示器下沿（y 331–392）落在桌面上，立柱从 352 画到 306，整根被屏幕挡住、只在屏幕上沿露出一小截；'
                                 '下沿没有高出桌面，也看不到下方露出的立柱。轻档 0.5'),
-    'SR-16.C7': F('light', 0.25, '第三遍复核：主显示器的立柱见 SR-16.C6（不重复扣）；竖屏的立柱 (474,330→382) 整根被椅子挡住，画面上看不到两台各有一根立柱支撑。轻档下沿 0.25'),
-    'SR-16.C8': F('light', 0.25, '第三遍复核：源码主显示器立柱在 x=396，正是屏幕 336–456 的正中，不偏左。轻档下沿 0.25'),
+    **{e: ('DUPLICATE', None, 0, '第四遍复核：两根立柱都存在于源码，主显示器的立柱被屏幕挡住（已在 SR-16.C6 扣），竖屏的立柱被椅子挡住；'
+                                  '立柱看不见，它是否两台都有、是否偏左都看不出，是同一事实，不再单独扣分（第三遍各扣 0.25，过紧）')
+       for e in ('SR-16.C7', 'SR-16.C8')},
     'SR-21.C5': F('light', 0.75, '第三遍复核：源码椅子从轮子 y≈528 到头枕顶 y=330，约 170–200 个单位，比墙高 150 还高；画面上椅子明显高过墙的一半，接近或超过墙高。'
                                  '比桌面高出不少这一半满足。轻档上沿 0.75'),
     'DR-05.C5': P('缩放时 #chairG display:none，椅子消失'),
