@@ -6,3 +6,4 @@
 4. GT：0.500 元、4 次请求后下一批预留会超 1 元，停在 32 接口 PASS + 8 程序 PASS / 40 UNRESOLVED。Claude 按用户许可补判 40 条，全部通过（agent_judge_gt/gt_supplement.json）。
 5. kimi（1.264 元）、qwen（0.895 元）一次跑完，没有未决。deepseek 第一个请求 BILLING_UNKNOWN（预留 0.770 元记占用），其余请求未发出；用 supplement_deepseek_retry02.json 只补跑没回答的 72 条（retry02，0.832 元），剩 19 条未决由 Claude 判。
 6. 复核：adjudicate_round_score.py 记下改判建议（状态 PROPOSED_AWAITING_USER），口径同 case-243 第二遍：确认缺失才连带判下游（0.25），同一事实只扣一次（DUPLICATE），看不见不扣。流水线分 kimi 9.5、qwen 0.5、deepseek 0；建议分 kimi 4.0、qwen 3.25、deepseek 0。运行目录未改动。
+7. 用户 09:50Z “用建议分”：51 处改判确认，最终 kimi 4.0、qwen 3.25、deepseek 0；阶段 reported。

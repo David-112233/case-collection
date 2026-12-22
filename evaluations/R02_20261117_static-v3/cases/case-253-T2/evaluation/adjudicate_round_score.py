@@ -4,7 +4,8 @@ Reads paid_runs/<model> (Judge API runs, each under the user's 3 CNY per-output 
 round_final_score.json with two scores per model:
 - pipeline: the Judge/program verdicts as they are; UNRESOLVED charges nothing.
 - proposed: pipeline plus Claude's review in ADJ, checked against each run's own screenshots and the output source.
-  Review rules (same as case-243's second pass, which the user confirmed): a downstream condition fails only when the
+  Status USER_CONFIRMED_ADJUDICATIONS: the user chose these on 2026-12-22 09:50Z ("用建议分"), so the proposed
+  score is the final score. Review rules (same as case-243's second pass, which the user confirmed): a downstream condition fails only when the
   part it needs is confirmed missing (DEC-029), then at the light band's lower bound 0.25; one fact is charged once
   (a second condition hit by the same fact is DUPLICATE, no deduction); what is only unseen is not charged.
 deepseek: the first run's first Judge request came back BILLING_UNKNOWN (0.77 CNY held) and no other request was sent;
@@ -114,7 +115,7 @@ def main():
     result = {"case_id": "case-253", "round": "R02_20261117_static-v3",
               "release": "evaluation/runtime/release_candidate_01.json",
               "rules": "rules_drafts/manual_v1/eval_rules.json（用户 2026-12-22 冻结，80 条，模块上限 0.5/0.5/9）",
-              "status": "PROPOSED_AWAITING_USER", "final_scores": {}, "modules": MODULES, "subjects": {}}
+              "status": "USER_CONFIRMED_ADJUDICATIONS", "user_words": "用建议分（2026-12-22 09:50Z）", "final_scores": {}, "modules": MODULES, "subjects": {}}
     gt = json.loads((HERE / "agent_judge_gt/gt_supplement.json").read_text(encoding="utf-8"))
     result["gt"] = {"counts": gt["counts"], "note": "GT 80 条全过：接口 32 条 + 程序 8 条，Claude 补判 40 条（用户允许：GT 自测最多 1 元，其余 Claude 判）"}
     budgets = json.loads((HERE / "paid_runs/judge_budget_summary.json").read_text(encoding="utf-8"))["subjects"]
