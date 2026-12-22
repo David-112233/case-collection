@@ -41,3 +41,7 @@
 ## 第二步规则草稿（2026-12-22，duet）
 
 用户通过第一步（“通过”）后，按“开始第二步”由 input_full.json 写出 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)：9 条 Requirement、103 条 Evidence，由 `build_rules.py` 生成。合并了哪些条件、没合并的和较难判定的见 review.md。模块上限由用户定为页面 1.5、卡片 8.5（“按 1.5 和 8.5”）。下一步第三步，等用户通过。
+
+## 第三步精简改写（2026-12-22，duet）
+
+用户通过第二步（“可以，开始进行第3步”）后，把 input_full.json 精简改写为 [input.json](input.json)（11 段），删句与改写对照见 [input_condense.md](input_condense.md)。规则没有改动，来源仍指向 input_full，第四步一致性检查后再改到最终 input。
