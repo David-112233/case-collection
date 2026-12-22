@@ -12,7 +12,7 @@ Scoring (rules eval_rules.json score_modules):
   (user 08:49Z: GT self-test API at most 1 CNY, Claude judges the rest).
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01, DR-01) cap 1, M2 (SR-02) cap 1,
   M3 (SR-03..08) cap 8; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
-- Status PENDING_USER_CONFIRMATION: the adjudications wait for Rong.
+- Status USER_CONFIRMED: Rong 09:40Z "确认" (second review). kimi SR-02.C3 kept as FAIL per the rule's exact wording (no leniency given).
 - Second review (Rong 09:33Z: 这改判变化很大，请你再次复核一遍，确认评分合理，不要出现过松或过紧的现象): all 62 conditions re-checked
   for every output, PASS rows included; one fact is charged once, on the condition that names it.
 """
@@ -102,7 +102,7 @@ ADJ = {
 }
 
 NOTES = {
-    'kimi-k3': 'SR-02.C3（程序判）：三张原图里两张的替代文字把弯引号 ’ 写成了直引号 \'，按规则“逐字”判 FAIL；是否从宽请用户定。二次复核另判 SR-08.C8 FAIL 0.4。',
+    'kimi-k3': 'SR-02.C3（程序判）：三张原图里两张的替代文字把弯引号 ’ 写成了直引号 \'，按规则“逐字”判 FAIL；用户确认二次复核时未要求从宽，按规则保留 FAIL。二次复核另判 SR-08.C8 FAIL 0.4。',
     'qwen3.8-max': '页面底部多出一张空白的折叠海报纸（第四行右侧），只在 SR-01.C2 扣一次。',
 }
 
@@ -160,7 +160,7 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'REFERENCE_ONLY' if model == 'GT' else 'PENDING_USER_CONFIRMATION'}
+            'status': 'REFERENCE_ONLY' if model == 'GT' else 'USER_CONFIRMED'}
         if model in NOTES:
             out['subjects'][model]['note'] = NOTES[model]
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

@@ -43,3 +43,4 @@
 | 第三步 | [input.json](input.json)、[input_condense.md](input_condense.md) | 用户通过（2026-12-22） |
 | 第四步 | [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) | 用户确认方案（“按方案改”），规则已改 |
 | 冻结 | 规则 manual_v1（62 条）`rule_status: FROZEN_BY_USER_INSTRUCTION`，台账 `frozen` | 用户 08:49Z：“好，开始进行完整的自动化评测流程。注意：1. GT自测环节花费不超过1元。如果超过，你就亲自担任Judge，完成剩余条件和判档。被测模型输出还是要由API来评测。2. 注意之前探讨过的提示词冗余问题”；预算 08:55Z：“现在开始没有总额，只有单份输出评测花费和GT自测花费”（每份输出 3 元） |
+| 评测定稿 | [评测报告](../../evaluations/R02_20261117_static-v3/cases/case-248-T1/评测报告.md)：kimi 8.95、qwen 6.9、deepseek 3.8，台账 `reported` | 用户 09:33Z：“这改判变化很大，请你再次复核一遍，确认评分合理，不要出现过松或过紧的现象”；09:40Z 确认二次复核：“确认” |
