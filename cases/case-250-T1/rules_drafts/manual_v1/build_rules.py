@@ -269,11 +269,12 @@ prerequisites = [
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
 MODULES = [
-    {'id': 'M1', 'name': '页面背景、排列、滚动与静止', 'cap': None, 'requirements': ['SR-01', 'SR-02', 'SR-03', 'DR-01']},
-    {'id': 'M2', 'name': '投影', 'cap': None, 'requirements': ['SR-04']},
-    {'id': 'M3', 'name': '横幅（形状颜色、标题、说明文字、圆片与编号、各宽度下的变化）', 'cap': None,
+    {'id': 'M1', 'name': '页面背景、排列、滚动与静止', 'cap': 2, 'requirements': ['SR-01', 'SR-02', 'SR-03', 'DR-01']},
+    {'id': 'M2', 'name': '投影', 'cap': 1, 'requirements': ['SR-04']},
+    {'id': 'M3', 'name': '横幅（形状颜色、标题、说明文字、圆片与编号、各宽度下的变化）', 'cap': 7,
      'requirements': ['SR-05', 'SR-06', 'SR-07', 'SR-08', 'SR-09', 'SR-10', 'SR-11']},
 ]
+assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
 rules = {
@@ -324,7 +325,7 @@ rules = {
         'consequences': '由另一条件必然带来的结果不重复设条件：投影向外渐淡（边缘模糊）、说明文字在横幅下五分之三内（标题位置）、宽屏 3 行与中等宽度 4 行（文字区宽度）、04 圆片露在背景上与压住上方横幅的哪一段（交错与圆片所在端）、中等宽度圆片不再压住别的横幅（缝隙与高出量）、窄屏按页面宽度折行（占满宽度与窄边距）、标题左对齐（左边留白）。',
     },
     'score_modules': {
-        'status': '上限待用户定。模块按 input_full 1.2 的组成部分（横幅、投影）划分，页面整体单列；各宽度下横幅之间的排列归 M1，横幅自身的变化归 M3。',
+        'status': '用户 2026-12-22 定上限（原话：“页面2 投影1 横幅7”），在任何模型输出生成前设定。模块按 input_full 1.2 的组成部分（横幅、投影）划分，页面整体单列；各宽度下横幅之间的排列归 M1，横幅自身的变化归 M3。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -352,7 +353,7 @@ rules = {
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
                      'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['module caps (user)', 'consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -361,7 +362,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：上限待定，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
