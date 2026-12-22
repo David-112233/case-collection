@@ -288,7 +288,7 @@ rules = {
         'consequences': '由另一条件必然带来的结果不重复设条件：色块底边约五分之一宽（顶边宽度加斜边角度）；折角轮廓呈“<”“>”（三角形两个顶点加色块左右交替）；宽屏图标在没有色块的一端（组成顺序）；圆点在卡片下半部分开头（标题下沿贴中线加上下顺序）。',
     },
     'score_modules': {
-        'status': '模块按 input_full 1.3 的组成（四张卡片）划分，页面整体与背景单列。上限为起草时的建议，等用户定。',
+        'status': '用户 2026-12-22 定（“按 1.5 和 8.5”），在任何模型输出生成前设定。模块按 input_full 1.3 的组成（四张卡片）划分，页面整体与背景单列。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -326,7 +326,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
