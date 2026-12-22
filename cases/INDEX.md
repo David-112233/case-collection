@@ -23,5 +23,5 @@
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对（未改；中等宽度 02、04 文字被切待用户定），旧流程文件已删，input_full 已写，待用户审核 GT 与第一步 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | gt_ready | duet | 2026-12-22 | pending | 已确认 GT（未改，两处待用户定）并写第一步 input_full.json，待用户审核；阶段待用户确认后再改 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对（未改；外链 prefixfree 脚本使 G4 不过，删除不改画面，待用户定），旧流程文件已删，input_full 已写，待用户审核第一步 |
-| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
+| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对（5 个问题待定），input_full 已写，待用户审核 |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对（未改，窄屏遮挡等三点待用户定），旧流程文件已删，input_full 已写，待用户审核 GT 与第一步 |
