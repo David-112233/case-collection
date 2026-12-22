@@ -1,6 +1,6 @@
 # case-243 manual_v1 采分点审核稿
 
-2026-12-22，duet 按案例构建流程（DEC-054）第二步起草（依据 input_full.json），第四步一致性检查后来源改为最终 input.json。未冻结、未对 GT 自测、未调用 Judge 或任何 API。
+2026-12-22，duet 按案例构建流程（DEC-054）第二步起草（依据 input_full.json），第四步一致性检查后来源改为最终 input.json。用户 2026-12-22 08:26Z 要求继续完整评测，按原话冻结（生成之前）。
 
 **28 条 Requirement，150 条 mandatory Evidence。** 依据 [input.json](../../input.json)。规则：[eval_rules.json](eval_rules.json)。
 

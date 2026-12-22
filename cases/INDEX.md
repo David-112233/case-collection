@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 10，rules_draft 1，consistency_review 1，reported 7
+阶段分布：gt_ready 10，rules_draft 1，frozen 1，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | [case-240-T1](case-240-T1/) | T1 | [shunyadezain__QWyVwep](https://codepen.io/shunyadezain/pen/QWyVwep) | 合成器面板、旋钮浮雕 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
 | [case-241-T1](case-241-T1/) | T1 | [meylon__qByaYVp](https://codepen.io/meylon/pen/qByaYVp) | 圆环凹面、错落连线 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
 | [case-242-T1](case-242-T1/) | T1 | [zenete__BaMbmqW](https://codepen.io/zenete/pen/BaMbmqW) | 房间吊顶、扇叶遮叠 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
-| [case-243-T1](case-243-T1/) | T1 | [alvaromontoro__zxvqodP](https://codepen.io/alvaromontoro/pen/zxvqodP) | 四工位办公室、隔板交错 | consistency_review | duet | 2026-12-22 | pending | 第四步已按用户同意的方案（08:14Z“按方案修改”）修改：input 改正两处、删去 GT 里看不见的三句；规则 150 条，来源改到最终 input；待用户确认后冻结 / 用户通过 input_draft（08:01Z）：好，可以开始进行第四步，做一致性检查，检查GT，input，eval_rules三方有没有不匹配的地方。如果有，就列出并提出修改方案，我确认后再进行修改 |
+| [case-243-T1](case-243-T1/) | T1 | [alvaromontoro__zxvqodP](https://codepen.io/alvaromontoro/pen/zxvqodP) | 四工位办公室、隔板交错 | frozen | duet | 2026-12-22 | pending | 用户 08:26Z：好的，可以继续进行完整的自动化评测流程。注意：1. GT自测花费不得超过1块。超过的部分你亲自作为Judge进行评测。2. 注意之前商讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（150 条），在生成之前 |
 | [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |

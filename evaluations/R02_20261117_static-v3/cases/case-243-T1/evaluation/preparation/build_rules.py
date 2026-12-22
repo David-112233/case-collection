@@ -575,15 +575,19 @@ rc = build(
   ],
   merge_notes=MERGES,
   open_points=OPEN,
-  revision="manual_v1", rule_status="DRAFT_PENDING_USER_REVIEW", input_status="input_approved",
+  revision="manual_v1", rule_status="FROZEN_BY_USER_INSTRUCTION", input_status="input_approved",
+  freeze={"status": "FROZEN_BY_USER_INSTRUCTION", "date": "2026-12-22",
+          "user_words": "好的，可以继续进行完整的自动化评测流程。注意：1. GT自测花费不得超过1块。超过的部分你亲自作为Judge进行评测。2. 注意之前商讨过的提示词冗余问题",
+          "before_outputs": True,
+          "note": "用户 08:26Z 确认第四步并要求继续完整评测，按原话冻结；冻结在生成和读取任何模型输出之前，看到输出后不改规则、input、GT 和模块上限。GT 自测 Judge API 花费上限 1 元，超出部分由 Claude（Agent）逐条判定（用户原话）。"},
   revision_history=[{"revision": "pre-dec054 manual_v1", "date": "2026-12-08", "note": "按旧 input.json 写的草稿，已归档到 versions/pre-dec054/rules_drafts/manual_v1/，本版不参考。"},
                     {"revision": "manual_v1", "date": "2026-12-22", "note": "案例构建流程第二步：依据 input_full.json 写成（用户 07:13Z 通过：“其他没什么问题，继续第三步可以”）；之后按用户要求加椅垫露出 4 条，按前三步审核删 2 条、加没有圆角 2 条、补 input_full_refs。第四步（用户 08:14Z“按方案修改”）：改正 2 条、删 4 条、放宽 11 条，来源改到最终 input.json，共 150 条。"}],
   cap_status="用户 2026-12-22 定",
-  review_intro="2026-12-22，duet 按案例构建流程（DEC-054）第二步起草（依据 input_full.json），第四步一致性检查后来源改为最终 input.json。未冻结、未对 GT 自测、未调用 Judge 或任何 API。",
+  review_intro="2026-12-22，duet 按案例构建流程（DEC-054）第二步起草（依据 input_full.json），第四步一致性检查后来源改为最终 input.json。用户 2026-12-22 08:26Z 要求继续完整评测，按原话冻结（生成之前）。",
   review_date="2026-12-22",
   draft_checked=["source quotes are exact substrings of the final input.json (paragraph refs F1–F14, M1)", "step-4 consistency review against GT renders (SwiftShader, 1280×800)", "one condition per independently failing fact",
                  "parallel-object merging", "same fact written once", "module caps sum to 10", "check_rules.py structural check (against input.json)"],
-  draft_not_performed=["GT self-test", "Judge run", "freeze", "API calls", "model generation or scoring", "user acceptance"],
+  draft_not_performed=["GT self-test", "Judge run", "API calls", "model generation or scoring", "user acceptance"],
 )
 
 # ---- review.md: module counts, not-merged list, hard-to-judge list, sentences without conditions ----
