@@ -17,6 +17,8 @@ Scoring (rules eval_rules.json score_modules):
   kimi-k3: the run stopped at its 3 CNY cap with 36 rows unjudged).
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01..03, DR-01) cap 2, M2 (SR-04) cap 1,
   M3 (SR-05..11) cap 7; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
+- Second pass (Rong 10:05Z "再复核一遍"): every condition of the three outputs re-checked against DOM measurements
+  and the renders; kimi SR-04.C11 and qwen SR-05.C11 loosened to PASS (first pass too strict), the rest kept.
 - Status AGENT_REVIEW_PENDING_USER: adjudications await Rong's confirmation.
 """
 import json
@@ -40,8 +42,9 @@ ADJ = {
         'SR-04.C2': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。源码：投影是横幅自身的 ::before（z-index -1），但横幅设了 z-index 1，自成层叠上下文，投影画在横幅底色之上；'
                      '截图上四条横幅下半部都压着一团深灰模糊（ice cream、gingerbread 左下最明显），窄屏下每条横幅底部也是一道深色。中档 1.0'),
-        'SR-04.C11': ('FAIL', 'light', 0.25,
-                      '窄屏下投影改成 left:20%、宽 60%，居中，不再偏向外侧；中等宽度仍偏外侧。只差偏向，取轻档下沿'),
+        'SR-04.C11': ('PASS', None, 0,
+                      '第二遍复核（首遍判 FAIL 轻 0.25）：中等宽度投影仍偏向外侧；窄屏横幅占满整宽，没有“外侧”可言，投影仍可见。'
+                      '条文只把投影消失判不满足，首遍过紧'),
         'SR-06.C6': ('DUPLICATE', None, 0,
                      '02、04 的标题离圆片右缘约 176px，是因为圆片整个脱离横幅（记在 SR-09.C4）；标题在横幅内的位置（左距 122px）本身合理'),
         'SR-07.C6': ('FAIL', 'light', 0.5,
@@ -60,8 +63,7 @@ ADJ = {
                      'Judge 判 PASS。投影是 rgba(0,0,0,.06) 的实色矩形加一圈很淡的 drop-shadow，截图上是边缘清楚的浅灰方块（横幅左下、右下的灰色矩形），'
                      '不是模糊的投影。中档 1.0'),
         'SR-04.C11': ('DUPLICATE', None, 0, '中等宽度和窄屏的投影改为居中的 box-shadow，源于中等宽度套用了窄屏版式（记在 SR-10.C2）'),
-        'SR-05.C11': ('FAIL', 'light', 0.25,
-                      'Judge 判 PASS。04 横幅两端是 #5d4037 深巧克力棕，偏红偏暗，不是条文的灰褐；中间 #bcaaa4 尚接近浅米灰。同属棕色系，取轻档下沿'),
+
         'SR-06.C10': ('FAIL', 'light', 0.5,
                       'Judge 判 PASS。01 的图标是一个话筒（上部圆角长条、下面竖杆和底座），不是电脑鼠标。只错一个图标，轻档 0.5'),
         'SR-10.C2': ('FAIL', 'severe', 1.3,

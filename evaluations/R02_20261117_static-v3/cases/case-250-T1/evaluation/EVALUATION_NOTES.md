@@ -53,6 +53,10 @@
 
 依据：输出源码，Claude 自渲染的七种宽度截图（SwiftShader）。改判见 `adjudicate_round_score.py` 的 ADJ 和报告。未判完的条件（GT 90、kimi 35、deepseek 6）由 Claude 判，全部 PASS，名单在 `round_final_score.json` 的 `agent_judged_pass`。
 
+## 第二遍复核
+
+用户 10:05Z：“再复核一遍”。重看三份输出的全部 122 条（含判通过的），用 DOM 量各宽度下的位置和字号。放宽 2 条（kimi SR-04.C11、qwen SR-05.C11），其余保留；得分 kimi 6.95、qwen 6.95→7.2、deepseek 3.15。
+
 ## 未完成
 
 - 改判和得分待用户确认；确认后 registry 阶段改为 reported。
