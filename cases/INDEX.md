@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 4，generated 6，evaluated 3，reported 14
+阶段分布：frozen 4，generated 5，evaluated 3，reported 14
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,6 @@
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 09:50Z 原话：确认。二次复核后得分 kimi 8.75、qwen 2.8、deepseek 0.8（GT 10.0）；GT 自测 Judge 在 1 元内判 23 条、其余由 Claude 判，release_ready_01 未写 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | reported | duet | 2026-12-22 | pending | 最终 kimi 4.0、qwen 3.25、deepseek 0（51 处复核改判由用户 09:50Z 确认） |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | frozen | duet | 2026-12-22 | pending | 用户 08:56Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（78 条），在生成之前 |
-| [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（共 1.67 元，每份都在 2 元生成额度内）；评测准备完成（6 条程序判定，GT 与 8 种合成变体单测通过；GT 本地采证），release_candidate_01 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | evaluated | duet | 2026-12-22 | pending | GT 自测（接口 0.28 元 + Claude 判 41 条）全过；三份输出 Judge 接口 kimi 1.14、qwen 1.05、deepseek 0.90 元；复核后 kimi 9.35、qwen 9.0、deepseek 4.8，改判待用户确认 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（0.61 元）；评测准备完成（10 条程序判定，单测通过），release_candidate_01 |
 | [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | evaluated | duet | 2026-12-22 | pending | Judge 接口评测与 Claude 复核完成：kimi 4.7、qwen 0.5、deepseek 0（待用户确认）；生成 1.138 元，Judge GT 0.49、kimi 2.108、qwen 2.093、deepseek 1.684 元 |
