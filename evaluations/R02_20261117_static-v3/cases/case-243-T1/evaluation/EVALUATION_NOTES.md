@@ -53,4 +53,10 @@ Judge 这次明显偏宽：qwen 是 canvas 上的等轴平行投影、隔板离�
 - deepseek：27 条 UNRESOLVED 改判（26 FAIL、1 PASS），8 条 PASS 改 FAIL。
 - M1 已到 0 的模型（kimi、deepseek）没有再逐条复查 M1 的其余 PASS；M4 扣分超过上限后，其余 PASS 也没有逐条复查，这些不影响得分。
 
-得分（复核后 / 只看流水线，UNRESOLVED 记 0）：kimi 0 / 0.5，qwen 0.25 / 8.0，deepseek 0.5 / 7.2。门禁 G1–G5 三份都过。用户 09:16Z 回复“确认”，改判和分数定下。
+第二遍复核（用户 09:22Z：“请你复核一遍，确认各条件判定是合理的，避免出现过松或过紧的现象”）：
+- 口径：条文写了“看不见的不因此判不满足”的，看不见就不扣；只有确认缺失的部件才连带判下游（DEC-029）；同一事实只扣一次（DUPLICATE）。
+- 过紧改回：kimi 28 条看不见的细节改 PASS，SR-4.1.C1、SR-5.5.C10（Judge 看错）改 PASS，SR-5.3.C2 改 PASS；deepseek 底座 4 条、立柱 2 条、便签 7 条中的 6 条、SR-3.1.C4 改 PASS，SR-1.2.C1、SR-1.3.C1、SR-1.4.C3、SR-1.5.C2（椅垫被当成影子）、SR-3.1.C1 改 PASS，SR-4.4.C1 记为与 SR-4.4.C5 同一事实。
+- 过松补扣：qwen SR-4.6.C7、SR-4.6.C10、SR-4.8.C3、SR-4.8.6.C6、SR-5.3.C2、SR-5.4.C2、SR-5.5.C2 改 FAIL，SR-5.2.C1 由 0.5 提到 0.8；kimi SR-4.4.C5、SR-4.7.C14、SR-4.8.6.C1、SR-4.8.6.C8 改 FAIL；deepseek SR-1.4.C4、SR-5.4.C2 改 FAIL。
+- 范围：qwen 150 条逐条核对；deepseek、kimi 核对全部改判、M2 各条和明显的事实错误，M1、M3、M4 已远超上限的模块里其余通过项没有逐条复查。
+
+得分（第二遍复核后 / 只看流水线，UNRESOLVED 记 0）：kimi 0 / 0.5，qwen 0 / 8.0，deepseek 0.5 / 7.2。第一遍（用户 09:16Z 确认）是 kimi 0、qwen 0.25、deepseek 0.5。门禁 G1–G5 三份都过。状态：等用户确认第二遍。

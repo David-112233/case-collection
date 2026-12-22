@@ -14,7 +14,10 @@ Scoring (rules eval_rules.json score_modules; caps M1 0.5 / M2 0.5 / M3 0.5 / M4
 - UNRESOLVED rows are decided in ADJ; none may remain.
 - Requirement ids contain dots (SR-4.8.6), so a condition's requirement is evidence_id.rsplit('.', 1)[0].
 - D = sum over modules of max(0, cap - module deductions); Final = max(0, D - 2 x ordinary gate violations).
-- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed all 87 adjudications on 2026-12-22 09:16Z ("确认").
+- 2026-12-22 09:16Z Rong confirmed the first review ("确认"); 09:22Z asked for a second full pass ("请你复核一遍，确认各条件判定是合理的，避免出现过松或过紧的现象").
+  Second pass principle: a condition whose text says "看不见的不因此判不满足" is not charged for a feature that cannot be seen;
+  downstream conditions fail only when the upstream object is confirmed missing (DEC-029); one fact is charged once (DUPLICATE).
+- Status PENDING_USER_CONFIRMATION (second pass).
 """
 import json
 from pathlib import Path
@@ -27,8 +30,11 @@ GATE_PENALTY = 2
 SUBJECTS = ('kimi-k3', 'qwen3.8-max', 'deepseek-v4-pro-0813')
 SUPPLEMENT = {'kimi-k3': 'kimi-k3_retry02', 'qwen3.8-max': 'qwen3.8-max_retry02'}
 
-KIMI_HIDDEN = ('复核：kimi 的画面接近正俯视，四个工位的图形都画在同一个原点上叠成一团（SVG 里四组都是 translate(800, 320) 再旋转），'
-               '这一特征在画面上看不出来。采证完整，看不见是输出自己的画法造成的，按缺失判 FAIL；M3、M4 的扣分已超过上限，本条不影响得分，取轻档下沿 0.25')
+KIMI_HIDDEN = ('复核：kimi 的四个工位是四张正立面平面图，都画在同一个原点上再旋转，叠成一团，这一特征在画面上看不出来。'
+               '条文写明“看不见的不因此判不满足”，不扣分（之前判 FAIL 过紧，12-22 复核改回）')
+KIMI_PILLAR = ('复核：方柱被压在最上层的纸巾盒工位下面，画面上看不到它的侧面，条文要求的明暗关系没有显出来。本条没有“看不见不判”的写法，按未满足计；'
+               'M3 已扣到 0，不影响得分，取轻档下沿 0.25')
+DS_HIDDEN = '复核：方柱平躺，底座在画面上看不出来。条文写明“看不见的不因此判不满足”，不扣分（之前判 FAIL 过紧，12-22 复核改回）'
 DS_FLAT = ('复核：deepseek 的 3D 变换失效，方柱、隔板、显示器都平躺在地面上（整页图上方柱是一条横放的白色长块，隔板是平铺的绿色长方块，'
            '屏幕朝上）。源码里有这一部件，但画面上看不出这一特征，按缺失判 FAIL；所在模块扣分已超过上限，本条不影响得分，取轻档')
 
@@ -38,17 +44,32 @@ ADJ = {
         'SR-2.2.C1': ('FAIL', 'light', 0.5,
                       '复核：地面中心有径向变暗，但另画了一个十字形暗带（两条 60 宽的直线）和一圈 80 宽的深色描边（源码“地面中心十字暗带”），'
                       '外围出现明显图案，条文把“外围有明显图案”列为不满足。中心变暗是对的，轻档 0.5'),
-        **{e: ('FAIL', 'light', 0.25, KIMI_HIDDEN) for e in (
-            'SR-3.4.C1', 'SR-3.4.C2', 'SR-3.4.C3', 'SR-3.4.C4', 'SR-3.4.C5', 'SR-4.2.C1', 'SR-4.2.C2', 'SR-4.3.C2',
-            'SR-4.3.C5', 'SR-4.3.C6', 'SR-4.3.C8', 'SR-4.4.C1', 'SR-4.4.C2', 'SR-4.4.C3', 'SR-4.6.C2', 'SR-4.6.C5',
-            'SR-4.6.C7', 'SR-4.6.C9', 'SR-4.6.C10', 'SR-4.6.C11', 'SR-4.7.C6', 'SR-4.8.6.C2', 'SR-4.8.6.C3',
-            'SR-4.8.6.C5', 'SR-4.8.6.C6', 'SR-4.8.6.C7', 'SR-4.8.6.C8', 'SR-4.8.6.C9', 'SR-4.8.6.C10', 'SR-4.8.7.C8')},
-        'SR-5.3.C2': ('FAIL', 'light', 0.25,
-                      '左手工位的椅垫画面上看不见（SR-5.3.C1 已判 FAIL），“只露出一小部分”无从成立，按依赖政策（DEC-029）下游判 FAIL，轻档下沿 0.25'),
+        'SR-3.4.C1': ('FAIL', 'light', 0.25, KIMI_PILLAR),
+        'SR-3.4.C2': ('FAIL', 'light', 0.25, KIMI_PILLAR),
+        **{e: ('PASS', None, 0, KIMI_HIDDEN) for e in (
+            'SR-3.4.C3', 'SR-3.4.C4', 'SR-3.4.C5', 'SR-4.2.C1', 'SR-4.2.C2', 'SR-4.3.C2', 'SR-4.3.C5', 'SR-4.3.C6',
+            'SR-4.3.C8', 'SR-4.4.C1', 'SR-4.4.C2', 'SR-4.4.C3', 'SR-4.6.C2', 'SR-4.6.C5', 'SR-4.6.C7', 'SR-4.6.C9',
+            'SR-4.6.C10', 'SR-4.6.C11', 'SR-4.7.C6', 'SR-4.8.6.C2', 'SR-4.8.6.C3', 'SR-4.8.6.C5', 'SR-4.8.6.C6',
+            'SR-4.8.6.C7', 'SR-4.8.6.C9', 'SR-4.8.6.C10', 'SR-4.8.7.C8', 'SR-5.5.C9')},
+        'SR-4.8.6.C8': ('FAIL', 'light', 0.5,
+                        '复核：源码顶部格栅是一排 6 道竖线（“顶部格栅”），不是两排两列四组；画在最上层的纸巾盒工位上看得见。轻档 0.5'),
+        'SR-4.1.C1': ('PASS', None, 0,
+                      '复核：Judge 说纸巾盒工位看不到椅垫，与画面不符：画在最上层的纸巾盒工位六样部件都在（椅垫是右侧那块深青绿圆角块）。'
+                      '其余三个工位被它压住，按条文不因看不见判不满足'),
+        'SR-5.5.C10': ('PASS', None, 0,
+                       '复核：Judge 说椅垫被挡住，与画面不符：纸巾盒工位的椅垫（源码注释“完整露出”）整块露在地上、轮廓完整'),
+        'SR-4.4.C5': ('FAIL', 'severe', 1.5,
+                      '复核：Judge 判 PASS 过松。每个工位都是一张正立面平面图，整组旋转后平铺在地面上，隔板是一块平铺的深绿长方形，'
+                      '看不出竖直立着的板。重档 1.5'),
+        'SR-4.8.6.C1': ('FAIL', 'medium', 1.0,
+                        '复核：Judge 判 PASS 过松。显示器只是正立面上的一个方框，没有顶面和侧面，看不出方正的盒子。中档 1.0'),
+        'SR-4.7.C14': ('FAIL', 'light', 0.5,
+                       '复核：Judge 判 PASS 过松。源码按键是 5 列 3 排，条文把“少于七列”列为不满足。轻档 0.5'),
+        'SR-5.3.C2': ('PASS', None, 0,
+                      '左手工位的椅垫完全看不见（已在 SR-5.3.C1 扣分），没有“整块或大半块露出”，本条不再扣'),
         'SR-5.5.C1': ('FAIL', 'light', 0.5,
                       '复核：纸巾盒画在隔板那块深绿色大面上（源码 translate(85, 5)，隔板占 y −80..60，桌面在 y 20..32），不在桌面右端抽屉柜上方。轻档 0.5'),
         'SR-5.5.C8': ('PASS', None, 0, '复核：开口里画了一道深灰细线（stroke #666），3 倍渲染下可见'),
-        'SR-5.5.C9': ('FAIL', 'light', 0.25, '复核：纸巾是白色小三角画在白色椭圆开口里，白压白，画面上看不出露出的纸巾。轻档下沿 0.25'),
     },
     'qwen3.8-max': {
         'SR-1.1.C3': ('FAIL', 'light', 0.25,
@@ -81,6 +102,23 @@ ADJ = {
         'SR-4.8.6.C10': ('PASS', None, 0, '复核：顶面那道缝线是深灰色（#555）'),
         'SR-4.8.7.C8': ('PASS', None, 0,
                         '复核：源码在边框上边 35% 处、下边 70% 处各画一个深色小圆点（#0a1a3a），4 倍渲染下可见，位置符合“上边中部偏左、下边偏右”'),
+        'SR-4.6.C7': ('FAIL', 'light', 0.5,
+                      '复核：Judge 判 PASS 过松。源码抽屉柜没有画两侧薄侧板，正面看不到左右两条侧板边。四个工位都如此，轻档 0.5'),
+        'SR-4.6.C10': ('FAIL', 'light', 0.5,
+                       '复核：Judge 判 PASS 过松。分隔线画在离底部 35% 处（ly = ddz + DH*0.35），上层约占三分之二、下层三分之一，正好上大下小，条文列为不满足。轻档 0.5'),
+        'SR-4.8.C3': ('FAIL', 'medium', 1.25,
+                      '复核：Judge 判 PASS 过松。显示器和键盘按画布的固定坐标轴画，四台屏幕朝同一个方向，不随工位转；单独渲染每个工位可见，'
+                      '只有一个工位的屏幕朝向坐人一侧，其余三个朝侧面或隔板。中档上沿 1.25'),
+        'SR-4.8.6.C6': ('FAIL', 'light', 0.5,
+                        '复核：Judge 判 PASS 过松。源码显示器侧面只有纯色填充，没有半高处的横向细缝，侧面看得见。轻档 0.5'),
+        'SR-5.3.C2': ('FAIL', 'light', 0.5,
+                      '复核：Judge 判 PASS 过松。左手工位的椅垫整块露在地上，不是“只露出一小部分”；与 SR-5.3.C1（从哪里露出）是不同的事实。轻档 0.5'),
+        'SR-5.4.C2': ('FAIL', 'light', 0.5,
+                      '复核：Judge 判 PASS 过松。便签宽 nw=10、高 nh≈7（GH×0.14），横长，画面上也是近正方的横块，条文要求高大于宽。轻档 0.5'),
+        'SR-5.5.C2': ('FAIL', 'light', 0.5,
+                      '复核：Judge 判 PASS 过松。纸巾盒按画布坐标轴画成长方体，边与桌边平行，条文把“与桌边平行”列为不满足。轻档 0.5'),
+        'SR-5.2.C1': ('FAIL', 'medium', 0.8,
+                      '复核：Judge 只指出便签工位，对面工位的椅垫也整块露在地上（单独渲染可见），两个工位都错，由 0.5 提到中档 0.8'),
         'SR-5.1.C2': ('FAIL', 'severe', 1.5,
                       '复核：Judge 判 PASS 与画面不符。隔板起点在 (±pw, ±TL) 一带，离方柱侧面约一个桌长，四块隔板都没有顶在方柱上。重档 1.5'),
         'SR-5.1.C3': ('FAIL', 'severe', 1.5,
@@ -91,16 +129,14 @@ ADJ = {
                       '复核：场景从 y≈225 一直延伸到文档底部 850，超出 800 高的视口，下半部占了大半。中档下沿 0.75'),
         'SR-3.1.C2': ('FAIL', 'severe', 1.5,
                       '复核：Judge 判 PASS 与画面不符。方柱在整页图上是一条横放的白色长块，不是竖直立着的四棱柱。M3 扣分已超上限，不影响得分'),
-        'SR-3.1.C4': ('FAIL', 'light', 0.5, DS_FLAT),
+        'SR-3.1.C4': ('PASS', None, 0, '复核：方柱虽平躺，横放的白色长块宽约为桌长的三成，宽度比例符合'),
         'SR-3.1.C6': ('FAIL', 'light', 0.5, DS_FLAT),
-        'SR-3.3.C1': ('FAIL', 'light', 0.5, DS_FLAT),
-        'SR-3.3.C2': ('FAIL', 'light', 0.25, DS_FLAT),
-        'SR-3.3.C3': ('FAIL', 'light', 0.25, DS_FLAT),
-        'SR-3.3.C4': ('FAIL', 'light', 0.25, DS_FLAT),
+        'SR-3.3.C1': ('PASS', None, 0, DS_HIDDEN),
+        'SR-3.3.C2': ('PASS', None, 0, DS_HIDDEN),
+        'SR-3.3.C3': ('PASS', None, 0, DS_HIDDEN),
+        'SR-3.3.C4': ('PASS', None, 0, DS_HIDDEN),
         'SR-3.4.C4': ('FAIL', 'light', 0.25, '竖条在画面上看不见（SR-3.4.C3 已判 FAIL），按依赖政策（DEC-029）下游判 FAIL，轻档下沿 0.25'),
         'SR-3.4.C5': ('FAIL', 'light', 0.25, '竖条在画面上看不见（SR-3.4.C3 已判 FAIL），按依赖政策（DEC-029）下游判 FAIL，轻档下沿 0.25'),
-        'SR-4.4.C1': ('FAIL', 'medium', 1.0,
-                      '复核：Judge 判 PASS 与画面不符。隔板平铺在地面上，下沿离地没有空隙。四个工位都如此，中档 1.0'),
         'SR-4.4.C5': ('FAIL', 'severe', 1.5,
                       '复核：Judge 判 PASS 与画面不符。四块隔板都平躺在地面上（整页图上是平铺的绿色长方块），不是竖直立着的板。重档 1.5'),
         'SR-4.8.C3': ('FAIL', 'medium', 1.0,
@@ -114,15 +150,25 @@ ADJ = {
                       '复核：Judge 判 PASS 与画面不符。隔板平铺在地上，没有一块顶在方柱侧面。重档 1.5'),
         'SR-5.1.C3': ('FAIL', 'severe', 1.5,
                       '复核：Judge 判 PASS 与画面不符。桌子之间没有“左端顶着下一个隔板背面”的连接，工位彼此分散。重档 1.5'),
-        **{e: ('FAIL', 'light', 0.25, '立柱在画面上缺失（SR-4.8.5.C1、C4 已判 FAIL），按依赖政策（DEC-029）下游判 FAIL，轻档下沿 0.25')
-           for e in ('SR-4.8.5.C2', 'SR-4.8.5.C3', 'SR-4.8.5.C5', 'SR-4.8.5.C6', 'SR-4.8.5.C7', 'SR-4.8.5.C8')},
+        'SR-4.8.5.C2': ('PASS', None, 0, '复核：源码只有一根居中的立柱（.monitor-stand，高 40、显示器高 80），“两侧各一根”已在 C1 扣分；这一根高约为显示器一半，不判不满足'),
+        'SR-4.8.5.C3': ('PASS', None, 0, '复核：那一根立柱是白色（#e0e0e0）'),
+        **{e: ('FAIL', 'light', 0.25, '源码和画面都没有旋钮（SR-4.8.5.C4 已判 FAIL），按依赖政策（DEC-029）下游判 FAIL，轻档下沿 0.25')
+           for e in ('SR-4.8.5.C5', 'SR-4.8.5.C6', 'SR-4.8.5.C7', 'SR-4.8.5.C8')},
         'SR-4.8.6.C8': ('FAIL', 'light', 0.5, '复核：每台显示器只有一个 .monitor-grille 元素，画面上是一小块深灰，不是两排两列四组。轻档 0.5'),
         'SR-4.8.6.C9': ('FAIL', 'light', 0.25, '复核：格栅是一块实心深灰，看不出平行短缝。轻档下沿 0.25'),
         'SR-4.8.6.C10': ('PASS', None, 0, '复核：那块格栅是深灰色'),
         'SR-4.8.7.C8': ('FAIL', 'light', 0.5, '复核：源码没有边框圆点，画面上也没有。轻档 0.5'),
-        'SR-5.4.C1': ('FAIL', 'light', 0.5, DS_FLAT),
-        **{e: ('FAIL', 'light', 0.25, '便签在画面上看不出（SR-5.4.C1 判 FAIL），按依赖政策（DEC-029）下游判 FAIL，轻档下沿 0.25')
-           for e in ('SR-5.4.C2', 'SR-5.4.C3', 'SR-5.4.C4', 'SR-5.4.C5', 'SR-5.4.C6', 'SR-5.4.C7', 'SR-5.4.C8')},
+        'SR-5.4.C1': ('PASS', None, 0, '复核：3 倍渲染下，左下方便签工位的隔板上部有一条白色便签，带暗红圆点和几道黑线；位置在隔板上部、偏远离方柱一端'),
+        'SR-5.4.C2': ('FAIL', 'light', 0.25, '复核：隔板被压扁，便签在画面上是一条细长的横条，看不出竖长的小长方形（源码 30×40）。轻档下沿 0.25'),
+        **{e: ('PASS', None, 0, '复核：便签看得见，大小约为隔板高的七分之一量级、白色、上部有暗红圆点（#a03030）、圆点一侧有四道黑线，按便签自身方向判符合')
+           for e in ('SR-5.4.C3', 'SR-5.4.C4', 'SR-5.4.C5', 'SR-5.4.C6', 'SR-5.4.C7', 'SR-5.4.C8')},
+        'SR-1.2.C1': ('PASS', None, 0, '复核：Judge 说只认出两个工位，过紧：画面上四块隔板、四个工位都在（左上、右侧、左下便签工位、右下纸巾盒工位），只是被压扁变形；地面、方柱各一'),
+        'SR-1.3.C1': ('PASS', None, 0, '复核：Judge 说方柱偏上，过紧：横放的方柱中心约在 (635, 390)，与视口中心 (640, 400) 几乎重合'),
+        'SR-1.4.C3': ('PASS', None, 0, '复核：Judge 理由是“无法确认”，过紧：右下方有纸巾盒的工位离观者最近，观者在它的右前方，看得到桌面和电脑正面；地面是沿对角线的菱形'),
+        'SR-1.4.C4': ('FAIL', 'light', 0.5, '复核：Judge 判 PASS 过松。地面近角在视口下边之外，对；最远的角在视口上部 (640, 105) 整个露在工位外面，一项错。轻档 0.5'),
+        'SR-1.5.C2': ('PASS', None, 0, '复核：Judge 说方柱和左侧工位下有深色投影，过紧：那块深色圆角形是半透明的椅垫（条文写明椅垫不算影子），其余是地面中心的径向变暗；各元素只有很淡的 box-shadow，没有明显投影'),
+        'SR-3.1.C1': ('PASS', None, 0, '复核：Judge 说方柱偏到左上，过紧：横放的方柱中心距地面菱形中心不到 90 px，四个工位分在它的左上、右、左下、右下；风车排列另在 SR-5.1.C1 判'),
+        'SR-4.4.C1': ('DUPLICATE', None, 0, '复核：隔板下没有空隙是因为隔板平躺，与 SR-4.4.C5 同一事实，只在 C5 扣一次'),
     },
 }
 
@@ -201,8 +247,7 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'USER_CONFIRMED_ADJUDICATIONS',
-            'confirmation': '用户 2026-12-22 09:16Z 回复“确认”，确认全部 87 处改判和复核后的分数'}
+            'status': 'PENDING_USER_CONFIRMATION'}
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for m, s in out['subjects'].items():
         print(m, [(x['id'], x['score'], x['deductions']) for x in s['modules']], 'D', s['D'], 'gates', s['pipeline']['failed_gates'],
