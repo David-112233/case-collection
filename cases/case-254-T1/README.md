@@ -1,6 +1,6 @@
 # CSS Lighthouse Scene
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动，三处窄屏和视口相关的现象待用户定，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；`review_20261124/` 暂时保留。第一步 [input_full.json](input_full.json) 已写，等用户审核。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；`review_20261124/` 暂时保留。第一步 [input_full.json](input_full.json) 已写，等用户审核。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
 
 来源：<https://codepen.io/agathaco/pen/JaGQPr>（作者 agathaco，CodePen 公开作品，默认 MIT 许可）
 
@@ -39,7 +39,7 @@
 
 ## GT 核对（2026-12-22）
 
-按 case-construction 准备步重新核对，GT 未改：无外部资源、无动画、无交互、无滚动条，3D 部分在各宽度下渲染稳定。待用户决定的三点：窄屏时灯塔挡住帆船和月亮（固定像素尺寸，来源如此）；光束与月亮的上下关系随页面高度变化；页面高度低于约 620 时塔顶被切。记录见 [review_20261222/static_check.md](review_20261222/static_check.md)，截图脚本 [review_20261222/shot_gt.py](review_20261222/shot_gt.py)。
+按 case-construction 准备步重新核对，GT 未改：无外部资源、无动画、无交互、无滚动条，3D 部分在各宽度下渲染稳定。窄屏时灯塔挡住帆船和月亮（固定像素尺寸，来源如此），用户 2026-12-22 定为“保留现状”，GT 不改。另两点待用户看：光束与月亮的上下关系随页面高度变化；页面高度低于约 620 时塔顶被切。记录见 [review_20261222/static_check.md](review_20261222/static_check.md)，截图脚本 [review_20261222/shot_gt.py](review_20261222/shot_gt.py)。
 
 ## 第一步：input_full.json（2026-12-22）
 
