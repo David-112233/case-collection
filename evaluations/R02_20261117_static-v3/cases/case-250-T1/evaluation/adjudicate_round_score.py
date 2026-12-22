@@ -19,7 +19,7 @@ Scoring (rules eval_rules.json score_modules):
   M3 (SR-05..11) cap 7; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
 - Second pass (Rong 10:05Z "再复核一遍"): every condition of the three outputs re-checked against DOM measurements
   and the renders; kimi SR-04.C11 and qwen SR-05.C11 loosened to PASS (first pass too strict), the rest kept.
-- Status AGENT_REVIEW_PENDING_USER: adjudications await Rong's confirmation.
+- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed the second-pass adjudications and scores on 2026-12-22 10:08Z ("确认").
 """
 import json
 from pathlib import Path
@@ -31,7 +31,7 @@ BANDS = {'light': (0.25, 0.75), 'medium': (0.75, 1.25), 'severe': (1.25, 1.75)}
 GATE_PENALTY = 2
 RUNS = {'GT': 'GT', 'kimi-k3': 'kimi-k3_retry02', 'qwen3.8-max': 'qwen3.8-max_retry02',
         'deepseek-v4-pro-0813': 'deepseek-v4-pro-0813_retry02'}
-STATUS = 'AGENT_REVIEW_PENDING_USER'
+STATUS = 'USER_CONFIRMED_ADJUDICATIONS'
 
 # evidence_id -> (verdict, band, value, reason)
 ADJ = {

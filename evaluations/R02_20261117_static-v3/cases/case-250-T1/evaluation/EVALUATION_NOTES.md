@@ -1,6 +1,6 @@
 # case-250 R02 评测记录
 
-执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。改判和得分待用户确认。
+执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 复核改判。用户 12-22 10:08Z 确认第二遍复核的改判和得分（“确认”）：kimi 6.95、qwen 7.2、deepseek 3.15（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
 
 ## 现状
 
@@ -59,4 +59,4 @@
 
 ## 未完成
 
-- 改判和得分待用户确认；确认后 registry 阶段改为 reported。
+无。
