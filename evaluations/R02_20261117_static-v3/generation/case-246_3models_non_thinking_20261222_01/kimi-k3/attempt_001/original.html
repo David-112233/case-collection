@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彩虹书架</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #8a7a6c;
+  }
+  svg {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+</head>
+<body>
+<svg id="scene" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('scene');
+
+  /* ---------- 场景固定尺寸 ---------- */
+  var W = 1600, H = 1000;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+  /* ---------- 调色 ---------- */
+  var C = {
+    backWall : '#8a7a6c',  // 后墙 灰褐
+    sideWall : '#6f6156',  // 右墙 更暗
+    floor    : '#c4a795',  // 地板 浅粉褐
+    shelfFront : '#a05a3a',// 书架正面板边 偏红棕
+    shelfSide  : '#7c4a2e',// 书架右侧面 中棕
+    shelfTop   : '#5a3520',// 书架顶面 深棕
+    shelfBack  : '#1c130d',// 背板 近黑
+    legDark  : '#241811',  // 腿 近黑
+    legFront : '#3a2417'   // 腿朝前面 深棕
+  };
+
+  /* ---------- 书架几何（等距斜投影） ---------- */
+  var BW = 840, BH = 600;          // 书架宽、高（宽≈高1.4倍）
+  var FX = 380, FY = 820;          // 正面左下角
+  var DX = 120, DY = -70;          // 深度向量（右侧面窄条、顶面窄条）
+  var LEG = 46, LEGH = 46;         // 腿粗、腿高
+  var T = 20;                      // 板厚 ≈ 格子高 1/6
+  var ROWS = 5, COLS = 24;
+  var cellH = (BH - 2 * T - (ROWS - 1) * T) / ROWS; // 格子高 112
+
+  function pt(x, y) { return x + ',' + y; }
+  function poly(points, fill) {
+    var p = document.createElementNS(NS, 'polygon');
+    p.setAttribute('points', points.map(function (q) { return pt(q[0], q[1]); }).join(' '));
+    p.setAttribute('fill', fill);
+    svg.appendChild(p);
+    return p;
+  }
+  function line(x1, y1, x2, y2, stroke, w) {
+    var l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', x1); l.setAttribute('y1', y1);
+    l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+    l.setAttribute('stroke', stroke); l.setAttribute('stroke-width', w || 1);
+    svg.appendChild(l);
+  }
+
+  /* ---------- 房间 ---------- */
+  var cornerX = 1120;                       // 墙角竖线 ≈ 7/10 宽
+  var floorBackY = 760;                     // 后墙/地板交线（左端）
+  var floorBackY2 = 700;                    // 交线钻到书架后（右端，斜向上）
+  var floorRightY = 860;                    // 右墙/地板交线到右边缘
+
+  // 后墙
+  poly([[0,0],[cornerX,0],[cornerX,floorBackY2],[0,floorBackY]], C.backWall);
+  // 右墙
+  poly([[cornerX,0],[W,0],[W,floorRightY],[cornerX,floorBackY2]], C.sideWall);
+  // 地板
+  poly([[0,floorBackY],[cornerX,floorBackY2],[W,floorRightY],[W,H],[0,H]], C.floor);
+  // 墙角竖线
+  line(cornerX, 0, cornerX, floorBackY2, 'rgba(0,0,0,0.18)', 2);
+
+  /* ---------- 书架 ---------- */
+  var x0 = FX, y0 = FY;            // 正面左下
+  var x1 = FX + BW, y1 = FY;       // 正面右下
+  var xt = FY - BH;                // 正面顶边 y
+
+  // 背板（近黑，先铺）
+  poly([[x0, y0 - LEGH],[x1, y1 - LEGH],[x1 + DX, y1 - LEGH + DY],[x0 + DX, y0 - LEGH + DY]], C.shelfBack);
+
+  // 顶面（深棕窄条）
+  poly([[x0, xt],[x1, xt],[x1 + DX, xt + DY],[x0 + DX, xt + DY]], C.shelfTop);
+  // 右侧面（中棕窄条，页面左侧）
+  poly([[x0, xt],[x0 + DX, xt + DY],[x0 + DX, y0 + DY],[x0, y0]], C.shelfSide);
+
+  // 正面框架（偏红棕）
+  poly([[x0, xt],[x1, xt],[x1, y0],[x0, y0]], C.shelfFront);
+
+  // 格子内部：背板 + 右侧内壁 + 底板面
+  var innerX0 = x0 + T, innerX1 = x1 - T;
+  var innerW = innerX1 - innerX0;
+  var rows = [];
+  for (var r = 0; r < ROWS; r++) {
+    var top = xt + T + r * (cellH + T);
+    var bot = top + cellH;
+    rows.push({ top: top, bot: bot });
+    // 背板
+    poly([[innerX0, top],[innerX1, top],[innerX1, bot],[innerX0, bot]], C.shelfBack);
+    // 页面右侧那头：近黑侧板内壁（窄条）
+    poly([[innerX1, top],[innerX1 + DX * 0.55, top + DY * 0.55],[innerX1 + DX * 0.55, bot + DY * 0.55],[innerX1, bot]], '#150e09');
+    // 书前露出的深棕板面（格子底部一窄条）
+    poly([[innerX0, bot - 8],[innerX1, bot - 8],[innerX1, bot],[innerX0, bot]], '#4a2c1a');
+  }
+
+  /* ---------- 书 ---------- */
+  var bookW = innerW / COLS;
+  var idx = 0;
+  for (var r2 = ROWS - 1; r2 >= 0; r2--) {          // 从最下格开始
+    var row = rows[r2];
+    for (var c = 0; c < COLS; c++) {
+      var hue = idx * 360 / (ROWS * COLS);          // 一整圈色相
+      var light = 30 + 8 * Math.sin(idx * 1.7);     // 偏暗但饱和，轻微高低明度差
+      var col = 'hsl(' + hue.toFixed(1) + ',72%,' + light.toFixed(1) + '%)';
+      var colSide = 'hsl(' + hue.toFixed(1) + ',60%,' + (light * 0.55).toFixed(1) + '%)';
+
+      var bh = cellH * (0.80 + 0.10 * ((idx * 37 % 10) / 10));   // 高 80~90% 格子
+      var inset = ((idx * 53 % 7) / 7) * (DX * 0.9) / 6 * 6;     // 前后错落 0~进深1/6
+      inset = Math.min(inset, DX / 6);
+      var bx = innerX0 + c * bookW;
+      var byTop = row.bot - 8 - bh;
+      var protrude = (DX / 6 - inset);              // 越突出侧面越宽
+      var sw = Math.max(0, protrude);
+
+      // 朝页面左侧的侧面（突出的书可见）
+      if (sw > 0.5) {
+        poly([[bx, byTop],[bx - sw * 0.9, byTop - sw * 0.5],[bx - sw * 0.9, row.bot - 8 - sw * 0.5],[bx, row.bot - 8]], colSide);
+      }
+      // 书脊（朝前最亮）
+      poly([[bx, byTop],[bx + bookW, byTop],[bx + bookW, row.bot - 8],[bx, row.bot - 8]], col);
+      idx++;
+    }
+  }
+
+  /* ---------- 腿（近黑小方柱，可见三条） ---------- */
+  var legY = y0;
+  // 页面左侧前腿
+  poly([[x0, legY],[x0 + LEG, legY],[x0 + LEG, legY + LEGH],[x0, legY + LEGH]], C.legFront);
+  poly([[x0 + LEG, legY],[x0 + LEG + DX * 0.35, legY + DY * 0.35],[x0 + LEG + DX * 0.35, legY + LEGH + DY * 0.35],[x0 + LEG, legY + LEGH]], C.legDark);
+  // 页面左侧后腿（被书架挡一部分，露出地面段）
+  poly([[x0 + DX * 0.7, legY + DY * 0.7],[x0 + DX * 0.7 + LEG, legY + DY * 0.7],[x0 + DX * 0.7 + LEG, legY + LEGH + DY * 0.7],[x0 + DX * 0.7, legY + LEGH + DY * 0.7]], C.legDark);
+  // 页面右侧腿
+  poly([[x1 - LEG, legY],[x1, legY],[x1, legY + LEGH],[x1 - LEG, legY + LEGH]], C.legFront);
+  poly([[x1, legY],[x1 + DX * 0.35, legY + DY * 0.35],[x1 + DX * 0.35, legY + LEGH + DY * 0.35],[x1, legY + LEGH]], C.legDark);
+
+  /* ---------- 正面板边描线（棱角分明） ---------- */
+  line(x0, xt, x1, xt, 'rgba(0,0,0,0.25)', 1.5);
+  line(x0, y0, x1, y0, 'rgba(0,0,0,0.25)', 1.5);
+  for (var r3 = 0; r3 < ROWS; r3++) {
+    var yy = rows[r3].bot;
+    line(innerX0, yy, innerX1, yy, 'rgba(0,0,0,0.2)', 1);
+  }
+})();
+</script>
+</body>
+</html>

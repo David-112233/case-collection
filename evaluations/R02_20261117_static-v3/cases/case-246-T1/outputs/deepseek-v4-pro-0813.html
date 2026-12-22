@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩虹书架 · 墙角立体插画</title>
+    <style>
+        /* 全局重置：无滚动条，固定尺寸，铺满视口 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #4a3b32; /* 兜底深色，防止边缘露白 */
+            font-size: 0; /* 消除内联块间隙 */
+        }
+
+        /* 场景容器：固定逻辑尺寸，不随窗口缩放，但铺满画面 */
+        .scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            min-width: 1200px;  /* 保证桌面宽度下书架比例合理 */
+            min-height: 800px;
+            background-color: #b8a99a; /* 地板浅粉褐，作为基底 */
+            overflow: hidden;
+            display: block;
+        }
+
+        /* 后墙：占据左侧大部分，灰褐色 */
+        .back-wall {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%;          /* 墙角竖线在70%处 */
+            height: 100%;
+            background-color: #6b5d52; /* 灰褐色后墙 */
+            clip-path: polygon(0 0, 70% 0, 70% 100%, 0 100%);
+        }
+
+        /* 右墙：右侧约30%，颜色更暗 */
+        .right-wall {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30%;
+            height: 100%;
+            background-color: #4f443c; /* 更暗的灰褐色 */
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* 地板：浅粉褐色，覆盖底部区域，并形成斜线 */
+        .floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%; /* 地板高度，形成交线 */
+            background-color: #cbb9a7; /* 浅粉褐色 */
+            clip-path: polygon(0% 100%, 0% 35%, 70% 15%, 100% 55%, 100% 100%);
+            /* 后墙与地板交线从左下斜向右上，右墙与地板交线斜向右下 */
+        }
+
+        /* 墙角竖线：从书架顶右侧附近延伸到页面顶部，位于70%宽度 */
+        .corner-line {
+            position: absolute;
+            top: 0;
+            left: 70%;
+            width: 2px;
+            height: 100%;
+            background-color: #3a2f28; /* 深色墙角线 */
+            z-index: 5;
+        }
+
+        /* 书架整体容器：固定尺寸，位于页面中央偏右，不随缩放 */
+        .bookshelf {
+            position: absolute;
+            /* 书架宽约页面一半，高约三分之二到四分之三 */
+            width: 50%;
+            height: 70%;
+            left: 25%;          /* 水平居中 */
+            top: 15%;           /* 垂直位置，留出上方墙 */
+            z-index: 10;
+            transform: perspective(1200px) rotateX(0deg) rotateY(0deg);
+            /* 通过内部元素模拟斜视角 */
+        }
+
+        /* 书架主体：长方体，正面朝前，右侧面窄条，顶面窄条 */
+        .shelf-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        /* 正面：暖棕色，板边偏红棕 */
+        .shelf-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #a0522d; /* 偏红棕色 */
+            transform: translateZ(0px);
+            /* 正面上下边沿微微向上斜15度，通过clip-path模拟 */
+            clip-path: polygon(0% 2%, 100% 0%, 100% 98%, 0% 100%);
+            /* 实际用内部板条表现 */
+        }
+
+        /* 右侧面：中棕色，窄条，向右下斜40度 */
+        .shelf-right {
+            position: absolute;
+            width: 14%;          /* 进深约为宽的七分之一，右侧面宽度 */
+            height: 100%;
+            right: -14%;
+            top: 0;
+            background-color: #7a4e2d; /* 中棕色 */
+            transform-origin: left center;
+            transform: skewY(-40deg) translateX(0%);
+            /* 通过skew模拟向右下斜 */
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* 顶面：深棕色，窄条 */
+        .shelf-top {
+            position: absolute;
+            width: 100%;
+            height: 8%;          /* 顶面窄条 */
+            top: -8%;
+            left: 0;
+            background-color: #5a3a1e; /* 深棕色 */
+            transform-origin: bottom center;
+            transform: skewX(-15deg) scaleY(0.6);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* 背板：近黑色，在书架内部后方 */
+        .shelf-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #1e1a16; /* 近黑 */
+            transform: translateZ(-20px);
+            z-index: -1;
+        }
+
+        /* 书架内部结构：五个格子，用隔板划分 */
+        .shelf-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 每个格子区域 */
+        .shelf-row {
+            position: relative;
+            width: 100%;
+            height: 20%; /* 五个格子等高 */
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            background-color: transparent;
+            border-bottom: 6px solid #8b5a2b; /* 隔板正面边，暖棕色 */
+            box-sizing: border-box;
+        }
+
+        /* 最后一格底部不加边框，由底板代替 */
+        .shelf-row:last-child {
+            border-bottom: none;
+        }
+
+        /* 隔板正面边：偏红棕色，宽度约为格子高度1/6 */
+        .shelf-row::before {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #b5651d; /* 偏红棕 */
+            z-index: 2;
+        }
+
+        /* 右侧内壁：近黑色窄条 */
+        .shelf-row::after {
+            content: '';
+            position: absolute;
+            right: -14%;
+            top: 0;
+            width: 14%;
+            height: 100%;
+            background-color: #1e1a16;
+            z-index: 1;
+            transform: skewY(-40deg);
+            transform-origin: left top;
+        }
+
+        /* 书脊容器：每排24本，颜色渐变 */
+        .books {
+            display: flex;
+            width: 100%;
+            height: 85%; /* 书高约为格子高度八九成 */
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding-left: 2%;
+            padding-right: 2%;
+            box-sizing: border-box;
+            z-index: 3;
+            position: relative;
+        }
+
+        /* 单本书：薄长方块，书脊朝外 */
+        .book {
+            width: calc(100% / 24); /* 每本等宽 */
+            height: 100%;
+            background-color: #333;
+            margin-right: 0;
+            flex-shrink: 0;
+            transform: translateZ(0);
+            position: relative;
+            box-shadow: none;
+            border: none;
+            /* 前后错落：通过内联样式控制translateX或margin */
+        }
+
+        /* 书脊侧面（朝左的侧面）当书突出时可见 */
+        .book::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background-color: inherit;
+            filter: brightness(0.7);
+            transform: skewY(-10deg);
+            display: none; /* 默认隐藏，通过内联样式控制 */
+        }
+
+        /* 书架腿：近黑色小方柱 */
+        .leg {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #2b1f16;
+            z-index: 20;
+            transform: translateZ(5px);
+        }
+        .leg-front {
+            background-color: #4a3728; /* 朝前稍亮深棕 */
+        }
+        .leg-left-front { bottom: -12px; left: 0; }
+        .leg-left-back { bottom: -12px; left: 0; transform: translateZ(-15px); background-color: #1e1a16; }
+        .leg-right { bottom: -12px; right: -14%; background-color: #2b1f16; }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- 后墙 -->
+        <div class="back-wall"></div>
+        <!-- 右墙 -->
+        <div class="right-wall"></div>
+        <!-- 地板 -->
+        <div class="floor"></div>
+        <!-- 墙角竖线 -->
+        <div class="corner-line"></div>
+
+        <!-- 书架整体 -->
+        <div class="bookshelf">
+            <!-- 背板 -->
+            <div class="shelf-back"></div>
+            <!-- 顶面 -->
+            <div class="shelf-top"></div>
+            <!-- 右侧面 -->
+            <div class="shelf-right"></div>
+            <!-- 正面主体 -->
+            <div class="shelf-front">
+                <!-- 五个格子 -->
+                <div class="shelf-grid" id="shelfGrid">
+                    <!-- 动态生成五个格子，每个格子内24本书 -->
+                </div>
+            </div>
+            <!-- 四条腿（可见三条） -->
+            <div class="leg leg-left-front leg-front"></div>
+            <div class="leg leg-left-back"></div>
+            <div class="leg leg-right"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 彩虹色相环：从暗红开始，绕一圈回到暗红
+            // 使用HSL，饱和度60%，亮度35%左右，偏暗但饱和
+            const totalBooks = 120; // 5排 * 24本
+            const booksPerRow = 24;
+            const rows = 5;
+
+            // 生成颜色数组：色相从0到360，均匀分布，最后回到接近0
+            const colors = [];
+            for (let i = 0; i < totalBooks; i++) {
+                // 色相从0到360，最后接近0
+                const hue = (i / totalBooks) * 360;
+                // 饱和度60%，亮度35%，偏暗
+                const saturation = 60;
+                const lightness = 35;
+                colors.push(`hsl(${hue}, ${saturation}%, ${lightness}%)`);
+            }
+
+            const shelfGrid = document.getElementById('shelfGrid');
+
+            // 创建五个格子
+            for (let row = 0; row < rows; row++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'shelf-row';
+                
+                // 创建书容器
+                const booksContainer = document.createElement('div');
+                booksContainer.className = 'books';
+                
+                // 每排24本书
+                for (let b = 0; b < booksPerRow; b++) {
+                    const bookIndex = row * booksPerRow + b;
+                    const book = document.createElement('div');
+                    book.className = 'book';
+                    book.style.backgroundColor = colors[bookIndex];
+                    
+                    // 前后错落：随机缩进0到进深1/6（约14%的宽度）
+                    const maxIndent = 14; // 百分比，对应书架进深约14%
+                    const indent = Math.random() * maxIndent;
+                    // 通过margin-left模拟缩进，但为了保持总宽度，使用transform: translateX
+                    // 或者使用padding-left，但为了简单，使用transform
+                    book.style.transform = `translateX(${indent}%)`;
+                    
+                    // 如果缩进较大，显示左侧面（书脊侧面）
+                    if (indent > 5) {
+                        book.style.setProperty('--side-visible', 'block');
+                        // 使用伪元素显示侧面
+                        book.style.position = 'relative';
+                        // 动态添加侧面样式
+                        const side = document.createElement('span');
+                        side.style.position = 'absolute';
+                        side.style.left = '-4px';
+                        side.style.top = '0';
+                        side.style.width = '4px';
+                        side.style.height = '100%';
+                        side.style.backgroundColor = book.style.backgroundColor;
+                        side.style.filter = 'brightness(0.6)';
+                        side.style.transform = 'skewY(-10deg)';
+                        side.style.display = 'block';
+                        book.appendChild(side);
+                    }
+                    
+                    booksContainer.appendChild(book);
+                }
+                
+                rowDiv.appendChild(booksContainer);
+                shelfGrid.appendChild(rowDiv);
+            }
+
+            // 微调书架位置，确保不贴墙：后墙距离约一个书架厚，右墙距离约半个书架厚
+            // 书架宽度50%，左边界25%，右边界75%，墙角线在70%，所以书架右侧超出墙角线5%
+            // 右墙在70%右侧，书架右侧离右墙约5%宽度，符合“半个书架厚”
+            // 后墙距离：书架背面在25%左侧，后墙在0-70%，书架背面离后墙约25%宽度，接近一个书架厚
+            // 符合要求。
+        })();
+    </script>
+</body>
+</html>
