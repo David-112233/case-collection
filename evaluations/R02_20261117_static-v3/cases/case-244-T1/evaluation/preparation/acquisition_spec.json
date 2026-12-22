@@ -1,0 +1,140 @@
+{
+  "case_id": "case-244",
+  "state_templates": {
+    "wide": {
+      "scenario": "initial_wide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "wider": {
+      "scenario": "initial_wider",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "narrow": {
+      "scenario": "initial_narrow",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_0": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_still_0",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_2s": {
+      "scenario": "dr_still_and_pointer",
+      "phase": "dr_still_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_wide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_wider": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_narrow": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 500,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_still_and_pointer": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_still_0",
+        "dr_still_2s"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_0"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_2s"
+          ],
+          "observation_label": "after 2 s idle"
+        }
+      ],
+      "restore": "isolated page; pointer outside; disposed afterwards",
+      "pointer_note": "Hover and click over the rings area are performed by the program probe only (no pointer area on a zero-height body)."
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x800, 1600x900, 500x800 (rules render_baseline); wider only feeds SR-01.C6, narrow only SR-01.C7/C8.",
+      "Each static state adds one full-document image plus one 2x zoom of its content area; supplemental scroll views disabled to avoid duplicate images.",
+      "DR-01: collector captures load and 2 s idle; hover and click over the rings area only in the program probe (GT body has zero height, no pointer area)."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "ee03ad4f43a9c2458db4ec36e5663a9cf2836bd8e4a5136651f8147df7a231e3",
+  "auxiliary_states": []
+}
