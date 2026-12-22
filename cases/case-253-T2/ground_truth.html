@@ -20,11 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BioRhyme:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
 
   
   
 <style>
+/* reset-2.0.min.css（原为 public.codepenassets.com 外链，内容原样内联） */
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}table{border-collapse:collapse;border-spacing:0}
+
 html, body {
   width: 100%;
   height: 100%;
@@ -172,64 +174,20 @@ html, body {
   border-radius: 0.8rem;
   box-shadow: inset -0.2rem -0.2rem 0.5rem -0.2rem white, 0.2rem 0.2rem 0.5rem -0.2rem white;
 }
+
+/* 窄屏等比缩小（2026-12-22 用户同意）：页面宽 1000 以上与来源相同，更窄时整体按宽度缩小 */
+html { font-size: min(16px, 1.6vw); }
 </style>
 
   </head>
 
 <body>
-  <div id="app"></div>
-  
-    <script id="rendered-js" type="module">
-import React, { useState, useEffect, useRef } from "https://esm.sh/react@19";
-import ReactDOM from "https://esm.sh/react-dom@19/client";
-const useSetState = (initialState = []) => {
-    const [state, setState] = useState(new Set(initialState));
-    const add = (item) => setState(state => new Set(state.add(item)));
-    const remove = (item) => setState(state => {
-        state.delete(item);
-        return new Set(state);
-    });
-    return { set: state, add, remove, has: char => state.has(char) };
-};
-const useSound = (url) => {
-    const sound = useRef(new Audio(url));
-    return {
-        play: () => sound.current.play(),
-        stop: () => {
-            sound.current.pause();
-            sound.current.currentTime = 0;
-        }
-    };
-};
-const Key = ({ char, span, active }) => {
-    return (React.createElement("div", { className: ['key', span && 'span', active && 'active'].filter(Boolean).join(' ') },
-        React.createElement("div", { className: 'side' }),
-        React.createElement("div", { className: 'top' }),
-        React.createElement("div", { className: 'char' }, char)));
-};
-const Column = ({ children }) => (React.createElement("div", { className: 'column' }, children));
-const Row = ({ children }) => (React.createElement("div", { className: 'row' }, children));
-const Keyboard = () => {
-    // Mechanical click sound 😎
-    const { play, stop } = useSound('https://cdn.yoavik.com/codepen/mechanical-keyboard/keytype.mp3');
-    const { add, remove, has } = useSetState([]);
-    useEffect(() => {
-        document.addEventListener('keydown', e => { add(e.key); stop(); play(); });
-        document.addEventListener('keyup', e => remove(e.key));
-    }, []);
-    const keys = (chars, spans = []) => chars.map((char, i) => (React.createElement(Key, { key: char, char: char, span: spans[i] || false, active: has(char) })));
-    return (React.createElement("div", { className: 'keyboard' },
-        React.createElement(Column, null,
-            React.createElement(Row, null, keys(['7', '8', '9'])),
-            React.createElement(Row, null, keys(['4', '5', '6'])),
-            React.createElement(Row, null, keys(['1', '2', '3'])),
-            React.createElement(Row, null, keys(['0', '.'], [true, false]))),
-        React.createElement(Column, null, keys(['+', '-'], [true, true])),
-        React.createElement("div", { className: 'shade' }),
-        React.createElement("div", { className: 'cover' })));
-};
-const root = ReactDOM.createRoot(document.getElementById("app"));
-root.render(React.createElement(Keyboard, null));
+  <div id="app"><div class="keyboard"><div class="column"><div class="row"><div class="key"><div class="side"></div><div class="top"></div><div class="char">7</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">8</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">9</div></div></div><div class="row"><div class="key"><div class="side"></div><div class="top"></div><div class="char">4</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">5</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">6</div></div></div><div class="row"><div class="key"><div class="side"></div><div class="top"></div><div class="char">1</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">2</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">3</div></div></div><div class="row"><div class="key span"><div class="side"></div><div class="top"></div><div class="char">0</div></div><div class="key"><div class="side"></div><div class="top"></div><div class="char">.</div></div></div></div><div class="column"><div class="key span"><div class="side"></div><div class="top"></div><div class="char">+</div></div><div class="key span"><div class="side"></div><div class="top"></div><div class="char">-</div></div></div><div class="shade"></div><div class="cover"></div></div></div>
+  <script>
+// 按住物理键盘上与键帽相同的字符时，该键帽加 active（下沉）；松开即去掉
+const keyOf = ch => [...document.querySelectorAll('.key')].find(k => k.querySelector('.char').textContent === ch);
+document.addEventListener('keydown', e => { const k = keyOf(e.key); if (k) k.classList.add('active'); });
+document.addEventListener('keyup', e => { const k = keyOf(e.key); if (k) k.classList.remove('active'); });
   </script>
 
   

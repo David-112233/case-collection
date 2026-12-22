@@ -1,6 +1,6 @@
 # CSS Mechanical Keyboard
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** GT 已重新核对（[review_20261222/static_check.md](review_20261222/static_check.md)，GT 未改，6 个问题待用户决定），第一步 [input_full.json](input_full.json) 已写，待用户审核。旧流程的 `input.json`、规则草稿（`versions/pre-dec054/`）和 `input_problem.md` 已删除；`review_20261124/` 暂时保留。本文下面“input 草稿”一节和提到 `input_problem.md` 的地方已过时。键帽是 13 个，旧记录写的 15 个有误。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** GT 已重新核对并按用户“按建议改”修改（[review_20261222/static_check.md](review_20261222/static_check.md)：去掉 React 与音效、内联重置样式表、窄屏等比缩小；前侧面暗影保留待定），第一步 [input_full.json](input_full.json) 已写，待用户审核。旧流程的 `input.json`、规则草稿（`versions/pre-dec054/`）和 `input_problem.md` 已删除；`review_20261124/` 暂时保留。本文下面“input 草稿”一节和提到 `input_problem.md` 的地方已过时。键帽是 13 个，旧记录写的 15 个有误。
 
 来源：<https://codepen.io/ykadosh/pen/bGKgxbe>（作者 ykadosh，CodePen 公开作品，默认 MIT 许可）
 
@@ -33,6 +33,15 @@
 - **保留的交互：** 在物理键盘上按住 0–9、`.`、`+`、`-` 中的某个键时，小键盘上同字符的键帽下沉（沿键盘平面向右下移动 2rem，侧面变短，像被按下）；松开即还原。只有被按的那个键帽变化，页面上没有其他元素随之变化。
 - **档位复核：** 仍为 **T2**。唯一的动态是按住键盘按键时对应键帽自身下沉、松开即还原，不保持状态、不驱动其他元素，类比“悬停只改自身”；触发是键盘而不是鼠标，**档位待用户确认**（见 [input_problem.md](input_problem.md) 第 3 节）。
 - **外部资源与渲染：** 云端浏览器核对 React、BioRhyme、reset 样式表都正常加载，画面无渲染问题；500 宽时键盘被裁、出现横向滚动条（来源不是响应式，未改）。详见 [review_20261124/static_check.md](review_20261124/static_check.md)，截图测量脚本为 [review_20261124/shot_gt.py](review_20261124/shot_gt.py)。`review_20261124/pressed_preview.html` 只是自检用的按住状态预览，不属于 GT。
+
+## GT 修改（2026-12-22，duet，用户原话“按建议改”）
+
+| 改动 | 原因 |
+|---|---|
+| React（esm.sh）改为静态 HTML 加原生脚本，行为不变 | 外链脚本会让 GT 自检 G4 不通过；宽屏下画面逐像素相同 |
+| `reset-2.0.min.css` 内容内联，删外链 | 外链样式表会让 G4 不通过；渲染不变 |
+| 删除按键音效 | 音频动效难以评测（用户在 case-249 的决定，本案例同意） |
+| `html { font-size: min(16px, 1.6vw); }` | 窄屏原本被裁并出现横向滚动条；现在页面宽 1000 以上不变，更窄时等比缩小 |
 
 ## input 草稿（2026-11-24，duet）
 
