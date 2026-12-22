@@ -28,7 +28,7 @@
 
 ## 复核
 
-依据：输出源码，运行截图，自渲染（同样的 SwiftShader 参数）的整组约 2 倍图和单格 4–8 倍图，与 GT 同位置对照。改判写在 `adjudicate_round_score.py` 的 ADJ，结果在 `round_final_score.json`（状态 AGENT_ADJUDICATED_AWAITING_USER）。依赖失败（DEC-029）取轻档下沿 0.25，与 case-244 相同。
+依据：输出源码，运行截图，自渲染（同样的 SwiftShader 参数）的整组约 2 倍图和单格 4–8 倍图，与 GT 同位置对照。第一遍（efad462）kimi 0.4、deepseek 0、qwen 0。用户 09:53Z“再次复核，确保评分合理，不要出现过松或过紧现象”后做第二遍：同一事实只扣一次，对象确认缺失才按依赖扣，残缺对象按看得见的判；结果 kimi 0.8、deepseek 0、qwen 0。改判写在 `adjudicate_round_score.py` 的 ADJ，结果在 `round_final_score.json`（状态 AGENT_ADJUDICATED_AWAITING_USER）。
 
 ## 文件
 

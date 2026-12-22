@@ -13,8 +13,9 @@ Scoring (rules eval_rules.json score_modules, user "按 1 / 9 定"):
 - Each FAIL keeps the Judge's in-band value (DEC-052, light 0.25-0.75 / medium 0.75-1.25 / severe 1.25-1.75)
   unless overridden in ADJ; an Agent value uses the same bands.
 - DUPLICATE: the same fact as another condition; charged once, on that condition.
-- Dependency (rules dependency_policy, DEC-029): a confirmed missing object fails its downstream conditions too,
-  charged at the light lower edge 0.25 (as case-244).
+- Second pass (user 09:53Z "再次复核，确保评分合理，不要出现过松或过紧现象"): one fact is charged once (DUPLICATE on the
+  other conditions); downstream conditions fail by dependency (DEC-029) only when the upstream object is confirmed
+  missing, which no output here needs; conditions about a broken object are judged on what is visible.
 - GT UNRESOLVED rows take Claude's verdicts from agent_judge_gt/gt_supplement.json (user: GT self-test at most 1 CNY,
   Claude judges the rest).
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01, DR-01) cap 1.0, M2 (SR-02..SR-12) cap 9.0;
@@ -35,11 +36,6 @@ ROOM = ('Judge 把图案读成实心方块（红顶、浅驼左面、黑右面�
         '规则按房间墙角读（近黑左墙、浅驼右墙、中心以下菱形地面）。')
 
 
-def dep(what):
-    return ('FAIL', 'light', 0.25, '依赖政策（DEC-029）：' + what + '，本条无从满足，一并 FAIL，取轻档下沿 0.25')
-
-
-KIMI_BLOCK = dep('3-3、3-6 的长方块实际不存在（SR-10.C3）')
 GT_REVIEW = {eid: ('PASS', None, 0, ROOM + '复核：GT 正合条文（' + reason + '）')
              for eid, reason in {
                  'SR-02.C7': '上边穿过第 1 排中心，露出的是地面下半',
@@ -63,40 +59,43 @@ ADJ = {
                      'Judge 判 PASS。条纹周期 6px、深条 2.2px，格子只有 69px 宽，1280 下一眼就是一道道粗条纹，不是“极细线、远看均匀”'),
         'SR-03.C6': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。条纹图案 rotate(30)，放大看条纹从左上斜向右下，与地面左上边相交，正是条文说的“另一个斜向”；所有条纹地面都如此，取中档 1.0'),
-        'SR-08.C2': ('FAIL', 'light', 0.6,
+        'SR-08.C2': ('FAIL', 'light', 0.5,
                      'Judge 判 PASS。源码小方块顶面下尖角在格子中心上方半格（cy−S/2），前棱从那里只到格子中心；方块整体高出一截，'
-                     '底角落在墙角点上，没有坐在地上、没有挡住墙角。四个方块都这样，样子仍在墙角，取轻档 0.6'),
-        'SR-09.C2': ('FAIL', 'medium', 0.8,
+                     '底角落在墙角点上，没有坐在地上挡住墙角。四个方块都这样，但仍在墙角、大小颜色对，取轻档 0.5'),
+        'SR-09.C2': ('FAIL', 'light', 0.6,
                      'Judge 判 PASS。每格都按自己的六边形裁切，近黑窄面伸不出格子上沿；4-2、4-5 里另画了一个黑浅驼三角，'
-                     '但画在地面右前方，不在前尖角，也和窄面不相连'),
-        'SR-09.C3': ('FAIL', 'light', 0.5,
-                     'Judge 判 PASS。1-3、1-6 左墙位置只有靠左的一半是浅驼色，靠墙棱的一半仍是近黑墙，'
-                     '另有一块露出背景色，看不出与 1-2 退后墙连成一面'),
+                     '但画在地面右前方，不在前尖角，也和窄面不相连。坑的样子有，位置和来由不对，取轻档 0.6'),
         'SR-09.C5': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。1-3、1-6 不画自己的地面，要靠 1-2、1-5 的加长地面，但加长地面被裁在 1-2、1-5 自己的六边形里，'
                      '所以 1-3、1-6 的地面位置是空的，露出深炭灰背景，地面没有连成一片'),
-        'SR-10.C2': ('FAIL', 'light', 0.5,
-                     'Judge 判 PASS。3-3、3-6 左墙用同一个条纹图案，条纹从左上斜向右下，与墙的上下边（从左下斜向右上）不平行'),
-        'SR-10.C3': ('FAIL', 'medium', 1.2,
-                     'Judge 判 PASS。长方块按格子六边形裁切后只剩一小片暗红平行四边形和一个黑色小三角，'
-                     '看不出立着的长方块（没有近黑长侧面、没有带门洞的浅驼端面）；3-3、3-6 都这样'),
-        'SR-10.C4': KIMI_BLOCK, 'SR-10.C5': KIMI_BLOCK, 'SR-10.C6': KIMI_BLOCK, 'SR-10.C7': KIMI_BLOCK,
-        'SR-10.C8': KIMI_BLOCK, 'SR-10.C9': KIMI_BLOCK, 'SR-10.C10': KIMI_BLOCK, 'SR-10.C11': KIMI_BLOCK,
+        'SR-10.C2': ('DUPLICATE', None, 0,
+                     '3-3、3-6 左墙用的是和地面同一个条纹图案，条纹从左上斜向右下；与墙的上下边同向的要求和地面条纹方向是同一个斜向，'
+                     '同一事实记在 SR-03.C6'),
+        'SR-10.C3': ('FAIL', 'medium', 1.0,
+                     'Judge 判 PASS。长方块按格子六边形裁切，端面多边形退化成一条线，长侧面只剩一个黑三角；'
+                     '画面上只有地面右半边一块竖着的暗红平行四边形和下方黑三角，看不出立着的长方块（没有浅驼端面）；3-3、3-6 都这样。'
+                     '位置（右半边、从墙脚到地面前端）、宽度、红顶照条文仍算满足；高度、端面颜色、门洞都因端面不存在而无从满足，记在本条一次'),
+        'SR-10.C5': ('DUPLICATE', None, 0, '长方块只剩竖着的红片和黑三角，看不出高度；与 SR-10.C3 同一事实'),
+        'SR-10.C8': ('DUPLICATE', None, 0, '近黑长侧面有（黑三角），浅驼端面不存在；与 SR-10.C3 同一事实'),
+        'SR-10.C9': ('DUPLICATE', None, 0, '门洞画在了地面上（端面不存在）；与 SR-10.C3 同一事实'),
+        'SR-10.C10': ('DUPLICATE', None, 0, '同上，门洞不在端面上，与 SR-10.C3 同一事实'),
+        'SR-10.C11': ('DUPLICATE', None, 0, '同上，与 SR-10.C3 同一事实'),
         'SR-11.C1': ('FAIL', 'light', 0.5,
                      'Judge 判 PASS。4-3 有小方块；4-6 的方块被裁得只剩浅驼和背景色的碎块，看不出方块，也看不到条纹顶面'),
-        'SR-11.C2': ('FAIL', 'light', 0.5,
-                     'Judge 判 PASS。4-3 方块的侧面向下伸出格子下边被裁掉，上方多出浅驼、近黑两个三角，不是贴着左墙坐在地上的方块'),
-        'SR-11.C4': dep('4-6 的小方块看不出来（SR-11.C1）'),
-        'SR-11.C5': dep('4-6 的小方块看不出来（SR-11.C1）'),
+        'SR-11.C2': ('FAIL', 'light', 0.4,
+                     'Judge 判 PASS。4-3 方块左边齐格子左边、右棱在中心，位置对；但侧面向下伸出格子下边被裁掉，上方多出浅驼、近黑两个三角，'
+                     '不像贴着左墙坐在地上的方块，取轻档 0.4'),
+        'SR-11.C4': ('DUPLICATE', None, 0, '4-6 的方块碎掉、看不到顶面；与 SR-11.C1 同一事实'),
+        'SR-11.C5': ('DUPLICATE', None, 0, '4-3 方块左浅驼右近黑，满足；4-6 方块碎掉是 SR-11.C1 的同一事实'),
         'SR-12.C1': ('FAIL', 'light', 0.5,
                      'Judge 判 PASS。3-3、3-6 右墙有窗；1-6 的窗开在 1-6 自己的右墙上，不在左墙位置的退后浅驼墙上'),
-        'SR-12.C2': ('FAIL', 'light', 0.5,
-                     'Judge 判 PASS。窗洞宽 W/4、高 0.375S（约 17×15px），随墙倾斜但宽比高还大，不是竖长'),
+        'SR-12.C2': ('DUPLICATE', None, 0,
+                     '窗洞随墙倾斜，高约墙高五分之二也对；不竖长是因为宽到墙宽一半，与 SR-12.C3 同一事实'),
         'SR-12.C3': ('FAIL', 'light', 0.5,
                      'Judge 判 PASS。窗洞宽 W/4，正是墙宽（W/2）的一半，远大于五分之一，到了条文的不满足边界'),
-        'SR-12.C5': ('FAIL', 'light', 0.5,
+        'SR-12.C5': ('FAIL', 'light', 0.4,
                      'Judge 判 PASS。窗洞上沿 cy−13S/16 正好落在墙顶线上，窗洞贴着墙顶'),
-        'SR-12.C6': ('FAIL', 'light', 0.5,
+        'SR-12.C6': ('FAIL', 'light', 0.4,
                      'Judge 判 PASS。窗洞左沿离墙棱 3W/16，是墙宽的八分之三，窗洞占墙宽的 3/8 到 7/8，在墙的中间偏右'),
     },
     'deepseek-v4-pro-0813': {
@@ -106,17 +105,18 @@ ADJ = {
                      'Judge 判 PASS。格子没有拼在一起：每格四周、上下两排之间都露出深炭灰背景缝，条纹格的斜线还画出六边形外缘'),
         'SR-02.C6': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。没有矩形裁切，每排都是完整的六边形，四边都是锯齿，奇偶排参差'),
-        'SR-02.C7': ('FAIL', 'light', 0.4, 'Judge 判 PASS。第 1 排是完整格子，上边没有穿过格子中心（与 SR-02.C6 同一做法，取轻档 0.4）'),
-        'SR-02.C8': ('FAIL', 'light', 0.4, 'Judge 判 PASS。最后一排是完整格子，下边没有穿过格子中心（取轻档 0.4）'),
-        'SR-02.C9': ('FAIL', 'light', 0.4, 'Judge 判 PASS。奇数排两端也是完整格子，没有切掉一半（取轻档 0.4）'),
-        'SR-03.C1': ('FAIL', 'medium', 1.0,
-                     'Judge 判 PASS。两面墙画成上边水平的长方形，不是平行四边形；六边形上部两个斜角空着，露出背景'),
+        'SR-02.C7': ('DUPLICATE', None, 0, 'Judge 判 PASS。第 1 排是完整格子：没有矩形裁切，记在 SR-02.C6'),
+        'SR-02.C8': ('DUPLICATE', None, 0, 'Judge 判 PASS。最后一排是完整格子：没有矩形裁切，记在 SR-02.C6'),
+        'SR-02.C9': ('DUPLICATE', None, 0, 'Judge 判 PASS。两端都是完整格子：没有矩形裁切，记在 SR-02.C6'),
+        'SR-03.C1': ('FAIL', 'medium', 0.8,
+                     'Judge 判 PASS。两面墙画成上边水平的长方形，不是平行四边形；墙棱、地面、三块交于中心这些对。'
+                     '六边形上角露出背景是 SR-02.C2 的缝，不在这里重复'),
         'SR-03.C2': ('FAIL', 'light', 0.6,
                      'Judge 判 PASS。条纹地面的格子把粗斜线画满整个六边形，左墙也盖上了灰褐条纹，不再是近黑色（约半数格子）；'
                      '右墙被盖上条纹是同一事实，不在 SR-03.C3 重复扣'),
         'SR-03.C5': ('FAIL', 'light', 0.5, 'Judge 判 PASS。条纹是一道道看得见的粗线，还越出地面画到墙上和格子外'),
         'SR-07.C2': ('FAIL', 'light', 0.5, 'Judge 判 PASS。缺口菱形以地面前尖为中心，一半伸到地面外面，下尖角不与地面下尖角重合'),
-        'SR-07.C3': ('FAIL', 'light', 0.6, 'Judge 判 PASS。缺口是细长的竖菱形，宽只有地面的约六分之一，不是约一半'),
+        'SR-07.C3': ('FAIL', 'light', 0.5, 'Judge 判 PASS。缺口是细长的竖菱形，宽只有地面的约六分之一，不是约一半'),
         'SR-08.C1': ('FAIL', 'medium', 0.8,
                      'Judge 判 PASS。2-1、2-4 有小方块；1-3、1-6 没有（1-3 是普通暗红格，1-6 是带浅驼竖条的条纹格），四个缺两个'),
         'SR-08.C4': ('PASS', None, 0,
@@ -129,7 +129,7 @@ ADJ = {
         'SR-09.C3': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。1-3 是普通格子，左墙仍是近黑墙；1-6 也没有退后的浅驼墙'),
         'SR-09.C4': ('DUPLICATE', None, 0, '1-3、1-6 左墙位置整面近黑，没有“约四分之一的近黑平行四边形”，与 SR-09.C3 同一事实'),
-        'SR-09.C5': ('FAIL', 'medium', 0.8, 'Judge 判 PASS。1-2 与 1-3、1-5 与 1-6 是各自独立的六边形，地面之间隔着背景缝，没有连成一片'),
+        'SR-09.C5': ('FAIL', 'medium', 0.75, 'Judge 判 PASS。1-2 的地面没有加长，与 1-3（1-5 与 1-6）是各自的六边形，中间隔着背景缝'),
         'SR-10.C2': ('FAIL', 'light', 0.5, 'Judge 判 PASS。墙是上边水平的长方形，墙上条纹沿另一个斜向，与条文的“顺着墙的上下边、从左下斜向右上”不符'),
         'SR-10.C4': ('FAIL', 'light', 0.5, 'Judge 判 PASS。长方块是贴在右墙脚的小盒子，没有伸到地面最前端，左边露出大半块地面'),
         'SR-10.C6': ('FAIL', 'light', 0.5, 'Judge 判 PASS。长方块宽只有地面的约五分之一'),
