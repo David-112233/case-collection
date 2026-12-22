@@ -10,7 +10,7 @@ Scoring (rules eval_rules.json score_modules):
 - UNRESOLVED rows are decided in ADJ; none may remain.
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01/02, DR-01) cap 1, M2 (SR-03..07) cap 7,
   M3 (SR-08) cap 2; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
-- Status PENDING_USER_CONFIRMATION until Rong confirms the adjudications.
+- Status USER_CONFIRMED_ADJUDICATIONS: Rong confirmed all 22 adjudications on 2026-12-22 ("定下并推 main").
 
 2026-12-22, user: "case-236重新获取qwen的输出并进行评分，然后GT的左肩键视为通过". qwen is scored from the
 regenerated output (run paid_runs/qwen3.8-max_retry03); the Dec 8 run (blank page, 0) stays on record.
@@ -181,7 +181,8 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'PENDING_USER_CONFIRMATION'}
+            'status': 'USER_CONFIRMED_ADJUDICATIONS',
+            'confirmation': '用户 2026-12-22 04:21Z 选“定下并推 main”，确认 kimi、deepseek 的 11 处和新 qwen 的 11 处改判'}
     out['subjects']['qwen3.8-max']['run_directory'] = 'paid_runs/qwen3.8-max_retry03'
     out['subjects']['qwen3.8-max']['note'] = (
         '用户 2026-12-22：“case-236重新获取qwen的输出并进行评分”。新输出在 outputs/qwen3.8-max_regen20261222.html'

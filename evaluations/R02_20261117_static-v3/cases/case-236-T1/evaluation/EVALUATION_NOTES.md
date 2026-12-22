@@ -1,6 +1,6 @@
 # case-236 R02 评测记录
 
-执行：Claude。2026-12-08 完成规则冻结、GT 自测、三模型生成与评测；12-22 按用户要求重新生成 qwen 并评分，GT 左肩键按用户改判通过。得分待用户确认。
+执行：Claude。2026-12-08 完成规则冻结、GT 自测、三模型生成与评测；12-22 按用户要求重新生成 qwen 并评分，GT 左肩键按用户改判通过。用户 12-22 确认全部 22 处改判（“定下并推 main”），得分已定：deepseek 7.5、kimi 5.45、qwen 2.9。
 
 ## 现状（2026-12-08）
 
@@ -8,7 +8,7 @@
 - 模块上限（用户 12-08 指定）：页面与视角 1，机身、屏幕、手柄按键、肩键与接口 7，光影 2。
 - 本目录里的 input.json、ground_truth.html、rules_drafts 都是案例目录的原样副本。
 - 发布包只有 `runtime/release_candidate_01.json`。GT 的 SR-07.C1 判 FAIL，validation_01 和 release_ready_01 没有写，等用户决定（见下文）。
-- 本轮得分在 `round_final_score.json`，报告在 `../评测报告.md`，状态 PENDING_USER_CONFIRMATION。
+- 本轮得分在 `round_final_score.json`，报告在 `../评测报告.md`，状态 USER_CONFIRMED_ADJUDICATIONS（用户 12-22 确认）。
 
 ### 时间顺序（UTC，2026-12-08）
 
