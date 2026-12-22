@@ -410,11 +410,10 @@ req("DR-M1", "dynamic", "静止", "page", [
 ]
 
 modules = [
-  {"id": "M1", "name": "页面整体（背景、组成、位置、视角、光照）与静止", "cap": 1.5, "requirements": ["SR-1.1", "SR-1.2", "SR-1.3", "SR-1.4", "SR-1.5", "DR-M1"]},
+  {"id": "M1", "name": "页面整体（背景、组成、位置、视角、光照）与静止", "cap": 0.5, "requirements": ["SR-1.1", "SR-1.2", "SR-1.3", "SR-1.4", "SR-1.5", "DR-M1"]},
   {"id": "M2", "name": "地面", "cap": 0.5, "requirements": ["SR-2.1", "SR-2.2"]},
-  {"id": "M3", "name": "中央方柱", "cap": 1, "requirements": ["SR-3.1", "SR-3.3", "SR-3.4"]},
-  {"id": "M4", "name": "工位的共同构造", "cap": 5.5, "requirements": ["SR-4.1", "SR-4.2", "SR-4.3", "SR-4.4", "SR-4.5", "SR-4.6", "SR-4.7", "SR-4.8", "SR-4.8.4", "SR-4.8.5", "SR-4.8.6", "SR-4.8.7"]},
-  {"id": "M5", "name": "工位的排列与独有小物件", "cap": 1.5, "requirements": ["SR-5.1", "SR-5.4", "SR-5.5"]},
+  {"id": "M3", "name": "中央方柱", "cap": 0.5, "requirements": ["SR-3.1", "SR-3.3", "SR-3.4"]},
+  {"id": "M4", "name": "工位（共同构造、排列与独有小物件）", "cap": 8.5, "requirements": ["SR-4.1", "SR-4.2", "SR-4.3", "SR-4.4", "SR-4.5", "SR-4.6", "SR-4.7", "SR-4.8", "SR-4.8.4", "SR-4.8.5", "SR-4.8.6", "SR-4.8.7", "SR-5.1", "SR-5.4", "SR-5.5"]},
 ]
 
 MERGES = [
@@ -434,7 +433,6 @@ OPEN = [
   "不写成条件的 input 句子（由其他条件推出、或无法判定），列在下面“未写成条件的句子”，请确认。",
   "颜色与形状分开：轨迹球（SR-4.7.C12）我按工作流拆开后又合回一条“黑色圆形”，因为轨迹球很小；旋钮的形状和颜色（SR-4.8.5.C6/C7）、便签圆点与横线的颜色则分开写了。请定统一做法：很小的部件是否把形状和颜色合为一条。",
   "很淡、很小、可能判不了的条件（note 里写了“可能难判”）：地面斜纹、方柱侧面渐暗、浅青色薄板、椅垫一角略亮、抽屉柜上沿略暗、键盘前倾、外壳收窄和后仰、外壳背面格栅、旋钮中心略亮、纸巾。第四步对 GT 自测时若判不了，按工作流在 GT 和规则中同步处理。",
-  "模块上限按第 2 层划分提议：页面整体与静止 1.5、地面 0.5、方柱 1、工位共同构造 5.5、排列与小物件 1.5，待你定。",
   "静止写成 DR-M1（来源 motion_constraints“没有交互，画面一直静止”）；若你删掉这句，DR-M1 跟着删。",
 ]
 
@@ -454,7 +452,7 @@ UNUSED = [
 
 rc = build(
   "case-243-T1", "T1", S, D, modules,
-  "按第 2 层组成部分划分：工位共同构造是主体、条件最多，给 5.5；页面整体（含视角和静止）1.5；排列与独有小物件 1.5；方柱 1；地面 0.5。待用户定。",
+  "用户 2026-12-22 定：页面整体 0.5、地面 0.5、方柱 0.5、工位 8.5（工位的共同构造与排列、小物件合为一个模块）。",
   input_note="依据第一步的完整版 input_full.json（2026-12-22，用户检查中）。",
   input_file="input_full.json",
   source_policy={
@@ -487,7 +485,7 @@ rc = build(
   revision="manual_v2", rule_status="DRAFT_PENDING_USER_REVIEW", input_status="input_full_draft",
   revision_history=[{"revision": "manual_v1", "date": "2026-12-08", "note": "按旧 input.json 写的草稿，保留在 rules_drafts/manual_v1/，本版不参考。"},
                     {"revision": "manual_v2", "date": "2026-12-22", "note": "四步工作流第二步：依据 input_full.json 重写。"}],
-  cap_status="duet 2026-12-22 提议，待用户定",
+  cap_status="用户 2026-12-22 定",
   review_intro="2026-12-22，duet 按四步工作流第二步起草，依据第一步的 input_full.json，等用户审核。未冻结、未对 GT 自测、未调用 Judge 或任何 API。",
   review_date="2026-12-22",
   draft_checked=["source quotes are exact substrings of input_full.json", "one condition per independently failing fact",
