@@ -1,5 +1,6 @@
-"""Build eval_rules.json and the listing part of review.md for case-247 (step 2 of case-construction, DEC-054).
-Every condition cites input_full.json by item number (source_refs) and a literal quote from the first cited item.
+"""Build eval_rules.json and the listing part of review.md for case-247 (case-construction, DEC-054).
+Conditions were derived from input_full.json (step 2; kept as input_full_refs). After step 4 each condition cites the
+final input.json by paragraph (sources_final.txt): a literal quote, or an inference with its basis.
 Run from the repo root: python cases/case-247-T3/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
@@ -121,18 +122,17 @@ ev('4.2.2', '房间转了 45 度，墙角位于画面中线上方', '房间转�
    note='能看到哪些面（地板上表面和前侧边、墙内侧面、墙顶面和端面）由这条和墙、地板的厚度决定，不另设条件。')
 ev('4.2.2', '几乎没有近大远小', '同方向的棱边大致平行，几乎没有近大远小。', J)
 ev('4.2.3', '墙高约为地板边长的十分之九', '墙高略小于地板边长；明显矮于一半或高过地板边长很多不满足。', PJ)
-ev('4.2.3', '墙有明显的厚度，约为墙高的十分之一', '墙有看得出的厚度，能看到墙顶面和端面；纸片一样薄或厚到超过墙高的五分之一不满足。', J)
+ev('4.2.3', '墙有明显的厚度，约为墙高的十分之一', '墙有明显的厚度，能看到墙顶面和端面；纸片一样薄、看不出厚度不满足。', J)
 ev('4.2.4', '都由棱角分明的方块拼成，没有圆角', '地板、墙和家具都是棱角分明的方块，没有圆角；盆栽植物、熊头像图案和阴影不在本条判。', J)
 
 req('SR-05', '地板', 'floor')
 ev('4.2.1+4.3.1', '一块正方形地板', '地板是正方形；明显长方形或其他形状不满足。', PJ)
 ev('4.3.1', '很薄的正方形板', '地板是很薄的板，侧边只露出一条薄边；没有厚度或厚得像台子不满足。', J)
-ev('4.3.1', '四周略微伸出墙外', '地板在墙的外侧略微伸出一点。', J)
 ev('4.3.2', '浅灰白色的木地板', '地板上表面为浅灰白色；深棕、黑色或彩色不满足。', PJ)
 ev('4.3.2', '木纹和接缝清晰', '地板表面看得出由一条条宽木条拼成，有清晰的接缝和木纹；纯色平面不满足。', J)
 ev('4.3.2', '木条与左墙平行', '木条的方向与左墙平行；与右墙平行或斜铺不满足。', J)
-ev('4.3.3', '前面两条侧边露出薄薄的木色边', '地板前面两条侧边都是木色（棕色系）。', PJ, members=['左前侧边', '右前侧边'])
-ev('4.3.3', '左前方一条为棕色，右前方一条为较浅的浅棕色', '左前方的侧边比右前方的侧边颜色深。', PJ)
+ev('4.3.3', '左前方一条为棕色', '地板左前方的侧边露出薄薄的棕色木边。', PJ)
+ev('4.3.3', '右前方一条为较浅的浅棕色', '地板右前方的侧边是比左前边浅的浅棕色。', PJ)
 
 req('SR-06', '墙面与踢脚线', 'walls')
 ev('4.4.1', '一整面没有开口的墙', '左墙是一整面墙，没有门窗开口。', J)
@@ -262,7 +262,7 @@ ev('4.10.9', '高约为宽的 1.6 倍', '竖屏显示器高约为宽的 1.6 倍�
 ev('4.10.9', '比主显示器高', '竖屏显示器的上沿比主显示器高。', PJ)
 ev('4.10.9', '位于主显示器右侧、靠近书桌右端', '竖屏显示器位于主显示器右侧、靠近书桌右端（靠右墙的一端）；在左侧不满足。', J)
 ev('4.10.9', '略微靠前', '竖屏显示器比主显示器略微靠前（离墙稍远）。', J)
-ev('4.10.9', '转过约 30 度斜对着桌前的座位', '竖屏显示器转过一个角度（约 30 度），斜对着桌前的座位，不与主显示器平行。', J)
+ev('4.10.9', '转过约 30 度斜对着桌前的座位', '竖屏显示器转过一个角度，斜对着桌前的座位，不与主显示器平行。', J)
 ev('4.10.8+4.10.9', '没有任何画面内容', '两块屏幕都没有任何画面内容（网页、图片、文字、壁纸等）。', J, members=['主显示器', '竖屏显示器'])
 ev('4.10.8+4.10.9', '屏幕为均匀的中灰色', '两块屏幕都是均匀的中灰色；黑色、白色或彩色不满足。', PJ, members=['主显示器', '竖屏显示器'])
 ev('4.10.8+4.10.9', '边框和背面为深灰色', '两台显示器的边框和背面为深灰色。', PJ, members=['主显示器', '竖屏显示器'])
@@ -284,14 +284,15 @@ ev('4.10.11', '最左端有一颗红色键帽', '键盘最左端有一颗红色�
 
 req('SR-19', '鼠标', 'mouse')
 ev('4.10.12', '放在键盘右侧', '键盘右侧有一个鼠标。', J, key='mouse')
-ev('4.10.12', '一个深灰色的小方块', '鼠标是一个深灰色的小方块。', J)
+ev('4.10.12', '一个灰色的小方块', '鼠标是一个灰色的小方块。', J)
 ev('4.10.12', '顶面有一小块亮绿色的光点', '鼠标顶面有一小块亮绿色的光点。', J)
 
 req('SR-20', '台灯', 'lamp')
 ev('4.10.13', '立在书桌左端靠墙的位置', '书桌上立着一盏台灯。', J, key='lamp')
 ev('4.10.13', '书桌左端靠墙', '台灯在书桌左端（靠房间敞开一侧的一端）、靠墙的位置。', J)
-ev('4.10.13', '一根深灰色的细长灯杆', '台灯有一根细长的灯杆。', J)
-ev('4.10.13', '深灰色', '灯杆和灯板为深灰色。', PJ, members=['灯杆', '灯板'])
+ev('4.10.13', '一根灰色的细长灯杆', '台灯有一根细长的灯杆。', J)
+ev('4.10.13', '一根灰色的细长灯杆', '灯杆为灰色。', PJ)
+ev('4.10.13', '向墙的方向和上方倾斜，深灰色', '灯板为深灰色。', PJ)
 ev('4.10.13', '顶端比两台显示器都高', '灯杆顶端比两台显示器都高。', PJ)
 ev('4.10.13', '杆顶是一块扁平的长方形灯板', '杆顶是一块扁平的长方形灯板；圆形灯罩或球形灯泡不满足。', J)
 ev('4.10.13', '向墙的方向和上方倾斜', '灯板向墙的方向和上方倾斜，不是水平或竖直。', J)
@@ -310,24 +311,24 @@ ev('4.11.4', '每根末端有一个黑色的小方块轮子', '每根支腿末�
 ev('4.11.5', '一根竖直的黑色方柱，连接底座中心和坐垫', '有一根竖直的气杆连接底座中心和坐垫。', J)
 ev('4.11.6', '黑色的方形厚垫', '有一块方形的厚坐垫。', J, key='seat')
 ev('4.11.7', '坐垫左右两侧各有一条向外上方翘起约 15 度的长条侧翼', '坐垫左右两侧各有一条长条侧翼。', J, members=['左侧翼', '右侧翼'], key='wings')
-ev('4.11.7', '向外上方翘起约 15 度', '侧翼向外上方略微翘起（约 15 度）；平放或竖直不满足。', J, members=['左侧翼', '右侧翼'])
+ev('4.11.7', '向外上方翘起约 15 度', '侧翼向外上方微微翘起；平放或竖直不满足。', J, members=['左侧翼', '右侧翼'])
 ev('4.11.8', '立在坐垫后部的高靠背', '坐垫后部立着一块高靠背。', J, key='back')
 ev('4.11.8', '高度约为坐垫宽度的 1.3 倍', '靠背高度约为坐垫宽度的 1.3 倍。', PJ)
-ev('4.11.8', '略向后仰约 10 度', '靠背略向后仰（约 10 度）；竖直或前倾不满足。', J)
+ev('4.11.8', '略向后仰约 10 度', '靠背略向后仰；竖直或前倾不满足。', J)
 ev('4.11.8', '靠背后面的上部有一个小的熊头像标志', '靠背后面的上部有一个小的熊头像标志。', J)
 ev('4.11.9', '靠背顶上的一块方形厚块', '靠背顶上有一块方形厚块作头枕。', J, key='headrest')
 ev('4.11.10', '左右各一个', '左右各有一个扶手，由一根短竖柱和一块向前伸出的水平扶手板组成。', J, members=['左扶手', '右扶手'], key='armrests')
 ev('4.11.4', '五根浅灰色的支腿', '五根支腿为浅灰色。', PJ)
-ev('4.11.5+4.11.4+4.11.6+4.11.7+4.11.8+4.11.9', '一根竖直的黑色方柱', '以下部分为黑色或近黑色：轮子、气杆、坐垫、侧翼、靠背左右窄边、头枕。只判已出现的部分。', PJ,
-   target='chair.black', objs=['chair.wheels', 'chair.spine', 'chair.seat', 'chair.wings', 'chair.back.edges', 'chair.headrest'],
-   members=['轮子', '气杆', '坐垫', '侧翼', '靠背窄边', '头枕'])
+ev('4.11.5+4.11.4+4.11.6+4.11.7', '一根竖直的黑色方柱', '以下部分为黑色：轮子、气杆、坐垫、侧翼。只判已出现的部分。', PJ,
+   target='chair.black', objs=['chair.wheels', 'chair.spine', 'chair.seat', 'chair.wings'], members=['轮子', '气杆', '坐垫', '侧翼'])
+ev('4.11.8+4.11.9', '左右两条窄边为近黑色', '以下部分为近黑色（比坐垫的纯黑略浅）：靠背左右窄边、头枕。只判已出现的部分。', PJ,
+   target='chair.nearblack', objs=['chair.back.edges', 'chair.headrest'], members=['靠背窄边', '头枕'])
 ev('4.11.8+4.11.10', '前后两面为深灰色', '以下部分为深灰色（比坐垫略浅）：靠背前后两面、两个扶手。只判已出现的部分。', PJ,
    target='chair.darkgray', objs=['chair.back.faces', 'chair.armrests'], members=['靠背前后两面', '扶手'])
 ev('4.11.6+4.11.7', '左右两侧的外侧面为白色', '坐垫和侧翼的左右外侧面为白色。只判已出现的部分。', PJ,
    target='chair.white', objs=['chair.seat.sides', 'chair.wings.sides'], members=['坐垫外侧面', '侧翼外侧面'])
 ev('4.11.7+4.11.8+4.11.9', '四周镶细红边', '侧翼、靠背左右窄边和头枕左右窄边镶着细红边。只判已出现的部分。', J,
    target='chair.red_trim', objs=['chair.wings', 'chair.back.edges', 'chair.headrest'], members=['侧翼', '靠背窄边', '头枕窄边'])
-ev('4.11.11', '椅子下方的地毯上有一片圆形的模糊深色阴影', '椅子下方的地毯上有一片圆形的模糊深色阴影。', J)
 
 req('SR-23', '墙上挂件的厚度与阴影', 'wall_items', 'relation')
 ev('4.6.2+4.7.2', '薄板', 'JFDI 牌子和熊头像画都是贴墙的薄板，不是厚块。', J, objs=['jfdi', 'bear'], members=['JFDI 牌子', '熊头像画'])
@@ -358,8 +359,8 @@ ev('M2.5', '灯光按钮隐藏', '缩放状态下灯光按钮隐藏。', P, 'zoo
 ev('M2.5', '缩放按钮留在原位', '缩放状态下缩放按钮留在原来的位置，没有移到别处。', P, 'zoom')
 ev('M2.5', '出现白色圆形底', '缩放状态下缩放按钮出现白色圆形底。', PJ, 'zoom')
 ev('M2.5', '图标换成镜片里是减号的放大镜', '缩放状态下缩放按钮的图标换成镜片里是减号的放大镜。', J, 'zoom')
-ev('M2.7', '椅子和灯光按钮重新出现', '再次点击缩放按钮后，灯光按钮重新出现，缩放按钮的底色和图标恢复默认。按字面判：缩放时本就没变的，不在本条重复扣分。', PJ, 'back_zoom',
-   members=['灯光按钮', '缩放按钮'])
+ev('M2.7', '椅子和灯光按钮重新出现', '再次点击缩放按钮后，灯光按钮重新出现。按字面判：缩放时本就没隐藏的，不在本条重复扣分。', P, 'back_zoom')
+ev('M2.7', '回到默认视角', '再次点击缩放按钮后，缩放按钮的白色圆底消失，图标换回加号放大镜。按字面判：缩放时本就没变的，不在本条重复扣分。', PJ, 'back_zoom')
 
 req('DR-04', '工作室的夜间变化', 'room', 'interaction', 'dynamic')
 ev('M1.3', '墙面、踢脚线、地板、窗台、地毯、书桌和桌上的物品、熊头像画、盆栽都明显变暗', '夜间模式下以下部分都比白天明显变暗：踢脚线、窗台、地毯、书桌和桌上的物品、盆栽。墙、地板、屏幕和熊头像画的颜色由下面几条判。', P, 'night',
@@ -374,7 +375,6 @@ ev('M1.4', '由 11 条', '百叶帘由 11 条木条组成。', PJ, 'night')
 ev('M1.4', '横向的', '百叶帘的木条是横向的。', J, 'night')
 ev('M1.4', '棕色木条', '百叶帘的木条为棕色。', PJ, 'night')
 ev('M1.4', '条与条之间有细缝', '百叶帘的木条之间有细缝。', J, 'night')
-ev('M1.5', '灯板朝墙的一面亮起白光', '夜间模式下台灯灯板朝墙的一面亮起白光。', J, 'night')
 ev('M1.5', '左墙上灯头附近和上方出现一大片柔和的暖白色光晕', '夜间模式下左墙上灯头附近和上方出现一大片柔和的暖白色光晕。', J, 'night', key='lamp_glow')
 ev('M1.5', '一直照到 JFDI 牌子附近', '光晕向上一直照到 JFDI 牌子附近；只有灯头周围一小圈不满足。', J, 'night', key='glow_reach')
 ev('M1.6', '方块灯变为粉色', '夜间模式下方块灯变为粉色。', PJ, 'night')
@@ -387,7 +387,7 @@ ev('M1.8', '红边变为暗红色', '夜间模式下椅子的红边变为暗红�
 ev('M1.10', '回到白天的样子', '再次点击灯光入口后，房间回到白天的样子：百叶帘收起、台灯和方块灯熄灭、各部分颜色恢复。按字面判：夜间时本就没变的，不在本条重复扣分。', PJ, 'back_light')
 
 req('DR-05', '工作室的缩放', 'room', 'interaction', 'dynamic')
-ev('M2.2', '画面放大到原来的约六倍', '缩放状态下画面明显拉近，放大到书桌和两台显示器横向铺满画面（约为原来的六倍）；只放大一点或放大到只看见一个物体不满足。', PJ, 'zoom',
+ev('M2.2', '画面放大到原来的约六倍', '缩放状态下画面明显拉近，放大到书桌和两台显示器横向铺满画面；只放大一点或放大到只看见一个物体不满足。', PJ, 'zoom',
    note='裁到哪里随窗口比例变化，不判。')
 ev('M2.2', '视线与左墙垂直，房间不再倾斜', '缩放状态下视线与左墙垂直，正对书桌，房间不再倾斜。', J, 'zoom')
 ev('M2.3', '主显示器位于画面中部', '缩放状态下主显示器位于画面中部。', PJ, 'zoom',
@@ -397,8 +397,39 @@ ev('M2.4', '椅子消失', '缩放状态下椅子消失。', P, 'zoom')
 ev('M2.6', '保持夜间的配色', '夜间模式下进入缩放，画面保持夜间配色，左墙上台灯的光晕仍然可见。', J, 'night_zoom')
 ev('M2.7', '回到默认视角', '再次点击缩放按钮后，回到默认视角，椅子重新出现。按字面判：缩放时本就没变的，不在本条重复扣分。', PJ, 'back_zoom')
 
+# ---------------------------------------------------------------- step 4: sources in the final input.json
+FINAL = CASE / 'input.json'
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {}
+for f, tag in ((FR, 'F'), (MC, 'M')):
+    for block in final[f].split('\n\n'):
+        n, body = block.split('. ', 1)
+        PARA[tag + n] = (f, body)
+SRC = {}
+for line in (OUTDIR / 'sources_final.txt').read_text(encoding='utf-8').splitlines():
+    if not line.strip() or line.startswith('#'):
+        continue
+    eid, rest_ = line.split(' ', 1)
+    cites, _, why = rest_.partition(' => ')
+    SRC[eid] = ([tuple(c.strip().split('|', 1)) for c in cites.split(' ;; ')], why.strip())
+ALL = [f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']]
+assert sorted(SRC) == sorted(ALL), (set(ALL) - set(SRC), set(SRC) - set(ALL))
+for r in R:
+    r['source_fields'] = []
+    for e in r['mandatory_evidence']:
+        eid = f"{r['id']}.{e['id']}"
+        cites, why = SRC[eid]
+        for para, quote in cites:
+            assert quote in PARA[para][1], (eid, para, quote)
+        e['input_full_refs'] = e['source_refs']
+        e['source_refs'] = [c[0] for c in cites]
+        e['source_quote'] = '；'.join(c[1] for c in cites)
+        e['source_fields'] = sorted({PARA[c[0]][0] for c in cites})
+        e['source_basis'] = f"推断：由“{e['source_quote']}”推出，{why}" if why else '明确写出'
+        r['source_fields'] += [x for x in e['source_fields'] if x not in r['source_fields']]
+
 # ---------------------------------------------------------------- checks
-used = {x for r in R for e in r['mandatory_evidence'] for x in e['source_refs']}
+used = {x for r in R for e in r['mandatory_evidence'] for x in e['input_full_refs']}
 missing = [k for k in ITEMS if k not in used and k not in HEADERS]
 assert not missing, f'input_full items without a rule: {missing}'
 
@@ -468,14 +499,14 @@ prerequisites = [
     pre(KEYS['mousemat'], rest('mousemat'), '确认没有鼠标垫'),
     pre(KEYS['keyboard'], rest('keyboard') + [F('SR-19', '键盘右侧有一个鼠标')], '确认没有键盘；鼠标存在时只阻断它“在键盘右侧”的判断'),
     pre(KEYS['mouse'], rest('mouse'), '确认没有鼠标'),
-    pre(KEYS['lamp'], rest('lamp') + [F('DR-04', '灯板朝墙'), F('DR-04', '暖白色光晕'), F('DR-04', '照到 JFDI')], '确认没有台灯'),
+    pre(KEYS['lamp'], rest('lamp') + [F('DR-04', '暖白色光晕'), F('DR-04', '照到 JFDI')], '确认没有台灯'),
     pre(KEYS['chair'], rest('chair') + ids('SR-22') + [F('DR-04', '椅子的白色'), F('DR-04', '椅子的红边'), F('DR-05', '椅子消失')], '确认没有椅子'),
     pre(KEYS['chair_base'], [F('SR-22', '末端有一个小轮子'), F('SR-22', '五根支腿为浅灰色')], '确认没有五爪底座'),
     pre(KEYS['back'], [F('SR-22', '1.3 倍'), F('SR-22', '向后仰'), F('SR-22', '熊头像标志')], '确认没有靠背'),
     pre(KEYS['blinds'], [F('DR-04', '11 条'), F('DR-04', '是横向的'), F('DR-04', '为棕色'), F('DR-04', '细缝')], '确认夜间没有百叶帘'),
-    pre(KEYS['click_light'], ids('DR-02') + ids('DR-03')[1:5] + ids('DR-04') + [F('DR-05', '保持夜间配色')],
+    pre(KEYS['click_light'], ids('DR-02') + [k for k in ids('DR-03') if EV[k]['state'] in ('night', 'back_from_night') and k != KEYS['click_light']] + ids('DR-04') + [F('DR-05', '保持夜间配色')],
         '确认点击灯光入口（灯光按钮缺失时没有入口）无法进入夜间模式'),
-    pre(KEYS['click_zoom'], ids('DR-03')[6:11] + ids('DR-05'), '确认点击缩放入口无法进入缩放'),
+    pre(KEYS['click_zoom'], [k for k in ids('DR-03') if EV[k]['state'] in ('zoom', 'back_from_zoom')] + ids('DR-05'), '确认点击缩放入口无法进入缩放'),
 ]
 # keep the list readable: drop accidental self references
 for p in prerequisites:
@@ -499,13 +530,13 @@ rules = {
     'case_id': 'case-247',
     'tier': 'T3',
     'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'note': '第二步：条件依据用户审核通过的完整版 input_full.json（source_refs 为其条目编号，M 开头为 motion_constraints）。第四步后改为最终 input.json。'},
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=交互），见 sources_final.txt。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': '每条条件来自 input_full.json 的条目；没有另加常识条件。',
+        'requirements': '每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。',
         'gt': 'ground_truth.html（2026-12-22 内嵌 normalize.css 后的版本）是写 input_full.json 的来源；规则草稿不从 GT 补条件。',
         'model_outputs': 'No model output exists or was read when drafting these rules.',
     },
@@ -572,8 +603,8 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'Claude implementer self-review', 'independent_review': False, 'date': '2026-12-22',
-                     'checked': ['source quotes are literal substrings of the cited input_full items', 'every input_full item except the convention and headings is covered by at least one rule', 'module and dependency IDs resolve'],
-                     'not_performed': ['user review', 'independent review', 'pipeline GT self-test', 'step-2 user review']},
+                     'checked': ['source quotes are literal substrings of the cited paragraphs of the final input.json', 'every input_full item except the convention and headings is covered by at least one rule (input_full_refs)', 'module and dependency IDs resolve'],
+                     'not_performed': ['user check of step 4', 'freeze (user)', 'independent review', 'pipeline GT self-test']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -584,9 +615,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 来源原文 | 判定内容 | 方式 |\n|---|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input 段落 | 来源 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['source_quote']} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(dict.fromkeys(e['source_refs']))} | {e['source_quote'] if e['source_basis'] == '明确写出' else e['source_basis']} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单（生成）\n\n| 条件 | 合并的对象 | 共同检查 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:

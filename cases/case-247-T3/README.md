@@ -64,3 +64,7 @@ GT 保留两个“点击切换并保持状态”的开关（灯光、缩放）�
 ## 最终 input
 
 第三步 [input.json](input.json)（2026-12-22，功能 14 段、交互 3 段）由 input_full 精简改写，删句与改写对照见 [input_condense.md](input_condense.md)。规则未改，第四步再把来源改到最终 input。
+
+## 第四步
+
+2026-12-22 用户说“开始第四步”，看过不一致清单后同意“按方案修改”：input 与 GT 对不上的 5 处、取值不同的 3 处合并、比 input 细的 5 条规则都已改，规则来源改到最终 input（见 [review.md](rules_drafts/manual_v1/review.md)）。冻结由用户做。
