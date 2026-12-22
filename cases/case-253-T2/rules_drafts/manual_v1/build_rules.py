@@ -263,7 +263,7 @@ rules = {
         'consequences': '由另一条件必然带来的结果不重复设条件：小键盘高度约占页面一半（由宽度、正方形外壳和视角带来）；暗影最深处在左半（由越靠右越淡带来）；按下时侧面被前面的键帽挡住（由向下移动带来）。',
     },
     'score_modules': {
-        'status': '草稿建议，上限待用户定。模块按 input_full 1.2 的组成部分（小键盘、投影）划分，页面整体与背景单列；按键交互归入小键盘，页面静止归入页面。',
+        'status': '用户 2026-12-22 定（对“页面 0.5、投影 0.5、小键盘 9”回复“可以”），在任何模型输出生成前设定。模块按 input_full 1.2 的组成部分（小键盘、投影）划分，页面整体与背景单列；按键交互归入小键盘，页面静止归入页面。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -301,7 +301,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
