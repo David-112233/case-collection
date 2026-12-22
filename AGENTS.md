@@ -44,7 +44,7 @@
 - **字段分工**：静态内容全写进 `functional_requirements`，`layout_constraints` 留空字符串，`forbidden` 只写题目明确禁止的事（可为空数组）。
 - 自检：`python scripts/case_tools/check_rules.py cases/case-NNN-TX`（第二步时规则对应 `input_full.json`，第四步后对应 `input.json`，脚本按哈希自动识别）。
 - 样板：`reference/examples_finished/case-231-T3/`（本流程的范例，含完整版、删句对照表、最终版、规则；它的模块分值等是单案决定，不照搬）。
-- **已停用，不要用：** `input-creator`（仓库里的 `reference/skills/input-creator/` 和你那边装的插件技能）。它的字段分工、数值和 `forbidden` 要求与本流程相反。`input-sharpening` 只用于改造旧案例，新案例不用。
+- **已停用，不要用：** `input-creator`（你那边装的插件技能；仓库里的副本已删除）。它的字段分工、数值和 `forbidden` 要求与本流程相反。`input-sharpening` 只用于改造旧案例，新案例不用。
 
 ## 4.5 评测（duet，用户冻结之后）
 
