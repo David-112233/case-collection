@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>立体数字小键盘</title>
+<link href="https://fonts.googleapis.com/css2?family=BioRhyme:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#C5CED6}
+body{display:flex;justify-content:center;align-items:center}
+.scene{width:768px;height:768px;position:relative;transform-origin:center center}
+.iso{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-45deg)}
+.tray{position:absolute;width:500px;height:500px;left:-250px;top:-250px;border-radius:40px;background:linear-gradient(135deg,#E8ECF0 0%,#DDE2E8 100%);box-shadow:0 0 0 2.5px rgba(255,255,255,0.7),0 0 0 5px #D0D5DC,12px 12px 28px -4px rgba(120,135,155,0.3),4px 4px 12px -2px rgba(120,135,155,0.2);transform:translateZ(0)}
+.tray-inner{position:absolute;left:14px;top:14px;right:14px;bottom:14px;border-radius:28px;background:linear-gradient(145deg,#9AA8B8 0%,#A8B4C2 40%,#B0BAC6 100%);box-shadow:inset 3px 3px 10px rgba(0,0,0,0.18),inset -1px -1px 4px rgba(255,255,255,0.08)}
+.tray-front-shadow{position:absolute;left:14px;bottom:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:28px;background:linear-gradient(to right,rgba(90,108,130,0.55) 0%,rgba(90,108,130,0.25) 40%,transparent 75%);pointer-events:none;z-index:1}
+.tray-corner-dark{position:absolute;right:14px;top:14px;width:80px;height:80px;border-radius:0 28px 0 0;background:radial-gradient(circle at top right,rgba(70,85,105,0.35) 0%,transparent 70%);pointer-events:none;z-index:1}
+.key{position:absolute;transform-style:preserve-3d;cursor:default;user-select:none;-webkit-user-select:none}
+.face{position:absolute;backface-visibility:hidden}
+.top{left:0;top:0;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.top::after{content:'';position:absolute;left:12%;top:12%;width:76%;height:76%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0.15) 40%,transparent 70%);pointer-events:none}
+.front,.right-f{border-radius:0 0 10px 10px}
+.back-f,.left-f{border-radius:10px 10px 0 0}
+.lbl{font-family:'BioRhyme',serif;font-weight:700;color:#6B7D90;text-shadow:0 1.8px 0 #1E2D3D;line-height:1;pointer-events:none;position:relative;z-index:2}
+.key.pressed{z-index:10}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+<div class="iso" id="iso"></div>
+</div>
+<script>
+(function(){
+const P=16,K=76,G=10,H=38,D=K+G,TW=500,TH=38;
+const PAD=(TW-(3*K+2*G))/2;
+function gx(c){return PAD+c*D}
+function gy(r){return PAD+r*D}
+const keys=[
+{id:'k7',ch:'7',c:0,r:0,w:1,h:1,t:'n'},
+{id:'k8',ch:'8',c:1,r:0,w:1,h:1,t:'n'},
+{id:'k9',ch:'9',c:2,r:0,w:1,h:1,t:'n'},
+{id:'k4',ch:'4',c:0,r:1,w:1,h:1,t:'n'},
+{id:'k5',ch:'5',c:1,r:1,w:1,h:1,t:'n'},
+{id:'k6',ch:'6',c:2,r:1,w:1,h:1,t:'n'},
+{id:'k1',ch:'1',c:0,r:2,w:1,h:1,t:'n'},
+{id:'k2',ch:'2',c:1,r:2,w:1,h:1,t:'n'},
+{id:'k3',ch:'3',c:2,r:2,w:1,h:1,t:'n'},
+{id:'k0',ch:'0',c:0,r:3,w:2,h:1,t:'n'},
+{id:'kdot',ch:'.',c:2,r:3,w:1,h:1,t:'n'},
+{id:'kplus',ch:'+',c:3,r:0,w:1,h:2,t:'o'},
+{id:'kminus',ch:'-',c:3,r:2,w:1,h:2,t:'o'}
+];
+const iso=document.getElementById('iso');
+const tray=document.createElement('div');
+tray.className='tray';
+const inner=document.createElement('div');
+inner.className='tray-inner';
+tray.appendChild(inner);
+const fsh=document.createElement('div');
+fsh.className='tray-front-shadow';
+tray.appendChild(fsh);
+const cdark=document.createElement('div');
+cdark.className='tray-corner-dark';
+tray.appendChild(cdark);
+iso.appendChild(tray);
+
+const keyEls={};
+const charMap={'0':'k0','1':'k1','2':'k2','3':'k3','4':'k4','5':'k5','6':'k6','7':'k7','8':'k8','9':'k9','.':'kdot','+':'kplus','-':'kminus','Decimal':'kdot','Add':'kplus','Subtract':'kminus'};
+
+keys.forEach(k=>{
+const kw=k.w*K+(k.w-1)*G;
+const kh=k.h*K+(k.h-1)*G;
+const x=gx(k.c);
+const y=gy(k.r);
+const el=document.createElement('div');
+el.className='key';
+el.id=k.id;
+el.style.cssText=`left:${x}px;top:${y}px;width:${kw}px;height:${kh}px;transform:translateZ(${H}px)`;
+const isOp=k.t==='o';
+const tc=isOp?'#E8862A':'#E8ECF0';
+const fs=k.ch.length===1&&k.ch!== '.'?Math.round(K*0.48):Math.round(K*0.55);
+// top
+const top=document.createElement('div');
+top.className='face top';
+top.style.cssText=`width:${kw}px;height:${kh}px;background:${tc}`;
+const lbl=document.createElement('span');
+lbl.className='lbl';
+lbl.textContent=k.ch;
+lbl.style.fontSize=fs+'px';
+top.appendChild(lbl);
+el.appendChild(top);
+// front face (toward +Y in local = toward viewer after rotation)
+const fr=document.createElement('div');
+fr.className='face front';
+const fc=isOp?'#C06818':'#C8CDD4';
+const fc2=isOp?'#D87820':'#DDE1E6';
+fr.style.cssText=`width:${kw}px;height:${H}px;left:0;top:${kh}px;transform-origin:top center;transform:rotateX(-90deg);background:linear-gradient(to bottom,${fc2},${fc})`;
+el.appendChild(fr);
+// right face (toward +X in local)
+const rt=document.createElement('div');
+rt.className='face right-f';
+const rc=isOp?'linear-gradient(to bottom,#F0A050,#F5D080)':'linear-gradient(to bottom,#E2E6EA,#CCD1D8)';
+rt.style.cssText=`width:${H}px;height:${kh}px;left:${kw}px;top:0;transform-origin:left center;transform:rotateY(90deg);background:${rc}`;
+el.appendChild(rt);
+// back face (toward -Y)
+const bk=document.createElement('div');
+bk.className='face back-f';
+const bc=isOp?'#D07020':'#D5DAE0';
+bk.style.cssText=`width:${kw}px;height:${H}px;left:0;top:0;transform-origin:bottom center;transform:translateY(${-H}px) rotateX(90deg);background:linear-gradient(to bottom,${bc},${isOp?'#D87820':'#DDE1E6'})`;
+el.appendChild(bk);
+// left face (toward -X)
+const lt=document.createElement('div');
+lt.className='face left-f';
+const lc=isOp?'#D87820':'#D0D5DC';
+lt.style.cssText=`width:${H}px;height:${kh}px;left:0;top:0;transform-origin:right center;transform:translateX(${-H}px) rotateY(-90deg);background:linear-gradient(to bottom,${lc},${isOp?'#C06818':'#C0C6CE'})`;
+el.appendChild(lt);
+iso.appendChild(el);
+keyEls[k.id]=el;
+});
+
+// Shadow plane under keys
+const shadowPlane=document.createElement('div');
+shadowPlane.style.cssText=`position:absolute;left:${PAD-4}px;top:${PAD-4}px;width:${3*K+2*G+8}px;height:${4*K+3*G+8}px;border-radius:14px;background:rgba(100,115,135,0.12);filter:blur(4px);transform:translateZ(1px);pointer-events:none`;
+iso.insertBefore(shadowPlane,iso.children[1]);
+
+// Key press handling
+const pressed=new Set();
+function getChar(e){
+if(e.key==='.'||e.code==='NumpadDecimal')return'.';
+if(e.key==='+'||e.code==='NumpadAdd')return'+';
+if(e.key==='-'||e.code==='NumpadSubtract')return'-';
+if(e.key>='0'&&e.key<='9')return e.key;
+if(charMap[e.code])return charMap[e.code]==='kdot'?'.':charMap[e.code]==='kplus'?'+':charMap[e.code]==='kminus'?'-':null;
+return null;
+}
+document.addEventListener('keydown',function(e){
+if(e.repeat)return;
+const ch=getChar(e);
+if(!ch||!charMap[ch])return;
+e.preventDefault();
+const kid=charMap[ch];
+if(pressed.has(kid))return;
+pressed.add(kid);
+const el=keyEls[kid];
+if(el){
+el.classList.add('pressed');
+el.style.transform='translateZ(22px)';
+}
+});
+document.addEventListener('keyup',function(e){
+const ch=getChar(e);
+if(!ch||!charMap[ch])return;
+e.preventDefault();
+const kid=charMap[ch];
+if(!pressed.has(kid))return;
+pressed.delete(kid);
+const el=keyEls[kid];
+if(el){
+el.classList.remove('pressed');
+el.style.transform='translateZ('+H+'px)';
+}
+});
+window.addEventListener('blur',function(){
+pressed.forEach(function(kid){
+const el=keyEls[kid];
+if(el){
+el.classList.remove('pressed');
+el.style.transform='translateZ('+H+'px)';
+}
+});
+pressed.clear();
+});
+
+// Responsive scaling
+function resize(){
+const scene=document.getElementById('scene');
+const vw=window.innerWidth;
+const vh=window.innerHeight;
+let s=1;
+if(vw>=1280){
+s=Math.min(1,vh/800);
+}else if(vw>=1000){
+s=Math.min((vw*0.6)/768,vh/800);
+}else{
+s=Math.min((vw*0.75)/768,(vh*0.95)/768);
+}
+scene.style.transform='scale('+s+')';
+}
+window.addEventListener('resize',resize);
+resize();
+})();
+</script>
+</body>
+</html>

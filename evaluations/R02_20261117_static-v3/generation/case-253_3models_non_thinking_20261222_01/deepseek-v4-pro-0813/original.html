@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>立体数字小键盘 · 插画</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BioRhyme:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #b8c7d9; /* 浅灰蓝背景 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            overflow: hidden; /* 不出现滚动条 */
+            font-family: 'BioRhyme', serif;
+            font-weight: 700;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* 主容器：控制小键盘整体尺寸 */
+        .keyboard-stage {
+            position: relative;
+            width: 60%;          /* 默认占页面宽度五分之三 */
+            max-width: 768px;    /* 页面再宽也不超过约768px (1280*0.6) */
+            aspect-ratio: 1 / 1; /* 保持正方形托盘比例 */
+            transform: rotate(45deg); /* 整体旋转45度，形成菱形视角 */
+            transform-style: preserve-3d;
+            transition: none;    /* 无过渡动画 */
+        }
+
+        /* 响应式：宽度小于1000px时，整体按比例缩小，宽度约75% */
+        @media (max-width: 1000px) {
+            .keyboard-stage {
+                width: 75%;
+                max-width: 75%;
+            }
+        }
+
+        /* 内部容器：用于抵消旋转，让键帽字符方向正确 */
+        .keyboard-inner {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-45deg); /* 反向旋转，使字符保持水平 */
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 托盘外壳 */
+        .tray {
+            position: absolute;
+            inset: 0;
+            background: #e8e6e1; /* 浅灰白 */
+            border-radius: 28px; /* 大圆角 */
+            box-shadow: 
+                0 0 0 2px rgba(255, 255, 255, 0.7), /* 近白细高光 */
+                0 12px 18px -8px rgba(70, 90, 110, 0.25), /* 底部柔和阴影 */
+                inset 0 -6px 8px rgba(0,0,0,0.02);
+            transform: translateZ(0);
+            /* 侧壁高度约半个键帽宽，通过伪元素模拟 */
+        }
+
+        /* 托盘侧壁：利用box-shadow和伪元素制造立体感 */
+        .tray::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: #dcd9d2; /* 侧壁基础色 */
+            transform: translateZ(-12px); /* 下沉形成侧壁 */
+            box-shadow: 
+                0 0 0 1px rgba(255,255,255,0.5),
+                0 8px 12px rgba(0,0,0,0.1);
+            z-index: -1;
+        }
+
+        /* 前侧面暗影（朝页面左下方） */
+        .tray::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(to right, 
+                rgba(90, 110, 135, 0.55) 0%, 
+                rgba(90, 110, 135, 0.25) 40%, 
+                rgba(90, 110, 135, 0) 75%);
+            border-radius: 0 0 0 28px;
+            transform: translateZ(-12px);
+            z-index: -2;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        /* 托盘底部阴影（更淡，从下方和左下方露出） */
+        .tray-shadow {
+            position: absolute;
+            inset: -8px -12px -12px -8px;
+            background: radial-gradient(ellipse at 30% 80%, 
+                rgba(70, 85, 105, 0.25) 0%, 
+                rgba(70, 85, 105, 0.08) 40%, 
+                transparent 70%);
+            border-radius: 50%;
+            z-index: -3;
+            filter: blur(6px);
+            transform: translateZ(-20px);
+        }
+
+        /* 键帽网格容器 */
+        .keys-grid {
+            position: absolute;
+            inset: 6%; /* 留出托盘内沿缝隙 */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr) 1.2fr; /* 右边一列稍宽用于长键 */
+            grid-template-rows: repeat(4, 1fr);
+            gap: 4%; /* 键帽之间窄缝 */
+            transform-style: preserve-3d;
+            z-index: 5;
+        }
+
+        /* 键帽基础样式 */
+        .keycap {
+            position: relative;
+            background: #f2f0eb; /* 浅灰白 */
+            border-radius: 10px;
+            box-shadow: 
+                0 6px 8px -2px rgba(0,0,0,0.15), /* 脚下阴影 */
+                inset 0 -4px 6px rgba(0,0,0,0.05),
+                inset 0 4px 6px rgba(255,255,255,0.8);
+            transform: translateZ(0);
+            transition: none; /* 无过渡动画 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2rem, 4vw, 2.2rem);
+            color: #4a5a6e; /* 中灰蓝 */
+            text-shadow: 0 1px 0 rgba(0,0,0,0.1);
+            cursor: default;
+            will-change: transform;
+            /* 立体侧面：通过伪元素模拟 */
+        }
+
+        /* 键帽侧面（高约顶面边长一半） */
+        .keycap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: #d9d5ce;
+            transform: translateZ(-8px);
+            z-index: -1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* 键帽顶面高光 */
+        .keycap::after {
+            content: "";
+            position: absolute;
+            top: 8%;
+            left: 12%;
+            width: 50%;
+            height: 35%;
+            background: radial-gradient(ellipse at center, 
+                rgba(255,255,255,0.9) 0%, 
+                rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        /* 橙色键帽（+ 和 -） */
+        .keycap.orange {
+            background: #f5a623; /* 橙色顶面 */
+            color: #3a2a1a;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .keycap.orange::before {
+            background: #d17c1a; /* 深橙侧面 */
+        }
+        .keycap.orange::after {
+            background: radial-gradient(ellipse at center, 
+                rgba(255,240,200,0.8) 0%, 
+                rgba(255,200,100,0) 70%);
+        }
+
+        /* 长键帽：0 占两列，+ 和 - 占两行 */
+        .keycap.span-two-cols {
+            grid-column: span 2;
+        }
+        .keycap.span-two-rows {
+            grid-row: span 2;
+        }
+
+        /* 按下状态：下沉键帽边长的五分之一 */
+        .keycap.pressed {
+            transform: translateZ(-6px); /* 约键帽边长1/5 (假设边长30px) */
+            box-shadow: 
+                0 2px 4px -1px rgba(0,0,0,0.2),
+                inset 0 -2px 4px rgba(0,0,0,0.1),
+                inset 0 2px 4px rgba(255,255,255,0.6);
+        }
+        .keycap.pressed::before {
+            transform: translateZ(-4px);
+        }
+
+        /* 字符方向：内部容器已反向旋转，字符保持水平 */
+        .keycap span {
+            display: block;
+            transform: rotate(0deg); /* 确保字符不随键帽旋转 */
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1;
+            position: relative;
+            z-index: 2;
+            /* 深蓝色薄边效果 */
+            text-shadow: 
+                0 0 1px #1a2530,
+                0 1px 0 #1a2530,
+                0 -1px 0 #1a2530,
+                1px 0 0 #1a2530,
+                -1px 0 0 #1a2530;
+        }
+
+        /* 调整网格具体位置 */
+        .key-7 { grid-column: 1; grid-row: 1; }
+        .key-8 { grid-column: 2; grid-row: 1; }
+        .key-9 { grid-column: 3; grid-row: 1; }
+        .key-plus { grid-column: 4; grid-row: 1 / span 2; } /* + 占两行 */
+        .key-4 { grid-column: 1; grid-row: 2; }
+        .key-5 { grid-column: 2; grid-row: 2; }
+        .key-6 { grid-column: 3; grid-row: 2; }
+        .key-1 { grid-column: 1; grid-row: 3; }
+        .key-2 { grid-column: 2; grid-row: 3; }
+        .key-3 { grid-column: 3; grid-row: 3; }
+        .key-minus { grid-column: 4; grid-row: 3 / span 2; } /* - 占两行 */
+        .key-0 { grid-column: 1 / span 2; grid-row: 4; } /* 0 占两列 */
+        .key-dot { grid-column: 3; grid-row: 4; }
+
+        /* 确保小数点键帽正常 */
+        .key-dot {
+            font-size: clamp(1.5rem, 5vw, 2.8rem);
+        }
+
+        /* 托盘内侧缝隙颜色 */
+        .keys-grid {
+            background: transparent;
+        }
+        .tray-inner-shadow {
+            position: absolute;
+            inset: 4%;
+            border-radius: 20px;
+            background: rgba(90, 110, 135, 0.15);
+            z-index: 1;
+            pointer-events: none;
+            box-shadow: inset 0 0 12px rgba(70, 90, 110, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="keyboard-stage" id="keyboardStage">
+        <div class="keyboard-inner">
+            <!-- 托盘阴影 -->
+            <div class="tray-shadow"></div>
+            <!-- 托盘外壳 -->
+            <div class="tray"></div>
+            <!-- 托盘内侧阴影 -->
+            <div class="tray-inner-shadow"></div>
+            <!-- 键帽网格 -->
+            <div class="keys-grid" id="keysGrid">
+                <!-- 7 8 9 -->
+                <div class="keycap key-7" data-key="7"><span>7</span></div>
+                <div class="keycap key-8" data-key="8"><span>8</span></div>
+                <div class="keycap key-9" data-key="9"><span>9</span></div>
+                <!-- + 长键 -->
+                <div class="keycap orange key-plus span-two-rows" data-key="+"><span>+</span></div>
+                <!-- 4 5 6 -->
+                <div class="keycap key-4" data-key="4"><span>4</span></div>
+                <div class="keycap key-5" data-key="5"><span>5</span></div>
+                <div class="keycap key-6" data-key="6"><span>6</span></div>
+                <!-- 1 2 3 -->
+                <div class="keycap key-1" data-key="1"><span>1</span></div>
+                <div class="keycap key-2" data-key="2"><span>2</span></div>
+                <div class="keycap key-3" data-key="3"><span>3</span></div>
+                <!-- - 长键 -->
+                <div class="keycap orange key-minus span-two-rows" data-key="-"><span>-</span></div>
+                <!-- 0 和 . -->
+                <div class="keycap key-0 span-two-cols" data-key="0"><span>0</span></div>
+                <div class="keycap key-dot" data-key="."><span>.</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 获取所有键帽元素
+            const keycaps = document.querySelectorAll('.keycap');
+            const keyMap = new Map();
+            
+            keycaps.forEach(cap => {
+                const key = cap.getAttribute('data-key');
+                if (key) {
+                    keyMap.set(key, cap);
+                }
+            });
+
+            // 当前按下的键集合
+            const pressedKeys = new Set();
+
+            // 更新键帽按下状态
+            function updatePressedState() {
+                keycaps.forEach(cap => {
+                    const key = cap.getAttribute('data-key');
+                    if (key && pressedKeys.has(key)) {
+                        cap.classList.add('pressed');
+                    } else {
+                        cap.classList.remove('pressed');
+                    }
+                });
+            }
+
+            // 处理键盘按下事件
+            function handleKeyDown(event) {
+                let key = event.key;
+                
+                // 处理小键盘数字键 (NumLock 开启时 event.key 为数字)
+                if (key === '0' || key === '1' || key === '2' || key === '3' || 
+                    key === '4' || key === '5' || key === '6' || 
+                    key === '7' || key === '8' || key === '9') {
+                    // 主键盘区数字
+                    if (!pressedKeys.has(key)) {
+                        pressedKeys.add(key);
+                        updatePressedState();
+                    }
+                } 
+                // 小数点
+                else if (key === '.' || key === 'Decimal') {
+                    if (!pressedKeys.has('.')) {
+                        pressedKeys.add('.');
+                        updatePressedState();
+                    }
+                }
+                // 加号
+                else if (key === '+' || key === 'Add') {
+                    if (!pressedKeys.has('+')) {
+                        pressedKeys.add('+');
+                        updatePressedState();
+                    }
+                }
+                // 减号
+                else if (key === '-' || key === 'Subtract') {
+                    if (!pressedKeys.has('-')) {
+                        pressedKeys.add('-');
+                        updatePressedState();
+                    }
+                }
+                // 小键盘数字键 (NumLock 关闭时 event.key 可能为 'End', 'Down' 等，但通常浏览器会映射)
+                // 额外处理：某些浏览器小键盘数字键在 NumLock 关闭时发送不同 key，但需求主要针对数字键
+                // 为了兼容，也检查 event.code
+                else if (event.code) {
+                    const code = event.code;
+                    if (code === 'Numpad0') { if (!pressedKeys.has('0')) { pressedKeys.add('0'); updatePressedState(); } }
+                    else if (code === 'Numpad1') { if (!pressedKeys.has('1')) { pressedKeys.add('1'); updatePressedState(); } }
+                    else if (code === 'Numpad2') { if (!pressedKeys.has('2')) { pressedKeys.add('2'); updatePressedState(); } }
+                    else if (code === 'Numpad3') { if (!pressedKeys.has('3')) { pressedKeys.add('3'); updatePressedState(); } }
+                    else if (code === 'Numpad4') { if (!pressedKeys.has('4')) { pressedKeys.add('4'); updatePressedState(); } }
+                    else if (code === 'Numpad5') { if (!pressedKeys.has('5')) { pressedKeys.add('5'); updatePressedState(); } }
+                    else if (code === 'Numpad6') { if (!pressedKeys.has('6')) { pressedKeys.add('6'); updatePressedState(); } }
+                    else if (code === 'Numpad7') { if (!pressedKeys.has('7')) { pressedKeys.add('7'); updatePressedState(); } }
+                    else if (code === 'Numpad8') { if (!pressedKeys.has('8')) { pressedKeys.add('8'); updatePressedState(); } }
+                    else if (code === 'Numpad9') { if (!pressedKeys.has('9')) { pressedKeys.add('9'); updatePressedState(); } }
+                    else if (code === 'NumpadDecimal') { if (!pressedKeys.has('.')) { pressedKeys.add('.'); updatePressedState(); } }
+                    else if (code === 'NumpadAdd') { if (!pressedKeys.has('+')) { pressedKeys.add('+'); updatePressedState(); } }
+                    else if (code === 'NumpadSubtract') { if (!pressedKeys.has('-')) { pressedKeys.add('-'); updatePressedState(); } }
+                }
+            }
+
+            // 处理键盘释放事件
+            function handleKeyUp(event) {
+                let key = event.key;
+                let removed = false;
+                
+                if (key === '0' || key === '1' || key === '2' || key === '3' || 
+                    key === '4' || key === '5' || key === '6' || 
+                    key === '7' || key === '8' || key === '9') {
+                    if (pressedKeys.has(key)) {
+                        pressedKeys.delete(key);
+                        removed = true;
+                    }
+                } 
+                else if (key === '.' || key === 'Decimal') {
+                    if (pressedKeys.has('.')) {
+                        pressedKeys.delete('.');
+                        removed = true;
+                    }
+                }
+                else if (key === '+' || key === 'Add') {
+                    if (pressedKeys.has('+')) {
+                        pressedKeys.delete('+');
+                        removed = true;
+                    }
+                }
+                else if (key === '-' || key === 'Subtract') {
+                    if (pressedKeys.has('-')) {
+                        pressedKeys.delete('-');
+                        removed = true;
+                    }
+                }
+                else if (event.code) {
+                    const code = event.code;
+                    if (code === 'Numpad0' && pressedKeys.has('0')) { pressedKeys.delete('0'); removed = true; }
+                    else if (code === 'Numpad1' && pressedKeys.has('1')) { pressedKeys.delete('1'); removed = true; }
+                    else if (code === 'Numpad2' && pressedKeys.has('2')) { pressedKeys.delete('2'); removed = true; }
+                    else if (code === 'Numpad3' && pressedKeys.has('3')) { pressedKeys.delete('3'); removed = true; }
+                    else if (code === 'Numpad4' && pressedKeys.has('4')) { pressedKeys.delete('4'); removed = true; }
+                    else if (code === 'Numpad5' && pressedKeys.has('5')) { pressedKeys.delete('5'); removed = true; }
+                    else if (code === 'Numpad6' && pressedKeys.has('6')) { pressedKeys.delete('6'); removed = true; }
+                    else if (code === 'Numpad7' && pressedKeys.has('7')) { pressedKeys.delete('7'); removed = true; }
+                    else if (code === 'Numpad8' && pressedKeys.has('8')) { pressedKeys.delete('8'); removed = true; }
+                    else if (code === 'Numpad9' && pressedKeys.has('9')) { pressedKeys.delete('9'); removed = true; }
+                    else if (code === 'NumpadDecimal' && pressedKeys.has('.')) { pressedKeys.delete('.'); removed = true; }
+                    else if (code === 'NumpadAdd' && pressedKeys.has('+')) { pressedKeys.delete('+'); removed = true; }
+                    else if (code === 'NumpadSubtract' && pressedKeys.has('-')) { pressedKeys.delete('-'); removed = true; }
+                }
+                
+                if (removed) {
+                    updatePressedState();
+                }
+            }
+
+            // 防止页面因空格等滚动
+            window.addEventListener('keydown', function(e) {
+                if (['0','1','2','3','4','5','6','7','8','9','.','+','-'].includes(e.key) || 
+                    e.code.startsWith('Numpad')) {
+                    e.preventDefault();
+                }
+            });
+
+            // 监听键盘事件
+            window.addEventListener('keydown', handleKeyDown);
+            window.addEventListener('keyup', handleKeyUp);
+
+            // 确保鼠标悬停和点击不改变画面（无额外事件）
+            // 禁止右键菜单等
+            window.addEventListener('contextmenu', e => e.preventDefault());
+        })();
+    </script>
+</body>
+</html>
