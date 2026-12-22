@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folded Posters</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #f7a58c; /* 浅鲑鱼橙 */
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  /* 整体容器：固定宽度，不随视口缩放，水平居中（窄屏时溢出产生横向滚动） */
+  .wrap {
+    width: 640px;               /* 1280 屏幕的一半，两列各 320 */
+    margin: 0 auto;
+    padding: 64px 0;            /* 第一行上方 / 最后一行下方 ≈ 原图宽(256)的 1/4 */
+  }
+
+  .row {
+    display: flex;
+    align-items: center;        /* 同一行两张上下居中对齐 */
+    margin-bottom: 64px;        /* 行间距 ≈ 原图宽的 1/4 */
+  }
+  .row:last-child { margin-bottom: 0; }
+
+  .cell {
+    width: 320px;
+    flex: 0 0 320px;
+    display: flex;
+    justify-content: center;    /* 每张图在自己列里居中 */
+    align-items: center;
+  }
+
+  /* 左列原图：宽 256（1280 的 1/5），原始比例，无修饰 */
+  .cell img.original {
+    width: 256px;
+    height: auto;
+    display: block;
+  }
+
+  /* 右列折叠海报：纸比原图宽出 1/5 → 约 307px */
+  .poster {
+    position: relative;
+    width: 307px;
+    flex: 0 0 auto;
+    background: #eceae6;        /* 白边：很浅的灰白 */
+    padding: 22px;              /* 白边 ≈ 纸宽的 1/14 */
+    /* 纸四周柔和浅灰投影，略偏下，下方更明显 */
+    box-shadow:
+      0 10px 22px rgba(70, 55, 50, 0.22),
+      0 3px 8px  rgba(70, 55, 50, 0.12);
+  }
+
+  .poster img.print {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* 褪色：饱和度降约三成、对比度降低、整体变淡发灰 */
+    filter: saturate(0.7) contrast(0.82) brightness(1.07) opacity(0.94);
+  }
+
+  /* 折痕与暗带覆盖层 */
+  .fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* 竖折痕：正中，左亮右暗，暗线在右边缘最深 */
+  .crease-v {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-1.5px);
+    background: linear-gradient(to right,
+      rgba(255,255,255,0.28) 0%,
+      rgba(255,255,255,0.05) 34%,
+      rgba(60,55,52,0.28) 78%,
+      rgba(45,40,38,0.42) 100%);
+  }
+
+  /* 横折痕：1/3、2/3 处，上亮下暗，暗线在下边缘最深 */
+  .crease-h {
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    transform: translateY(-1.5px);
+    background: linear-gradient(to bottom,
+      rgba(255,255,255,0.28) 0%,
+      rgba(255,255,255,0.05) 34%,
+      rgba(60,55,52,0.28) 78%,
+      rgba(45,40,38,0.42) 100%);
+  }
+  .crease-h.h1 { top: 33.3333%; }
+  .crease-h.h2 { top: 66.6667%; }
+
+  /* ===== 六块折面的暗带 =====
+     每块宽 50%、高 33.3333%。暗带贴边、向内渐淡、沿边一头宽一头窄。
+     用 linear-gradient 的梯形色标近似“一头宽一头窄”的楔形暗带。 */
+
+  /* 左上块：右边深暗带（上宽下窄，最宽≈块宽1/10=5%纸宽）+ 下边深暗带（左宽右窄，最宽≈块高1/7≈4.8%纸高） */
+  .band-tl {
+    position: absolute;
+    left: 0; top: 0;
+    width: 50%; height: 33.3333%;
+    background:
+      /* 贴右边的竖向暗带：上宽下窄 */
+      linear-gradient(to bottom,
+        rgba(0,0,0,0) 0%,
+        rgba(0,0,0,0) 100%),
+      linear-gradient(to left,
+        rgba(50,45,42,0.30) 0%,
+        rgba(50,45,42,0.12) 55%,
+        rgba(50,45,42,0) 100%);
+    -webkit-mask:
+      linear-gradient(to bottom, #000 0 60%, rgba(0,0,0,0.55) 100%);
+    mask:
+      linear-gradient(to bottom, #000 0 60%, rgba(0,0,0,0.55) 100%);
+    background-size: 10% 100%, 10% 100%;
+    background-position: right top, right top;
+    background-repeat: no-repeat;
+  }
+  /* 上边宽、下边窄：用第二层裁剪让暗带向下变窄 */
+  .band-tl::before {
+    content: "";
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 10%;
+    background: linear-gradient(to left,
+      rgba(50,45,42,0.30) 0%,
+      rgba(50,45,42,0.10) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 55% 100%);
+  }
+  .band-tl::after {
+    /* 贴下边的横向暗带：左宽右窄，最宽≈块高1/7 */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 14.2857%;
+    background: linear-gradient(to top,
+      rgba(50,45,42,0.30) 0%,
+      rgba(50,45,42,0.10) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 0, 100% 55%, 100% 100%, 0 100%);
+  }
+
+  /* 右上块：下边淡暗带，右宽左窄 */
+  .band-tr {
+    position: absolute;
+    right: 0; top: 0;
+    width: 50%; height: 33.3333%;
+  }
+  .band-tr::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 14.2857%;
+    background: linear-gradient(to top,
+      rgba(50,45,42,0.16) 0%,
+      rgba(50,45,42,0.05) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* 左中块：下边淡暗带，左宽右窄 */
+  .band-ml {
+    position: absolute;
+    left: 0; top: 33.3333%;
+    width: 50%; height: 33.3333%;
+  }
+  .band-ml::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 14.2857%;
+    background: linear-gradient(to top,
+      rgba(50,45,42,0.16) 0%,
+      rgba(50,45,42,0.05) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 0, 100% 55%, 100% 100%, 0 100%);
+  }
+
+  /* 右中块：左边深暗带（上宽下窄）+ 下边深暗带（右宽左窄） */
+  .band-mr {
+    position: absolute;
+    right: 0; top: 33.3333%;
+    width: 50%; height: 33.3333%;
+  }
+  .band-mr::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 10%;
+    background: linear-gradient(to right,
+      rgba(50,45,42,0.30) 0%,
+      rgba(50,45,42,0.10) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 0, 100% 0, 45% 100%, 0 100%);
+  }
+  .band-mr::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 14.2857%;
+    background: linear-gradient(to top,
+      rgba(50,45,42,0.30) 0%,
+      rgba(50,45,42,0.10) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* 左下块：右边深暗带，上宽下窄 */
+  .band-bl {
+    position: absolute;
+    left: 0; top: 66.6667%;
+    width: 50%; height: 33.3333%;
+  }
+  .band-bl::before {
+    content: "";
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 10%;
+    background: linear-gradient(to left,
+      rgba(50,45,42,0.30) 0%,
+      rgba(50,45,42,0.10) 60%,
+      rgba(50,45,42,0) 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 55% 100%);
+  }
+
+  /* 右下块：无暗带 */
+
+  /* 纸下方紧贴的暗橙色阴影带：两头宽深、中间窄浅（中间约为两头六成） */
+  .under-shadow {
+    position: absolute;
+    left: 6px;                 /* 两头各比纸边往里收一点 */
+    right: 6px;
+    top: 100%;
+    height: 12px;              /* 最宽处 ≈ 纸高 1/40（纸高约 480 → 12px） */
+    background:
+      radial-gradient(ellipse 50% 100% at 0% 0%,
+        rgba(150, 60, 15, 0.55) 0%,
+        rgba(150, 60, 15, 0.28) 45%,
+        rgba(150, 60, 15, 0) 100%),
+      radial-gradient(ellipse 50% 100% at 100% 0%,
+        rgba(150, 60, 15, 0.55) 0%,
+        rgba(150, 60, 15, 0.28) 45%,
+        rgba(150, 60, 15, 0) 100%),
+      linear-gradient(to bottom,
+        rgba(150, 60, 15, 0.33) 0%,
+        rgba(150, 60, 15, 0.12) 55%,
+        rgba(150, 60, 15, 0) 100%);
+    background-size: 22% 100%, 22% 100%, 56% 60%;
+    background-position: left top, right top, center top;
+    background-repeat: no-repeat;
+    filter: blur(1.5px);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- 第一行：Schitt's Creek -->
+    <div class="row">
+      <div class="cell">
+        <img class="original" src="https://assets.codepen.io/1025350/schitts-creek.png" alt="the cast of Schitt's Creek">
+      </div>
+      <div class="cell">
+        <div class="poster">
+          <img class="print" src="https://assets.codepen.io/1025350/schitts-creek.png" alt="">
+          <div class="fx">
+            <div class="band-tl"></div>
+            <div class="band-tr"></div>
+            <div class="band-ml"></div>
+            <div class="band-mr"></div>
+            <div class="band-bl"></div>
+            <div class="crease-v"></div>
+            <div class="crease-h h1"></div>
+            <div class="crease-h h2"></div>
+          </div>
+          <div class="under-shadow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二行：New Found Glory -->
+    <div class="row">
+      <div class="cell">
+        <img class="original" src="https://assets.codepen.io/1025350/newfoundglory.png" alt="New Found Glory tour poster: 20 years of pop punk">
+      </div>
+      <div class="cell">
+        <div class="poster">
+          <img class="print" src="https://assets.codepen.io/1025350/newfoundglory.png" alt="">
+          <div class="fx">
+            <div class="band-tl"></div>
+            <div class="band-tr"></div>
+            <div class="band-ml"></div>
+            <div class="band-mr"></div>
+            <div class="band-bl"></div>
+            <div class="crease-v"></div>
+            <div class="crease-h h1"></div>
+            <div class="crease-h h2"></div>
+          </div>
+          <div class="under-shadow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三行：Paper Heart -->
+    <div class="row">
+      <div class="cell">
+        <img class="original" src="https://assets.codepen.io/1025350/paper-heart.png" alt="movie poster for Charlyne Yi's Paper Heart">
+      </div>
+      <div class="cell">
+        <div class="poster">
+          <img class="print" src="https://assets.codepen.io/1025350/paper-heart.png" alt="">
+          <div class="fx">
+            <div class="band-tl"></div>
+            <div class="band-tr"></div>
+            <div class="band-ml"></div>
+            <div class="band-mr"></div>
+            <div class="band-bl"></div>
+            <div class="crease-v"></div>
+            <div class="crease-h h1"></div>
+            <div class="crease-h h2"></div>
+          </div>
+          <div class="under-shadow"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
