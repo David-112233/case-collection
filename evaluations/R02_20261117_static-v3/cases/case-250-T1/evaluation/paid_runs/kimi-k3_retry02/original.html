@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infographic Banners</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; }
+  body {
+    background: #ffffff;
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ============ WIDE LAYOUT (>= 1.3 * banner width) ============ */
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column-reverse; /* 01 at bottom, 04 at top */
+    gap: 6px; /* ~1/20 of banner height */
+  }
+  .row { position: relative; }
+
+  .banner {
+    position: relative;
+    width: 480px;
+    height: 120px;
+    border-radius: 10px;
+    z-index: 1;
+  }
+  /* soft blurred shadow: narrower, peeks below bottom edge, biased to offset side */
+  .banner::before {
+    content: "";
+    position: absolute;
+    bottom: -30px; /* ~1/4 of banner height */
+    height: 60px;
+    width: 78%;
+    background: rgba(30, 30, 30, 0.30);
+    filter: blur(16px);
+    z-index: -1;
+  }
+  .row.left  .banner::before { left: 0; }
+  .row.right .banner::before { right: 0; }
+
+  /* horizontal gradients: dark ends, lighter middle */
+  .b1 { background: linear-gradient(90deg, #b23a3a 0%, #c14a4a 50%, #b23a3a 100%); }
+  .b2 { background: linear-gradient(90deg, #d9a416 0%, #f7dc4f 50%, #d9a416 100%); }
+  .b3 { background: linear-gradient(90deg, #1f9e8e 0%, #5ccabc 50%, #1f9e8e 100%); }
+  .b4 { background: linear-gradient(90deg, #8a7a68 0%, #c9bcab 50%, #8a7a68 100%); }
+
+  /* horizontal offset: 01/03 left, 02/04 right (~30% of banner width) */
+  .row.left  .banner { margin-right: 144px; }
+  .row.right .banner { margin-left: 144px; }
+
+  /* number disc */
+  .disc {
+    position: absolute;
+    bottom: 0;
+    width: 150px;   /* 1.25 * banner height */
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fbf7ee 0%, #ece4d3 100%);
+    border: 1px solid #e6dcc6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5; /* always on top */
+  }
+  /* soft gray shadow cast toward the text side, slightly downward */
+  .disc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: -1;
+  }
+  .row.left  .disc::before { box-shadow: -16px 12px 22px rgba(60, 60, 60, 0.35); }
+  .row.right .disc::before { box-shadow:  16px 12px 22px rgba(60, 60, 60, 0.35); }
+
+  .row.left  .disc { right: -60px; } /* ~40% of disc sticks out */
+  .row.right .disc { left:  -60px; }
+
+  .disc span {
+    font-size: 60px; /* ~2/5 of disc diameter */
+    font-weight: 300;
+    line-height: 1;
+  }
+  .n1 { color: #b23a3a; }
+  .n2 { color: #d9a416; }
+  .n3 { color: #1f9e8e; }
+  .n4 { color: #8a7a68; }
+
+  /* text block */
+  .content {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+  }
+  .row.left  .content { left: 32px; }              /* ~1/15 of banner width */
+  .row.right .content { left: 122px; }             /* from disc right edge */
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px; /* 1.75 * body */
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .title svg {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 auto;
+    fill: #d9d9d9; /* gray, decolored icon */
+  }
+  .desc {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  /* ============ MEDIUM LAYOUT (banner width <= page < 1.3 * banner) ============ */
+  @media (max-width: 623px) {
+    .stack { gap: 36px; } /* ~30% of banner height */
+    .row.left  .banner,
+    .row.right .banner { margin-left: 0; margin-right: 0; }
+
+    /* disc pulled inside, flush with its end, top still above banner */
+    .row.left  .disc { right: 0; }
+    .row.right .disc { left: 0; }
+
+    .row.left  .content { left: 32px;  width: 44%; }
+    .row.right .content { left: 158px; width: 44%; }
+    .title { font-size: 24px; white-space: normal; }
+    .title svg { width: 22px; height: 22px; }
+    .desc { font-size: 14px; }
+  }
+
+  /* ============ NARROW LAYOUT (page < banner width) ============ */
+  @media (max-width: 479px) {
+    .stage { padding: 0; align-items: center; }
+    .stack { width: 100%; gap: 6px; padding-top: 48px; }
+    .row { width: 100%; }
+    .row.left  .banner,
+    .row.right .banner {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      border-radius: 0;
+      margin: 0;
+      padding: 18px 2% 22px;
+    }
+    .banner::before { width: 60%; left: 20% !important; right: auto !important; bottom: -24px; height: 40px; }
+    .disc { display: none; }
+
+    .row.left  .content,
+    .row.right .content {
+      position: static;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .content::before {
+      content: attr(data-num);
+      display: block;
+      color: #ffffff;
+      font-size: 40px; /* 2.5 * body */
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .title { font-size: 24px; white-space: normal; } /* 1.5 * body */
+    .title svg { width: 22px; height: 22px; }
+    .desc { font-size: 16px; margin-top: 10px; }
+  }
+
+  /* ============ VERY NARROW (< ~half banner width): scale to 3/4 ============ */
+  @media (max-width: 239px) {
+    .content::before { font-size: 30px; }
+    .title { font-size: 18px; }
+    .title svg { width: 16px; height: 16px; }
+    .desc { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stack">
+
+    <!-- 01 : red, offset left, disc on right -->
+    <div class="row left">
+      <div class="banner b1">
+        <div class="content" data-num="01">
+          <div class="title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2h-2a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5zm-1 2v5h-4V7a3 3 0 0 1 3-3h1zm4 13a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3v-6h8v6z"/></svg>
+            <span>gingerbread</span>
+          </div>
+          <p class="desc">Cake cookie lemon drops muffin sugar plum. Liquorice pudding sugar plum topping macaroon pie chocolate.</p>
+        </div>
+      </div>
+      <div class="disc"><span class="n1">01</span></div>
+    </div>
+
+    <!-- 02 : gold, offset right, disc on left -->
+    <div class="row right">
+      <div class="banner b2">
+        <div class="content" data-num="02">
+          <div class="title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+            <span>ice cream</span>
+          </div>
+          <p class="desc">Cake muffin donut chocolate cake jelly sesame snaps wafer tart pie sweet roll muffin chupa chups.</p>
+        </div>
+      </div>
+      <div class="disc"><span class="n2">02</span></div>
+    </div>
+
+    <!-- 03 : teal, offset left, disc on right -->
+    <div class="row left">
+      <div class="banner b3">
+        <div class="content" data-num="03">
+          <div class="title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+            <span>lava cake</span>
+          </div>
+          <p class="desc">Cake cookie lemon drops muffin sugar plum. Liquorice pudding sugar plum topping macaroon pie chocolate.</p>
+        </div>
+      </div>
+      <div class="disc"><span class="n3">03</span></div>
+    </div>
+
+    <!-- 04 : taupe, offset right, disc on left -->
+    <div class="row right">
+      <div class="banner b4">
+        <div class="content" data-num="04">
+          <div class="title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <span>macaroon</span>
+          </div>
+          <p class="desc">Cake muffin donut chocolate cake jelly sesame snaps wafer tart pie sweet roll muffin chupa chups.</p>
+        </div>
+      </div>
+      <div class="disc"><span class="n4">04</span></div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>信息图横幅 · 静态版</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem 0;
+      overflow-x: hidden;          /* 任何宽度下不出现左右滚动 */
+    }
+
+    /* 主容器：固定横幅宽度，整体居中 */
+    .banner-stack {
+      --banner-width: 480px;       /* 1280 * 3/8 = 480px */
+      --banner-height: 160px;      /* 宽:高 = 3:1 → 480/3=160 */
+      --gap-narrow: calc(var(--banner-height) / 20);   /* 窄缝 */
+      --gap-wide: calc(var(--banner-height) * 0.3);    /* 宽屏错开时的缝隙 */
+      --offset: calc(var(--banner-width) * 0.3);       /* 左右错开距离 */
+      --disc-diameter: calc(var(--banner-height) * 1.25); /* 圆片直径 */
+      --disc-overhang: calc(var(--disc-diameter) * 0.4);  /* 横向伸出约四成 */
+      --disc-top-overhang: calc(var(--disc-diameter) * 0.2); /* 上沿高出约1/5圆 */
+      --shadow-blur: 18px;
+      --shadow-opacity: 0.18;
+      --text-side-padding: calc(var(--banner-width) / 15);
+      --text-area-wide: calc(var(--banner-width) * 0.6);
+      --text-area-medium: calc(var(--banner-width) * 0.42);
+      --text-area-narrow: calc(100% - 2 * (100vw / 50));
+      --title-scale-wide: 1.75;
+      --title-scale-medium: 1.5;
+      --title-scale-narrow: 1.5;
+      --number-scale-narrow: 2.5;
+      --number-scale-extra-narrow: 1.875; /* 2.5 * 0.75 */
+      --title-scale-extra-narrow: 1.125;  /* 1.5 * 0.75 */
+      --body-scale-extra-narrow: 0.75;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* 每条横幅的包装，用于定位和投影 */
+    .banner-item {
+      position: relative;
+      width: var(--banner-width);
+      height: var(--banner-height);
+      margin-bottom: var(--gap-narrow);
+      transition: none; /* 静止 */
+    }
+
+    /* 错开布局：01,03 偏左；02,04 偏右 */
+    .banner-item.left-offset {
+      margin-right: var(--offset);
+    }
+    .banner-item.right-offset {
+      margin-left: var(--offset);
+    }
+
+    /* 横幅主体 */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;          /* 圆角不大 */
+      overflow: visible;            /* 让圆片和阴影可以溢出 */
+      display: flex;
+      align-items: center;
+      box-shadow: none;             /* 投影由伪元素实现 */
+    }
+
+    /* 投影：比横幅窄，从下沿往下露出一小截，偏向错开侧 */
+    .banner-item::after {
+      content: '';
+      position: absolute;
+      bottom: calc(-1 * var(--banner-height) / 4); /* 下沿往下露出1/4高度 */
+      width: 70%;                   /* 比横幅窄 */
+      height: calc(var(--banner-height) / 4);
+      background: rgba(0, 0, 0, 0.12);
+      filter: blur(14px);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* 01,03 投影偏左；02,04 投影偏右 */
+    .banner-item.left-offset::after {
+      left: 5%;
+      right: auto;
+    }
+    .banner-item.right-offset::after {
+      right: 5%;
+      left: auto;
+    }
+
+    /* 圆片容器：绝对定位，总在最上层 */
+    .disc-wrapper {
+      position: absolute;
+      top: calc(-1 * var(--disc-top-overhang)); /* 上沿高出 */
+      width: var(--disc-diameter);
+      height: var(--disc-diameter);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* 01,03 圆片在右端；02,04 在左端 */
+    .banner-item.left-offset .disc-wrapper {
+      right: calc(-1 * var(--disc-overhang)); /* 横向伸出约四成 */
+      left: auto;
+    }
+    .banner-item.right-offset .disc-wrapper {
+      left: calc(-1 * var(--disc-overhang));
+      right: auto;
+    }
+
+    /* 圆片本体 */
+    .disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f5f0e8 0%, #e8e0d4 100%);
+      border: 1.5px solid #e6dccb;   /* 浅米色细描边 */
+      box-shadow: 8px 12px 18px rgba(0, 0, 0, 0.15); /* 柔和浅灰阴影，偏向文字侧 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: #3a2e28; /* 默认，会被覆盖 */
+    }
+
+    /* 编号数字 */
+    .disc-number {
+      font-size: calc(var(--disc-diameter) * 0.4);
+      line-height: 1;
+      font-weight: 350;
+      color: inherit;
+    }
+
+    /* 文字区域 */
+    .text-content {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      width: var(--text-area-wide);
+      padding-left: var(--text-side-padding);
+      color: white;
+      font-weight: 400;
+    }
+
+    /* 标题行 */
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.2rem;
+      font-size: calc(var(--banner-height) * 0.4 / 1.75); /* 标题字约为说明文字1.75倍 */
+      line-height: 1.2;
+      font-weight: 400;
+    }
+
+    .title-icon {
+      font-size: 1.2em;
+      filter: grayscale(1);
+      opacity: 0.85;
+      display: inline-block;
+    }
+
+    .title-text {
+      font-size: 1em;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .description {
+      font-size: calc(var(--banner-height) * 0.4 / 1.75 / 1.75); /* 说明文字 */
+      line-height: 1.35;
+      width: 100%;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    /* 颜色渐变定义 */
+    .banner-01 {
+      background: linear-gradient(90deg, #a33a2e 0%, #c96a5a 50%, #a33a2e 100%);
+    }
+    .banner-02 {
+      background: linear-gradient(90deg, #c99b1e 0%, #f7e36b 50%, #c99b1e 100%);
+    }
+    .banner-03 {
+      background: linear-gradient(90deg, #2f7a6b 0%, #9fd8c0 50%, #2f7a6b 100%);
+    }
+    .banner-04 {
+      background: linear-gradient(90deg, #6b5e52 0%, #d6cdbf 50%, #6b5e52 100%);
+    }
+
+    /* 圆片编号颜色 */
+    .disc-01 .disc-number { color: #a33a2e; }
+    .disc-02 .disc-number { color: #b8860b; } /* 深金黄 */
+    .disc-03 .disc-number { color: #2f7a6b; }
+    .disc-04 .disc-number { color: #6b5e52; }
+
+    /* 响应式：中等宽度 (页面比横幅宽但不到1.3倍) */
+    @media (max-width: 624px) and (min-width: 481px) {
+      .banner-stack {
+        --gap-narrow: calc(var(--banner-height) * 0.3); /* 缝隙拉大 */
+      }
+      .banner-item.left-offset,
+      .banner-item.right-offset {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .banner-item::after {
+        width: 60%;
+        left: 20%;
+        right: 20%;
+      }
+      /* 圆片收进横幅，贴住原来那一头 */
+      .banner-item.left-offset .disc-wrapper {
+        right: 0;
+        left: auto;
+      }
+      .banner-item.right-offset .disc-wrapper {
+        left: 0;
+        right: auto;
+      }
+      .text-content {
+        width: var(--text-area-medium);
+        padding-left: calc(var(--banner-width) / 20);
+      }
+      .title-row {
+        font-size: calc(var(--banner-height) * 0.4 / 1.5); /* 标题1.5倍 */
+      }
+      .description {
+        font-size: calc(var(--banner-height) * 0.4 / 1.5 / 1.5);
+      }
+    }
+
+    /* 窄屏：页面比横幅还窄 */
+    @media (max-width: 480px) {
+      body {
+        padding: 0.5rem 0;
+      }
+      .banner-stack {
+        --banner-width: 100vw;
+        --banner-height: auto;
+        --gap-narrow: 8px;
+        --offset: 0;
+        --disc-diameter: 0px; /* 圆片隐藏 */
+        --disc-overhang: 0;
+        --disc-top-overhang: 0;
+        --text-side-padding: 2vw;
+        --text-area-wide: 100%;
+        --text-area-medium: 100%;
+        --title-scale-wide: 1.5;
+        --title-scale-medium: 1.5;
+        --title-scale-narrow: 1.5;
+        --number-scale-narrow: 2.5;
+        --title-scale-extra-narrow: 1.125;
+        --body-scale-extra-narrow: 0.75;
+      }
+      .banner-item {
+        width: 100%;
+        height: auto;
+        min-height: 120px;
+        margin-bottom: var(--gap-narrow);
+        border-radius: 0;          /* 四角直角 */
+      }
+      .banner-item.left-offset,
+      .banner-item.right-offset {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .banner {
+        border-radius: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 2vw;
+        height: auto;
+      }
+      .disc-wrapper {
+        display: none;            /* 圆片不再显示 */
+      }
+      .text-content {
+        width: 100%;
+        padding-left: 0;
+        height: auto;
+      }
+      .title-row {
+        font-size: calc(1rem * 1.5);
+        margin-bottom: 0.3rem;
+      }
+      .description {
+        font-size: 1rem;
+        width: 100%;
+      }
+      /* 编号白色，放在左上角 */
+      .banner-item::before {
+        content: attr(data-number);
+        position: absolute;
+        top: 0.8rem;
+        left: 2vw;
+        font-size: calc(1rem * 2.5);
+        font-weight: 300;
+        color: white;
+        z-index: 25;
+        line-height: 1;
+      }
+      /* 隐藏原有圆片编号 */
+      .disc-number {
+        display: none;
+      }
+      /* 调整标题图标大小 */
+      .title-icon {
+        font-size: 1.2em;
+      }
+    }
+
+    /* 极窄：不到横幅宽度一半左右 */
+    @media (max-width: 240px) {
+      .banner-item::before {
+        font-size: calc(1rem * 1.875); /* 2.5 * 0.75 */
+      }
+      .title-row {
+        font-size: calc(1rem * 1.125); /* 1.5 * 0.75 */
+      }
+      .description {
+        font-size: 0.75rem;
+      }
+      .title-icon {
+        font-size: 1em;
+      }
+    }
+
+    /* 确保宽屏下圆片压住上一条横幅 */
+    .banner-item:not(:first-child) .disc-wrapper {
+      z-index: 30;
+    }
+    .banner-item:first-child .disc-wrapper {
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner-stack">
+    <!-- 01 红色，偏左，圆片在右端 -->
+    <div class="banner-item left-offset" data-number="01">
+      <div class="banner banner-01">
+        <div class="disc-wrapper disc-01">
+          <div class="disc"><span class="disc-number">01</span></div>
+        </div>
+        <div class="text-content">
+          <div class="title-row">
+            <span class="title-icon">🖱️</span>
+            <span class="title-text">gingerbread</span>
+          </div>
+          <div class="description">Cake cookie lemon drops muffin sugar plum. Liquorice pudding sugar plum topping macaroon pie chocolate.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 金黄，偏右，圆片在左端 -->
+    <div class="banner-item right-offset" data-number="02">
+      <div class="banner banner-02">
+        <div class="disc-wrapper disc-02">
+          <div class="disc"><span class="disc-number">02</span></div>
+        </div>
+        <div class="text-content">
+          <div class="title-row">
+            <span class="title-icon">✔️</span>
+            <span class="title-text">ice cream</span>
+          </div>
+          <div class="description">Cake muffin donut chocolate cake jelly sesame snaps wafer tart pie sweet roll muffin chupa chups.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 青绿，偏左，圆片在右端 -->
+    <div class="banner-item left-offset" data-number="03">
+      <div class="banner banner-03">
+        <div class="disc-wrapper disc-03">
+          <div class="disc"><span class="disc-number">03</span></div>
+        </div>
+        <div class="text-content">
+          <div class="title-row">
+            <span class="title-icon">➕</span>
+            <span class="title-text">lava cake</span>
+          </div>
+          <div class="description">Cake cookie lemon drops muffin sugar plum. Liquorice pudding sugar plum topping macaroon pie chocolate.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 灰褐，偏右，圆片在左端 -->
+    <div class="banner-item right-offset" data-number="04">
+      <div class="banner banner-04">
+        <div class="disc-wrapper disc-04">
+          <div class="disc"><span class="disc-number">04</span></div>
+        </div>
+        <div class="text-content">
+          <div class="title-row">
+            <span class="title-icon">⭐</span>
+            <span class="title-text">macaroon</span>
+          </div>
+          <div class="description">Cake muffin donut chocolate cake jelly sesame snaps wafer tart pie sweet roll muffin chupa chups.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
