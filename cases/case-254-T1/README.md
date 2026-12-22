@@ -1,6 +1,6 @@
 # CSS Lighthouse Scene
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；`review_20261124/` 暂时保留。第一步 [input_full.json](input_full.json) 已写，等用户审核。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`（本次核对未改动；窄屏遮挡用户定为保留现状，另两处视口相关的现象待用户看，见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿（`versions/pre-dec054/`）已删除（git 历史里可查），**不要参照它们写新版**；入库时的核对记录 `review_20261124/` 也已按用户要求删除（用户原话：旧记录可以删掉）。第一步 [input_full.json](input_full.json) 用户已通过（用户原话：可以，开始第二步）。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到的 input 与 input_problem.md 已过时。
 
 来源：<https://codepen.io/agathaco/pen/JaGQPr>（作者 agathaco，CodePen 公开作品，默认 MIT 许可）
 
@@ -21,7 +21,7 @@
 
 ## GT 相对来源的改动（2026-11-24，duet）
 
-`ground_truth.html` 由 `source.html` 复制后只做以下改动，场景结构、颜色、尺寸、位置都不动（完整差异见 [review_20261124/source_to_gt.diff](review_20261124/source_to_gt.diff)）：
+`ground_truth.html` 由 `source.html` 复制后只做以下改动，场景结构、颜色、尺寸、位置都不动（完整差异原在 `review_20261124/source_to_gt.diff`，已删除，git 历史可查）：
 
 | 改动 | 原因 |
 |---|---|
@@ -35,7 +35,7 @@
 - **作品价值提醒：** 来源的看点之一是灯塔光束来回扫动、帆船驶过的持续动画，GT 去掉后只剩静态夜景（灯塔、光束、远山交叠、海面、月亮、帆船的前后层次）。按“能做的照做”处理，是否仍收录请用户定，见 [input_problem.md](input_problem.md)。
 - **交互：** 来源没有任何交互，GT 也没有。
 - **档位复核：** GT 无任何动态、没有交互，按难度模型 v2.1 为 **T1**，已用 `registry.py retier` 由暂定 T2 改为 T1（目录名随之改为 `case-254-T1`），`classification.json` 的 `tier_status`、`tier_basis`、`tier_note` 已手动同步。
-- **渲染核对：** 云端浏览器 1280、500 宽截图，画面静止、无渲染问题；500 宽时灯塔按固定像素占去大半画面（来源如此，未改）。详见 [review_20261124/static_check.md](review_20261124/static_check.md)，截图测量脚本为 [review_20261124/shot_gt.py](review_20261124/shot_gt.py)。
+- **渲染核对：** 云端浏览器 1280、500 宽截图，画面静止、无渲染问题；500 宽时灯塔按固定像素占去大半画面（来源如此，未改）。原记录 `review_20261124/` 已删除；新的核对见 [review_20261222/static_check.md](review_20261222/static_check.md)。
 
 ## GT 核对（2026-12-22）
 
