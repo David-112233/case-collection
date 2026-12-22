@@ -1,6 +1,6 @@
 # Responsive infographic/ CSS variables, grid layout
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，已重新确认 GT（[review_20261222](review_20261222/static_check.md)，GT 未改，两处待用户决定），并写好第一步 [input_full.json](input_full.json)，等用户审核。旧流程的 `input.json`、规则草稿和 `input_problem.md` 已删除（git 历史里可找回）；旧的 GT 记录 `review_20261124/` 暂时保留。本文下面“input 草稿（2026-11-24）”一节已过时。
 
 来源：<https://codepen.io/thebabydino/pen/eQvWLB>（作者 thebabydino，CodePen 公开作品，默认 MIT 许可）
 
@@ -32,6 +32,6 @@
 - **档位复核：** GT 无动态、无交互，仍为 **T1**，目录名不变。
 - **自检：** 见 [review_20261124/static_check.md](review_20261124/static_check.md)。已用云端浏览器经 raw.githack.com 在 1280、600、500 宽下核对：KoHo 字体和背景图都加载，宽屏胶囊卡片与窄屏横条两套版式渲染正常，GT 不需要修改。
 
-## input 草稿（2026-11-24，duet）
+## input 草稿（2026-11-24，duet，已过时）
 
-[input.json](input.json) 由 GT 和渲染截图写出，写了宽屏、窄屏两套版式，等用户审核 GT 与 input。取舍和待定问题见 [input_problem.md](input_problem.md)。
+旧流程的 input.json 和 input_problem.md 已于 2026-12-22 删除，见上方说明。
