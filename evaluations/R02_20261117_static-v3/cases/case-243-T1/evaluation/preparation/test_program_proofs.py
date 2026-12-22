@@ -1,0 +1,76 @@
+"""Local directed checks for case-243 program proofs and the scene-region zoom (0 API).
+
+Runs the probe on GT and on synthetic mutations of GT written to a temporary directory; never reads
+model outputs. Mutations edit GT text only to build the synthetic pages; the probe never uses class names.
+"""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CASE = HERE.parents[1]
+ROOT = HERE.parents[5]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT))
+import case_program_proofs as proofs
+
+IDS = ["SR-1.1.C3", "DR-M1.C1"]
+assert set(IDS) == proofs.PROGRAM_IDS
+
+
+def probe(html_text):
+    work = Path(tempfile.mkdtemp(prefix="c243t_"))
+    (work / "s.html").write_text(html_text, encoding="utf-8")
+    (work / "req.json").write_text(json.dumps({"html": str(work / "s.html"), "viewports": proofs.VIEWPORTS,
+                                               "dynamic_viewport": proofs.VIEWPORTS["desktop"]}), encoding="utf-8")
+    subprocess.run([sys.executable, "-I", str(HERE / "case_page_facts.py"), str(work / "req.json"), str(work / "f.json")],
+                   check=True, timeout=300)
+    facts = json.loads((work / "f.json").read_text(encoding="utf-8"))
+    return {eid: proofs.decide_row(eid, facts) for eid in IDS}, facts
+
+
+def summary(results):
+    return {eid: (r[0] if r else "JUDGE") for eid, r in results.items()}
+
+
+gt = (CASE / "ground_truth.html").read_text(encoding="utf-8")
+cases = {
+    "gt": (gt, {"SR-1.1.C3": "PASS", "DR-M1.C1": "PASS"}),
+    "scrolls": (gt.replace("overflow: hidden;", "overflow: auto; min-height: 1600px;", 1),
+                {"SR-1.1.C3": "FAIL"}),
+    "spins": (gt.replace("</style>", "article{animation:s 4s linear infinite}@keyframes s{to{rotate:0 0 1 360deg}}</style>", 1),
+              {"DR-M1.C1": "FAIL"}),
+}
+report = {}
+ok = True
+for name, (html, expected) in cases.items():
+    results, facts = probe(html)
+    got = summary(results)
+    match = all(got[k] == v for k, v in expected.items())
+    ok &= match
+    report[name] = {"got": got, "expected": expected, "match": match,
+                    "dynamic": facts.get("dynamic"), "scroll": {k: v["scroll"] for k, v in facts["viewports"].items()}}
+
+# scene-region zoom on the GT screenshot
+import light_content_zoom as zoom
+from PIL import Image
+sys.path.insert(0, str(HERE))
+import swiftshader_launch
+swiftshader_launch.install()
+from playwright.sync_api import sync_playwright
+work = Path(tempfile.mkdtemp(prefix="c243z_"))
+with sync_playwright() as pw:
+    b = pw.chromium.launch(channel="chromium", headless=True)
+    page = b.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+    page.goto((CASE / "ground_truth.html").resolve().as_uri()); page.wait_for_timeout(800)
+    page.screenshot(path=str(work / "gt.png")); b.close()
+with Image.open(work / "gt.png") as im:
+    box = zoom.region_box(im, {"region_fraction": [0.15, 0.0, 0.85, 0.75]})
+report["zoom_region_box_gt_1280"] = box
+ok &= box == (192, 0, 1088, 600)
+report["all_match"] = bool(ok)
+(HERE / "technical_tests_program_proofs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(json.dumps({k: (v.get("got") if isinstance(v, dict) else v) for k, v in report.items()}, ensure_ascii=False))
+sys.exit(0 if ok else 1)
