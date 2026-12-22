@@ -42,6 +42,9 @@ GT_BASIS = {
 ADJ = {
     'GT': {},   # filled in main(): every UNRESOLVED GT row, judged by Claude
     'kimi-k3': {
+        'SR-08.C10': ('FAIL', 'light', 0.25,
+                      '二次复核：Judge 判轻 0.5。圆片在卡片里竖直居中、比标题行低，与 SR-08.C9“不在标题这一行”是同一观察；'
+                      '圆片不在标题行时无法与标题行对齐，按依赖政策记轻档 0.25'),
         'SR-08.C11': ('PASS', None, 0,
                       'Judge 说圆片与标题之间有“明显的大段空白”。复核：375 宽时圆片右边到标题左边约 10 像素，圆片 24、标题 20 号字，空隙很小；'
                       '圆片不在标题这一行，已由 SR-08.C9、C10 扣过'),
@@ -77,31 +80,34 @@ ADJ = {
         'SR-08.C3': ('FAIL', 'light', 0.25, '依赖：窄屏没有彩色细线（SR-04.C6）'),
         'SR-08.C4': ('FAIL', 'light', 0.25, '依赖：窄屏没有外框（SR-04.C2）'),
         'SR-08.C5': ('FAIL', 'light', 0.25, '依赖：窄屏没有彩色细线（SR-04.C6）'),
+        'SR-08.C13': ('DUPLICATE', None, 0,
+                      '二次复核：Judge 判重 1.3（说明被横幅底边截断、没有折行）。源码窄屏 .b-desc 是 width:100%、没有 nowrap，'
+                      '本来会折行；看到的截断是横幅高度塌成 0、下一条盖上来，与 SR-01.C4 是同一事实，记在 SR-01.C4'),
         'SR-08.C12': ('FAIL', 'light', 0.5,
                       '结论对：说明文字 padding-left:30，缩进在标题下而不是从左边开始。与 kimi 同一现象，取同值 0.5'),
     },
     'deepseek-v4-pro-0813': {
-        'SR-01.C9': ('FAIL', 'light', 0.5,
-                     'Judge 判 PASS。复核：1280 宽时横幅约 620×64，宽约为高的 9.7 倍，明显比“六倍多”细长（文字因此挤出横幅上下边）'),
+        'SR-01.C9': ('PASS', None, 0,
+                     '二次复核：首轮把截图像素当成了页面尺寸。1280 宽时横幅约 395×64（CSS 像素），宽约为高的 6.2 倍，符合“六倍多”；Judge 的 PASS 成立'),
         'SR-02.C5': ('DUPLICATE', None, 0, 'Judge 说窄屏编号是一位数。源码是“01”，窄屏圆片有一半伸出页面左边，“0”被裁掉；记在 SR-08.C9'),
         'SR-02.C6': ('DUPLICATE', None, 0, '同上，“02”被页面左边裁掉，记在 SR-08.C9'),
         'SR-02.C7': ('DUPLICATE', None, 0, '同上，“03”被页面左边裁掉，记在 SR-08.C9'),
         'SR-02.C8': ('DUPLICATE', None, 0, '同上，“04”被页面左边裁掉，记在 SR-08.C9'),
-        'SR-02.C9': ('FAIL', 'light', 0.5, 'Judge 判 PASS。窄屏（375 宽）四张卡片里标题和说明都看不见，只有空白卡片；宽屏“gingerbread”正确'),
-        'SR-02.C10': ('FAIL', 'light', 0.5, '同上，窄屏看不见“brownie”'),
-        'SR-02.C11': ('FAIL', 'light', 0.5, '同上，窄屏看不见“ice cream”'),
-        'SR-02.C12': ('FAIL', 'light', 0.5, '同上，窄屏看不见“lava cake”'),
-        'SR-02.C13': ('FAIL', 'light', 0.5, '同上，窄屏看不见第一条说明'),
-        'SR-02.C14': ('FAIL', 'light', 0.5, '同上，窄屏看不见第二条说明'),
-        'SR-02.C15': ('FAIL', 'light', 0.5, '同上，窄屏看不见第三条说明'),
-        'SR-02.C16': ('FAIL', 'light', 0.5, '同上，窄屏看不见第四条说明'),
+        'SR-02.C9': ('FAIL', 'light', 0.3, 'Judge 判 PASS。窄屏（375 宽）文字是静态元素，被绝对定位的外框、底板盖住，四张卡片里标题和说明都看不见；宽屏“gingerbread”正确。两个视口错一个，与 qwen 窄屏编号不显示同取 0.3'),
+        'SR-02.C10': ('FAIL', 'light', 0.3, '同上，窄屏看不见“brownie”'),
+        'SR-02.C11': ('FAIL', 'light', 0.3, '同上，窄屏看不见“ice cream”'),
+        'SR-02.C12': ('FAIL', 'light', 0.3, '同上，窄屏看不见“lava cake”'),
+        'SR-02.C13': ('FAIL', 'light', 0.3, '同上，窄屏看不见第一条说明'),
+        'SR-02.C14': ('FAIL', 'light', 0.3, '同上，窄屏看不见第二条说明'),
+        'SR-02.C15': ('FAIL', 'light', 0.3, '同上，窄屏看不见第三条说明'),
+        'SR-02.C16': ('FAIL', 'light', 0.3, '同上，窄屏看不见第四条说明'),
         'SR-03.C5': ('PASS', None, 0, 'Judge 说窄屏没有投影。复核：每张卡片下方都有一道占满宽度的浅灰长条影子，是长方形'),
         'SR-04.C1': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。复核宽屏截图：横幅只有右端是半圆，左端是直角的方头，不是两头都是半圆的胶囊'),
         'SR-07.C4': ('FAIL', 'medium', 1.0,
                      'Judge 判 PASS。复核左段放大图：标签斜边从左下斜向右上（上端在右、下端在左），方向与 input 相反'),
-        'SR-07.C6': ('FAIL', 'light', 0.5,
-                     'Judge 判 PASS。斜边下端约在横幅宽度的十分之一处，明显偏左（应约十分之三）；上端约五分之一，按“约七分之一”不算明显偏离'),
+        'SR-07.C6': ('DUPLICATE', None, 0,
+                     '二次复核：首轮量错。斜边两端约在横幅宽度的 0.17 和 0.29 处，跨度与 input（七分之一到十分之三）相符，只是上下端对调；这是 SR-07.C4 方向相反的同一事实，记在 SR-07.C4'),
         'SR-06.C17': ('PASS', None, 0, '源码窄屏编号 12px、说明 13px，宽屏 17.9 对 16，都大致相同'),
         'SR-08.C8': ('PASS', None, 0, '窄屏圆片 24px，标题 16 号字、行高约 19，大致同高'),
         'SR-08.C9': ('FAIL', 'medium', 0.8,
@@ -118,7 +124,7 @@ ADJ = {
 NOTES = {
     'GT': 'GT 门禁全过（外链脚本已于 12-22 按用户决定删除）。Judge API 在 1 元上限内判了 23 条（0.261 元，下一次调用的预留会超上限），全部 PASS；其余 75 条由 Claude 按 GT 实测判，全部 PASS。',
     'qwen3.8-max': '宽屏基本对；窄屏 800 宽以下横幅高度塌成 0，外框和细线不显示、四条内容叠在一起、编号字号设为 0。',
-    'deepseek-v4-pro-0813': '宽屏横幅挤成细长条、左端方头、间隔为 0、标签斜边方向反了；窄屏标题和说明都看不见，圆片一半伸出页面左边。',
+    'deepseek-v4-pro-0813': '宽屏横幅只有三成页宽、文字挤出横幅、左端方头、间隔为 0、标签斜边方向反了；窄屏标题和说明都看不见，圆片一半伸出页面左边。',
 }
 
 
@@ -179,7 +185,7 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'REFERENCE_ONLY' if model == 'GT' else 'PENDING_USER_CONFIRMATION'}
+            'status': 'REFERENCE_ONLY' if model == 'GT' else 'PENDING_USER_CONFIRMATION', 'review_pass': 2}
         if model in NOTES:
             out['subjects'][model]['note'] = NOTES[model]
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
