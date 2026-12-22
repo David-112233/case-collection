@@ -1,6 +1,6 @@
 # CSS 3D Studio Room (Mine! 😅)
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`；GT 已确认，第一步 `input_full.json` 已写，等用户审核。旧流程的 `input.json`、规则草稿、`input_problem.md` 和 `review_20261124/` 已于 2026-12-22 按用户要求删除（git 历史可查），确认 GT 的新记录见 [review_20261222/gt_check.md](review_20261222/gt_check.md)。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`；GT 已确认；第一步 `input_full.json` 经用户审核通过（原话：“可以，开始第二步。”）；第二步规则草稿已写，等用户审核。旧流程的 `input.json`、规则草稿、`input_problem.md` 和 `review_20261124/` 已于 2026-12-22 按用户要求删除（git 历史可查），确认 GT 的新记录见 [review_20261222/gt_check.md](review_20261222/gt_check.md)。
 
 来源：<https://codepen.io/jh3y/pen/XWdQBRx>（作者 jh3y，CodePen 公开作品，默认 MIT 许可）
 
@@ -56,3 +56,7 @@ GT 保留两个“点击切换并保持状态”的开关（灯光、缩放）�
 ## input
 
 第一步 [input_full.json](input_full.json)（2026-12-22）由确认后的 GT 写出，等用户审核。
+
+## 规则
+
+第二步规则草稿 [rules_drafts/manual_v1/](rules_drafts/manual_v1/)（2026-12-22）：依据 input_full，28 条 Requirement、242 条条件，合并清单和待定事项见 [review.md](rules_drafts/manual_v1/review.md)。模块上限待用户定。
