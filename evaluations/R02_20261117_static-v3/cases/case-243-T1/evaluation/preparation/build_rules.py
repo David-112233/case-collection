@@ -1,4 +1,4 @@
-"""Builds cases/case-243-T1/rules_drafts/manual_v2/ from input_full.json (2026-12-22, step 2 of Rong's four-step workflow).
+"""Builds cases/case-243-T1/rules_drafts/manual_v1/ from input_full.json (2026-12-22, step 2 of the case-construction flow, DEC-054).
 
 Rules come from the full requirement list (input_full.json), one condition per fact that can fail on its own; the same check on
 parallel objects (four workstations, two posts, two knobs, two tower faces, two dots) is one condition. Requirement ids follow the
@@ -17,11 +17,14 @@ ST = "四个工位分别判，任一看得见的工位不满足即不满足，�
 SIDE = "左右以坐在桌前、面对电脑的人为准（方柱在桌子左端）。"
 D2 = ["desktop"]
 
-def g(cid, quote, target, check, kind="visual", decider="judge", fields=F, **kw):
+def g(cid, quote, target, check, kind="visual", decider="judge", fields=F, refs=None, **kw):
     for part in quote.split("……"):
         if part and part not in "".join(INP[f] if isinstance(INP[f], str) else "".join(INP[f]) for f in ([fields] if isinstance(fields, str) else fields)):
             raise SystemExit(f"quote not in input_full: {cid} {part}")
-    return ev(cid, fields, quote, target, check, kind, decider, **kw)
+    e = ev(cid, fields, quote, target, check, kind, decider, **kw)
+    if refs:
+        e["_refs"] = refs
+    return e
 
 S = [
 # ---------------- 1 页面整体 ----------------
@@ -64,7 +67,7 @@ req("SR-1.4", "static", "视角", "view", [
     objs=["scene"]),
   g("C3", "观者在有纸巾盒的工位四的右前方（以坐在工位四桌前的人为准），大致沿地面方块的一条对角线看过去", "view.direction",
     "有纸巾盒的工位离观者最近，观者从它的右前方看（以坐在这个工位桌前、面对电脑的人为准：能看到它的桌面、抽屉柜正面和右侧面、电脑和键盘的正面）；视线大致沿地面方块的对角线，地面呈斜放的菱形而不是正对观者的梯形。纸巾盒工位不是最近的、从它的左侧或背后看的、正对地面一条边看的，不满足，按出错的项数在档内取值。" + VIS,
-    objs=["workstation4", "floor"], note="5.5.1“离观者最近，观者从它的右前方斜上方看”是同一事实，由本条判定。各工位离观者远近、正对还是背对观者（5.2.1–5.5.1）由本条和 SR-5.1 推出，不另立条件。"),
+    objs=["workstation4", "floor"], refs=["1.4", "5.5.1"], note="5.5.1“离观者最近，观者从它的右前方斜上方看”是同一事实，由本条判定。各工位离观者远近、正对还是背对观者（5.2.1–5.5.1）由本条和 SR-5.1 推出，不另立条件。"),
   g("C4", "地面离观者最近的角在视口下边之外，最远的角藏在工位后面", "floor.corners",
     "地面离观者最近的角在视口下边之外（看不到），最远的角被工位挡住。近角落在视口内或远角露在工位外面的，不满足，按出错的项数在档内取值。",
     objs=["floor"]),
@@ -115,10 +118,12 @@ req("SR-3.1", "static", "方柱整体", "tower", [
     "方柱高约为宽度的三倍多。明显更矮（不到宽度的两倍半）或更高（超过宽度的五倍）的，不满足。", "geometry", objs=["tower"]),
   g("C6", "顶端比隔板顶端略低一点", "tower.top_vs_panel",
     "方柱顶端比隔板顶端略低一点，两者高度相近。方柱比隔板高、或明显矮很多（低于隔板高度的四分之三）的，不满足。",
-    "geometry", objs=["tower", "workstations"], note="4.4.2“顶端略高于方柱顶端”是同一事实，由本条判定。"),
+    "geometry", objs=["tower", "workstations"], refs=["3.1", "4.4.2"], note="4.4.2“顶端略高于方柱顶端”是同一事实，由本条判定。"),
   g("C7", "白色", "tower.color",
     "方柱是白色（侧面因明暗略带灰仍算白）。灰色、米色或其他颜色的不满足。", "computed_color", objs=["tower"],
     note="3.2 顶面“白色”、3.4 侧面“白色”是同一事实，由本条判定。"),
+  g("C8", "横截面为正方形，棱角分明，没有圆角", "tower.corners",
+    "方柱棱角分明，竖棱和顶面的边都是直角，没有圆角。明显倒圆的不满足。", objs=["tower"], refs=["3.1"]),
 ]),
 req("SR-3.3", "static", "方柱底座", "tower.base", [
   g("C1", "方柱底部一圈浅灰色底座", "tower.base.presence",
@@ -149,7 +154,11 @@ req("SR-3.4", "static", "方柱侧面", "tower.faces", [
 req("SR-4.1", "static", "工位组成", "workstations", [
   g("C1", "每个工位由一块竖立的隔板、一张贴着隔板的桌面、桌下挂着的抽屉柜、桌上的电脑和键盘、地上的椅垫组成", "workstations.parts",
     "每个工位都有一块隔板、一张桌面、一个抽屉柜、一台电脑、一块键盘和一块椅垫，各一个。" + ST + " 缺或多的部件按个数在档内取值。",
-    objs=["workstations"], note="六种部件的“存在和数量”（4.3.1–4.8.1）合为一条：并列对象、同一检查。浅青色薄板几乎看不见，单列 SR-4.2，不并入本条。"),
+    objs=["workstations"], refs=["4.1", "4.3.1", "4.4.1", "4.5.1", "4.6.1", "4.7.1", "4.8.1"], note="六种部件的“存在和数量”（4.3.1–4.8.1）合为一条：并列对象、同一检查。浅青色薄板几乎看不见，单列 SR-4.2，不并入本条。"),
+  g("C2", "棱角分明，没有圆角", "workstations.corners",
+    "桌面、隔板、抽屉柜、键盘、显示器外壳和纸巾盒都棱角分明，没有圆角。" + ST + " 六种部件一并判，出现明显圆角的部件越多，档内扣得越多。",
+    objs=["workstations"], refs=["4.3.4", "4.4.4", "4.6.4", "4.7.4", "4.8.6", "5.5.3"],
+    note="同一要求作用在六种部件上，同属工位模块，合为一条。椅垫本来就是圆角矩形，不在此列。"),
 ]),
 req("SR-4.2", "static", "浅青色薄板", "workstation.holder", [
   g("C1", "竖放在抽屉柜内的后下部，几乎完全被抽屉柜包住，只在柜子后下角露出一小点", "holder.position",
@@ -159,7 +168,7 @@ req("SR-4.2", "static", "浅青色薄板", "workstation.holder", [
 req("SR-4.3", "static", "桌面", "workstation.desk", [
   g("C1", "后边贴着隔板朝前的一面", "desk.against_panel",
     "桌面的后边贴着隔板朝前的一面，两者长边平行、没有明显的缝或错位。" + ST,
-    "geometry", objs=["workstations"], note="4.4.2“竖立在工位后边，长边与桌子长边平行”是同一事实，由本条判定。"),
+    "geometry", objs=["workstations"], refs=["4.3.2", "4.4.2"], note="4.4.2“竖立在工位后边，长边与桌子长边平行”是同一事实，由本条判定。"),
   g("C2", "离地高度约为隔板顶端高度的三分之二，大约在隔板高度的中间", "desk.height",
     "桌面离地高度约为隔板顶端高度的三分之二，落在隔板高度的中间一带。明显贴地、或接近隔板顶端的，不满足。" + ST, "geometry", objs=["workstations"]),
   g("C3", "长度与隔板相同", "desk.length",
@@ -201,8 +210,6 @@ req("SR-4.5", "static", "椅垫", "workstation.mat", [
     "椅垫平铺在地面上（贴地、没有厚度或很薄），位于桌子前方。立起来、悬空或在桌子后方的，不满足。" + ST, objs=["workstations"]),
   g("C2", "正对电脑和键盘、略偏左", "mat.alignment",
     "椅垫大致正对电脑和键盘，略偏左。" + SIDE + "明显偏到桌子右端（抽屉柜一侧）的不满足。" + ST, "geometry", objs=["workstations"]),
-  g("C3", "靠桌子的一小部分伸到桌子底下", "mat.under_desk",
-    "椅垫靠桌子的一小部分伸到桌子底下（被桌面盖住）。完全在桌子外面、或大部分在桌子底下的，不满足。" + ST, "geometry", objs=["workstations"]),
   g("C4", "宽约为桌面长度的四成多", "mat.width",
     "椅垫宽约为桌面长度的四成多。明显更窄（不到四分之一）或更宽（超过三分之二）的，不满足。" + ST, "geometry", objs=["workstations"]),
   g("C5", "前后长度与桌面深度相当", "mat.length",
@@ -347,8 +354,6 @@ req("SR-4.8.7", "static", "显示器前面板", "computer.front", [
   g("C3", "上、下、左三边较窄，右边框很宽，约占面板宽度的四成", "computer.front.bezel_widths",
     "边框上、下、左三边较窄，右边框很宽，约占面板宽度的四成。" + SIDE + "四边一样宽、宽边在左或宽边很窄的，不满足。" + ST, "geometry", objs=["workstations"]),
   g("C4", "浅蓝色屏幕", "computer.front.screen_color", "屏幕是浅蓝色。" + ST, "computed_color", objs=["workstations"]),
-  g("C5", "屏幕偏左", "computer.front.screen_position", "屏幕在面板里偏左。" + SIDE + ST, "geometry", objs=["workstations"],
-    note="与 C3 右边框很宽相关，但宽边框可单独做错（例如四边都宽），分开判。"),
   g("C6", "约占面板宽度的一半、高度的三分之二", "computer.front.screen_size",
     "屏幕约占面板宽度的一半、高度的三分之二。明显更大（几乎占满）或更小（不到三分之一）的，不满足。" + ST, "geometry", objs=["workstations"]),
   g("C7", "四周较暗，中间偏上有一点高光", "computer.front.screen_light",
@@ -373,16 +378,16 @@ req("SR-5.1", "static", "工位排列", "arrangement", [
 req("SR-5.2", "static", "工位一、工位三的椅垫", "workstations.mats_hidden", [
   g("C1", "桌面、键盘、抽屉柜、椅垫都被隔板挡住……键盘和椅垫几乎看不见", "mats.hidden",
     "工位一（隔着方柱与纸巾盒工位相对、离观者最远）和工位三（便签工位）的椅垫基本看不见：工位一的椅垫完全被挡住，工位三的椅垫至多露出很小的一角（不到椅垫的十分之一）。两个工位一并判，任一工位的椅垫明显露出的，不满足，按出错的工位数在档内取值。",
-    "visual", objs=["workstation1", "workstation3"],
+    "visual", objs=["workstation1", "workstation3"], refs=["5.2.2", "5.4.2"],
     note="用户 2026-12-22 要求把椅垫露出程度的差别写回 input 并设详细条件（最终 input 5.2）。两个工位的要求都是“基本看不见”，合为一条。"),
 ]),
 req("SR-5.3", "static", "工位二的椅垫", "workstation2.mat", [
   g("C1", "隔板下沿与地面之间的空隙里露出一小部分椅垫", "workstation2.mat.where",
     "工位二（纸巾盒工位左边、背对观者的工位）的椅垫是从隔板下沿与地面之间的空隙里露出来的（露出的部分在隔板下沿下方的地面上）。从隔板上方、侧面或别处露出的，或完全看不见的，不满足。",
-    "visual", objs=["workstation2"]),
+    "visual", objs=["workstation2"], refs=["5.3.2"]),
   g("C2", "隔板下沿与地面之间的空隙里露出一小部分椅垫", "workstation2.mat.amount",
     "工位二的椅垫只露出一小部分，大部分被隔板挡住（露出的面积明显不到椅垫的一半）。整块或大半块露出的，不满足。",
-    "visual", objs=["workstation2"], note="与 C1 分开：位置对但露出过多、或露出量对但从别处露出，都能单独出错。"),
+    "visual", objs=["workstation2"], refs=["5.3.2"], note="与 C1 分开：位置对但露出过多、或露出量对但从别处露出，都能单独出错。"),
 ]),
 req("SR-5.4", "static", "便签", "workstation3.note", [
   g("C1", "贴在隔板朝桌子一面的上部、从右端算起约三分之一处", "note.position",
@@ -415,7 +420,7 @@ req("SR-5.5", "static", "纸巾盒", "workstation4.tissue", [
   g("C9", "露出一小片白色纸巾", "tissue.sheet", "开口里露出一小片白色纸巾。" + VIS, objs=["workstation4"], note="纸巾很小，可能难判。"),
   g("C10", "桌子前方地上的椅垫", "workstation4.mat.visible",
     "工位四（纸巾盒工位）的椅垫整块露在桌子前方的地上，轮廓完整，没有被桌子、抽屉柜或其他工位挡住。只露出一部分或看不见的，不满足。",
-    "visual", objs=["workstation4"], note="用户 2026-12-22 要求写回椅垫露出程度（最终 input 5.2）。"),
+    "visual", objs=["workstation4"], refs=["5.5.2"], note="用户 2026-12-22 要求写回椅垫露出程度（最终 input 5.2）。"),
 ]),
 ]
 
@@ -433,45 +438,70 @@ modules = [
   {"id": "M4", "name": "工位（共同构造、排列与独有小物件）", "cap": 8.5, "requirements": ["SR-4.1", "SR-4.2", "SR-4.3", "SR-4.4", "SR-4.5", "SR-4.6", "SR-4.7", "SR-4.8", "SR-4.8.4", "SR-4.8.5", "SR-4.8.6", "SR-4.8.7", "SR-5.1", "SR-5.2", "SR-5.3", "SR-5.4", "SR-5.5"]},
 ]
 
+
+# ---- renumber the two requirements that lost a condition, and attach input_full_refs ----
+RENUM = {}
+for r in S + D:
+    if r["id"] in ("SR-4.5", "SR-4.8.7"):
+        for k, e in enumerate(r["mandatory_evidence"], 1):
+            new = f"C{k}"
+            if e["id"] != new:
+                RENUM[f'{r["id"]}.{e["id"]}'] = f'{r["id"]}.{new}'
+                e["id"] = new
+for r in S + D:
+    default = ["motion_constraints"] if r["id"].startswith("DR") else [r["id"].split("-", 1)[1]]
+    for e in r["mandatory_evidence"]:
+        e["input_full_refs"] = e.pop("_refs", default)
+
+N4 = sum(len(r["mandatory_evidence"]) for r in S if r["id"].startswith("SR-4."))
+
 MERGES = [
-  "四个工位相同的构造（第 4 部分）每个事实只写一条，四个工位一起判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；第 4 部分的 93 条条件都按此合并，而不是乘以 4。",
+  f"四个工位相同的构造（第 4 部分）每个事实只写一条，四个工位一起判，任一看得见的工位不满足即不满足，按出错的工位数在档内取值；第 4 部分的 {N4} 条条件都按此合并，而不是乘以 4。",
   "SR-1.2.C1：地面、方柱、四个工位的存在合为一条。",
   "SR-4.1.C1：隔板、桌面、抽屉柜、电脑、键盘、椅垫六种部件的“存在和数量”合为一条（4.3.1–4.8.1）。",
+  "SR-4.1.C2：桌面、隔板、抽屉柜、键盘、显示器外壳、纸巾盒的“棱角分明，没有圆角”合为一条（同一要求、同属工位模块）。",
   "SR-3.4.C3–C5：方柱两个侧面上的竖条合为一组（位置、大小、颜色各一条）。",
   "SR-4.8.5.C1/C4：左右两根立柱、两个旋钮各合为一条。",
   "SR-4.8.6.C8：外壳左右两个侧面的竖缝线合为一条。",
-  "SR-4.8.7.C9：前面板上两个小圆点合为一条。",
-  "SR-5.2.C1：工位一、工位三的椅垫“基本看不见”合为一条（要求相同）；工位二、工位四的椅垫要求不同，分开写（SR-5.3、SR-5.5.C10）。",
+  "SR-4.8.7.C8：前面板上两个小圆点合为一条。",
+  "SR-5.2.C1：工位一、工位三的椅垫“基本看不见”合为一条（要求相同）。",
   "SR-5.1.C2/C3：四块隔板与方柱的关系、四个“桌子左端顶下一个工位隔板背面”的关系各合为一条。",
   "同一事实只写一条（另一处在 note 里写“由某条判定”）：桌面长度=隔板长度（4.3.3/4.4.3 → SR-4.3.C3）；方柱顶端与隔板顶端（3.1/4.4.2 → SR-3.1.C6）；桌面贴隔板与隔板在工位后边（4.3.2/4.4.2 → SR-4.3.C1）；方柱白色（3.1/3.2/3.4 → SR-3.1.C7）；外壳白色（4.8.6/4.8.6.2/4.8.6.3 → SR-4.8.6.C4）；键盘灰蓝底色与键缝（4.7.5/4.7.6 → SR-4.7.C7）；抽屉柜“向后几乎伸到隔板”与“深度与桌面相同” → SR-4.6.C3；观者方向（1.4/5.5.1 → SR-1.4.C3）；“顶面最亮、侧面略暗”（1.5/3.2/4.6.5 → SR-1.5.C1）；隔板左端靠方柱、桌子左端顶相邻隔板（4.1/5.1 → SR-5.1.C2/C3）。",
+  "由另一条必然带来的结果不单设条件：“屏幕偏左”由“右边框很宽、其余三边窄”（SR-4.8.7.C3）带来，原 SR-4.8.7.C5 已删（用户 2026-12-22 同意）。",
+]
+
+NOT_MERGED = [
+  "工位二与工位四的椅垫露出（SR-5.3、SR-5.5.C10）：要求不同（一小块从空隙露出 / 整块露出），不合并。",
+  "方柱没有圆角（SR-3.1.C8）与工位部件没有圆角（SR-4.1.C2）：要求相同，但分属方柱和工位两个模块，不合并。",
+  "隔板顶面白色（SR-4.4.C8）与两端窄面浅灰（SR-4.4.C9）、桌面顶面近白（SR-4.3.C7）与前沿偏灰（SR-4.3.C8）：同一部件的不同面、颜色不同，不合并。",
+  "便签圆点暗红（SR-5.4.C6）与横线黑色（SR-5.4.C8）：不同对象、颜色不同，不合并。",
+  "旋钮的形状与颜色（SR-4.8.5.C6/C7）分开；轨迹球的“黑色圆形”合为一条（SR-4.7.C12，第二步审核稿已说明）。",
+  "四个工位各自的独有物件（便签、纸巾盒）：对象不同，不合并。",
 ]
 
 OPEN = [
-  "条件很多（{n} 条）。按共享扣分规则每条失败扣 0.5/1/1.5，模块有上限，失败多的模块会很快扣到 0，细节条件之间分不出高低。是否接受，或在第三、四步再取舍。",
-  "不写成条件的 input 句子（由其他条件推出、或无法判定），列在下面“未写成条件的句子”，请确认。",
-  "颜色与形状分开：轨迹球（SR-4.7.C12）我按工作流拆开后又合回一条“黑色圆形”，因为轨迹球很小；旋钮的形状和颜色（SR-4.8.5.C6/C7）、便签圆点与横线的颜色则分开写了。请定统一做法：很小的部件是否把形状和颜色合为一条。",
-  "很淡、很小、可能判不了的条件（note 里写了“可能难判”）：地面斜纹、方柱侧面渐暗、浅青色薄板、椅垫一角略亮、抽屉柜上沿略暗、键盘前倾、外壳收窄和后仰、外壳背面格栅、旋钮中心略亮、纸巾。第四步对 GT 自测时若判不了，按工作流在 GT 和规则中同步处理。",
-  "静止写成 DR-M1（来源 motion_constraints“没有交互，画面一直静止”）；若你删掉这句，DR-M1 跟着删。",
+  "SR-4.6.C4（抽屉柜不着地，离地约为柜高的八成）可能由 SR-4.6.C1（挂在桌面下方、上沿贴着桌面）和 SR-4.6.C6（柜高约为桌面离地高度的一半）必然带来：柜子贴着桌面、高度是桌高的一半，下面的空就约等于柜高。是否删掉 C4？",
+  "条件里的界限（如“不到桌长的六分之一不满足”）按用户 2026-12-22 的选择先保留，第四步再按最终 input 的说法放宽。",
 ]
 
 UNUSED = [
   "1.1“页面铺满视口”：并入 SR-1.1.C1。",
-  "1.4“最远的角藏在工位后面”等：已写入 SR-1.4.C4。",
   "2.2“两条与地面边平行、在中心十字交叉的宽而柔和的暗带，大部分被工位挡住”：露出部分的样子写成 SR-2.2.C1，十字形本身看不出，不单独判。",
   "3.1“看得到顶面和朝向观者的两个侧面……只在工位四桌面下方露出一段”：由视角和摆放推出，不另立。",
   "3.2 顶面“白色，比侧面亮”：分别由 SR-3.1.C7、SR-1.5.C1 判定。",
-  "4.1“隔板右端向外伸到地面中部方块的边上”：地面中部方块的边在画面里看不出，无法判定，没有写；第三步建议删去这句。",
   "4.6.5 抽屉柜“侧面略暗”：由 SR-1.5.C1 判定。",
   "4.8.6.2“左右侧面：白色”、4.8.6.3“顶面：白色”：由 SR-4.8.6.C4 判定。",
+  "4.8.7“浅蓝色屏幕偏左”：由 SR-4.8.7.C3 必然带来，不单设。",
   "5.1“四块隔板在方柱四周两两错开，把地面中部分成四块”：由 SR-5.1.C1、C2 推出。",
   "5.2–5.5 各工位的“位置与朝向”“能看到的部分”：由 SR-1.4.C3、SR-5.1 和第 4 部分推出，不另立；其中椅垫露出多少按用户 2026-12-22 要求单设 SR-5.2、SR-5.3、SR-5.5.C10。",
   "5.4.3“画面里在工位三显示器的正上方”：由透视推出。",
+  "已从 input_full 删去、条件随之删除：4.5.2“靠桌子的一小部分伸到桌子底下”（用户判为错误描述，原 SR-4.5.C3）；4.1“隔板右端向外伸到地面中部方块的边上”（画面里看不出，第二步本无条件）。",
 ]
 
 rc = build(
   "case-243-T1", "T1", S, D, modules,
   "用户 2026-12-22 定：页面整体 0.5、地面 0.5、方柱 0.5、工位 8.5（工位的共同构造与排列、小物件合为一个模块）。",
-  input_note="依据第一步的完整版 input_full.json（2026-12-22，用户检查中）。",
+  input_note="依据第一步的完整版 input_full.json；第四步一致性检查后来源改为最终 input.json。",
   input_file="input_full.json",
   source_policy={
     "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有门禁 G5.n；“画面一直静止”写成 DR-M1。",
@@ -485,10 +515,10 @@ rc = build(
     "left_right": "工位的左右、前后以坐在桌前、面对电脑的人为准：方柱在桌子左端，前方是坐人的一侧。",
     "workstation_parts": "按位置和外形识别部件，不依赖 DOM 结构或类名。"},
   granularity_policy={
-    "facts": "一个能独立失败的事实一条：存在与位置、相对大小、形状、颜色、状态分开。",
-    "members": "同一检查作用在并列对象上合为一条（四个工位、两根立柱、两个旋钮、方柱两个侧面、两个圆点、四块隔板），只判一次、定一档，出错数量只决定档内扣分。",
+    "facts": "一个能独立失败的事实一条：存在与位置、相对大小、形状、颜色、状态分开；由另一条必然带来的结果不单设。",
+    "members": "同一检查作用在并列对象上合为一条（四个工位、两根立柱、两个旋钮、方柱两个侧面、两个圆点、四块隔板、六种部件的直角），只判一次、定一档，出错数量只决定档内扣分；要求不同或分属不同模块的不合并。",
     "same_fact": "同一事实在 input 里出现多次的只写一条，其余在 note 里写由哪条判定；由其他条件推出的句子不另立（见 review 的“未写成条件的句子”）。",
-    "numbering": "Requirement 编号对应 input_full 的层级编号（SR-4.8.7 = input 4.8.7）。"},
+    "numbering": "Requirement 编号对应 input_full 的层级编号（SR-4.8.7 = input 4.8.7）；每条条件的 input_full_refs 写明对应条目。"},
   measure_policy={
     "qualitative_words": "“约”“略”“很”只按明显偏离判不满足；色名只判色系。",
     "visibility": "被挡住、看不清的部分按看得见的部分判，看不见的不因此判不满足。"},
@@ -499,19 +529,32 @@ rc = build(
     {"upstream": "SR-4.8.5.C4", "downstream": ["SR-4.8.5.C5", "SR-4.8.5.C6", "SR-4.8.5.C7", "SR-4.8.5.C8"], "when": "确认没有旋钮时，旋钮的大小、形状、颜色无法成立。"},
   ],
   merge_notes=MERGES,
-  open_points=[o.format(n=sum(len(r["mandatory_evidence"]) for r in S + D)) for o in OPEN],
-  revision="manual_v2", rule_status="DRAFT_PENDING_USER_REVIEW", input_status="input_full_draft",
-  revision_history=[{"revision": "manual_v1", "date": "2026-12-08", "note": "按旧 input.json 写的草稿，保留在 rules_drafts/manual_v1/，本版不参考。"},
-                    {"revision": "manual_v2", "date": "2026-12-22", "note": "四步工作流第二步：依据 input_full.json 重写。"}],
+  open_points=OPEN,
+  revision="manual_v1", rule_status="DRAFT_PENDING_USER_REVIEW", input_status="input_full_draft",
+  revision_history=[{"revision": "pre-dec054 manual_v1", "date": "2026-12-08", "note": "按旧 input.json 写的草稿，已归档到 versions/pre-dec054/rules_drafts/manual_v1/，本版不参考。"},
+                    {"revision": "manual_v1", "date": "2026-12-22", "note": "案例构建流程第二步：依据 input_full.json 写成（用户 07:13Z 通过：“其他没什么问题，继续第三步可以”）；之后按用户要求加椅垫露出 4 条，按前三步审核删 2 条、加没有圆角 2 条、补 input_full_refs。"}],
   cap_status="用户 2026-12-22 定",
-  review_intro="2026-12-22，duet 按四步工作流第二步起草，依据第一步的 input_full.json，等用户审核。未冻结、未对 GT 自测、未调用 Judge 或任何 API。",
+  review_intro="2026-12-22，duet 按案例构建流程（DEC-054）第二步起草，依据 input_full.json；用户已通过第二步，之后按前三步审核修订。未冻结、未对 GT 自测、未调用 Judge 或任何 API。",
   review_date="2026-12-22",
   draft_checked=["source quotes are exact substrings of input_full.json", "one condition per independently failing fact",
                  "parallel-object merging", "same fact written once", "module caps sum to 10", "check_rules.py structural check (against input_full.json)"],
-  draft_not_performed=["GT self-test (step 4)", "final input.json (step 3)", "Judge run", "freeze", "API calls", "model generation or scoring", "user acceptance"],
+  draft_not_performed=["consistency review (step 4)", "GT self-test", "Judge run", "freeze", "API calls", "model generation or scoring", "user acceptance"],
 )
-rv = REPO / 'cases/case-243-T1/rules_drafts/manual_v2/review.md'
+
+# ---- review.md: module counts, not-merged list, hard-to-judge list, sentences without conditions ----
+rv = REPO / 'cases/case-243-T1/rules_drafts/manual_v1/review.md'
 text = rv.read_text()
+byid = {r["id"]: r for r in S + D}
+counts = ["## 各模块条件数", "", "| 模块 | 上限 | 条件数 |", "|---|---:|---:|"]
+for m in modules:
+    counts.append(f"| {m['id']} {m['name']} | {m['cap']:g} | {sum(len(byid[x]['mandatory_evidence']) for x in m['requirements'])} |")
+hard = [f"{r['id']}.{e['id']}（{e['target']}）" for r in S + D for e in r["mandatory_evidence"]
+        if any(w in e.get("note", "") for w in ("难判", "判不了"))]
+extra = "\n".join(counts) + "\n\n## 看似并列但没有合并\n\n" + "\n".join(f"- {t}" for t in NOT_MERGED) + \
+        "\n\n## 较难判定\n\n" + "、".join(hard) + "。第四步对 GT 自测时若判不了，按流程在 GT 和规则中同步处理。\n\n"
+text = text.replace("## 并列条件的合并", extra + "## 并列条件的合并", 1)
 sec = "## 未写成条件的句子\n\n" + "\n".join(f"- {t}" for t in UNUSED) + "\n\n"
-rv.write_text(text.replace("## 完整采分点", sec + "## 完整采分点", 1))
+text = text.replace("## 完整采分点", sec + "## 完整采分点", 1)
+rv.write_text(text)
+print("renumbered:", RENUM)
 sys.exit(rc)

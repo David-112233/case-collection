@@ -16,10 +16,11 @@
 | `classification.json` | 档位与入库依据 |
 | `ground_truth.html` | 准静态参考页（见下文“GT 相对来源的改动”） |
 | `review_20261124/` | GT 自检：来源差异、静态检查与渲染核对记录、本地测量脚本 |
-| `input.json` | 由 GT 写出的题目草稿，等用户审核 |
-| `input_problem.md` | input 的核对结果、取舍与待定问题 |
-
-下一步由 duet 按顺序做（见 [cases/README.md](../README.md)）：① 以 `source.html` 为基础改造 `ground_truth.html`（尽量尊重源码，改成准静态、无动画、只保留简单交互）并自检；② 由 GT 写出 `input.json`；③ 停下，等用户审核 GT 与 input；④ 用户通过后才写 `rules_drafts/manual_v1/`。
+| `input_full.json` | 第一步：由 GT 写出的完整版需求 |
+| `rules_drafts/manual_v1/` | 第二步：依据 input_full 写的规则草稿（`eval_rules.json`、`review.md`）；生成脚本在 `evaluations/R02_20261117_static-v3/cases/case-243-T1/evaluation/preparation/build_rules.py` |
+| `input.json` | 第三步：精简改写后的最终 input |
+| `input_condense.md` | 第三步：删句与改写对照、换成大致说法的数值、逐条对照结果 |
+| `versions/pre-dec054/` | 切换案例构建流程（DEC-054）前的旧 input、旧 input_problem.md 和 12 月 8 日的旧规则草稿，只作历史保留 |
 
 ## GT 相对来源的改动（2026-11-24，duet）
 
@@ -39,6 +40,22 @@
 - **作品价值：** 旋转只是展示用的可选动画，作品的空间价值在四个工位围绕中央立柱交错排列、隔板与电脑和桌面的遮挡、抽屉厚度、键盘与地面投影，静止后都在，所以照常改造。
 - **自检：** 静态检查通过；用云端浏览器经 raw.githack 在 1280 与 500 宽视口截图核对，GT 与来源默认画面除复选框外一致，GT 不改。本地测量脚本 `review_20261124/gt_check.py` 已备好（同时截来源作对比）。见 [review_20261124/static_check.md](review_20261124/static_check.md)。
 
-## input 草稿（2026-11-24，duet）
+## 案例构建流程（DEC-054，2026-12-22，duet）
 
-[input.json](input.json) 由 GT 写出，已对照截图核对，等用户审核 GT 与 input。写与不写的取舍和待定问题见 [input_problem.md](input_problem.md)。
+按 `reference/skills/case-construction/SKILL.md` 进行。台账阶段仍是 `input_draft`：第一、二步完成时流程刚切换，没有用 `registry.py set-stage --by-user` 记录，用户的通过原话记在这里；第三步通过后再记 `consistency_review`。
+
+| 步 | 产物 | 用户的话 |
+|---|---|---|
+| 准备 GT | 沿用 2026-11-24 的 GT | 2026-12-22 04:34 UTC：“请你按照以上要求，依据case-243的GT，完成第一步” |
+| 第一步 | `input_full.json` | 06:58 UTC：“然后开始第二步。” |
+| 第二步 | `rules_drafts/manual_v1/` | 07:13 UTC：“模块上限改成页面背景0.5，地面0.5，方柱0.5，工位8……其他没什么问题，继续第三步可以”；07:14 UTC：工位“改成8.5” |
+| 第三步 | `input.json`、`input_condense.md` | 待审核 |
+
+**渲染基准：** 云端截图用 `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`、1280×800、像素比 1。默认参数下左侧两块隔板会缺块、随像素比变化，换成软件渲染后与代码几何一致。
+
+**第一步的取舍：**
+- 默认画面里完全看不见、没写的：对面工位的笔筒和铅笔（被隔板和方柱挡住，0 像素）、桌面走线孔（被显示器挡住）、电脑下的淡阴影、对面工位显示器多出的后仰角度，以及显示器下的八角形垫块、两立柱间的横杆、显示器底面（都不到 20 像素）。
+- 很小但看得见、照实写了的：浅青色薄板（约 86 像素）、纸巾盒里的纸巾（约 360 像素）、显示器背面（约 140 像素）、地面的淡斜纹和中心暗带。
+- 用户补充的写法：同级由简到难；立体物体的左右以物体自身为准（工位按坐在桌前、面对电脑的人算，方柱在桌子左端）。
+- 用户删改：椅垫“伸到桌子底下”判为错误，从 input_full 和规则删去；“隔板右端伸到地面中部方块的边上”看不出，从 input_full 删去；各工位椅垫露出多少按用户要求写回并设条件。
+

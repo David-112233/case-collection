@@ -145,14 +145,6 @@ def build(case_dir, tier, S, D, modules, cap_basis, *, input_note, source_policy
             lines.append(f"  - 判定：{e['decider']}；视口：{vp}；状态：{e['state']}；来源：{src}" + (f"。备注：{e['note']}" if e.get('note') else ""))
         lines.append("")
     (out / 'review.md').write_text("\n".join(lines))
-    check_dir = case
-    if input_file != 'input.json':
-        # check_rules.py reads input.json; check against a temporary copy where input_file stands in for it
-        import shutil, tempfile
-        check_dir = Path(tempfile.mkdtemp()) / case.name
-        (check_dir / 'rules_drafts' / revision).mkdir(parents=True)
-        shutil.copy(case / input_file, check_dir / 'input.json')
-        shutil.copy(out / 'eval_rules.json', check_dir / 'rules_drafts' / revision / 'eval_rules.json')
-    res = subprocess.run([sys.executable, str(REPO / 'scripts/case_tools/check_rules.py'), str(check_dir), '--rules', f'rules_drafts/{revision}/eval_rules.json'], capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(REPO / 'scripts/case_tools/check_rules.py'), str(case), '--rules', f'rules_drafts/{revision}/eval_rules.json'], capture_output=True, text=True)
     print(res.stdout.strip())
     return res.returncode
