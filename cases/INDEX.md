@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 10，input_draft 1，generated 1，reported 7
+阶段分布：gt_ready 9，input_draft 1，consistency_review 1，generated 1，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@
 | [case-241-T1](case-241-T1/) | T1 | [meylon__qByaYVp](https://codepen.io/meylon/pen/qByaYVp) | 圆环凹面、错落连线 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
 | [case-242-T1](case-242-T1/) | T1 | [zenete__BaMbmqW](https://codepen.io/zenete/pen/BaMbmqW) | 房间吊顶、扇叶遮叠 | reported | duet | 2026-12-22 | pending | 2026-12-22 评测报告.md 已写，分数待用户确认 |
 | [case-243-T1](case-243-T1/) | T1 | [alvaromontoro__zxvqodP](https://codepen.io/alvaromontoro/pen/zxvqodP) | 四工位办公室、隔板交错 | generated | duet | 2026-12-22 | pending | 三模型生成完成（generation/case-243_3models_non_thinking_20261222_01，关推理，均 COMPLETE、finish=stop，1.334 元） |
-| [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
+| [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | consistency_review | duet | 2026-12-22 | pending | 第四步按用户确认修改：input 两句、规则三条界限放宽，来源改到最终 input.json（27 条）；待用户检查与冻结 | 用户通过 input_draft：第四步是做一致性检查……我确认后再进行修改；可以，按照你的方案修改 |
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已确认（用户：内嵌，保留缩放），input_full 已写，待用户审核第一步 |

@@ -1,0 +1,1340 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-244",
+  "tier": "T1",
+  "rule_status": "DRAFT_PENDING_USER_FREEZE",
+  "input_sha256": "55a734a773d9715be41ecd4c40d3ea0513f4665164754cb096425e086e331ef5",
+  "input_source": {
+    "path": "input.json",
+    "status": "input_approved",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-22：“可以，按照你的方案修改”），来源改为最终 input.json 的段落（F=功能，M=动效）。"
+  },
+  "freeze": null,
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html（2026-12-22 修改后的版本）只用于第四步自测，不作要求来源。",
+    "model_outputs": "草稿阶段，尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": [
+        1280,
+        800
+      ],
+      "wider": [
+        1600,
+        900
+      ],
+      "narrow": [
+        500,
+        800
+      ]
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "device_scale_factor": 1,
+    "note": "宽屏判外观与排列；1600 宽只用于“大小固定”；500 宽只用于窄屏完整显示和等比缩小。云端截图用软件渲染参数，与 238–243 相同。",
+    "resources": "JS 开启。环境或采证失败记 UNRESOLVED。"
+  },
+  "measure_policy": {
+    "left_right": "五环是平面图形，左右、上下都按页面方向。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；看得出接近即满足。不满足的界限用与最终 input 相同的大致说法（第四步已放宽）。",
+    "program_first": "颜色、几何、滚动和静止由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "detail_crops": "交点条件给 Judge 附八个交点的放大裁图，并由程序报告每个交点中心的颜色。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面与背景",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面是纯白底",
+          "target": "page",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "页面背景为纯白色；灰色、彩色、渐变或花纹不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.1"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "上面只有一个奥运五环标志",
+          "target": "page",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "页面上只有五环标志，没有标题、说明文字、按钮或其他图形；环本身多出的细小装饰不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.2"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "水平居中",
+          "target": "page",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "五环整体在页面中水平居中。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.3"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "靠近顶部，上方空出大约半个环高的距离",
+          "target": "page",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "五环靠近页面顶部，上方留有一段空白，高度约为单个环直径的一半；紧贴顶边，或五环在页面竖直居中甚至更靠下，不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "note": "“五环下方是大片空白”由五环靠近顶部、整体不高必然带来，不另设条件。",
+          "input_full_refs": [
+            "1.3"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "在 1280 左右宽的笔记本屏幕上，五环比半个页面宽一点",
+          "target": "page",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "1280 宽时五环总宽比半个页面宽一点；明显窄于半个页面，或接近铺满页面，不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.4"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "大小固定，屏幕再宽也不放大",
+          "target": "page",
+          "applies_when": "宽屏 1280×800 与更宽的 1600×900 两个视口的默认状态对比。",
+          "check": "页面从 1280 宽变到 1600 宽时，五环大小不变；跟着页面放大不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wider",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "wider"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.4"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "左右留一点边，始终完整显示，不出现横向滚动条",
+          "target": "page",
+          "applies_when": "窄屏 500×800 默认状态，与宽屏对比。",
+          "check": "500 宽时五环完整显示在视口内，左右各留一点边距，页面不出现横向滚动条；有环被裁掉、超出视口或出现横向滚动不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "narrow",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.4"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面窄到放不下时，五环整体等比缩小",
+          "target": "page",
+          "applies_when": "窄屏 500×800 默认状态，与宽屏对比。",
+          "check": "500 宽时五环整体等比缩小：环的大小、环线粗细和间距同比例变小，排列与相交关系和宽屏一致；只压扁一个方向、环挤到一起或改成竖排不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "narrow",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "region",
+      "description": "五环的组成与排列",
+      "target": "rings",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2",
+            "F3",
+            "F3"
+          ],
+          "source_quote": "五个圆环一样大；上排三个环排成一行；下排两个环一样高",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "有五个圆环，分上下两排：上排三个、下排两个；没有五环、环的个数不对或排成一行不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "2.1",
+            "1.2"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "上排从左到右是蓝、黑、红，下排从左到右是黄、绿",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "上排从左到右依次为蓝、黑、红，下排从左到右依次为黄、绿；任何位置颜色对调不满足。颜色本身准不准由 SR-03.C6 判，这里只看哪个位置是哪种颜色。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "2.1"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "上排三个环排成一行，相邻两个之间各留一道同样宽、比环线略宽的窄缝",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "上排三个环的圆心在同一条水平线上，左右间距相等。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“上排三个环排成一行，相邻两个之间各留一道同样宽、比环线略宽的窄缝”推出，一样大的环排成一行、两道缝一样宽，圆心就在一条水平线上且等距",
+          "input_full_refs": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3",
+            "F3"
+          ],
+          "source_quote": "相邻两个之间各留一道同样宽、比环线略宽的窄缝；彼此之间也留同样宽的窄缝",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "同一排相邻两环之间都留有一道窄缝，缝宽与环线粗细相近、略大；相切、相交或隔得很远不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝与黑",
+            "黑与红",
+            "黄与绿"
+          ],
+          "note": "2.3 的“上排各环之间、下排两环之间互不相交”由留缝必然带来，不另设条件。",
+          "input_full_refs": [
+            "2.2",
+            "2.3"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "下排两个环一样高，比上排低不到半个环",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "下排两个环的圆心在同一条水平线上，比上排低一些、但不到半个环直径；两排几乎一样高，或下排低出明显超过半个环，不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "分别在上面两个环的正中下方",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "黄环圆心在蓝、黑两环圆心左右正中，绿环圆心在黑、红两环圆心左右正中；明显偏向一侧不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "每个下排的环都和它左上、右上的两个环交叠",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "蓝与黄、黄与黑、黑与绿、绿与红四对环各自相交，每对有两个交点；不相交或只是相切不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“每个下排的环都和它左上、右上的两个环交叠”推出，部分推断：两个圆交叠就有两个交点，两个下排环共四对",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝与黄",
+            "黄与黑",
+            "黑与绿",
+            "绿与红"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "整个标志是平面的，没有阴影、描边或立体效果",
+          "target": "rings",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "五环是平面图形，没有阴影、描边或立体效果。颜色是否均匀（渐变）由 SR-03.C7 判。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "圆环",
+      "target": "rings.each",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "五个圆环一样大",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "五个环外径相同。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝环",
+            "黑环",
+            "红环",
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "五个圆环",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "每个环都是正圆形的环；椭圆或多边形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“五个圆环”推出，圆环即正圆形的环",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝环",
+            "黑环",
+            "红环",
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2",
+            "F1"
+          ],
+          "source_quote": "五个圆环；页面是纯白底",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "每个环中间空心，透出白色背景；实心圆盘不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“五个圆环；页面是纯白底”推出，环是空心的，中间看到的就是白底",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝环",
+            "黑环",
+            "红环",
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "环线很细，粗细均匀",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "每个环的环线粗细均匀，五个环粗细相同；一处粗一处细或各环粗细不同不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“环线很细，粗细均匀”推出，部分推断：五个环一样大，环线都约为直径的十五分之一，粗细就相同",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝环",
+            "黑环",
+            "红环",
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "大约是环直径的十五分之一",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "环线很细，粗细约为环直径的十五分之一；明显比十五分之一粗很多、看起来是粗环，或细得几乎看不清，不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "input_full_refs": [
+            "3.1.1"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "分别是明亮的中蓝、纯黑、鲜红、金黄和鲜绿",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "各环颜色分别为明亮的中蓝、纯黑、鲜红、金黄、鲜绿；明显偏到别的色相（如黄变橙、蓝变紫）或发灰发暗不满足。按环的位置对应颜色，位置对调由 SR-02.C2 判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝环",
+            "黑环",
+            "红环",
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "3.1.2"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "颜色都是干净的纯色",
+          "target": "rings.each",
+          "applies_when": "宽屏 1280×800 默认状态，指针停在页面空白处。",
+          "check": "每个环整圈是均匀的纯色，没有渐变或纹理。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rings.each"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝环",
+            "黑环",
+            "红环",
+            "黄环",
+            "绿环"
+          ],
+          "input_full_refs": [
+            "3.1.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "relation",
+      "description": "交点（套扣）",
+      "target": "crossings",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "交叠的地方像链环一样一上一下扣在一起",
+          "target": "crossings",
+          "applies_when": "宽屏 1280×800 默认状态；给 Judge 附八个交点的放大裁图（由 1 倍截图放大）。",
+          "check": "四对相交的环各自扣在一起：两个交点中，一个交点处这个环在上，另一个交点处那个环在上。一对环在两个交点都是同一个环在上（只是叠放）不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "crossings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝与黄",
+            "黄与黑",
+            "黑与绿",
+            "绿与红"
+          ],
+          "note": "程序报告每个交点处的像素颜色供 Judge 参考。",
+          "input_full_refs": [
+            "3.2.1",
+            "3.2.2",
+            "3.2.3",
+            "3.2.4",
+            "3.2.5"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4",
+            "F4"
+          ],
+          "source_quote": "靠上的那个交点是左边的环压在上面，靠下的那个交点是右边的环压在上面；比如蓝环在自己最右侧压住黄环的顶部，黄环又在自己最左侧压住蓝环的底部",
+          "target": "crossings",
+          "applies_when": "宽屏 1280×800 默认状态；给 Judge 附八个交点的放大裁图（由 1 倍截图放大）。",
+          "check": "套扣方向：每对环靠上的交点处左边的环在上，靠下的交点处右边的环在上。即蓝环最右侧、黄环顶部的交点蓝在黄上，蓝环底部、黄环最左侧的交点黄在蓝上；黑环最左侧、黄环顶部的交点黄在黑上，黑环底部、黄环最右侧的交点黑在黄上；黑环最右侧、绿环顶部的交点黑在绿上，黑环底部、绿环最左侧的交点绿在黑上；红环最左侧、绿环顶部的交点绿在红上，红环底部、绿环最右侧的交点红在绿上。只判已经一上一下的环对，整对方向反过来不满足；没有扣在一起的环对由 C1 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "crossings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“靠上的那个交点是左边的环压在上面，靠下的那个交点是右边的环压在上面；比如蓝环在自己最右侧压住黄环的顶部，黄环又在自己最左侧压住蓝环的底部”推出，部分推断：规律对四对交叠的环都适用，八个交点谁在上由此唯一确定（蓝黄一对是原文例子）",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝与黄",
+            "黄与黑",
+            "黑与绿",
+            "绿与红"
+          ],
+          "note": "程序报告每个交点处的像素颜色供 Judge 参考。",
+          "input_full_refs": [
+            "3.2.1",
+            "3.2.2",
+            "3.2.3",
+            "3.2.4",
+            "3.2.5"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4",
+            "F2",
+            "F2"
+          ],
+          "source_quote": "压在上面的环在交叠处完整连续；没有阴影、描边或立体效果；颜色都是干净的纯色",
+          "target": "crossings",
+          "applies_when": "宽屏 1280×800 默认状态；给 Judge 附八个交点的放大裁图（由 1 倍截图放大）。",
+          "check": "每个交点处，在上的环连续不断地盖住在下的环；交点处有缝隙、断口、描边、杂色或两色混合不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "crossings"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "推断：由“压在上面的环在交叠处完整连续；没有阴影、描边或立体效果；颜色都是干净的纯色”推出，部分推断：完整连续即交点处没有缝隙或断口；描边和杂色由“没有描边”“干净的纯色”排除",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "蓝黄上",
+            "蓝黄下",
+            "黄黑上",
+            "黄黑下",
+            "黑绿上",
+            "黑绿下",
+            "绿红上",
+            "绿红下"
+          ],
+          "input_full_refs": [
+            "3.2.1"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "页面静止",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "画面一直是静止的，没有交互",
+          "target": "page",
+          "applies_when": "宽屏；默认状态间隔 2 秒连续采证；再把指针移到各环上、点击各环，每次等待 1 秒后采证，与默认状态对比。",
+          "check": "默认状态间隔 2 秒的截图相同，没有动画；指针悬停在环上、点击环之后画面也不变化。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle_hover_click",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "source_basis": "明确写出",
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "静止 2 秒",
+            "悬停各环",
+            "点击各环"
+          ],
+          "input_full_refs": [
+            "M"
+          ]
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示该条件要驱动悬停/点击采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一检查作用在并列对象、视口或状态上的合为一条，只判一次、定一档；成员见各条 members。五个环的形状、粗细、颜色各一条；四对环的相交、套扣、套扣方向各一条；八个交点的干净程度一条。",
+    "facts": "能独立失败的事实各写一条：个数与分排、颜色位置、颜色本身、排列、留缝、相交、套扣、套扣方向分开。",
+    "consequences": "由另一条件必然带来的结果不重复设条件：五环下方的大片空白（由靠近顶部带来）、同排的环互不相交（由留缝带来）。",
+    "summary_items": "input_full 3.2.1 的概括句与 3.2.2–3.2.5 的逐对描述是同一组事实，只写一次（SR-04.C1、C2）。"
+  },
+  "score_modules": {
+    "status": "用户 2026-12-22 定（确认建议值：“对”）：页面 1.5、五环 8.5。按 input_full 1.2 的组成（只有五环）划分，背景单列；静止条件归页面。套扣按四对合并判、保留“没有交互”检查，也按用户确认。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条 Requirement 恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与背景（含位置、大小、窄屏缩放与静止）",
+        "cap": 1.5,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "五环（组成与排列、圆环、交点）",
+        "cap": 8.5,
+        "requirements": [
+          "SR-02",
+          "SR-03",
+          "SR-04"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "upstream": "SR-02.C1",
+        "object": "rings",
+        "viewport": "wide",
+        "downstream": [
+          "SR-01.C3",
+          "SR-01.C4",
+          "SR-01.C5",
+          "SR-01.C6",
+          "SR-01.C7",
+          "SR-01.C8",
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-03.C1",
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C5",
+          "SR-03.C6",
+          "SR-03.C7",
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3"
+        ],
+        "when": "确认页面上没有任何圆环；只是个数或分排不对时，按已有的环照常判"
+      },
+      {
+        "upstream": "SR-02.C7",
+        "object": "rings",
+        "viewport": "wide",
+        "downstream": [
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3"
+        ],
+        "when": "确认某对环不相交时，该对在 SR-04 各条中计为失败成员；其余环对照常判"
+      },
+      {
+        "upstream": "SR-04.C1",
+        "object": "crossings",
+        "viewport": "wide",
+        "downstream": [
+          "SR-04.C2"
+        ],
+        "when": "确认四对环都没有一上一下时，方向条件无法判定，一并 FAIL；部分环对扣在一起时只判这些环对"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "颜色位置 / 颜色本身": "某位置用了别的环的颜色由 SR-02.C2 判；颜色偏色由 SR-03.C6 判。",
+      "套扣 / 套扣方向": "只叠放没扣在一起由 SR-04.C1 判；扣在一起但方向反了由 SR-04.C2 判。",
+      "平面 / 均匀纯色": "阴影、描边、立体效果由 SR-02.C8 判；渐变由 SR-03.C7 判。",
+      "宽屏大小 / 窄屏缩放": "1280 宽时的总宽、1600 宽时不放大、500 宽时完整显示与等比缩小分别判。",
+      "多余元素": "只由 SR-01.C2 判。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C4",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C5",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C6",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C7",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C8",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C7",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C8",
+        "target": "rings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "rings.each",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "crossings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "crossings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "crossings",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "page",
+        "state": "idle_hover_click"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-22",
+    "checked": [
+      "source quotes are exact substrings of the final input.json (paragraph refs F1–F4, M1)",
+      "every input_full item is covered",
+      "step-4 consistency review against GT renders (SwiftShader; 1280, 1600, 500 wide)",
+      "one condition per independently failing fact",
+      "parallel-object merging",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check (against input.json)"
+    ],
+    "not_performed": [
+      "GT self-test",
+      "Judge run",
+      "freeze (by user)",
+      "API calls",
+      "model generation or scoring"
+    ]
+  },
+  "evidence_count": {
+    "static": 26,
+    "dynamic": 1,
+    "total": 27
+  }
+}
