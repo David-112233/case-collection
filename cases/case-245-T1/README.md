@@ -1,6 +1,6 @@
 # MC Escher Cube 23150 with CSS only
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，2026-12-22 按用户决定加了视口放不下时整块等比缩小（见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已通过（2026-12-22），第二步规则草稿在 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，等用户审核并定模块上限；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，2026-12-22 按用户决定加了视口放不下时整块等比缩小（见下面“GT 核对（2026-12-22）”）。旧流程的 `input.json`、`input_problem.md` 和规则草稿已按用户要求删除（git 历史里可查），**不要参照它们写新版**。第一步 [input_full.json](input_full.json) 已通过（2026-12-22），第二步规则已通过（模块上限 1 / 9 由用户定），第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已写，等用户审核；下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录。
 
 来源：<https://codepen.io/HunorMarton/pen/BazeOpE>（作者 HunorMarton，CodePen 公开作品，默认 MIT 许可）
 
@@ -59,5 +59,9 @@ GT 改成整块等比缩小后，1.4 同步改为“视口放得下时保持原�
 
 ## 第二步：规则草稿（2026-12-22）
 
-[rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json)：13 条 Requirement、75 条条件，每个能独立失败的事实一条，并列对象（几个格子、几个视口、三处窗洞）只合并同一事实。合并清单、没有合并的和较难判定的见 [review.md](rules_drafts/manual_v1/review.md)。模块按 input_full 1.2 分“页面整体与背景”“图案区”两个，上限待用户定。阶段未改。
+[rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json)：13 条 Requirement、75 条条件，每个能独立失败的事实一条，并列对象（几个格子、几个视口、三处窗洞）只合并同一事实。合并清单、没有合并的和较难判定的见 [review.md](rules_drafts/manual_v1/review.md)。模块按 input_full 1.2 分“页面整体与背景”“图案区”两个，上限由用户定为 1 / 9（“按 1 / 9 定”）。
+
+## 第三步：最终 input.json（2026-12-22）
+
+[input.json](input.json) 由 input_full 精简改写成 11 段自然段，删掉的句子、由哪句推出和对应条件见 [input_condense.md](input_condense.md)。规则没有改动（删句不删规则）。
 
