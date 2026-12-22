@@ -1,6 +1,6 @@
 # CSS Mechanical Keyboard
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** GT 已重新核对并按用户“按建议改”修改（[review_20261222/static_check.md](review_20261222/static_check.md)：去掉 React 与音效、内联重置样式表、窄屏等比缩小；前侧面暗影保留待定），第一步 [input_full.json](input_full.json) 已写，待用户审核。旧流程的 `input.json`、规则草稿（`versions/pre-dec054/`）和 `input_problem.md` 已删除；`review_20261124/` 暂时保留。本文下面“input 草稿”一节和提到 `input_problem.md` 的地方已过时。键帽是 13 个，旧记录写的 15 个有误。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** GT 已重新核对并按用户“按建议改”修改（[review_20261222/static_check.md](review_20261222/static_check.md)：去掉 React 与音效、内联重置样式表、窄屏等比缩小；前侧面暗影按用户“保留”留下），第一步 [input_full.json](input_full.json) 已写，待用户审核。旧流程的 `input.json`、规则草稿（`versions/pre-dec054/`）和 `input_problem.md` 已删除；`review_20261124/` 暂时保留。本文下面“input 草稿”一节和提到 `input_problem.md` 的地方已过时。键帽是 13 个，旧记录写的 15 个有误。
 
 来源：<https://codepen.io/ykadosh/pen/bGKgxbe>（作者 ykadosh，CodePen 公开作品，默认 MIT 许可）
 
