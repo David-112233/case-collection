@@ -11,6 +11,10 @@ Scoring (rules eval_rules.json score_modules):
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01/02, DR-01) cap 1, M2 (SR-03..07) cap 7,
   M3 (SR-08) cap 2; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
 - Status PENDING_USER_CONFIRMATION until Rong confirms the adjudications.
+
+2026-12-22, user: "case-236重新获取qwen的输出并进行评分，然后GT的左肩键视为通过". qwen is scored from the
+regenerated output (run paid_runs/qwen3.8-max_retry03); the Dec 8 run (blank page, 0) stays on record.
+GT SR-07.C1 is recorded as PASS by the user's adjudication; the GT run directory is not changed.
 """
 import json
 from collections import deque
@@ -24,11 +28,13 @@ MODULES = RULES['score_modules']['modules']
 BANDS = {'light': (0.25, 0.75), 'medium': (0.75, 1.25), 'severe': (1.25, 1.75)}
 GATE_PENALTY = 2
 SUBJECTS = ('kimi-k3', 'qwen3.8-max', 'deepseek-v4-pro-0813')
+RUN_DIRS = {'qwen3.8-max': 'qwen3.8-max_retry03'}   # user 2026-12-22: regenerate qwen and score it
 
 
 def dark_blobs(subject, threshold=70, min_px=6):
     """Connected dark regions (mean RGB < threshold) of the desktop full-page image: x, y, w, h, pixels."""
-    image = Image.open(HERE / 'paid_runs' / subject / 'collection-01/assets/s0000-document-context.png').convert('RGB')
+    run = RUN_DIRS.get(subject, subject)
+    image = Image.open(HERE / 'paid_runs' / run / 'collection-01/assets/s0000-document-context.png').convert('RGB')
     w, h = image.size
     px = image.load()
     dark = [[sum(px[x, y]) / 3 < threshold for x in range(w)] for y in range(h)]
@@ -76,7 +82,34 @@ ADJ = {
         'SR-07.C4': ('FAIL', 'light', 0.25,
                      '流水线 UNRESOLVED。接口在画面上不存在，位置条件因 SR-07.C3 无法成立，按依赖政策（DEC-029）下游判 FAIL；源码里接口居中，轻档下沿 0.25'),
     },
-    'qwen3.8-max': {},
+    'qwen3.8-max': {   # regenerated output, run qwen3.8-max_retry03 (2026-12-22)
+        'SR-02.C1': ('FAIL', 'medium', 1.0,
+                     '复核：源码用 CSS 3D 拼了 24px 厚的盒子，但侧面的变换算错，整页图上看不到任何侧面；三段是平铺在一个平面上的菱形，'
+                     '接口悬在前沿外面。画面上没有厚度，与 DeepSeek 同一现象同值，中档 1.0'),
+        'SR-02.C2': ('DUPLICATE', None, 0,
+                     '视线方向是斜上方；看不到侧面厚度是 SR-02.C1 的同一事实，本条记 0，归 SR-02.C1'),
+        'SR-03.C5': ('FAIL', 'medium', 1.0,
+                     '复核：源码 LW=150、CW=300、RW=150，手柄是主机的一半；整页图上沿长轴量也是约一半。条文把“接近一半”列为不满足；'
+                     'Judge 说“约四分之一”与画面不符。与 Kimi 同一现象同值，中档 1.0'),
+        'SR-06.C1': ('PASS', None, 0,
+                     '复核：两个手柄各有 1 个大圆键和 4 个小圆键，排成 2×2；其中一个小键被一条斜黑线压过，Judge 误数成 3 个。数量和圆形都对'),
+        'SR-06.C2': ('FAIL', 'medium', 0.8,
+                     '复核：四个小键排成 2×2 方阵，不是菱形（Judge 的理由“只有 3 个”不对，但结论对）。两个手柄都如此，沿用 Judge 的中档 0.8，与 Kimi 同值'),
+        'SR-06.C3': ('PASS', None, 0,
+                     '复核：右手柄大键左下方有一个单独的小圆键，不属于那 2×2 四个，Judge 漏看'),
+        'SR-06.C5': ('FAIL', 'light', 0.5,
+                     '流水线 UNRESOLVED（Judge：看不出高度差）。复核：源码给按键画了侧面，但和机身侧面一样没渲染出来，整页图上大小按键都是平的圆片，'
+                     '看不出凸起。条文把“按键都没有凸起”列为不满足；按键其他方面都对，轻档 0.5'),
+        'SR-06.C8': ('PASS', None, 0,
+                     '复核：单独的小键在右手柄所有按键中最靠下（Judge 以为它不存在才判 FAIL）'),
+        'SR-07.C2': ('PASS', None, 0,
+                     '复核：源码两块肩键都是 #1A1A1A，整页图上也是两块黑色长方块；三个接口是黑色。Judge 把两条手柄颜色的突出条当成肩键，'
+                     '那是渲染错位的侧面，已记在 SR-08.C3'),
+        'SR-07.C3': ('FAIL', 'light', 0.5,
+                     '复核：中间长条、两侧小圆点的排列对，但机身没有侧面，接口悬在主机前沿外面。与 DeepSeek（接口画在顶面）同一尺度，轻档 0.5'),
+        'SR-08.C3': ('FAIL', 'light', 0.5,
+                     '复核：两个手柄上各有一条与光照无关的斜黑线，手柄外端各伸出一条手柄颜色的渐变条，都是侧面变换出错的面片。整体明暗仍平顺，轻档 0.5'),
+    },
     'deepseek-v4-pro-0813': {
         'SR-02.C1': ('FAIL', 'medium', 1.0,
                      '复核：三段都是没有厚度的平面 div，经 rotateX(55deg) rotateZ(-28deg) 放倒；源码没有任何侧面元素，整页图上机身边缘只有接触阴影和左侧光照叠层，'
@@ -102,7 +135,7 @@ def main():
            'gt_note': 'GT 的 SR-07.C1（左肩键被视角遮住）流水线判 FAIL；规则备注写明“完全看不见记 UNRESOLVED”，但备注没有进入 Judge 提示词。待用户决定，release_ready_01 暂缓。',
            'subjects': {}}
     for model in SUBJECTS:
-        run = HERE / 'paid_runs' / model
+        run = HERE / 'paid_runs' / RUN_DIRS.get(model, model)
         rows = {r['evidence_id']: r for r in json.loads((run / 'evidence_verdicts.json').read_text(encoding='utf-8'))}
         score = json.loads((run / 'score_result.json').read_text(encoding='utf-8'))
         gates = json.loads((run / 'gate_results.json').read_text(encoding='utf-8'))
@@ -149,9 +182,13 @@ def main():
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
             'status': 'PENDING_USER_CONFIRMATION'}
+    out['subjects']['qwen3.8-max']['run_directory'] = 'paid_runs/qwen3.8-max_retry03'
     out['subjects']['qwen3.8-max']['note'] = (
-        '页面只有背景：脚本在 draw() 里对 null 调用 .map（addFace 传入 null 顶点），抛出 '
-        '“Cannot read properties of null (reading \'map\')”，canvas 什么也没画。输出不引用任何外部资源，是输出自身的错误，不是采证或网络问题；35 条 FAIL 维持。')
+        '用户 2026-12-22：“case-236重新获取qwen的输出并进行评分”。新输出在 outputs/qwen3.8-max_regen20261222.html'
+        '（批次 generation/case-236_qwen_regen_20261222_01）。12-08 的旧输出页面只有背景（脚本对 null 调用 .map），'
+        '旧运行 paid_runs/qwen3.8-max 记 0 分，作为记录保留，不再计入。qwen3.8-max 同时是 Judge 模型，评自己的输出。'
+        'qwen3.8-max_retry02 是环境检查未过的空运行（容器内核版本号变了，0 次调用）；retry03 由 run_qwen_regen_20261222.py 接受了'
+        '只差内核构建号的 host_platform，其余环境检查全过。')
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for m, s in out['subjects'].items():
         print(m, [(x['id'], x['score']) for x in s['modules']], 'D', s['D'], 'gates', s['pipeline']['failed_gates'],

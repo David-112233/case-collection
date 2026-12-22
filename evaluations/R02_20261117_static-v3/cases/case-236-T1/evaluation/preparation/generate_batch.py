@@ -12,6 +12,11 @@ Budget: the user's cap for all calls of this run is 20 CNY (2026-12-08, "调用�
 generation reserves its worst case before sending and its settled cost is subtracted from the
 Judge case cap in run_paid_evaluation.py. Failed attempts are kept, never overwritten.
 
+2026-12-22, user: "case-236重新获取qwen的输出并进行评分". The Dec 8 qwen output stays as it was
+(blank page from its own script error); the new request goes to a second batch (--batch
+case-236_qwen_regen_20261222_01 --models qwen3.8-max --output-suffix _regen20261222), whose
+output is published beside the old one. The 20 CNY cap counts every case-236 batch.
+
     python generate_batch.py            # dry plan only, no API call
     python generate_batch.py --execute  # send the three requests (in parallel)
 """
@@ -38,6 +43,8 @@ from generation_common import build_prompt, normalize_html_response, read_model_
 
 CASE_ID = "case-236"
 BATCH = ROUND / "generation/case-236_3models_non_thinking_20261208_01"
+ALL_BATCHES = ("case-236_3models_non_thinking_20261208_01", "case-236_qwen_regen_20261222_01")
+OUTPUT_SUFFIX = ""
 TEMPLATE = ROUND / "generation/prompt.txt"
 MODULES = {"kimi-k3": "generate_kimi_k3_output", "qwen3.8-max": "generate_qwen_output",
            "deepseek-v4-pro-0813": "generate_deepseek_output"}
@@ -74,7 +81,17 @@ def worst_case(model, prompt):
     return (tokens_in * Decimal(unit["input"]) + Decimal(MAX_TOKENS) * Decimal(unit["output"])) / Decimal(1_000_000)
 
 
-def prepare():
+def other_batches_cost():
+    total = Decimal(0)
+    for name in ALL_BATCHES:
+        path = ROUND / "generation" / name / "budget.json"
+        if name != BATCH.name and path.exists():
+            budget = read(path)
+            total += settled(budget) + held(budget)
+    return total
+
+
+def prepare(models):
     stage = next(line for line in (ROOT / "cases/registry.csv").read_text(encoding="utf-8").splitlines()
                  if line.startswith("case-236-T1,"))
     if ",frozen," not in stage and ",generated," not in stage:
@@ -91,8 +108,9 @@ def prepare():
         path.write_bytes(data)
     plans = [{"model": m, "enable_thinking": profile(m).extra_body.get("enable_thinking"), "max_tokens": MAX_TOKENS,
               "configuration_path": rel(profile(m).env_path), "reservation_cny": str(worst_case(m, prompt).quantize(Decimal("0.00001"))),
-              "output": rel(CASE / "outputs" / (m + ".html"))} for m in MODULES]
-    plan = {"status": "PREPARED", "purpose": "case-236 generation after rules freeze", "prepared_at": now(),
+              "output": rel(CASE / "outputs" / (m + OUTPUT_SUFFIX + ".html"))} for m in models]
+    plan = {"status": "PREPARED", "purpose": ("case-236 generation after rules freeze" if BATCH.name == ALL_BATCHES[0] else
+                                            "case-236 qwen regeneration, user 2026-12-22: case-236重新获取qwen的输出并进行评分"), "prepared_at": now(),
             "case_id": CASE_ID, "source_input": {"path": rel(source), "sha256": sha(source)},
             "input_snapshot": {"path": rel(snapshot), "sha256": sha(snapshot)},
             "prompt_template": {"path": rel(TEMPLATE), "sha256": sha(TEMPLATE)},
@@ -135,7 +153,7 @@ def generate(model, plan, prompt):
             "total_cap_cny": str(TOTAL_CAP_CNY), "plan": {"path": rel(BATCH / "plan.json"), "sha256": sha(BATCH / "plan.json")},
             "attempts": []}
         reservation = Decimal(entry["reservation_cny"])
-        if settled(budget) + held(budget) + reservation >= TOTAL_CAP_CNY:
+        if other_batches_cost() + settled(budget) + held(budget) + reservation >= TOTAL_CAP_CNY:
             raise SystemExit(model + ": reservation would pass the 20 CNY cap")
         started = now()
         row = {"model": model, "attempt": attempt_no, "status": "SENT", "reservation_cny": entry["reservation_cny"],
@@ -170,7 +188,7 @@ def generate(model, plan, prompt):
                       reasoning_tokens=record["reasoning_tokens"], finished_at=now(),
                       raw_output={"path": rel(folder / "original.html"), "sha256": sha(folder / "original.html")})
         if complete:
-            out = CASE / "outputs" / (model + ".html")
+            out = CASE / "outputs" / (model + OUTPUT_SUFFIX + ".html")
             out.parent.mkdir(parents=True, exist_ok=True)
             if out.exists():
                 raise RuntimeError("Published output already exists: " + str(out))
@@ -199,11 +217,15 @@ def generate(model, plan, prompt):
 
 
 def main():
+    global BATCH, OUTPUT_SUFFIX
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--models", nargs="*", default=list(MODULES))
+    parser.add_argument("--batch", choices=ALL_BATCHES, default=BATCH.name)
+    parser.add_argument("--output-suffix", default="")
     args = parser.parse_args()
-    plan, prompt = prepare()
+    BATCH, OUTPUT_SUFFIX = ROUND / "generation" / args.batch, args.output_suffix
+    plan, prompt = prepare(args.models)
     if not args.execute:
         print(json.dumps({"status": "PLAN_ONLY", "api_calls": 0, "plans": plan["plans"]}, ensure_ascii=False))
         return

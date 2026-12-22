@@ -1,6 +1,6 @@
 # case-236 R02 评测记录
 
-执行：Claude。2026-12-08 完成规则冻结、GT 自测、三模型生成与评测，得分待用户确认。
+执行：Claude。2026-12-08 完成规则冻结、GT 自测、三模型生成与评测；12-22 按用户要求重新生成 qwen 并评分，GT 左肩键按用户改判通过。得分待用户确认。
 
 ## 现状（2026-12-08）
 
@@ -77,6 +77,17 @@ Judge 合计 1.781 元，加生成共约 2.35 元，在 20 元以内，没有计
 ## 复核改判
 
 做法同 case-230：用各运行自己的整页图测量（深色块尺寸）和输出源码，改判写在 `adjudicate_round_score.py` 的 ADJ 里，运行目录不改。共 11 处，见 `../评测报告.md`。
+
+## 2026-12-22：qwen 重新生成与评分
+
+- 用户原话：“然后case-236重新获取qwen的输出并进行评分，然后GT的左肩键视为通过。就在原任务里面进行，不要新开任务”。
+- 生成：`preparation/generate_batch.py --execute --batch case-236_qwen_regen_20261222_01 --models qwen3.8-max --output-suffix _regen20261222`。同一提示词（prompt.txt 与 12-08 批次逐字节相同），关推理，COMPLETE、finish=stop，0.131 元。输出 `outputs/qwen3.8-max_regen20261222.html`，旧输出不动。
+- 评分：`run_qwen_regen_20261222.py --execute`。它导入 `preparation/run_paid_evaluation.py` 原样不改（发布包锁定了这个文件），只把 qwen 指向新批次、把两个生成批次都算进 20 元上限。
+- 环境：容器重建后内核构建号从 fc-v1362 变成 fc-v4990，第一次运行（`paid_runs/qwen3.8-max_retry02`）在环境检查停下，0 次调用。包装脚本接受只差内核构建号的 host_platform（其余检查必须全过），并在运行的 environment_check.json 里写明；第二次运行 `paid_runs/qwen3.8-max_retry03` 完成，Judge 0.661 元，PASS / FAIL / UNRESOLVED 为 27 / 9 / 1。重建发布包会改动 release_candidate_01 锁定、12-08 运行用过的准备文件，所以没有重建。
+- qwen3.8-max 既是被测模型又是 Judge。
+- 复核改判 11 处，写在 `adjudicate_round_score.py`；复核后 2.9 分，只看流水线 2.45 分。
+- GT SR-07.C1：用户改判通过，记在 `round_final_score.json` 的 gt 段，GT 运行目录不改。validation_record 只读 GT 运行记录，所以 validation_01、release_ready_01 仍未写。
+- case-236 累计费用：生成 0.704 元，Judge 2.443 元，合计约 3.15 元。
 
 ## 环境
 
