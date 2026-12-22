@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六号信息图 · 错落圆环与标签</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e9ecef; /* 浅灰色背景 */
+            font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            margin: 0;
+        }
+
+        .infographic-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            min-width: 900px;
+            height: 600px;
+            margin: 0 auto;
+            /* 整体水平居中由flex保证，内部用绝对定位实现错落 */
+        }
+
+        /* 圆圈通用样式 */
+        .circle {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            font-weight: 600;
+            z-index: 5;
+            transition: none;
+            cursor: default;
+        }
+
+        /* 圆环样式：外圈粗色环 + 内侧柔和阴影 + 白色圆面 */
+        .ring {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 
+                inset 0 4px 8px rgba(0, 0, 0, 0.08),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.05),
+                0 2px 6px rgba(0, 0, 0, 0.03);
+            border: 10px solid; /* 色环由border实现，颜色动态设置 */
+            font-size: 2.2rem;
+            color: #1e1e1e; /* 黑色编号 */
+        }
+
+        /* 实心圆样式：整块填色，白色编号，略小 */
+        .solid {
+            width: 74px;  /* 大约是圆环110px的2/3 (73.3≈74) */
+            height: 74px;
+            border-radius: 50%;
+            background-color: #4a6b8a; /* 占位，会被行内样式覆盖 */
+            font-size: 1.8rem; /* 略小 */
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 文字块容器 */
+        .text-block {
+            position: absolute;
+            width: 110px; /* 与圆环宽度一致 */
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: #111;
+        }
+
+        /* 箭头形标签：由上下两条细线和中间标题组成 */
+        .arrow-label {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* 默认左对齐，右对齐时覆盖 */
+            margin-bottom: 4px;
+        }
+
+        .arrow-label.right {
+            align-items: flex-end;
+        }
+
+        .arrow-line {
+            width: 100%;
+            height: 2px;
+            background-color: #4a6b8a; /* 动态覆盖 */
+            margin: 2px 0;
+            border-radius: 2px;
+        }
+
+        .arrow-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            background: transparent;
+            padding: 0 2px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .subtitle {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2c3e50;
+            margin: 2px 0 4px;
+        }
+
+        .description {
+            font-size: 0.7rem;
+            line-height: 1.4;
+            color: #333;
+            font-weight: 400;
+            word-break: break-word;
+        }
+
+        /* 左对齐文字块（下方） */
+        .text-block.left {
+            text-align: left;
+            align-items: flex-start;
+        }
+
+        /* 右对齐文字块（上方） */
+        .text-block.right {
+            text-align: right;
+            align-items: flex-end;
+        }
+
+        /* 折线连接：从标签尖角到圆圈旁边 */
+        .connector {
+            position: absolute;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* 装饰小圆点 */
+        .dot {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* 三组小圆点分别与圆圈1、4、6同色，通过行内样式设置背景色 */
+        .dot-group {
+            position: absolute;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .dot-small {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #6c8eb0; /* 占位 */
+        }
+
+        .dot-large {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: #6c8eb0; /* 占位 */
+        }
+
+        /* 具体位置微调 */
+        .circle-1 { left: 5%; top: 50%; transform: translateY(-50%); }
+        .circle-2 { left: 28%; top: 72%; }
+        .circle-3 { left: 32%; top: 18%; }
+        .circle-4 { left: 55%; top: 22%; }
+        .circle-5 { left: 58%; top: 68%; }
+        .circle-6 { left: 88%; top: 50%; transform: translateY(-50%); }
+
+        /* 文字块位置 */
+        .text-1 { left: 5%; top: calc(50% + 70px); } /* 圆圈1下方 */
+        .text-2 { left: 28%; top: calc(72% + 50px); } /* 圆圈2下方 */
+        .text-3 { left: 32%; top: calc(18% - 130px); } /* 圆圈3上方 */
+        .text-4 { left: 55%; top: calc(22% - 130px); } /* 圆圈4上方 */
+        .text-5 { left: 58%; top: calc(68% + 50px); } /* 圆圈5下方 */
+        .text-6 { left: 88%; top: calc(50% - 130px); } /* 圆圈6上方 */
+
+        /* 折线连接器位置（从标签尖角到圆圈） */
+        .connector-1 { left: 5%; top: calc(50% + 55px); width: 2px; height: 20px; }
+        .connector-2 { left: 28%; top: calc(72% + 35px); width: 2px; height: 20px; }
+        .connector-3 { left: 32%; top: calc(18% - 20px); width: 2px; height: 20px; }
+        .connector-4 { left: 55%; top: calc(22% - 20px); width: 2px; height: 20px; }
+        .connector-5 { left: 58%; top: calc(68% + 35px); width: 2px; height: 20px; }
+        .connector-6 { left: 88%; top: calc(50% - 20px); width: 2px; height: 20px; }
+
+        /* 小圆点组位置 */
+        .dots-1 { left: 18%; top: 38%; }
+        .dots-4 { left: 68%; top: 40%; }
+        .dots-6 { left: 78%; top: 55%; }
+
+        /* 确保实心圆偏左一点 */
+        .circle-2 { left: 26%; }
+        .circle-4 { left: 53%; }
+        .circle-5 { left: 56%; }
+    </style>
+</head>
+<body>
+    <div class="infographic-container">
+        <!-- 圆圈1：圆环，灰蓝色 -->
+        <div class="circle ring circle-1" style="border-color: #5b7a9a; background-color: white; box-shadow: inset 0 4px 8px rgba(0,0,0,0.08), inset 0 -2px 6px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03);">1</div>
+        <!-- 圆圈2：实心圆，偏左，颜色稍亮 -->
+        <div class="circle solid circle-2" style="background-color: #6d8fae; left: 26%;">2</div>
+        <!-- 圆圈3：圆环，颜色渐变 -->
+        <div class="circle ring circle-3" style="border-color: #7fa3c0; background-color: white; box-shadow: inset 0 4px 8px rgba(0,0,0,0.08), inset 0 -2px 6px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03);">3</div>
+        <!-- 圆圈4：实心圆，偏左，颜色更亮 -->
+        <div class="circle solid circle-4" style="background-color: #8fb6d4; left: 53%;">4</div>
+        <!-- 圆圈5：圆环，颜色继续变亮 -->
+        <div class="circle ring circle-5" style="border-color: #a3c8e0; background-color: white; box-shadow: inset 0 4px 8px rgba(0,0,0,0.08), inset 0 -2px 6px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03);">5</div>
+        <!-- 圆圈6：圆环，鲜亮青色 -->
+        <div class="circle ring circle-6" style="border-color: #2aa9c9; background-color: white; box-shadow: inset 0 4px 8px rgba(0,0,0,0.08), inset 0 -2px 6px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03);">6</div>
+
+        <!-- 文字块1：下方左对齐，标签尖角左端 -->
+        <div class="text-block left text-1">
+            <div class="arrow-label left">
+                <div class="arrow-line" style="background-color: #5b7a9a;"></div>
+                <div class="arrow-title">1 Location</div>
+                <div class="arrow-line" style="background-color: #5b7a9a;"></div>
+            </div>
+            <div class="subtitle">option infographic</div>
+            <div class="description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!</div>
+        </div>
+
+        <!-- 文字块2：下方左对齐 -->
+        <div class="text-block left text-2">
+            <div class="arrow-label left">
+                <div class="arrow-line" style="background-color: #6d8fae;"></div>
+                <div class="arrow-title">2 Location</div>
+                <div class="arrow-line" style="background-color: #6d8fae;"></div>
+            </div>
+            <div class="subtitle">option infographic</div>
+            <div class="description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!</div>
+        </div>
+
+        <!-- 文字块3：上方右对齐，尖角右端 -->
+        <div class="text-block right text-3">
+            <div class="arrow-label right">
+                <div class="arrow-line" style="background-color: #7fa3c0;"></div>
+                <div class="arrow-title">3 Location</div>
+                <div class="arrow-line" style="background-color: #7fa3c0;"></div>
+            </div>
+            <div class="subtitle">option infographic</div>
+            <div class="description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!</div>
+        </div>
+
+        <!-- 文字块4：上方右对齐 -->
+        <div class="text-block right text-4">
+            <div class="arrow-label right">
+                <div class="arrow-line" style="background-color: #8fb6d4;"></div>
+                <div class="arrow-title">4 Location</div>
+                <div class="arrow-line" style="background-color: #8fb6d4;"></div>
+            </div>
+            <div class="subtitle">option infographic</div>
+            <div class="description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!</div>
+        </div>
+
+        <!-- 文字块5：下方左对齐 -->
+        <div class="text-block left text-5">
+            <div class="arrow-label left">
+                <div class="arrow-line" style="background-color: #a3c8e0;"></div>
+                <div class="arrow-title">5 Location</div>
+                <div class="arrow-line" style="background-color: #a3c8e0;"></div>
+            </div>
+            <div class="subtitle">option infographic</div>
+            <div class="description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!</div>
+        </div>
+
+        <!-- 文字块6：上方右对齐 -->
+        <div class="text-block right text-6">
+            <div class="arrow-label right">
+                <div class="arrow-line" style="background-color: #2aa9c9;"></div>
+                <div class="arrow-title">6 Location</div>
+                <div class="arrow-line" style="background-color: #2aa9c9;"></div>
+            </div>
+            <div class="subtitle">option infographic</div>
+            <div class="description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error similique unde eius magnam, aliquam ducimus!</div>
+        </div>
+
+        <!-- 折线连接器：从标签尖角竖着连到圆圈旁边 -->
+        <div class="connector connector-1" style="background-color: #5b7a9a;"></div>
+        <div class="connector connector-2" style="background-color: #6d8fae;"></div>
+        <div class="connector connector-3" style="background-color: #7fa3c0;"></div>
+        <div class="connector connector-4" style="background-color: #8fb6d4;"></div>
+        <div class="connector connector-5" style="background-color: #a3c8e0;"></div>
+        <div class="connector connector-6" style="background-color: #2aa9c9;"></div>
+
+        <!-- 装饰小圆点组：每3个一组，散在空隙，不压到圆圈 -->
+        <!-- 组1：与圆圈1同色，位于圆圈1和3之间 -->
+        <div class="dot-group dots-1">
+            <div class="dot-small" style="background-color: #5b7a9a;"></div>
+            <div class="dot-small" style="background-color: #5b7a9a;"></div>
+            <div class="dot-small" style="background-color: #5b7a9a;"></div>
+        </div>
+        <!-- 组2：与圆圈4同色，位于圆圈4和5之间偏上 -->
+        <div class="dot-group dots-4">
+            <div class="dot-small" style="background-color: #8fb6d4;"></div>
+            <div class="dot-small" style="background-color: #8fb6d4;"></div>
+            <div class="dot-small" style="background-color: #8fb6d4;"></div>
+        </div>
+        <!-- 组3：与圆圈6同色，位于圆圈4和6之间，其中一个明显较大 -->
+        <div class="dot-group dots-6">
+            <div class="dot-small" style="background-color: #2aa9c9;"></div>
+            <div class="dot-large" style="background-color: #2aa9c9;"></div>
+            <div class="dot-small" style="background-color: #2aa9c9;"></div>
+        </div>
+    </div>
+</body>
+</html>

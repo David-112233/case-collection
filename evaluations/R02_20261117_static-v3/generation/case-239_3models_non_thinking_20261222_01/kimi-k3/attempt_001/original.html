@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cassette Tape</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #4fc3f7;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scene {
+    position: relative;
+    width: min(92vw, 140vh);
+    aspect-ratio: 1000 / 700;
+  }
+
+  /* ---------- shadow ---------- */
+  .shadow {
+    position: absolute;
+    left: 34%;
+    top: 82.5%;
+    width: 62%;
+    height: 9%;
+    background: rgba(15, 25, 35, 0.42);
+    transform: skewX(-58deg);
+    transform-origin: left center;
+    transition: opacity .45s ease, filter .45s ease;
+  }
+
+  /* ---------- tape ---------- */
+  .tape {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 62%;
+    aspect-ratio: 620 / 400;
+    transform: translate(-50%, -56%);
+    transition: transform .45s cubic-bezier(.34,1.4,.5,1);
+    cursor: pointer;
+  }
+  .scene:hover .tape {
+    transform: translate(-50%, -66%);
+  }
+  .scene:hover .shadow {
+    opacity: .35;
+    filter: blur(14px);
+  }
+
+  /* top face (very thin) */
+  .top-face {
+    position: absolute;
+    left: 0.6%;
+    top: -3.4%;
+    width: 99.4%;
+    height: 3.6%;
+    background: #3a3f45;
+    transform: skewX(-72deg);
+    transform-origin: bottom left;
+  }
+
+  /* right side face */
+  .side-face {
+    position: absolute;
+    right: -4.6%;
+    top: -1.6%;
+    width: 4.8%;
+    height: 100%;
+    background: linear-gradient(to bottom, #26292e, #1a1c20);
+    transform: skewY(-38deg);
+    transform-origin: top left;
+  }
+
+  /* front face */
+  .front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, #33373d 0%, #26292e 45%, #1d1f23 100%);
+    transform: perspective(1400px) rotateY(-7deg) rotateZ(-0.6deg);
+    transform-origin: center;
+    border-radius: 1.2% / 2%;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  /* label text */
+  .label {
+    position: absolute;
+    left: 6%;
+    top: 7.5%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: clamp(10px, 2.1vw, 26px);
+    letter-spacing: 0.14em;
+    color: #c8f542;
+    white-space: nowrap;
+  }
+
+  /* window */
+  .window {
+    position: absolute;
+    left: 16%;
+    top: 34%;
+    width: 68%;
+    height: 30%;
+    background: linear-gradient(160deg, #101216, #181b20);
+    border-radius: 6% / 18%;
+    box-shadow:
+      inset 0 3px 6px rgba(0,0,0,0.8),
+      inset 0 -1px 2px rgba(255,255,255,0.06),
+      0 1px 0 rgba(255,255,255,0.05);
+  }
+  .reel {
+    position: absolute;
+    top: 50%;
+    width: 22%;
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, #14161a 0 16%, transparent 17%),
+      repeating-conic-gradient(#8a7422 0deg 22deg, #6e5c1a 22deg 45deg),
+      radial-gradient(circle at 38% 34%, #a8902e, #6e5c1a 70%);
+    box-shadow:
+      inset 0 0 0 3px #14161a,
+      inset 0 0 10px rgba(0,0,0,0.7),
+      0 0 4px rgba(0,0,0,0.6);
+  }
+  .reel::after {
+    content: "";
+    position: absolute;
+    inset: 38%;
+    border-radius: 50%;
+    background: #0c0e11;
+    box-shadow: inset 0 0 0 2px #2a2d33;
+  }
+  .reel.left  { left: 7%; }
+  .reel.right { right: 7%; }
+
+  /* head area (trapezoid) */
+  .head {
+    position: absolute;
+    left: 33%;
+    bottom: 0;
+    width: 34%;
+    height: 17%;
+    background: linear-gradient(160deg, #3d4148, #2c2f35);
+    clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+  }
+  .head .hole {
+    position: absolute;
+    top: 34%;
+    width: 13%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #1a1c20, #0a0b0d 70%);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .head .hole.h1 { left: 22%; }
+  .head .hole.h2 { right: 22%; }
+  .head .screw {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 6.5%;
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #3a3d42, #101215 75%);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.9);
+  }
+  .head .screw::after {
+    content: "";
+    position: absolute;
+    left: 15%; top: 44%;
+    width: 70%; height: 12%;
+    background: #050607;
+    border-radius: 2px;
+    transform: rotate(35deg);
+  }
+
+  /* corner screws */
+  .cscrew {
+    position: absolute;
+    width: 3.4%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #3a3d42, #0e1013 75%);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .cscrew::after {
+    content: "";
+    position: absolute;
+    left: 14%; top: 44%;
+    width: 72%; height: 12%;
+    background: #050607;
+    border-radius: 2px;
+  }
+  .cscrew.tl { left: 3.5%;  top: 5%; }
+  .cscrew.tr { right: 3.5%; top: 5%; }
+  .cscrew.bl { left: 3.5%;  bottom: 4.5%; }
+  .cscrew.br { right: 3.5%; bottom: 4.5%; }
+  .cscrew.tl::after { transform: rotate(25deg); }
+  .cscrew.tr::after { transform: rotate(-40deg); }
+  .cscrew.bl::after { transform: rotate(70deg); }
+  .cscrew.br::after { transform: rotate(-15deg); }
+</style>
+</head>
+<body>
+  <div class="scene">
+    <div class="shadow"></div>
+    <div class="tape">
+      <div class="top-face"></div>
+      <div class="side-face"></div>
+      <div class="front">
+        <div class="label">Missy Elliott Mix</div>
+        <div class="window">
+          <div class="reel left"></div>
+          <div class="reel right"></div>
+        </div>
+        <div class="head">
+          <div class="hole h1"></div>
+          <div class="screw"></div>
+          <div class="hole h2"></div>
+        </div>
+        <div class="cscrew tl"></div>
+        <div class="cscrew tr"></div>
+        <div class="cscrew bl"></div>
+        <div class="cscrew br"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

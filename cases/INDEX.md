@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 20，frozen 5，reported 2
+阶段分布：input_draft 20，generated 5，reported 2
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -16,11 +16,11 @@
 | [case-235-T1](case-235-T1/) | T1 | [ricardoolivaalonso__NWJeBPE](https://codepen.io/ricardoolivaalonso/pen/NWJeBPE) | 立体办公室、家具分层 | input_draft | duet | 2026-11-24 | pending | input 已由 GT 写出，等用户审核；外观依据目标图与模型投影，待本地渲染核对；交互全删（T1）、屏幕黑底、竖屏裁切待用户确认 |
 | [case-236-T1](case-236-T1/) | T1 | [ricardoolivaalonso__QWJxYXE](https://codepen.io/ricardoolivaalonso/pen/QWJxYXE) | Switch机身、按键凹凸 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：定下并推 main。得分 deepseek 7.5、kimi 5.45、qwen 2.9（qwen 12-22 重新生成）；GT 左肩键用户改判通过；release_ready_01 未写 |
 | [case-237-T3](case-237-T3/) | T3 | [dustindwayne__bGyYoar](https://codepen.io/dustindwayne/pen/bGyYoar) | 唱片机、正面浮雕 | reported | duet | 2026-12-08 | pending | 2026-12-08 GT 自测 39 条全过（release_candidate_02）；10 处复核改判用户 14:44 UTC 确认，得分 kimi 5.75、qwen 7.75、deepseek 6.0；评测报告已写 |
-| [case-238-T1](case-238-T1/) | T1 | [MadeByArne__bGWwRoX](https://codepen.io/MadeByArne/pen/bGWwRoX) | 磁带窗口、带芯叠层 | frozen | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：按这16条修改规则草稿……然后开始进行完整的自动化评测流程。manual_v2 在读取任何输出前冻结，模块上限用 duet 提议 |
-| [case-239-T2](case-239-T2/) | T2 | [RaduBratan__MWyKrRZ](https://codepen.io/RaduBratan/pen/MWyKrRZ) | 立体磁带、卷轴与投影 | frozen | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：按这16条修改规则草稿……然后开始进行完整的自动化评测流程。manual_v2 在读取任何输出前冻结，模块上限用 duet 提议 |
-| [case-240-T1](case-240-T1/) | T1 | [shunyadezain__QWyVwep](https://codepen.io/shunyadezain/pen/QWyVwep) | 合成器面板、旋钮浮雕 | frozen | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：按这16条修改规则草稿……然后开始进行完整的自动化评测流程。manual_v2 在读取任何输出前冻结，模块上限用 duet 提议 |
-| [case-241-T1](case-241-T1/) | T1 | [meylon__qByaYVp](https://codepen.io/meylon/pen/qByaYVp) | 圆环凹面、错落连线 | frozen | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：按这16条修改规则草稿……然后开始进行完整的自动化评测流程。manual_v2 在读取任何输出前冻结，模块上限用 duet 提议 |
-| [case-242-T1](case-242-T1/) | T1 | [zenete__BaMbmqW](https://codepen.io/zenete/pen/BaMbmqW) | 房间吊顶、扇叶遮叠 | frozen | duet | 2026-12-22 | pending | 用户 2026-12-22 原话：按这16条修改规则草稿……然后开始进行完整的自动化评测流程。manual_v2 在读取任何输出前冻结，模块上限用 duet 提议 |
+| [case-238-T1](case-238-T1/) | T1 | [MadeByArne__bGWwRoX](https://codepen.io/MadeByArne/pen/bGWwRoX) | 磁带窗口、带芯叠层 | generated | duet | 2026-12-22 | pending | 2026-12-22 三模型输出生成（关推理），未读输出前规则已冻结 |
+| [case-239-T2](case-239-T2/) | T2 | [RaduBratan__MWyKrRZ](https://codepen.io/RaduBratan/pen/MWyKrRZ) | 立体磁带、卷轴与投影 | generated | duet | 2026-12-22 | pending | 2026-12-22 三模型输出生成（关推理），未读输出前规则已冻结 |
+| [case-240-T1](case-240-T1/) | T1 | [shunyadezain__QWyVwep](https://codepen.io/shunyadezain/pen/QWyVwep) | 合成器面板、旋钮浮雕 | generated | duet | 2026-12-22 | pending | 2026-12-22 三模型输出生成（关推理），未读输出前规则已冻结 |
+| [case-241-T1](case-241-T1/) | T1 | [meylon__qByaYVp](https://codepen.io/meylon/pen/qByaYVp) | 圆环凹面、错落连线 | generated | duet | 2026-12-22 | pending | 2026-12-22 三模型输出生成（关推理），未读输出前规则已冻结 |
+| [case-242-T1](case-242-T1/) | T1 | [zenete__BaMbmqW](https://codepen.io/zenete/pen/BaMbmqW) | 房间吊顶、扇叶遮叠 | generated | duet | 2026-12-22 | pending | 2026-12-22 三模型输出生成（关推理），未读输出前规则已冻结 |
 | [case-243-T1](case-243-T1/) | T1 | [alvaromontoro__zxvqodP](https://codepen.io/alvaromontoro/pen/zxvqodP) | 四工位办公室、隔板交错 | input_draft | duet | 2026-11-24 | pending | 等用户审核 GT 与 input；已经 raw.githack 渲染核对，与来源默认画面一致；待定：删复选框改 T1、画面静止一句、小细节（见 input_problem.md） |
 | [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | input_draft | duet | 2026-11-24 | pending | 等用户审核 GT 与 input；外观已按 raw.githack 截图核对；难度偏低，是否保留待定 |
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | input_draft | duet | 2026-11-24 | pending | 等用户审核 GT 与 input；外观已按截图核对；花样只能写到类别层，是否可评测待定；删 YouTube 徽标待确认 |

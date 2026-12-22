@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OP-1 拟物插画 · 静态平视</title>
+    <style>
+        :root {
+            --body-bg: #ffffff;
+            --machine-body: #d9dde2;      /* 浅冷灰 */
+            --machine-shadow: rgba(0, 0, 0, 0.18);
+            --control-plate: #2b2f36;      /* 深色底板 */
+            --grid-gap: #1e2126;           /* 格缝深色 */
+            --keycap: #c8cdd3;             /* 浅灰键帽 */
+            --keycap-light: #eef1f4;
+            --keycap-dark: #a7adb5;
+            --knob-ring: #3a3f46;
+            --knob-body: #e2e6ea;
+            --knob-groove: #b9bfc7;
+            --speaker-hole: #3c4148;
+            --screen-bg: #1a1d21;
+            --screen-glass: rgba(255, 255, 255, 0.08);
+            --screen-white: #f0f3f5;
+            --screen-gray: #9aa1a8;
+            --screen-red: #d94f4f;
+            --screen-blue: #4f8fc9;
+            --screen-green: #5fae6e;
+            --screen-orange: #e08e3c;
+            --btn-icon: #2e3338;
+            --btn-icon-light: #4a5057;
+            --white-key: #e7eaed;
+            --black-key: #2c3035;
+            --side-dot: #3a3f45;
+            --font-narrow: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', sans-serif;
+            --font-thin: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--body-bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-thin);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            padding: 20px;
+        }
+
+        /* 整机容器 */
+        .op1-machine {
+            position: relative;
+            width: 920px;
+            max-width: 96vw;
+            aspect-ratio: 920 / 420;
+            background: var(--machine-body);
+            border-radius: 42px 42px 38px 38px;
+            box-shadow: 
+                0 30px 35px -12px var(--machine-shadow),
+                0 8px 12px rgba(0,0,0,0.08),
+                inset 0 2px 4px rgba(255,255,255,0.5),
+                inset 0 -2px 4px rgba(0,0,0,0.08);
+            display: flex;
+            padding: 18px 22px 18px 22px;
+            gap: 18px;
+            transition: all 0.1s ease;
+        }
+
+        /* 左侧控制区 */
+        .control-area {
+            flex: 1;
+            background: var(--control-plate);
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow: 
+                inset 0 2px 6px rgba(0,0,0,0.6),
+                0 1px 2px rgba(255,255,255,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 17列 x 6行 网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(17, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 5px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* 格子基础样式：浅灰键帽，微微凸起 */
+        .cell {
+            background: var(--keycap);
+            border-radius: 6px;
+            box-shadow: 
+                0 2px 3px rgba(0,0,0,0.25),
+                inset 0 1px 2px rgba(255,255,255,0.7),
+                inset 0 -1px 2px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: none;
+        }
+
+        /* 深色格缝由grid gap体现，底板深色 */
+        .grid > * {
+            min-width: 0;
+            min-height: 0;
+        }
+
+        /* 扬声器格栅：占2列2行 */
+        .speaker-grille {
+            grid-column: span 2;
+            grid-row: span 2;
+            background: #b9bfc6;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 4px;
+            padding: 8px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 1px 2px rgba(255,255,255,0.5);
+        }
+        .speaker-hole {
+            background: var(--speaker-hole);
+            border-radius: 50%;
+            width: 70%;
+            height: 70%;
+            margin: auto;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* 白色小旋钮 (第1行占2列) */
+        .small-knob {
+            grid-column: span 2;
+            grid-row: span 1;
+            background: #f2f5f7;
+            border-radius: 50%;
+            width: 70%;
+            height: 70%;
+            margin: auto;
+            box-shadow: 
+                0 3px 5px rgba(0,0,0,0.3),
+                inset 0 2px 3px rgba(255,255,255,0.9),
+                inset 0 -2px 3px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .small-knob::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #b0b6bd;
+            border-radius: 50%;
+            top: 18%;
+            left: 22%;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.4);
+        }
+
+        /* 小圆按钮通用 */
+        .round-btn {
+            background: #e2e6ea;
+            border-radius: 50%;
+            width: 75%;
+            height: 75%;
+            box-shadow: 
+                0 2px 4px rgba(0,0,0,0.3),
+                inset 0 1px 3px rgba(255,255,255,0.8),
+                inset 0 -1px 2px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--btn-icon);
+            font-weight: 400;
+        }
+
+        /* 黑色屏幕 */
+        .screen {
+            grid-column: span 4;
+            grid-row: span 2;
+            background: var(--screen-bg);
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 0 0 2px #0e0f11,
+                inset 0 0 15px rgba(0,0,0,0.9),
+                0 1px 2px rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .screen::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 60%;
+            height: 140%;
+            background: linear-gradient(115deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 40%, transparent 70%);
+            transform: rotate(5deg);
+            pointer-events: none;
+        }
+
+        /* 大旋钮 */
+        .big-knob {
+            grid-column: span 2;
+            grid-row: span 2;
+            background: var(--knob-body);
+            border-radius: 50%;
+            width: 85%;
+            height: 85%;
+            margin: auto;
+            box-shadow: 
+                0 5px 8px rgba(0,0,0,0.35),
+                inset 0 3px 5px rgba(255,255,255,0.9),
+                inset 0 -3px 5px rgba(0,0,0,0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .big-knob::before {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 70%;
+            border-radius: 50%;
+            border: 2px solid var(--knob-ring);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .big-knob::after {
+            content: '';
+            position: absolute;
+            width: 45%;
+            height: 18%;
+            background: var(--knob-groove);
+            border-radius: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        /* 最右列上下两个小圆按钮 */
+        .com-btn {
+            background: #e2e6ea;
+            border-radius: 50%;
+            width: 70%;
+            height: 70%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 3px white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: var(--btn-icon);
+        }
+
+        /* 第3行按钮 */
+        .row3-btn {
+            background: #d5d9de;
+            border-radius: 50%;
+            width: 80%;
+            height: 80%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 2px white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--btn-icon);
+            font-weight: 500;
+        }
+
+        /* 数字按钮1-4 较大 */
+        .num-large {
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: var(--font-narrow);
+        }
+
+        /* 第4行左边三个按钮 */
+        .row4-btn {
+            background: #d5d9de;
+            border-radius: 8px;
+            width: 90%;
+            height: 80%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 2px white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--btn-icon);
+            font-weight: 500;
+        }
+
+        /* 黑键 */
+        .black-key {
+            background: var(--black-key);
+            border-radius: 4px 4px 6px 6px;
+            width: 70%;
+            height: 85%;
+            box-shadow: 0 3px 4px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+            margin: auto;
+        }
+
+        /* 白键 */
+        .white-key {
+            background: var(--white-key);
+            border-radius: 20px;
+            width: 85%;
+            height: 90%;
+            box-shadow: 
+                0 3px 5px rgba(0,0,0,0.25),
+                inset 0 2px 3px rgba(255,255,255,0.9),
+                inset 0 -2px 3px rgba(0,0,0,0.1);
+            margin: auto;
+        }
+
+        /* 右侧边条 */
+        .side-strip {
+            width: 70px;
+            background: #cbd0d6;
+            border-radius: 20px;
+            box-shadow: 
+                inset 0 2px 6px rgba(0,0,0,0.2),
+                0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 18px 0;
+            gap: 18px;
+        }
+
+        .side-dots-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .side-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--side-dot);
+            border-radius: 50%;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .side-dots-5 {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .side-op1 {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: var(--side-dot);
+            font-family: var(--font-thin);
+            margin-top: 10px;
+        }
+
+        /* 屏幕内部磁带界面 */
+        .tape-ui {
+            width: 90%;
+            height: 85%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--screen-white);
+            font-family: var(--font-narrow);
+            position: relative;
+            z-index: 2;
+        }
+        .tape-top {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .tape-box {
+            border: 1px solid var(--screen-white);
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .tape-time {
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .tape-ticks {
+            display: flex;
+            gap: 3px;
+            margin: 2px 0 6px;
+        }
+        .tick {
+            width: 2px;
+            height: 8px;
+            background: var(--screen-white);
+        }
+        .tape-reels {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 4px 0;
+        }
+        .reel {
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--screen-white);
+            border-radius: 50%;
+            position: relative;
+        }
+        .reel::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: var(--screen-white);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .loop-arrow {
+            font-size: 1.2rem;
+            color: var(--screen-green);
+        }
+        .tape-line {
+            width: 80%;
+            height: 2px;
+            background: var(--screen-gray);
+            margin: 2px 0;
+        }
+        .tape-lines {
+            display: flex;
+            gap: 6px;
+            margin: 4px 0;
+        }
+        .line-red { width: 20px; height: 2px; background: var(--screen-red); }
+        .line-blue { width: 20px; height: 2px; background: var(--screen-blue); }
+        .line-green { width: 20px; height: 2px; background: var(--screen-green); }
+        .tape-red-vertical {
+            position: absolute;
+            right: 12%;
+            top: 20%;
+            width: 2px;
+            height: 60%;
+            background: var(--screen-red);
+        }
+        .tape-red-dot {
+            position: absolute;
+            right: 10%;
+            top: 18%;
+            width: 6px;
+            height: 6px;
+            background: var(--screen-red);
+            border-radius: 50%;
+        }
+
+        /* 按钮图标微调 */
+        .icon-bubble::before { content: '💬'; font-size: 0.8rem; }
+        .icon-metronome::before { content: '⏱'; font-size: 0.8rem; }
+        .icon-wave::before { content: '〰️'; font-size: 0.8rem; }
+        .icon-dot-line::before { content: '•|'; font-size: 0.8rem; }
+        .icon-tape::before { content: '📼'; font-size: 0.8rem; }
+        .icon-bars::before { content: '📊'; font-size: 0.8rem; }
+        .icon-blue-dot::before { content: '🔵'; font-size: 0.7rem; }
+        .icon-orange-slash::before { content: '⦸'; font-size: 0.8rem; }
+        .icon-com::before { content: '⦿'; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+    <div class="op1-machine">
+        <!-- 左侧控制区 -->
+        <div class="control-area">
+            <div class="grid">
+                <!-- 第1行 -->
+                <!-- 扬声器格栅 占2列2行 -->
+                <div class="speaker-grille" style="grid-column: span 2; grid-row: span 2;">
+                    <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+                    <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+                    <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+                    <div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div><div class="speaker-hole"></div>
+                </div>
+                <!-- 白色小旋钮 占2列 -->
+                <div class="small-knob" style="grid-column: span 2; grid-row: span 1;"></div>
+                <!-- 两个小圆按钮 第2行 -->
+                <div class="round-btn icon-bubble" style="grid-column: span 1; grid-row: span 1;"></div>
+                <div class="round-btn icon-metronome" style="grid-column: span 1; grid-row: span 1;"></div>
+                <!-- 黑色屏幕 占4列2行 -->
+                <div class="screen" style="grid-column: span 4; grid-row: span 2;">
+                    <div class="tape-ui">
+                        <div class="tape-top">
+                            <span class="tape-box">4</span>
+                            <span class="tape-time">0:05:13</span>
+                        </div>
+                        <div class="tape-ticks">
+                            <span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+                        </div>
+                        <div class="tape-reels">
+                            <div class="reel"></div>
+                            <span class="loop-arrow">↻</span>
+                            <div class="reel"></div>
+                        </div>
+                        <div class="tape-line"></div>
+                        <div class="tape-lines">
+                            <span class="line-red"></span><span class="line-blue"></span><span class="line-green"></span>
+                        </div>
+                        <div class="tape-red-vertical"></div>
+                        <div class="tape-red-dot"></div>
+                    </div>
+                </div>
+                <!-- 蓝、绿、白、橙大旋钮 各占2列2行 -->
+                <div class="big-knob" style="background: #6f9fd8;"></div>
+                <div class="big-knob" style="background: #6fae7a;"></div>
+                <div class="big-knob" style="background: #e2e6ea;"></div>
+                <div class="big-knob" style="background: #e09a4f;"></div>
+                <!-- 最右列上下两个小圆按钮 -->
+                <div class="com-btn" style="grid-column: span 1; grid-row: span 1;">⦸</div>
+                <div class="com-btn" style="grid-column: span 1; grid-row: span 1;">⦿ <span style="font-size:0.5rem;">COM</span></div>
+
+                <!-- 第3行 17个小圆按钮 -->
+                <div class="row3-btn icon-wave"></div>
+                <div class="row3-btn icon-dot-line"></div>
+                <div class="row3-btn icon-tape"></div>
+                <div class="row3-btn icon-bars"></div>
+                <div class="row3-btn num-large">1</div>
+                <div class="row3-btn num-large">2</div>
+                <div class="row3-btn num-large">3</div>
+                <div class="row3-btn num-large">4</div>
+                <!-- 8个上下两层标记按钮 -->
+                <div class="row3-btn" style="font-size:0.6rem;">1<br><span style="color:green;">IN</span></div>
+                <div class="row3-btn" style="font-size:0.6rem;">2<br><span style="color:green;">OUT</span></div>
+                <div class="row3-btn" style="font-size:0.6rem;">3<br><span style="color:green;">↻</span></div>
+                <div class="row3-btn" style="font-size:0.6rem;">4<br><span style="color:orange;">📼</span></div>
+                <div class="row3-btn" style="font-size:0.6rem;">5<br><span style="color:orange;">Я</span></div>
+                <div class="row3-btn" style="font-size:0.6rem;">6<br><span style="color:orange;">∴</span></div>
+                <div class="row3-btn" style="font-size:0.6rem;">7<br>M1</div>
+                <div class="row3-btn" style="font-size:0.6rem;">8<br>M2</div>
+                <!-- 最后蓝色小圆点 -->
+                <div class="row3-btn icon-blue-dot"></div>
+
+                <!-- 第4行 左边三个按钮 + 10个黑键 -->
+                <div class="row4-btn" style="grid-column: span 1;">↑1-4</div>
+                <div class="row4-btn" style="grid-column: span 1;">↓•</div>
+                <div class="row4-btn" style="grid-column: span 1;">✂JOIN</div>
+                <!-- 10个黑键 分组 3,2,3,2 -->
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+                <div class="black-key" style="grid-column: span 1;"></div>
+
+                <!-- 第5、6行左边六个按钮 -->
+                <div class="row4-btn" style="grid-column: span 1; background:#e09a4f;">●</div>
+                <div class="row4-btn" style="grid-column: span 1;">▶</div>
+                <div class="row4-btn" style="grid-column: span 1;">■</div>
+                <div class="row4-btn" style="grid-column: span 1;">&lt;</div>
+                <div class="row4-btn" style="grid-column: span 1;">&gt;</div>
+                <div class="row4-btn" style="grid-column: span 1;">Shift</div>
+                <!-- 14个白键 各占1列2行 -->
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+                <div class="white-key" style="grid-column: span 1; grid-row: span 2;"></div>
+            </div>
+        </div>
+
+        <!-- 右侧边条 -->
+        <div class="side-strip">
+            <div class="side-dots-4">
+                <span class="side-dot"></span><span class="side-dot"></span>
+                <span class="side-dot"></span><span class="side-dot"></span>
+            </div>
+            <div class="side-dots-5">
+                <span class="side-dot"></span><span class="side-dot"></span><span class="side-dot"></span><span class="side-dot"></span><span class="side-dot"></span>
+            </div>
+            <div class="side-op1">OP-1</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空房间</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+let W,H,vpX,vpY,bL,bR,bT,bB;
+
+function resize(){
+  const dpr=window.devicePixelRatio||1;
+  W=window.innerWidth;H=window.innerHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  vpX=W/2;vpY=H/2;
+  bL=W*0.25;bR=W*0.75;bT=H*0.25;bB=H*0.75;
+  draw();
+}
+
+function lerp(a,b,t){return a+(b-a)*t}
+function p3(x,y,z){
+  const d=1-z;if(d<=0.001)d=0.001;
+  return[vpX+(x-vpX)/d,vpY+(y-vpY)/d];
+}
+function quad(c,p1,p2,p3,p4){
+  c.beginPath();c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);
+  c.lineTo(p3[0],p3[1]);c.lineTo(p4[0],p4[1]);c.closePath();
+}
+function poly(c,pts){
+  c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);
+  c.closePath();
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  drawCeiling();
+  drawFloor();
+  drawBackWall();
+  drawRightWall();
+  drawLeftWallWithWindow();
+  drawBaseboards();
+  drawFanShadow();
+  drawCeilingFan();
+}
+
+function drawCeiling(){
+  const pts=[p3(0,0,0),p3(W,0,0),p3(W,0,1),p3(0,0,1)];
+  quad(ctx,pts[0],pts[1],pts[2],pts[3]);
+  const g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#CDD2D8');g.addColorStop(1,'#A8ADB5');
+  ctx.fillStyle=g;ctx.fill();
+}
+
+function drawFloor(){
+  const pts=[p3(0,H,0),p3(W,H,0),p3(W,H,1),p3(0,H,1)];
+  quad(ctx,pts[0],pts[1],pts[2],pts[3]);
+  const g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#5C3A1E');g.addColorStop(1,'#2E1A0C');
+  ctx.fillStyle=g;ctx.fill();
+  ctx.save();
+  poly(ctx,pts);ctx.clip();
+  const nPlanks=24;
+  for(let i=0;i<=nPlanks;i++){
+    const x=i/nPlanks*W;
+    const p=p3(x,H,0.98);
+    ctx.beginPath();ctx.moveTo(x,H);ctx.lineTo(p[0],p[1]);
+    ctx.strokeStyle='rgba(20,10,2,0.35)';ctx.lineWidth=1.5;ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBackWall(){
+  const pts=[p3(bL,bT,1),p3(bR,bT,1),p3(bR,bB,1),p3(bL,bB,1)];
+  quad(ctx,pts[0],pts[1],pts[2],pts[3]);
+  const cx=(pts[0][0]+pts[1][0])/2,cy=(pts[0][1]+pts[2][1])/2;
+  const r=Math.max(pts[1][0]-pts[0][0],pts[2][1]-pts[0][1])*0.7;
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+  g.addColorStop(0,'#8A9DB0');g.addColorStop(1,'#5A6D80');
+  ctx.fillStyle=g;ctx.fill();
+}
+
+function drawRightWall(){
+  const pts=[p3(W,0,0),p3(W,H,0),p3(W,H,1),p3(W,0,1)];
+  quad(ctx,pts[0],pts[1],pts[2],pts[3]);
+  const g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#8A9DB0');g.addColorStop(1,'#4A5D70');
+  ctx.fillStyle=g;ctx.fill();
+}
+
+function drawLeftWallWithWindow(){
+  // Window parameters in 3D (left wall at x=0)
+  const wz1=0.25,wz2=0.75; // z range: middle half of depth
+  const wyTopFrac=0.15,wyBotFrac=0.75; // y fractions of wall height
+  const wy1=lerp(0,H,wyTopFrac); // top of window (smaller y = higher)
+  const wy2=lerp(0,H,wyBotFrac); // bottom of window
+
+  // Outer wall corners
+  const oTL=p3(0,0,0),oBL=p3(0,H,0),oBR=p3(0,H,1),oTR=p3(0,0,1);
+  // Window hole outer edges
+  const wTL=p3(0,wy1,wz1),wBL=p3(0,wy2,wz1),wBR=p3(0,wy2,wz2),wTR=p3(0,wy1,wz2);
+
+  // Draw left wall as 4 trapezoids around the window hole
+  ctx.save();
+  // Top strip
+  poly(ctx,[oTL,oTR,wTR,wTL]);
+  let g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#8A9DB0');g.addColorStop(1,'#4A5D70');
+  ctx.fillStyle=g;ctx.fill();
+
+  // Bottom strip
+  poly(ctx,[wBL,oBL,oBR,wBR]);
+  g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#8A9DB0');g.addColorStop(1,'#4A5D70');
+  ctx.fillStyle=g;ctx.fill();
+
+  // Left strip (front side)
+  poly(ctx,[oTL,wTL,wBL,oBL]);
+  g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#8A9DB0');g.addColorStop(1,'#4A5D70');
+  ctx.fillStyle=g;ctx.fill();
+
+  // Right strip (back side)
+  poly(ctx,[wTR,oTR,oBR,wBR]);
+  g=ctx.createRadialGradient(vpX,vpY,0,vpX,vpY,Math.max(W,H)*0.7);
+  g.addColorStop(0,'#8A9DB0');g.addColorStop(1,'#4A5D70');
+  ctx.fillStyle=g;ctx.fill();
+  ctx.restore();
+
+  // Wall thickness (depth of window reveal)
+  const thick=0.04; // wall thickness in x
+  // Inner edges of window hole
+  const iWTL=p3(thick,wy1,wz1),iWBL=p3(thick,wy2,wz1);
+  const iWTR=p3(thick,wy1,wz2),iWBR=p3(thick,wy2,wz2);
+
+  // Top reveal (looking up into wall thickness)
+  poly(ctx,[wTL,wTR,iWTR,iWTL]);
+  ctx.fillStyle='#6A7D90';ctx.fill();
+
+  // Bottom reveal (sill, looking down)
+  poly(ctx,[wBL,wBR,iWBR,iWBL]);
+  ctx.fillStyle='#9AADBE';ctx.fill();
+
+  // Front reveal (near side, z=wz1)
+  poly(ctx,[wTL,wBL,iWBL,iWTL]);
+  ctx.fillStyle='#7A8D9E';ctx.fill();
+
+  // Back reveal (far side, z=wz2)
+  poly(ctx,[wTR,wBR,iWBR,iWTR]);
+  ctx.fillStyle='#7A8D9E';ctx.fill();
+
+  // White light outside window
+  poly(ctx,[iWTL,iWBL,iWBR,iWTR]);
+  const wg=ctx.createRadialGradient(
+    (iWTL[0]+iWBR[0])/2,(iWTL[1]+iWBR[1])/2,0,
+    (iWTL[0]+iWBR[0])/2,(iWTL[1]+iWBR[1])/2,
+    Math.max(Math.abs(iWBR[0]-iWTL[0]),Math.abs(iWBR[1]-iWTL[1]))
+  );
+  wg.addColorStop(0,'#FFFFFF');wg.addColorStop(1,'#E8EEFF');
+  ctx.fillStyle=wg;ctx.fill();
+
+  // Window frame (light gray)
+  const frameW=0.012; // frame width as fraction
+  ctx.strokeStyle='#B8BCC2';ctx.lineWidth=3;
+  ctx.lineJoin='miter';
+
+  // Outer frame
+  ctx.beginPath();
+  ctx.moveTo(wTL[0],wTL[1]);ctx.lineTo(wTR[0],wTR[1]);
+  ctx.lineTo(wBR[0],wBR[1]);ctx.lineTo(wBL[0],wBL[1]);
+  ctx.closePath();ctx.stroke();
+
+  // Fill frame area with light gray
+  poly(ctx,[wTL,wTR,wBR,wBL]);
+  ctx.save();ctx.clip();
+  // Draw frame bars
+  ctx.fillStyle='#B8BCC2';
+  // We already have the outline, now draw the mullion
+  const mTop=p3(0,wy1,(wz1+wz2)/2);
+  const mBot=p3(0,wy2,(wz1+wz2)/2);
+  ctx.beginPath();ctx.moveTo(mTop[0],mTop[1]);ctx.lineTo(mBot[0],mBot[1]);
+  ctx.lineWidth=4;ctx.strokeStyle='#B8BCC2';ctx.stroke();
+
+  // Frame border thickness - draw filled rectangles for frame parts
+  // Top bar
+  const ft=0.03;
+  poly(ctx,[wTL,wTR,p3(0,wy1+ft*H,wz2),p3(0,wy1+ft*H,wz1)]);
+  ctx.fillStyle='#C0C4CA';ctx.fill();
+  // Bottom bar
+  poly(ctx,[p3(0,wy2-ft*H,wz1),p3(0,wy2-ft*H,wz2),wBR,wBL]);
+  ctx.fillStyle='#C0C4CA';ctx.fill();
+  // Left bar
+  poly(ctx,[wTL,p3(0,wy1+ft*H,wz1),p3(0,wy2-ft*H,wz1),wBL]);
+  ctx.fillStyle='#B0B4BA';ctx.fill();
+  // Right bar
+  poly(ctx,[p3(0,wy1+ft*H,wz2),wTR,wBR,p3(0,wy2-ft*H,wz2)]);
+  ctx.fillStyle='#B0B4BA';ctx.fill();
+  // Mullion
+  const mw=0.015;
+  const mz1=(wz1+wz2)/2-mw,mz2=(wz1+wz2)/2+mw;
+  poly(ctx,[p3(0,wy1,mz1),p3(0,wy1,mz2),p3(0,wy2,mz2),p3(0,wy2,mz1)]);
+  ctx.fillStyle='#B8BCC2';ctx.fill();
+
+  ctx.restore();
+
+  // Re-draw outer frame stroke
+  ctx.beginPath();
+  ctx.moveTo(wTL[0],wTL[1]);ctx.lineTo(wTR[0],wTR[1]);
+  ctx.lineTo(wBR[0],wBR[1]);ctx.lineTo(wBL[0],wBL[1]);
+  ctx.closePath();ctx.lineWidth=2;ctx.strokeStyle='#A0A4AA';ctx.stroke();
+}
+
+function drawBaseboards(){
+  const bh=0.04; // baseboard height as fraction of wall height
+  const by1=lerp(0,H,1-bh); // top of baseboard in 3D y
+  const by2=H; // bottom
+
+  // Back wall baseboard
+  const bb1=p3(bL,by1,1),bb2=p3(bR,by1,1),bb3=p3(bR,by2,1),bb4=p3(bL,by2,1);
+  poly(ctx,[bb1,bb2,bb3,bb4]);
+  ctx.fillStyle='#9AACBC';ctx.fill();
+
+  // Right wall baseboard
+  const rb1=p3(W,by1,0),rb2=p3(W,by2,0),rb3=p3(W,by2,1),rb4=p3(W,by1,1);
+  poly(ctx,[rb1,rb2,rb3,rb4]);
+  ctx.fillStyle='#8EA0B0';ctx.fill();
+
+  // Left wall baseboard (only non-window parts)
+  // The left wall baseboard runs along the bottom, below the window
+  // Since window bottom is at 0.75 and baseboard top is at ~0.96, baseboard is fully below window
+  const lb1=p3(0,by1,0),lb2=p3(0,by2,0),lb3=p3(0,by2,1),lb4=p3(0,by1,1);
+  poly(ctx,[lb1,lb2,lb3,lb4]);
+  ctx.fillStyle='#8EA0B0';ctx.fill();
+}
+
+function drawFanShadow(){
+  // Shadow on ceiling, offset to the right
+  const sz=0.45; // z position of fan center
+  const sr=0.12; // shadow radius in 3D
+  const sox=0.06; // shadow offset x (to the right)
+  const c1=p3(sox-sr,0,sz),c2=p3(sox+sr,0,sz);
+  const c3=p3(sox,0,sz-sr*0.3),c4=p3(sox,0,sz+sr*0.3);
+  const cx=(c1[0]+c2[0])/2,cy=(c1[1]+c2[1])/2;
+  const rx=Math.abs(c2[0]-c1[0])/2,ry=Math.abs(c4[1]-c3[1])/2;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,Math.max(rx,5),Math.max(ry,3),0,0,Math.PI*2);
+  const sg=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(rx,ry));
+  sg.addColorStop(0,'rgba(0,0,0,0.12)');sg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=sg;ctx.fill();
+  ctx.restore();
+}
+
+function drawCeilingFan(){
+  const fz=0.45; // z position (mid-depth)
+  const fx=W/2; // centered horizontally
+
+  // Screen positions
+  const ceilY=p3(fx,0,fz)[1]; // ceiling y at fan position
+  const rodLen=H*0.06; // visual rod length
+  const motorY=ceilY+rodLen;
+
+  // Canopy (ceiling plate)
+  const canopyR=W*0.015;
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(fx,ceilY,canopyR,canopyR*0.3,0,0,Math.PI*2);
+  const cg=ctx.createLinearGradient(fx-canopyR,ceilY,fx+canopyR,ceilY);
+  cg.addColorStop(0,'#8A8E94');cg.addColorStop(0.5,'#B8BCC4');cg.addColorStop(1,'#8A8E94');
+  ctx.fillStyle=cg;ctx.fill();
+  ctx.restore();
+
+  // Rod
+  ctx.beginPath();
+  ctx.moveTo(fx,ceilY);ctx.lineTo(fx,motorY);
+  ctx.strokeStyle='#A0A4AC';ctx.lineWidth=2.5;ctx.stroke();
+
+  // Motor housing (stacked discs)
+  const discCount=4;
+  const motorH=H*0.025;
+  const motorR=W*0.022;
+  for(let i=0;i<discCount;i++){
+    const t=i/(discCount-1);
+    const dy=motorY+t*motorH;
+    const dr=motorR*(1-Math.abs(t-0.5)*0.3);
+    const dry=dr*0.3;
+    ctx.beginPath();
+    ctx.ellipse(fx,dy,dr,dry,0,0,Math.PI*2);
+    const dg=ctx.createLinearGradient(fx-dr,dy,fx+dr,dy);
+    dg.addColorStop(0,'#7A7E86');dg.addColorStop(0.3,'#B0B4BC');
+    dg.addColorStop(0.7,'#B0B4BC');dg.addColorStop(1,'#7A7E86');
+    ctx.fillStyle=dg;ctx.fill();
+    ctx.strokeStyle='rgba(60,60,70,0.3)';ctx.lineWidth=0.5;ctx.stroke();
+  }
+
+  // Blades (3 blades, evenly spaced, slightly tilted)
+  const bladeAngles=[0,Math.PI*2/3,Math.PI*4/3];
+  const bladeLen=W*0.1;
+  const bladeW=W*0.018;
+  const bladeCenterY=motorY+motorH*0.5;
+
+  // Sort blades by depth for proper overlap
+  const blades=bladeAngles.map((a,i)=>{
+    // In perspective from front, blades going "into" screen are shorter
+    // Simulate 3D rotation projected to 2D
+    const dx=Math.cos(a)*bladeLen;
+    const dy=Math.sin(a)*bladeLen*0.25; // foreshortened for perspective
+    return{angle:a,dx,dy,idx:i,depth:Math.sin(a)};
+  });
+  blades.sort((a,b)=>a.depth-b.depth);
+
+  blades.forEach(b=>{
+    ctx.save();
+    ctx.translate(fx,bladeCenterY);
+
+    // Blade shape (parallelogram for tilt effect)
+    const tiltOffset=b.dy*0.15;
+    ctx.beginPath();
+    ctx.moveTo(0,-bladeW*0.3);
+    ctx.lineTo(b.dx,b.dy-bladeW*0.3+tiltOffset);
+    ctx.lineTo(b.dx,b.dy+bladeW*0.3+tiltOffset);
+    ctx.lineTo(0,bladeW*0.3);
+    ctx.closePath();
+
+    const bg=ctx.createLinearGradient(0,0,b.dx,b.dy);
+    bg.addColorStop(0,'#7A5230');bg.addColorStop(0.5,'#8B6340');bg.addColorStop(1,'#6A4220');
+    ctx.fillStyle=bg;ctx.fill();
+    ctx.strokeStyle='rgba(50,30,10,0.4)';ctx.lineWidth=0.8;ctx.stroke();
+
+    ctx.restore();
+  });
+
+  // Bottom cap of motor
+  ctx.beginPath();
+  ctx.ellipse(fx,motorY+motorH,motorR*0.6,motorR*0.18,0,0,Math.PI*2);
+  ctx.fillStyle='#9A9EA6';ctx.fill();
+}
+
+window.addEventListener('resize',resize);
+resize();
+</script>
+</body>
+</html>

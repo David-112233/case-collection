@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>磁带与歌单卡 · 黑白线稿</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', 'Chalkboard SE', 'Caveat', 'Kalam', cursive, sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .scene {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ---------- 磁带整体 ---------- */
+        .cassette {
+            width: 340px;
+            height: 240px;
+            background: #ffffff;
+            border: 2px solid #1e1e1e;
+            border-radius: 18px;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px 14px 0 14px;
+        }
+
+        /* 四角螺丝 */
+        .screw {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #b0b0b0;
+            border: 1.5px solid #3a3a3a;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 2px #d8d8d8, 0 0 0 1px #5a5a5a;
+        }
+        .screw::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 5px;
+            width: 2px;
+            height: 6px;
+            background: #4a4a4a;
+            transform: rotate(45deg);
+            border-radius: 1px;
+        }
+        .screw.tl { top: 8px; left: 8px; }
+        .screw.tr { top: 8px; right: 8px; }
+        .screw.bl { bottom: 8px; left: 8px; }
+        .screw.br { bottom: 8px; right: 8px; }
+
+        /* 标签区 */
+        .label-area {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #1e1e1e;
+            border-radius: 8px;
+            margin-top: 4px;
+            position: relative;
+            overflow: hidden;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label-top {
+            background: #ffffff;
+            padding: 10px 12px 6px 12px;
+            text-align: center;
+            border-bottom: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .label-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #111;
+            line-height: 1.2;
+            text-transform: uppercase;
+            font-family: 'Caveat', 'Segoe Print', cursive;
+        }
+
+        .dashed-line {
+            border-bottom: 2px dashed #9a9a9a;
+            margin: 6px 0 2px 0;
+            width: 100%;
+        }
+
+        /* 深灰色下半部 + 横条纹过渡 */
+        .label-bottom {
+            background: #3a3a3a;
+            flex: 1;
+            position: relative;
+            margin-top: 0;
+            border-top: none;
+        }
+
+        .stripe-transition {
+            display: flex;
+            flex-direction: column;
+            height: 18px;
+            background: #ffffff;
+            position: relative;
+            z-index: 3;
+        }
+        .stripe-transition span {
+            display: block;
+            height: 3px;
+            background: #3a3a3a;
+            margin: 1px 0;
+            width: 100%;
+        }
+
+        /* 长条（横跨标签区中部，两端半圆） */
+        .tape-bar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 88%;
+            height: 42px;
+            background: #f5f5f5;
+            border: 2px solid #1e1e1e;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* 卷轴孔 */
+        .reel-hole {
+            width: 28px;
+            height: 28px;
+            background: #c0c0c0;
+            border: 2px solid #2a2a2a;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 3px #e0e0e0, 0 0 0 1px #4a4a4a;
+            position: relative;
+        }
+        .reel-hole::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #5a5a5a;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 2px #b0b0b0;
+        }
+
+        /* 中间窗 */
+        .tape-window {
+            width: 100px;
+            height: 28px;
+            background: #d9d9d9;
+            border: 2px solid #1e1e1e;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 4px;
+        }
+
+        /* 窗内磁带：大多绕在左边一卷 */
+        .tape-coil {
+            width: 70px;
+            height: 20px;
+            background: #4f4f4f;
+            border-radius: 10px;
+            margin-left: 2px;
+            box-shadow: inset 0 0 0 2px #2f2f2f;
+            position: relative;
+        }
+        .tape-coil::after {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 8px;
+            width: 20px;
+            height: 12px;
+            background: #6b6b6b;
+            border-radius: 8px;
+        }
+
+        /* 磁头区（梯形） */
+        .head-area {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 28px;
+            background: #ffffff;
+            border: 2px solid #1e1e1e;
+            border-radius: 4px 4px 12px 12px;
+            clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 20;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+
+        .head-dot {
+            width: 10px;
+            height: 10px;
+            background: #b0b0b0;
+            border: 1.5px solid #2a2a2a;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 2px #e0e0e0;
+        }
+        .head-dot.outer {
+            transform: translateY(4px);
+        }
+        .head-dot.inner {
+            transform: translateY(-2px);
+        }
+
+        /* ---------- 歌单卡 ---------- */
+        .card {
+            width: 340px;
+            height: 240px;
+            background: #ffffff;
+            border: 1.5px solid #d0d0d0;
+            border-radius: 6px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 0 12px 8px 12px;
+        }
+
+        /* 表头 */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 4px 6px 4px;
+            border-bottom: 3px solid #1e1e1e;
+            margin-bottom: 0;
+        }
+
+        .side-block {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .side-square {
+            background: #1e1e1e;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-family: 'Caveat', 'Segoe Print', cursive;
+        }
+
+        .side-text {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #111;
+            letter-spacing: 0.5px;
+            font-family: 'Caveat', 'Segoe Print', cursive;
+        }
+
+        /* 横线纸区域 */
+        .lined-paper {
+            flex: 1;
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            position: relative;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 21px,
+                #d9d9d9 21px,
+                #d9d9d9 22px
+            );
+            background-position: 0 0;
+            background-size: 100% 22px;
+            padding-top: 2px;
+        }
+
+        .col-left, .col-right {
+            flex: 1;
+            font-size: 0.9rem;
+            line-height: 22px;
+            color: #1e1e1e;
+            font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+            letter-spacing: 0.3px;
+            padding-top: 2px;
+        }
+
+        .col-left {
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        .col-right {
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        .col-middle {
+            width: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 2px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #1e1e1e;
+            border-radius: 50%;
+            margin-bottom: 14px; /* 与横线间距匹配 */
+        }
+
+        /* 文字从表头下第二行写起，即第一行留空 */
+        .col-left span, .col-right span {
+            display: block;
+            height: 22px;
+        }
+
+        .col-left .first-line, .col-right .first-line {
+            height: 22px;
+            visibility: hidden;
+        }
+
+        .col-left .text-line, .col-right .text-line {
+            height: 22px;
+        }
+
+        /* 微调 */
+        .col-left .text-line:nth-of-type(2) {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- 磁带 -->
+        <div class="cassette">
+            <div class="screw tl"></div>
+            <div class="screw tr"></div>
+            <div class="screw bl"></div>
+            <div class="screw br"></div>
+
+            <!-- 标签区 -->
+            <div class="label-area">
+                <div class="label-top">
+                    <div class="label-title">Cassette tape & label box</div>
+                    <div class="dashed-line"></div>
+                </div>
+                <!-- 条纹过渡 -->
+                <div class="stripe-transition">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="label-bottom"></div>
+            </div>
+
+            <!-- 长条（压在交界处） -->
+            <div class="tape-bar">
+                <div class="reel-hole"></div>
+                <div class="tape-window">
+                    <div class="tape-coil"></div>
+                </div>
+                <div class="reel-hole"></div>
+            </div>
+
+            <!-- 磁头区 -->
+            <div class="head-area">
+                <div class="head-dot outer"></div>
+                <div class="head-dot inner"></div>
+                <div class="head-dot inner"></div>
+                <div class="head-dot outer"></div>
+            </div>
+        </div>
+
+        <!-- 歌单卡 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="side-block">
+                    <div class="side-square">A</div>
+                    <span class="side-text">Side A</span>
+                </div>
+                <div class="side-block">
+                    <div class="side-square">B</div>
+                    <span class="side-text">Side B</span>
+                </div>
+            </div>
+
+            <!-- 横线纸三栏 -->
+            <div class="lined-paper">
+                <div class="col-left">
+                    <span class="first-line"></span>
+                    <span class="text-line">Demo —</span>
+                    <span class="text-line">I'm not good at lorem ipsum</span>
+                </div>
+                <div class="col-middle">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="col-right">
+                    <span class="first-line"></span>
+                    <span class="text-line">Any text — Not just song names</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

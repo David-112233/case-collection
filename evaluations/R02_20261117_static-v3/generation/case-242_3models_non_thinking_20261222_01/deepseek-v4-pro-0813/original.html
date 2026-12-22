@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>空房间 · 立体场景</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1e24;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 主场景容器：占满视口，透视感由内部3D变换实现 */
+        .scene {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: #0b0e13;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+            perspective-origin: 50% 45%;
+        }
+
+        /* 房间主体：一个3D空间，从正面望进去 */
+        .room {
+            position: relative;
+            width: 80vmin;
+            height: 70vmin;
+            transform-style: preserve-3d;
+            transform: rotateX(8deg) rotateY(0deg) rotateZ(0deg);
+            /* 轻微俯视，增强透视感 */
+            transition: transform 0.1s ease;
+        }
+
+        /* 所有墙面、地板、天花板共用基础样式 */
+        .wall, .floor, .ceiling {
+            position: absolute;
+            backface-visibility: hidden;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        /* 后墙：正对观察者，宽高约为视口一半（通过vmin控制） */
+        .back-wall {
+            width: 50vmin;
+            height: 40vmin;
+            background: #5a6b7c; /* 灰蓝色中间亮 */
+            background: radial-gradient(ellipse at 50% 40%, #7a8b9c 0%, #4a5a6a 70%, #2f3a46 100%);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) translateZ(-25vmin);
+            border-radius: 2px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.7), inset 0 0 60px rgba(0,0,0,0.4);
+        }
+
+        /* 左墙：从后墙左侧向前延伸，透视收拢 */
+        .left-wall {
+            width: 50vmin;
+            height: 40vmin;
+            background: #4e5e6e;
+            background: linear-gradient(90deg, #3a4654 0%, #5d6e7e 40%, #6b7c8c 70%, #4a5a6a 100%);
+            left: 0%;
+            top: 50%;
+            transform-origin: right center;
+            transform: translateY(-50%) rotateY(90deg) translateZ(-25vmin);
+            /* 旋转后形成左墙，宽度对应纵深 */
+            box-shadow: inset -20px 0 30px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        /* 右墙：对称 */
+        .right-wall {
+            width: 50vmin;
+            height: 40vmin;
+            background: #4e5e6e;
+            background: linear-gradient(270deg, #3a4654 0%, #5d6e7e 40%, #6b7c8c 70%, #4a5a6a 100%);
+            right: 0%;
+            top: 50%;
+            transform-origin: left center;
+            transform: translateY(-50%) rotateY(-90deg) translateZ(-25vmin);
+            box-shadow: inset 20px 0 30px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        /* 地板：深棕色木地板，木条顺着纵深方向 */
+        .floor {
+            width: 50vmin;
+            height: 50vmin;
+            background: #3b2b1f;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                #4a3728 0px,
+                #4a3728 6px,
+                #2f2218 6px,
+                #2f2218 12px
+            );
+            left: 50%;
+            bottom: 0%;
+            transform-origin: top center;
+            transform: translateX(-50%) rotateX(90deg) translateZ(-25vmin);
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.6);
+            border-radius: 2px;
+        }
+
+        /* 天花板：比墙面浅一点的灰色 */
+        .ceiling {
+            width: 50vmin;
+            height: 50vmin;
+            background: #9aa7b4;
+            background: radial-gradient(circle at 50% 40%, #b8c4d0 0%, #8d9aa8 60%, #6f7c8a 100%);
+            left: 50%;
+            top: 0%;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotateX(-90deg) translateZ(-25vmin);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.4);
+        }
+
+        /* 踢脚线：三面墙脚，颜色比墙面浅 */
+        .baseboard {
+            position: absolute;
+            background: #b0bcc9;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+        .baseboard-back {
+            width: 50vmin;
+            height: 2.5vmin;
+            left: 50%;
+            bottom: 0%;
+            transform: translateX(-50%) translateZ(-25vmin);
+            background: #c2cedb;
+        }
+
+        .baseboard-left {
+            width: 50vmin;
+            height: 2.5vmin;
+            left: 0%;
+            bottom: 0%;
+            transform-origin: right center;
+            transform: rotateY(90deg) translateZ(-25vmin);
+            background: #b8c4d2;
+        }
+
+        .baseboard-right {
+            width: 50vmin;
+            height: 2.5vmin;
+            right: 0%;
+            bottom: 0%;
+            transform-origin: left center;
+            transform: rotateY(-90deg) translateZ(-25vmin);
+            background: #b8c4d2;
+        }
+
+        /* 左墙窗洞区域：窗洞在左墙纵深中段、偏上 */
+        .window-hole {
+            position: absolute;
+            width: 25vmin;  /* 约占左墙纵深一半 */
+            height: 24vmin; /* 约占墙高六成 (40vmin*0.6=24vmin) */
+            background: #f0f8ff;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0f0ff 80%);
+            left: 12.5vmin; /* 中段 */
+            top: 6vmin;    /* 偏上 */
+            transform: translateZ(-0.1vmin);
+            box-shadow: 0 0 30px rgba(255,255,255,0.9), 0 0 60px rgba(200,230,255,0.7);
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        /* 窗框：浅灰色，带竖梃分成左右两格 */
+        .window-frame {
+            position: absolute;
+            width: 25vmin;
+            height: 24vmin;
+            left: 12.5vmin;
+            top: 6vmin;
+            background: transparent;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .window-frame::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1.2vmin solid #c0c8d0;
+            border-radius: 2px;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        .window-frame::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1.2vmin;
+            background: #c0c8d0;
+            transform: translateX(-50%);
+            box-shadow: 0 0 6px rgba(0,0,0,0.2);
+        }
+
+        /* 窗洞上下墙厚度：用伪元素模拟 */
+        .window-hole::before {
+            content: "";
+            position: absolute;
+            top: -1.5vmin;
+            left: -1.5vmin;
+            right: -1.5vmin;
+            height: 1.5vmin;
+            background: #4a5a6a;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .window-hole::after {
+            content: "";
+            position: absolute;
+            bottom: -1.5vmin;
+            left: -1.5vmin;
+            right: -1.5vmin;
+            height: 1.5vmin;
+            background: #4a5a6a;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.4);
+        }
+
+        /* 吊扇整体容器：位于天花板左右居中、纵深中部 */
+        .ceiling-fan {
+            position: absolute;
+            left: 50%;
+            top: 0%;
+            transform: translateX(-50%) translateZ(-12.5vmin); /* 纵深中部 */
+            transform-style: preserve-3d;
+            z-index: 20;
+        }
+
+        /* 吸顶圆盘 */
+        .fan-mount {
+            width: 6vmin;
+            height: 2vmin;
+            background: #b0b8c0;
+            background: linear-gradient(145deg, #d0d8e0, #909aa5);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            transform: translateY(-0.5vmin);
+        }
+
+        /* 细吊杆 */
+        .fan-rod {
+            width: 0.8vmin;
+            height: 6vmin;
+            background: #a0a8b2;
+            background: linear-gradient(180deg, #c0c8d2, #88909c);
+            margin: 0 auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* 电机：几层圆盘叠成 */
+        .fan-motor {
+            width: 5vmin;
+            height: 3vmin;
+            background: #9aa4b0;
+            background: linear-gradient(180deg, #b8c2ce, #7e8894);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .fan-motor::before {
+            content: "";
+            position: absolute;
+            top: -0.8vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3.5vmin;
+            height: 1.2vmin;
+            background: #aab4c0;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .fan-motor::after {
+            content: "";
+            position: absolute;
+            bottom: -0.6vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4vmin;
+            height: 1vmin;
+            background: #8e98a4;
+            border-radius: 50%;
+        }
+
+        /* 扇叶容器：三片均匀分布，略微倾斜，前后遮叠 */
+        .fan-blades {
+            position: relative;
+            width: 16vmin;
+            height: 16vmin;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transform: rotateX(15deg) rotateZ(0deg);
+            margin-top: -0.5vmin;
+        }
+
+        .blade {
+            position: absolute;
+            width: 7vmin;
+            height: 2.2vmin;
+            background: #8b5a2b;
+            background: linear-gradient(145deg, #a06b3a, #6e4420);
+            border-radius: 30% 70% 40% 60% / 50% 40% 60% 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+            left: 50%;
+            top: 50%;
+            transform-origin: 0% 50%;
+            transform: rotate(0deg) translateX(2vmin) rotateY(8deg);
+        }
+
+        .blade:nth-child(1) {
+            transform: rotate(0deg) translateX(2vmin) rotateY(8deg);
+            z-index: 3;
+        }
+
+        .blade:nth-child(2) {
+            transform: rotate(120deg) translateX(2vmin) rotateY(8deg);
+            z-index: 2;
+        }
+
+        .blade:nth-child(3) {
+            transform: rotate(240deg) translateX(2vmin) rotateY(8deg);
+            z-index: 1;
+        }
+
+        /* 吊扇在天花板上的淡影，偏向右侧 */
+        .fan-shadow {
+            position: absolute;
+            left: 50%;
+            top: 0%;
+            width: 14vmin;
+            height: 14vmin;
+            background: radial-gradient(circle, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 40%, transparent 70%);
+            transform: translateX(calc(-50% + 3vmin)) translateZ(-24.8vmin);
+            border-radius: 50%;
+            filter: blur(6px);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        /* 微调房间整体位置，让后墙居中 */
+        .room {
+            margin-top: -2vmin;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 700px) {
+            .room {
+                width: 90vmin;
+                height: 75vmin;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="room">
+            <!-- 后墙 -->
+            <div class="wall back-wall"></div>
+            <!-- 左墙 -->
+            <div class="wall left-wall">
+                <!-- 窗洞和窗框放在左墙内部，通过绝对定位 -->
+                <div class="window-hole"></div>
+                <div class="window-frame"></div>
+            </div>
+            <!-- 右墙 -->
+            <div class="wall right-wall"></div>
+            <!-- 地板 -->
+            <div class="floor"></div>
+            <!-- 天花板 -->
+            <div class="ceiling"></div>
+
+            <!-- 踢脚线 -->
+            <div class="baseboard baseboard-back"></div>
+            <div class="baseboard baseboard-left"></div>
+            <div class="baseboard baseboard-right"></div>
+
+            <!-- 吊扇阴影 -->
+            <div class="fan-shadow"></div>
+
+            <!-- 吊扇 -->
+            <div class="ceiling-fan">
+                <div class="fan-mount"></div>
+                <div class="fan-rod"></div>
+                <div class="fan-motor"></div>
+                <div class="fan-blades">
+                    <div class="blade"></div>
+                    <div class="blade"></div>
+                    <div class="blade"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

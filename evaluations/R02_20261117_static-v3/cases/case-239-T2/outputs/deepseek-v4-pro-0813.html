@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>90年代盒式录音磁带 · 立体插画</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1e9fe0; /* 明亮天蓝色 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* 禁止滚动条 */
+            font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 主场景容器：磁带 + 投影，整体缩放 */
+        .scene {
+            position: relative;
+            width: 520px;
+            height: 420px;
+            transform: scale(1);
+            transform-origin: center center;
+            transition: transform 0.1s ease;
+            /* 根据视口宽度自动缩放，保持比例 */
+            max-width: 90vw;
+            max-height: 90vh;
+            aspect-ratio: 520 / 420;
+        }
+
+        /* 投影层：位于磁带下方，独立控制透明度与模糊 */
+        .shadow-layer {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 420px;
+            height: 60px;
+            background: radial-gradient(ellipse at 30% 50%, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 70%, transparent 100%);
+            filter: blur(6px);
+            opacity: 0.9;
+            transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 50%;
+            /* 投影向右延伸较长，通过偏移实现 */
+            margin-left: 40px;
+        }
+
+        /* 磁带主体容器：悬停时上移 */
+        .tape-wrapper {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 360px;
+            height: 260px;
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+            transform-style: preserve-3d;
+            z-index: 10;
+            cursor: default;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.2));
+        }
+
+        /* 悬停时磁带抬起，投影变淡模糊 */
+        .scene:hover .tape-wrapper {
+            transform: translateX(-50%) translateY(-28px);
+        }
+
+        .scene:hover .shadow-layer {
+            opacity: 0.35;
+            filter: blur(14px);
+            transform: translateX(-50%) scaleX(1.1);
+        }
+
+        /* 磁带整体3D容器：透视很弱，正面稍偏左，可见右侧端面和窄顶面 */
+        .tape-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform: rotateY(-8deg) rotateX(4deg);
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease;
+        }
+
+        /* 正面面板 */
+        .tape-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #1e1e1e; /* 近黑深灰 */
+            border-radius: 6px 6px 4px 4px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 4px 10px rgba(0, 0, 0, 0.3);
+            transform: translateZ(18px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 16px;
+            /* 上下边缘从左往右略微向下斜：通过微小的skew实现 */
+            transform: translateZ(18px) skewY(-0.5deg);
+            backface-visibility: hidden;
+        }
+
+        /* 右侧端面（窄条） */
+        .tape-side {
+            position: absolute;
+            right: -14px;
+            top: 0;
+            width: 14px;
+            height: 100%;
+            background: #141414;
+            transform: rotateY(90deg) translateZ(180px);
+            transform-origin: right center;
+            border-radius: 0 4px 4px 0;
+            box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.6);
+            backface-visibility: hidden;
+        }
+
+        /* 顶面（很窄） */
+        .tape-top {
+            position: absolute;
+            top: -8px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: #2a2a2a;
+            transform: rotateX(90deg) translateZ(18px);
+            transform-origin: top center;
+            border-radius: 4px 4px 0 0;
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.08);
+            backface-visibility: hidden;
+        }
+
+        /* 正面内容布局 */
+        .tape-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* 左上角文字 */
+        .tape-title {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #c8f04b; /* 鲜亮黄绿色 */
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            align-self: flex-start;
+            text-shadow: 0 0 6px rgba(200, 240, 75, 0.5);
+            transform: skewY(-0.5deg);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        /* 横向长窗区域 */
+        .tape-window {
+            width: 70%;
+            height: 70px;
+            background: #0a0a0a;
+            border-radius: 4px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(255, 255, 255, 0.05);
+            border: 1px solid #2c2c2c;
+            position: relative;
+            transform: skewY(-0.5deg);
+        }
+
+        /* 卷轴 */
+        .reel {
+            width: 34px;
+            height: 34px;
+            background: #b8863b; /* 暗黄色 */
+            border-radius: 50%;
+            box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.5), 0 0 0 3px #3a2e1a, 0 0 0 5px #1f1a10;
+            position: relative;
+        }
+
+        .reel::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #2b1f0e;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 2px #6b4e1e;
+        }
+
+        /* 磁头区（梯形，上窄下宽，底边贴下沿） */
+        .head-area {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 42px;
+            background: #3a3a3a; /* 略浅深灰 */
+            clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+            border-radius: 0 0 4px 4px;
+            transform: translateX(-50%) skewY(-0.5deg);
+        }
+
+        /* 两个圆孔 */
+        .hole {
+            width: 14px;
+            height: 14px;
+            background: #111;
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 0 2px #1a1a1a;
+        }
+
+        /* 中间小螺丝 */
+        .screw-center {
+            width: 10px;
+            height: 10px;
+            background: #0c0c0c;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 2px #000, 0 0 0 1px #2a2a2a;
+            position: relative;
+        }
+
+        .screw-center::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 4px;
+            height: 4px;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        /* 四角螺丝 */
+        .corner-screw {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #0b0b0b;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 3px #000, 0 0 0 1px #2e2e2e;
+            z-index: 5;
+        }
+
+        .corner-screw::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 4px;
+            height: 4px;
+            background: #2c2c2c;
+            border-radius: 50%;
+        }
+
+        .screw-tl { top: 8px; left: 8px; }
+        .screw-tr { top: 8px; right: 8px; }
+        .screw-bl { bottom: 8px; left: 8px; }
+        .screw-br { bottom: 8px; right: 8px; }
+
+        /* 微调文字位置 */
+        .tape-title {
+            margin-top: 2px;
+            margin-left: 4px;
+        }
+
+        /* 响应式缩放：根据视口宽度调整场景大小 */
+        @media (max-width: 700px) {
+            .scene {
+                transform: scale(0.8);
+            }
+        }
+        @media (max-width: 500px) {
+            .scene {
+                transform: scale(0.6);
+            }
+        }
+        @media (min-width: 1200px) {
+            .scene {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- 投影层 -->
+        <div class="shadow-layer"></div>
+
+        <!-- 磁带主体 -->
+        <div class="tape-wrapper">
+            <div class="tape-3d">
+                <!-- 右侧端面 -->
+                <div class="tape-side"></div>
+                <!-- 顶面 -->
+                <div class="tape-top"></div>
+                <!-- 正面 -->
+                <div class="tape-front">
+                    <div class="tape-content">
+                        <!-- 左上角文字 -->
+                        <div class="tape-title">Missy Elliott Mix</div>
+
+                        <!-- 横向长窗 -->
+                        <div class="tape-window">
+                            <div class="reel"></div>
+                            <div class="reel"></div>
+                        </div>
+
+                        <!-- 磁头区（梯形） -->
+                        <div class="head-area">
+                            <div class="hole"></div>
+                            <div class="screw-center"></div>
+                            <div class="hole"></div>
+                        </div>
+
+                        <!-- 四角螺丝 -->
+                        <div class="corner-screw screw-tl"></div>
+                        <div class="corner-screw screw-tr"></div>
+                        <div class="corner-screw screw-bl"></div>
+                        <div class="corner-screw screw-br"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 确保场景根据视口自动缩放，无滚动条
+            const scene = document.querySelector('.scene');
+            function adjustScale() {
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                // 基础尺寸 520x420，保持比例
+                const baseWidth = 520;
+                const baseHeight = 420;
+                const scaleX = vw / baseWidth;
+                const scaleY = vh / baseHeight;
+                let scale = Math.min(scaleX, scaleY) * 0.9; // 留一些边距
+                // 限制最大缩放，避免过大
+                scale = Math.min(scale, 1.4);
+                scale = Math.max(scale, 0.4);
+                scene.style.transform = `scale(${scale})`;
+                scene.style.transformOrigin = 'center center';
+            }
+            window.addEventListener('resize', adjustScale);
+            adjustScale();
+        })();
+    </script>
+</body>
+</html>
