@@ -1,6 +1,7 @@
-"""Build eval_rules.json and the listing part of review.md for case-251 (step 2 of case-construction).
-Every condition cites input_full.json: source_refs are its item numbers (M = motion_constraints), source_quote is a
-literal piece of the first item. Run from the repo root: python cases/case-251-T1/rules_drafts/manual_v1/build_rules.py"""
+"""Build eval_rules.json and the listing part of review.md for case-251.
+Conditions were derived from input_full.json in step 2 (input_full_refs, checked literally below). After step 4 every
+condition cites the final input.json (final_sources.py): source_refs are paragraphs F1-F11 / M1, source_quote is literal,
+source_basis says whether the fact is written out or inferred. Run from the repo root: python cases/case-251-T1/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
 
@@ -80,8 +81,8 @@ ev('1.1', '居中', '照片居中铺放：裁掉的部分上下、左右大致�
 ev('1.1', '照片上盖一层约八成不透明的白色，照片只隐约可见，整页呈浅灰白色', '照片上盖有一层半透明白色，照片只隐约可见，整页看上去是浅灰白色；照片原样清晰可见或白到完全看不出照片不满足。', PJ)
 ev('1.2', '页面上的文字都用 Google Fonts 的 KoHo 字体', '页面文字使用 KoHo 字体，并且字体实际加载生效（字形与系统默认无衬线体明显不同）；字体加载失败属于环境问题，记 UNRESOLVED。', P)
 ev('1.3', '四张卡片', '页面上有四张卡片；多于或少于四张不满足。', P, key='cards')
-ev('1.3', '从上到下依次排列', '四张卡片上下排成一列；并排或排成网格不满足（编号顺序由 SR-03.C1 判）。', P, 'both', members=['宽屏', '窄屏'])
-ev('1.3', '没有页面标题、页眉页脚和其他元素', '卡片以外没有明显多出来的内容：页面标题、页眉页脚、导航、按钮或第五张卡片。卡片上多出的小装饰不算在本条。', PJ)
+ev('1.3', '从上到下依次排列', '四张卡片上下排成一列；并排或排成网格不满足（编号由 SR-03 判）。', P, 'both', members=['宽屏', '窄屏'])
+ev('1.3', '没有页面标题、页眉页脚和其他元素', '页面上没有明显多出来的页面级内容：页面标题、说明文字、导航或按钮。卡片上多出的小装饰不判。', PJ)
 
 req('SR-02', '两套版式的切换、卡片排布与滚动', 'page.layout', 'relation')
 ev('1.4', '页面宽度大于卡片的最大宽度（约为正文字号的 39 倍）时用宽屏版式', '断点约在卡片的最大宽度处：页面宽 700 时用宽屏版式（胶囊卡片、色块在一端），宽 600 时已换成窄屏版式（顶部横条、直角卡片）；两种宽度用同一套版式，或宽屏卡片被挤窄、被裁切都不满足。', PJ, 'bp')
@@ -99,16 +100,26 @@ ev('1.6', '背景照片铺到页面最底', '滚到底时背景照片和白色�
 
 # ================================================================ static: cards
 req('SR-03', '四张卡片的内容', 'cards.content')
-ev('2.2+2.3+2.4+2.5', '编号 01', '从上到下各卡片的编号依次为 01、02、03、04（两位数，个位前补 0）；乱序、缺 0 不满足。只判已出现的编号。', P, 'both', members=CARDS, key='numbers')
-ev('2.2+2.3+2.4+2.5', '深色为橙色', '各卡片的深色（宽屏色块外端、窄屏横条深色端）色相依次为橙色、绿色、深青蓝色、玫红色。', PJ, 'both', members=CARDS)
-ev('2.2+2.3+2.4+2.5', '浅色为金黄色', '各卡片的浅色（宽屏色块靠斜边处、窄屏横条浅色端）色相依次为金黄色、黄绿色、青绿色、粉红色。', PJ, 'both', members=CARDS)
-ev('2.2+2.3+2.4+2.5', '甜点名 GINGERBREAD', '各卡片标题第二行的甜点名依次为 GINGERBREAD、BROWNIE、ICE CREAM、LAVA CAKE（逐字核对，大小写由 C9 判）。', P, members=CARDS)
-ev('2.2+2.3+2.4+2.5', '说明文字“Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.”',
-   '各卡片说明文字逐字为：第 1、3 张 “Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.”，第 2、4 张 “Cake cookie lemon muffin plum. Orange topping macaroon chocolate.”。', P, members=CARDS)
-ev('2.2+2.3+2.4+2.5', '图标为橘子（🍊）', '各卡片的水果图标依次为橘子、梨、葡萄、草莓（🍊🍐🍇🍓），用同样字符或画得出是这种水果的图标都满足。', PJ, members=CARDS, key='icons')
-ev('3.4.3+2.6', 'OPTION', '每张卡片的编号旁都有文字 OPTION（逐字核对，大小写由 C9 判）。', P, members=CARDS, key='option')
-ev('3.5.3+2.6', '第一行为 DELICIOUS', '每张卡片标题第一行都是 DELICIOUS（逐字核对，大小写由 C9 判）。', P, members=CARDS, key='delicious')
-ev('2.6', '都显示为全大写', 'OPTION、DELICIOUS 和甜点名在页面上显示为全大写。只判已出现的文字。', P, members=['OPTION', 'DELICIOUS', '甜点名'])
+SPEC = [('2.2', '01', '橙色', '金黄色', 'GINGERBREAD', '橘子', '🍊'), ('2.3', '02', '绿色', '黄绿色', 'BROWNIE', '梨', '🍐'),
+        ('2.4', '03', '深青蓝色', '青绿色', 'ICE CREAM', '葡萄', '🍇'), ('2.5', '04', '玫红色', '粉红色', 'LAVA CAKE', '草莓', '🍓')]
+VW = ['宽屏', '窄屏']
+for i, (ref, num, *_rest) in enumerate(SPEC, 1):
+    ev(ref, f'编号 {num}', f'从上往下第 {i} 张卡片的编号为 {num}（两位数，个位前补 0）。', P, 'both', target=f'card{i}.number', members=VW)
+for i, (ref, num, deep, *_rest) in enumerate(SPEC, 1):
+    ev(ref, f'深色为{deep}', f'第 {i} 张卡片的深色（宽屏色块外端、窄屏横条深色端）为{deep}。', PJ, 'both', target=f'card{i}.deep', members=VW)
+for i, (ref, num, deep, light, *_rest) in enumerate(SPEC, 1):
+    ev(ref, f'浅色为{light}', f'第 {i} 张卡片的浅色（宽屏色块靠斜边处、窄屏横条浅色端）为{light}。', PJ, 'both', target=f'card{i}.light', members=VW)
+for i, (ref, num, deep, light, name, *_rest) in enumerate(SPEC, 1):
+    ev(ref, f'甜点名 {name}', f'第 {i} 张卡片标题第二行的甜点名为 {name}（逐字核对，不区分大小写；全大写由本 Requirement 的全大写条件判）。', P, target=f'card{i}.name')
+ev('2.2+2.4', '说明文字“Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.”',
+   '第 1、3 张卡片的说明文字逐字为 “Cake muffin donut chocolate cake jelly sesame wafer tart pie muffin.”。', P, target='card13.desc', members=['第1张', '第3张'])
+ev('2.3+2.5', '说明文字“Cake cookie lemon muffin plum. Orange topping macaroon chocolate.”',
+   '第 2、4 张卡片的说明文字逐字为 “Cake cookie lemon muffin plum. Orange topping macaroon chocolate.”。', P, target='card24.desc', members=['第2张', '第4张'])
+for i, (ref, num, deep, light, name, fruit, emo) in enumerate(SPEC, 1):
+    ev(ref, f'图标为{fruit}（{emo}）', f'第 {i} 张卡片的水果图标是{fruit}（{emo}），用同样字符或画得出是{fruit}的图标都满足。', PJ, target=f'card{i}.icon', key=f'icon{i}')
+ev('3.4.3+2.6', 'OPTION', '每张卡片的编号旁都有文字 OPTION（逐字核对，不区分大小写）。', P, members=CARDS, key='option')
+ev('3.5.3+2.6', '第一行为 DELICIOUS', '每张卡片标题第一行都是 DELICIOUS（逐字核对，不区分大小写）。', P, members=CARDS, key='delicious')
+ev('2.6', '都显示为全大写', 'OPTION、DELICIOUS 和甜点名在页面上显示为全大写。只判已出现的文字。', P, members=['OPTION', 'DELICIOUS', '甜点名'], key='upper')
 
 req('SR-04', '卡片的外形、投影、底色与组成', 'card')
 ev('3.1.1', '胶囊形，左右两端是完整的半圆，上下边平直', '宽屏卡片是胶囊形：左右两端是完整的半圆，上下边平直；圆角很小的圆角矩形或椭圆不满足。', PJ, members=CARDS)
@@ -120,10 +131,9 @@ ev('3.1.3', '分界在卡片正中', '宽屏卡片底色分上下两半，分界
 ev('4.1.3', '分界线在标题下沿', '窄屏卡片横条下方的底色分上下两半，分界在标题下沿（标题与圆点之间）。', PJ, 'nzoom', members=CARDS)
 ev('3.1.3+4.1.3', '是一条清晰的横线，不是渐变过渡', '上下两半的分界是一条清晰的横线，不是渐变过渡。', PJ, 'both', members=BOTH)
 ev('3.1.3+4.1.3', '上半为接近白色的极浅灰', '上半为接近白色的极浅灰，下半为浅灰，下半比上半暗；两半一样或上半更暗不满足。', PJ, 'both', members=BOTH)
-ev('3.1.3+4.1.3', '自上而下略变亮', '上半自上而下略变亮（逐渐变白）；纯色或变暗不满足。差别很小，以像素采样为准。', P, 'both', members=BOTH)
-ev('3.1.3+4.1.3', '自上而下略变深', '下半自上而下略变深；纯色或变亮不满足。差别很小，以像素采样为准。', P, 'both', members=BOTH)
 ev('3.2.1+2.1', '一端是带编号的彩色色块，另一端是水果图标，中间是文字区', '宽屏每张卡片一端是带编号的彩色色块，另一端是水果图标，文字区在两者之间；四张卡片结构相同。', PJ, members=CARDS)
-ev('3.2.2', '第 1、3 张的色块在页面左端', '色块左右交替：第 1、3 张在页面左端，第 2、4 张在页面右端。', PJ, members=CARDS)
+ev('3.2.2', '第 1、3 张的色块在页面左端', '第 1、3 张卡片的色块在页面左端（图标在右端）。', PJ, members=['第1张', '第3张'], key='side13')
+ev('3.2.2', '第 2、4 张相反，色块在页面右端', '第 2、4 张卡片的色块在页面右端（图标在左端）。', PJ, members=['第2张', '第4张'], key='side24')
 ev('4.2', '从上到下依次为彩色横条', '窄屏每张卡片最上方是彩色横条，标题、圆点和说明文字都在横条下方。', PJ, 'narrow', members=CARDS, key='bar')
 
 req('SR-05', '宽屏色块与窄屏横条', 'block')
@@ -144,7 +154,8 @@ ev('3.3.5+4.3.3', '色块的斜边带一圈柔和的深色阴影', '以下边缘
    members=['宽屏色块斜边', '宽屏三角形斜边', '窄屏横条下边'])
 ev('4.3.1', '占满卡片宽度', '窄屏横条占满卡片宽度。', P, 'narrow', members=CARDS)
 ev('4.3.1', '高度约为标题区高度的一半', '窄屏横条高度约为下方标题两行所占高度的一半；高到与标题区相当或细成一条线不满足。', PJ, 'narrow', members=CARDS)
-ev('4.3.2', '第 1、3 张深色在页面左侧，第 2、4 张深色在页面右侧', '窄屏横条深色端：第 1、3 张在页面左侧，第 2、4 张在页面右侧。', PJ, 'narrow', members=CARDS)
+ev('4.3.2', '第 1、3 张深色在页面左侧', '窄屏第 1、3 张卡片横条的深色端在页面左侧。', PJ, 'narrow', members=['第1张', '第3张'], key='bar13')
+ev('4.3.2', '第 2、4 张深色在页面右侧', '窄屏第 2、4 张卡片横条的深色端在页面右侧。', PJ, 'narrow', members=['第2张', '第4张'], key='bar24')
 ev('4.1.1', '没有斜边、折角', '窄屏卡片上没有斜边和三角形折角，横条是规整的长方形。', J, 'narrow', members=CARDS)
 
 req('SR-06', '编号与 OPTION', 'number')
@@ -166,11 +177,12 @@ ev('4.3.4', '比标题小一些', '窄屏编号与 OPTION 的字号比标题小�
 ev('4.3.4', '编号字重略粗', '窄屏编号的字重比 OPTION 略粗。', PJ, 'narrow', members=CARDS)
 
 req('SR-07', '标题、圆点与说明文字', 'text')
-ev('3.5.1+4.6', '左对齐', '标题、圆点和说明文字的左边缘对齐（文字区在色块和图标之间由 SR-04.C12 判）。', P, 'both', members=BOTH)
-ev('3.5.1', '第 1、3 张从色块斜边上端旁边稍空开一点开始', '宽屏文字区起点：第 1、3 张从色块斜边上端旁边稍空开一点开始，第 2、4 张从图标右侧稍空开一点开始；压到色块或图标上、或离它们很远（超过卡片宽度的六分之一）不满足。', PJ, members=CARDS)
+ev('3.5.1+4.6', '左对齐', '标题、圆点和说明文字的左边缘对齐（文字区在色块和图标之间由 SR-04 的组成条件判）。', P, 'both', members=BOTH)
+ev('3.5.1', '第 1、3 张从色块斜边上端旁边稍空开一点开始', '宽屏第 1、3 张卡片的文字区从色块斜边上端旁边稍空开一点开始；压到色块上或离色块很远不满足。', PJ, members=['第1张', '第3张'])
+ev('3.5.1', '第 2、4 张从图标右侧稍空开一点开始', '宽屏第 2、4 张卡片的文字区从图标右侧稍空开一点开始；压到图标上或离图标很远不满足。', PJ, members=['第2张', '第4张'])
 ev('3.5.2', '从上到下依次为标题两行、一排圆点、说明文字', '标题两行、一排圆点、说明文字从上到下依次排列。', PJ, 'both', members=BOTH)
 ev('3.5.3', '位于卡片上半部分，下沿贴近卡片中线', '宽屏标题两行在卡片上半部分，下沿贴近卡片中线。', PJ, members=CARDS)
-ev('4.4', '在横条下方，靠卡片左边缘，左边距很窄', '窄屏标题在横条下方靠卡片左边缘，左边距很窄（约为页面宽度的五十分之一）；居中或左边距超过页面宽度的十分之一不满足。', P, 'narrow', members=CARDS)
+ev('4.4', '在横条下方，靠卡片左边缘，左边距很窄', '窄屏标题在横条下方靠卡片左边缘，左边距很窄；居中或明显留出宽边不满足。', P, 'narrow', members=CARDS)
 ev('3.5.3+4.4', '第一行为 DELICIOUS，较细；第二行为甜点名，粗体', '标题第一行比第二行明显细，第二行为粗体。', PJ, 'both', members=BOTH)
 ev('3.5.3+4.4', '两行字号相同', '标题两行字号相同。', P, 'both', members=BOTH)
 ev('3.5.3+4.4', '约为说明文字的 1.75 倍', '标题字号约为说明文字的 1.75 倍；与说明文字差不多大或超过 3 倍不满足。', P, 'both', members=BOTH)
@@ -183,7 +195,7 @@ ev('3.5.4+4.6', '最左边一个为深色，向右逐个变淡，最右边一个
 ev('3.5.5', '黑色', '说明文字为黑色（或接近黑色的深灰）。', P, 'both', members=BOTH)
 ev('3.5.5', '常规字重', '说明文字为常规字重，不是粗体。', P, 'both', members=BOTH)
 ev('3.5.5', '折成两行', '宽屏说明文字折成两行；一行或三行以上不满足。', P, members=CARDS)
-ev('4.6', '说明文字横跨整张卡片，页面较宽时一行显示，较窄时自动换行', '窄屏说明文字横跨整张卡片：500 宽时一行显示，375 宽时自动换行；文字溢出卡片或被截断不满足。', PJ, 'wrap', members=['500 宽', '375 宽'])
+ev('4.6', '说明文字横跨整张卡片，页面较宽时一行显示，较窄时自动换行', '窄屏说明文字的宽度横跨整张卡片（不只占一窄栏），放不下时自动换行；文字溢出卡片或被截断不满足。', PJ, 'wrap', members=['500 宽', '375 宽'])
 
 req('SR-08', '水果图标', 'icon')
 ev('3.6.1', '卡片上半部分内，上下居中', '宽屏图标在卡片上半部分内、上下居中。', PJ, members=CARDS)
@@ -203,6 +215,27 @@ ev('M1.2', '版式在宽屏和窄屏之间直接切换，没有过渡动画', '�
 used = {x for r in R for e in r['mandatory_evidence'] for x in e['input_full_refs']}
 missing = [k for k in ITEMS if k not in used]
 assert not missing, f'input_full items without a rule: {missing}'
+import sys
+sys.path.insert(0, str(OUTDIR))
+from final_sources import FS
+FINAL = CASE / 'input.json'
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {f'F{i}': t for i, t in enumerate(final[FR].split('\n\n'), 1)}
+PARA['M1'] = final[MC]
+FIELD = {'F': FR, 'M': MC}
+for r in R:
+    r['source_fields'] = []
+    for e in r['mandatory_evidence']:
+        k = f"{r['id']}.{e['id']}"
+        paras, quote, basis = FS[k]
+        paras = paras.split('+')
+        assert all(x in ''.join(PARA[p] for p in paras) for x in quote.split('；')), (k, quote)
+        e['source_refs'] = paras
+        e['source_quote'] = quote
+        e['source_fields'] = sorted({FIELD[p[0]] for p in paras})
+        e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
+        r['source_fields'] += [x for x in e['source_fields'] if x not in r['source_fields']]
+assert set(FS) == {f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']}
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
@@ -221,11 +254,11 @@ prerequisites = [
     pre(KEYS['cards'], [k for k in EV if k.split('.')[0] in ('SR-03', 'SR-04', 'SR-05', 'SR-06', 'SR-07', 'SR-08')],
         '确认缺少卡片时，只阻断与缺少的那几张有关的成员'),
     pre(KEYS['block'], [k for k in ids('SR-05', KEYS['block']) if 'narrow' not in EV[k]['sample_viewports'] or 'wide' in EV[k]['sample_viewports']]
-        + ['SR-06.C1', 'SR-04.C13'], '确认宽屏某张卡片没有色块；只阻断该张的宽屏色块成员'),
+        + ['SR-06.C1', KEYS['side13'], KEYS['side24']], '确认宽屏某张卡片没有色块；只阻断该张的宽屏色块成员'),
     pre(KEYS['fold'], ['SR-05.C10', 'SR-05.C11', 'SR-05.C12'], '确认某张卡片没有三角形折角'),
-    pre(KEYS['bar'], ['SR-05.C14', 'SR-05.C15', 'SR-05.C16', 'SR-06.C10', 'SR-06.C13'], '确认窄屏某张卡片没有横条', 'narrow'),
+    pre(KEYS['bar'], ['SR-05.C14', 'SR-05.C15', KEYS['bar13'], KEYS['bar24'], 'SR-06.C10', 'SR-06.C13'], '确认窄屏某张卡片没有横条', 'narrow'),
     pre(KEYS['dots'], ids('SR-07')[ids('SR-07').index(KEYS['dots']) + 1:][:4], '确认某张卡片没有圆点；只是数量不对时照常判'),
-    pre(KEYS['icons'], ['SR-08.C1', 'SR-08.C2', 'SR-08.C3', 'SR-08.C4', 'SR-08.C5', 'SR-08.C6'], '确认某张卡片没有水果图标'),
+    *[pre(KEYS[f'icon{i}'], ids('SR-08'), f'确认第 {i} 张卡片没有水果图标；只阻断该张的成员') for i in range(1, 5)],
 ]
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
@@ -240,16 +273,19 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-251',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'input_full_draft',
-                     'note': '依据第一步的完整版 input_full.json（各条 input_full_refs；M 开头为 motion_constraints 的条目）；第四步一致性检查后来源改为最终 input.json。'},
+    'rule_status': 'CONSISTENCY_REVIEWED_PENDING_USER_FREEZE',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs；M 开头为 motion_constraints 的条目）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效），能逐字找到的写原文，找不到的标“推断”并写依据。'},
+    'consistency_review': {'date': '2026-12-22', 'by_user': '可以，按照这个方案改',
+                           'changes': ['input 删去底色两半各自的细微渐变，规则删去对应两条', '取值不同的 9 处拆开（编号、深色、浅色、甜点名、图标按卡片各一条，说明文字、色块一端、窄屏深色端、宽屏文字起点按 01/03 与 02/04 两组）',
+                                       'SR-07.C6 窄屏左边距、SR-07.C19 窄屏说明文字换行放宽到最终 input 的说法', 'SR-01.C8 多余元素只判明显多出的页面级内容', '来源改到最终 input.json']},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
         'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html（2026-12-22 按用户“两处都改”修改）只用于第四步自测，不作要求来源。',
+        'gt': 'ground_truth.html（2026-12-22 按用户“两处都改”修改）是最初提取 input_full.json 的来源；规则冻结后只用于绑定与自测。',
         'model_outputs': '草稿阶段，尚无本案模型输出。',
     },
     'render_baseline': {
@@ -265,10 +301,10 @@ rules = {
     },
     'measure_policy': {
         'left_right': '卡片是平面的，本案左右上下都按页面方向。',
-        'approximate': 'input_full 中的“约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符；第四步再按最终 input 的说法放宽。',
+        'approximate': 'input 中的“约”“大约”和比例按清楚可辨的差别判，条件里写的界限只用来排除明显不符。',
         'program_first': '尺寸、位置、颜色、字体、文字、滚动和动画由程序先判；程序不确定时交 Judge，不判 FAIL。',
         'members': '四张卡片相同的要求合为一条，任一张不满足即不满足，按出错的张数在档内取值；宽屏、窄屏要求相同的也合为一条。',
-        'text_case': '文字逐字核对时不区分大小写，全大写只由 SR-03.C9 判。',
+        'text_case': f"文字逐字核对时不区分大小写，全大写只由 {KEYS['upper']} 判。",
         'runtime_status': 'Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage.',
     },
     'quality_gate': [
@@ -282,7 +318,7 @@ rules = {
     'dynamic_requirements': DYN,
     'dimension_policy': {'dimensions': ['D'], 'reason': 'DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动悬停/点击、改变视口或连续采证。'},
     'granularity_policy': {
-        'parallel': '同一要求作用在四张卡片、宽屏与窄屏两种版式、几个视口或几条边缘上时合为一条，只判一次、定一档；成员见各条 members。',
+        'parallel': '同一个事实、同一个取值作用在四张卡片、宽屏与窄屏两种版式、几个视口或几条边缘上时合为一条，只判一次、定一档；成员见各条 members。取值不同的不算并列，分开写（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）：编号、深色、浅色、甜点名、图标按卡片各一条，说明文字、色块在哪一端、窄屏深色端、宽屏文字起点按 01/03 与 02/04 两组各一条。',
         'facts': '能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开；一条条件里只判一个事实，并列合一只合并同一事实的多个成员。',
         'different_requirements': '宽屏与窄屏写法不同的要求（底色分界位置、深色端方向、编号排法、图标大小与位置）分开写，不合并。',
         'consequences': '由另一条件必然带来的结果不重复设条件：色块底边约五分之一宽（顶边宽度加斜边角度）；折角轮廓呈“<”“>”（三角形两个顶点加色块左右交替）；宽屏图标在没有色块的一端（组成顺序）；圆点在卡片下半部分开头（标题下沿贴中线加上下顺序）。',
@@ -302,8 +338,8 @@ rules = {
         'direct_duplicates': '同一事实只扣一次；门禁与 Evidence 不重复。',
         'shared': {
             '多余元素': '只由 SR-01.C8 判；缺少的元素由其存在条件判。',
-            '主题色': '色相只由 SR-03.C2、C3 判；标题、圆点、三角形用的是不是本卡片的深色，由各自条件按“同卡片色块的深色”比较，不再判色相。',
-            '文字内容与大小写': '逐字内容由 SR-03 的文字条件判（不区分大小写），全大写只由 SR-03.C9 判。',
+            '主题色': '色相只由 SR-03 的深色、浅色条件（每张卡片各一条）判；标题、圆点、三角形用的是不是本卡片的深色，由各自条件按“同卡片色块的深色”比较，不再判色相。',
+            '文字内容与大小写': '逐字内容由 SR-03 的文字条件判（不区分大小写），全大写只由 ' + KEYS['upper'] + ' 判。',
             '卡片宽度': '宽度数值由 SR-02.C2 判，固定不变由 SR-02.C3 判。',
             '断点': '用哪套版式只由 SR-02.C1 判；各版式自己的外观由 SR-04 至 SR-08 在主视口判。',
         },
@@ -315,9 +351,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-22',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is covered by at least one rule',
+                     'checked': ['input_full quotes are literal substrings of input_full.json items', 'final source quotes are literal substrings of the final input.json paragraphs', 'every input_full item is covered by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -328,9 +364,10 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | 最终 input | 来源 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            src = e['source_quote'] if e['source_basis'] == '明确写出' else e['source_basis']
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {src} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:

@@ -45,3 +45,7 @@
 ## 第三步精简改写（2026-12-22，duet）
 
 用户通过第二步（“可以，开始进行第3步”）后，把 input_full.json 精简改写为 [input.json](input.json)（11 段），删句与改写对照见 [input_condense.md](input_condense.md)。规则没有改动，来源仍指向 input_full，第四步一致性检查后再改到最终 input。
+
+## 第四步一致性检查（2026-12-22，duet）
+
+检查清单与修改结果见 [consistency_check.md](consistency_check.md)。用户确认“可以，按照这个方案改”后：input.json 删去底色两半各自的细微渐变；规则拆开取值不同的 9 处、放宽 3 条、来源改到最终 input，共 120 条。GT 未改。冻结由用户做。
