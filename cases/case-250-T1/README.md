@@ -1,10 +1,10 @@
 # Responsive infographic banners with CSS variables
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，核对后按用户决定修了一处（中等宽度下 02、04 文字左端被切），见下面“GT 核对（2026-12-22）”。旧流程的 `input.json`、规则草稿和 `input_problem.md` 已按用户要求删除（git 历史和标签 `pre-dec054` 里可查），**不要参照它们写新版**；旧的 GT 记录 `review_20261124/` 暂时保留。第一步 [input_full.json](input_full.json) 用户已通过（“可以开始第二步”）；第二步规则见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)（123 条，上限 2/1/7 由用户定，用户已通过）；第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已写；第四步一致性检查按用户同意的方案修改完（规则 122 条，来源改到最终 input），等用户冻结。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到旧 input 的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，核对后按用户决定修了一处（中等宽度下 02、04 文字左端被切），见下面“GT 核对（2026-12-22）”。旧流程的 `input.json`、规则草稿和 `input_problem.md` 已按用户要求删除（git 历史和标签 `pre-dec054` 里可查），**不要参照它们写新版**；旧的 GT 记录 `review_20261124/` 暂时保留。第一步 [input_full.json](input_full.json) 用户已通过（“可以开始第二步”）；第二步规则见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)（123 条，上限 2/1/7 由用户定，用户已通过）；第三步最终 [input.json](input.json) 与删句对照 [input_condense.md](input_condense.md) 已写；第四步一致性检查按用户同意的方案修改完（规则 122 条，来源改到最终 input）。用户 2026-12-22 09:13Z 要求开始完整自动化评测，规则按原话冻结（`rule_status: FROZEN_BY_USER_INSTRUCTION`，台账 `frozen`）；评测材料在 `evaluations/R02_20261117_static-v3/cases/case-250-T1/`。下文“GT 核对（2026-12-22）”之前的各节是 2026-11-24 入库时的记录，其中提到旧 input 的内容已过时。
 
 来源：<https://codepen.io/thebabydino/pen/NLWdwz>（作者 thebabydino，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-11-24），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C039；档位：T1（**暂定**，依据入库时的来源源码；`ground_truth.html` 完成后按 GT 的驱动方式重新判定，必要时用 `registry.py retier` 改名）。
 - 特色：圆片信息图、编号叠盖
