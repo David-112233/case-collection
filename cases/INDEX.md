@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 3，generated 5，evaluated 3，reported 14
+阶段分布：frozen 3，generated 4，evaluated 4，reported 14
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -30,4 +30,4 @@
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | frozen | duet | 2026-12-22 | pending | 用户 09:14Z 原话：可以，请你继续进行完整的自动化评测流程……（GT 自测≤1 元，三份输出 Judge API 各≤3 元）；规则 manual_v1 120 条冻结于生成之前 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | frozen | duet | 2026-12-22 | pending | 用户 09:11Z：可以，请你继续进行完整的自动化评测流程（GT 自测≤1 元、每份输出≤3 元）；规则 manual_v1（98 条）按原话冻结，在生成之前 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE，1.090 元；GT 自测 Judge 0.50 元（32 条）+ 程序 8 条 + Claude 判 40 条，全部通过 |
-| [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（kimi 0.645、qwen 0.219、deepseek 0.132 元，共 0.997 元） |
+| [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | evaluated | duet | 2026-12-22 | pending | 复核后 kimi 1.25、qwen 6.0、deepseek 0（流水线 10.0/5.2/1.9）；Judge 7.15 元、生成 1.0 元；改判待用户确认 |
