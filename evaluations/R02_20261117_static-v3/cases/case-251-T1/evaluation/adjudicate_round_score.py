@@ -30,7 +30,8 @@ Scoring (rules eval_rules.json score_modules):
   fact is charged once. SR-05.C10/C11 are DUPLICATE of SR-05.C9 (the triangle exists but is misplaced).
 - D = sum over modules of max(0, cap - module deductions): M1 (SR-01, SR-02, DR-01) cap 1.5, M2 (SR-03..SR-08)
   cap 8.5; Final = max(0, D - 2 x ordinary gate violations) (DEC-050/053).
-- Status PROPOSED_ADJUDICATIONS: waiting for the user's confirmation.
+- Status USER_CONFIRMED_ADJUDICATIONS: the user confirmed the second-review adjudications and scores on 2026-12-22
+  09:56Z ("确认"): kimi 7.2, qwen 6.55, deepseek 5.5.
 """
 import json
 from pathlib import Path
@@ -262,7 +263,7 @@ def main():
                             for k, v in sorted(final.items()) if v['verdict'] == 'FAIL'},
             'modules': modules, 'D': d, 'gate_penalty': GATE_PENALTY * len(failed_gates),
             'round_score': round(max(0, d - GATE_PENALTY * len(failed_gates)), 2),
-            'status': 'REFERENCE_ONLY' if subject == 'GT' else 'PROPOSED_ADJUDICATIONS'}
+            'status': 'REFERENCE_ONLY' if subject == 'GT' else 'USER_CONFIRMED_ADJUDICATIONS'}
         if subject in NOTES:
             out['subjects'][subject]['note'] = NOTES[subject]
     (HERE / 'round_final_score.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')

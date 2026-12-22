@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：frozen 1，generated 4，evaluated 1，reported 13
+阶段分布：frozen 1，generated 4，reported 14
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | reported | duet | 2026-12-22 | pending | 用户 09:40Z 确认二次复核：最终 kimi 8.95、qwen 6.9、deepseek 3.8（kimi 替代文字直引号按规则保留 FAIL） |
 | [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-249_3models_non_thinking_20261222_01，1.138 元） |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | frozen | duet | 2026-12-22 | pending | 用户 09:13Z：可以，请你继续进行完整的自动化评测流程（GT 自测最多 1 元，剩余由 Claude 判；每份输出 Judge 3 元；注意提示词冗余） / 规则 manual_v1 按原话冻结（122 条），在生成之前 |
-| [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | evaluated | duet | 2026-12-22 | pending | 第二遍复核（用户 09:52Z：再复核一遍）：建议分 kimi 7.2、qwen 6.55、deepseek 5.5（第一遍 6.7/6.05/5.5），改判待用户确认 |
+| [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | reported | duet | 2026-12-22 | pending | 用户 09:56Z 原话：确认（第二遍复核定分 kimi 7.2、qwen 6.55、deepseek 5.5） |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 09:50Z 原话：确认。二次复核后得分 kimi 8.75、qwen 2.8、deepseek 0.8（GT 10.0）；GT 自测 Judge 在 1 元内判 23 条、其余由 Claude 判，release_ready_01 未写 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | reported | duet | 2026-12-22 | pending | 最终 kimi 4.0、qwen 3.25、deepseek 0（51 处复核改判由用户 09:50Z 确认） |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | generated | duet | 2026-12-22 | pending | 三模型关推理生成均 COMPLETE（kimi 0.645、qwen 0.219、deepseek 0.132 元，共 0.997 元） |

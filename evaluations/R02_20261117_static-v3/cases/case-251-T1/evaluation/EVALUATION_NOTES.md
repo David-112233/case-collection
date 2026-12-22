@@ -1,6 +1,6 @@
 # case-251 R02 评测记录
 
-执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 补判和复核改判。改判和得分等用户确认（`round_final_score.json` 状态 PROPOSED_ADJUDICATIONS）。
+执行：Claude，2026-12-22。规则冻结后做 GT 自测、三模型生成与 Judge 接口评测，再由 Claude 补判和复核改判。用户 12-22 09:56Z 确认第二遍复核的改判和得分（“确认”）：kimi 7.2、qwen 6.55、deepseek 5.5（`round_final_score.json` 状态 USER_CONFIRMED_ADJUDICATIONS）。
 
 ## 现状
 
@@ -65,4 +65,4 @@
 
 ## 未完成
 
-- 等用户确认改判和得分；确认后把 `round_final_score.json` 状态改为 USER_CONFIRMED_ADJUDICATIONS，案例阶段从 evaluated 改为 reported。
+无。用户 09:56Z 确认后，状态已改为 USER_CONFIRMED_ADJUDICATIONS，案例阶段改为 reported。
