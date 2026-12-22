@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 1，consistency_review 4，frozen 4，generated 3，reported 7
+阶段分布：input_draft 1，consistency_review 4，frozen 3，generated 4，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | frozen | duet | 2026-12-22 | pending | 用户 08:56Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 / 规则 manual_v1 按原话冻结（78 条），在生成之前 |
 | [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | consistency_review | duet | 2026-12-22 | pending | 第四步：三方一致性检查，已列出不一致与修改方案，待用户确认后再改 / 用户通过 input_draft：开始第四步 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | frozen | duet | 2026-12-22 | pending | 用户 08:49Z：好，开始进行完整的自动化评测流程……（GT 自测≤1 元、每份输出≤3 元）；规则 manual_v1（62 条）冻结于生成之前 |
-| [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | frozen | duet | 2026-12-22 | pending | 用户 09:07Z：可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题 |
+| [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | generated | duet | 2026-12-22 | pending | 三模型关推理生成，均 COMPLETE（generation/case-249_3models_non_thinking_20261222_01，1.138 元） |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | consistency_review | duet | 2026-12-22 | pending | 第四步：按用户同意的方案修改（投影去掉倾斜、宽度改为比横幅窄，4 条规则放宽，来源改到最终 input） / 用户通过 input_draft：可以，按照这个方案改 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | consistency_review | duet | 2026-12-22 | pending | 第四步：用户“可以，按照这个方案改”，已改（删细微渐变 2 处、取值不同拆开 9 处、放宽 3 条、来源改到最终 input），120 条；GT 未改；等用户冻结 / 用户通过 input_draft：维持现在的写法，第四步按推断保留这条规则 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | consistency_review | duet | 2026-12-22 | pending | 第四步已按用户“可以”修改：input 改 3 处（标签亮度、窄屏描边、折行），规则 16 条判定放宽或改正，98 条来源改到最终 input；GT 未改；待用户冻结 / 用户通过 input_draft：可以，进入第四步，做一致性检查，检查GT，input，eval_rules三方有没有不匹配的地方。如果有，就列出并提出修改方案，我确认后再进行修改 |
