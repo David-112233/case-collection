@@ -41,4 +41,4 @@
 | 第一步 | [input_full.json](input_full.json) | 用户通过（2026-12-22） |
 | 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) | 用户通过（2026-12-22），模块上限 1 / 1 / 8 |
 | 第三步 | [input.json](input.json)、[input_condense.md](input_condense.md) | 用户通过（2026-12-22） |
-| 第四步 | [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) | 已列问题和方案，待用户确认后修改 |
+| 第四步 | [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) | 用户确认方案（“按方案改”），规则已改；等用户冻结 |

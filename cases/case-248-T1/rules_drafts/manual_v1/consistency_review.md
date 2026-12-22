@@ -1,6 +1,6 @@
 # case-248 第四步：GT、input、规则三方一致性检查
 
-2026-12-22，duet。用户：“可以，进入第四步，做一致性检查，检查GT，input，eval_rules三方有没有不匹配的地方。如果有，就列出并提出修改方案，我确认后再进行修改”。**本文件只列问题和方案，GT、input.json、eval_rules.json 都还没改。**
+2026-12-22，duet。用户：“可以，进入第四步，做一致性检查，检查GT，input，eval_rules三方有没有不匹配的地方。如果有，就列出并提出修改方案，我确认后再进行修改”。**用户 2026-12-22 08:41Z 回复“按方案改”，已按下文修改 eval_rules.json；GT 和 input.json 没改。**
 
 对照材料：GT 在 1280×800 / 375×812 的渲染和 3 倍放大截图（项目共享文件夹 `case-248/gt_20261222/`），最终 [input.json](../../input.json)，[eval_rules.json](eval_rules.json)（62 条）。
 
@@ -56,3 +56,10 @@ input 给了大致比例，规则又自己加了“超过几分之几不满足�
 1. eval_rules.json：按第 2、3、4 项改判定文字和来源（source_refs 改为最终 input 段落，source_basis 写明或推断，保留 input_full_refs），build_rules.py 同步。
 2. input.json 和 GT 不改。
 3. review.md 同步，跑 check_rules.py（此时按 input.json 校验）。
+
+## 修改结果（2026-12-22）
+
+- 62 条条件的 source_refs 改为最终 input 段落（F1–F7、M），source_quote 都是最终 input 的原文片段；SR-01.C2、SR-03.C3、SR-03.C5 记为推断。
+- 第 3 项的 9 条按表改写；判定文字里剩下的比例都是 input 原话。
+- 第 4 项的 3 处从宽说明已补（SR-01.C2、SR-05.C6、SR-06.C3–C5）；SR-02.C2 改为“剧照海报”。
+- 条件数不变（62），模块和上限不变（1 / 1 / 8）；`check_rules.py` 按 input.json 校验通过。
