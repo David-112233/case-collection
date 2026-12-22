@@ -281,7 +281,11 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-253',
     'tier': 'T2',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
+    'rule_status': 'FROZEN_BY_USER_INSTRUCTION',
+    'freeze': {'status': 'FROZEN_BY_USER_INSTRUCTION', 'date': '2026-12-22', 'by': 'user',
+               'user_words': '可以，请你继续进行完整的自动化评测流程，注意：1. GT自测最多花费1元，剩余没判完的条件你亲自做Judge来评。被测模型评测还是用API，每份输出额度3元 2. 注意之前探讨过的提示词冗余问题',
+               'before_outputs': True,
+               'note': '用户 09:08Z 看过第四步修改后要求开始完整评测，按原话冻结；冻结在生成和读取任何模型输出之前，之后不改规则、input、GT 和模块上限。GT 自测 Judge API 花费上限 1 元，超出部分由 Claude 逐条判定；三个被测模型的输出走 Judge API，每份上限 3 元。'},
     'input_sha256': hashlib.sha256(FINAL_PATH.read_bytes()).hexdigest(),
     'input_source': {'path': 'input.json', 'status': 'final_input_after_consistency_review',
                      'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户：“可以”）后，来源改为最终 input.json 的段落（F=功能，M=交互），source_basis 写明明确写出或推断依据。'},
@@ -291,7 +295,7 @@ rules = {
     'source_policy': {
         'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
         'gt': 'ground_truth.html（2026-12-22 按用户意见去掉 React 与音效、内联重置样式、窄屏等比缩小）只用于第四步自测，不作要求来源。',
-        'model_outputs': '草稿阶段，尚无本案模型输出。',
+        'model_outputs': '冻结时尚无本案模型输出。',
     },
     'render_baseline': {
         'status': 'DRAFT',
