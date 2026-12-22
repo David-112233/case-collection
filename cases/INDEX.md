@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：input_draft 4，consistency_review 3，frozen 3，generated 2，reported 7
+阶段分布：input_draft 3，consistency_review 4，frozen 3，generated 2，reported 7
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -23,5 +23,5 @@
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json（功能 12 段、交互 1 段）与 input_condense.md，规则 123 条未改，待用户审核 / 用户通过 rules_draft：可以（09:01）；做第三步。 |
 | [case-251-T1](case-251-T1/) | T1 | [thebabydino__eQvWLB](https://codepen.io/thebabydino/pen/eQvWLB) | 彩色折纸条、交替折角 | consistency_review | duet | 2026-12-22 | pending | 第四步：一致性检查清单已列（细微渐变 2 处、取值不同拆开 9 处、放宽 2 条、来源改到最终 input），等用户确认修改方案 / 用户通过 input_draft：维持现在的写法，第四步按推断保留这条规则 |
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json 8 段、input_condense.md 删句对照；规则 98 条未改，模块上限 1/0.5/8.5（用户定） / 用户通过 rules_draft：可以开始第三步 |
-| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json 与 input_condense.md 已写，规则未改，待用户审核 / 用户通过 rules_draft：可以开始第三步 |
+| [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | consistency_review | duet | 2026-12-22 | pending | 第四步：一致性检查清单待用户确认 / 用户通过 input_draft：可以，进入第四步，做一致性检查 |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | input_draft | duet | 2026-12-22 | pending | 第三步：最终 input.json（15 段）与 input_condense.md；规则 188 条未改，上限为用户定的 4 组 / 用户通过 rules_draft：可以开始第三步 |
