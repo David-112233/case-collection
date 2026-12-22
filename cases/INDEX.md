@@ -17,7 +17,7 @@
 | [case-244-T1](case-244-T1/) | T1 | [kevinleclair1__XJgQrr](https://codepen.io/kevinleclair1/pen/XJgQrr) | 交织五环、前后交替 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-245-T1](case-245-T1/) | T1 | [HunorMarton__BazeOpE](https://codepen.io/HunorMarton/pen/BazeOpE) | 埃舍尔方块、桥面穿插 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-246-T1](case-246-T1/) | T1 | [ehckk__WNzGYKy](https://codepen.io/ehckk/pen/WNzGYKy) | 彩虹书架、书脊深度 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
-| [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
+| [case-247-T3](case-247-T3/) | T3 | [jh3y__XWdQBRx](https://codepen.io/jh3y/pen/XWdQBRx) | 立体工作室、室内遮挡 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已确认（用户：内嵌，保留缩放），input_full 已写，待用户审核第一步 |
 | [case-248-T1](case-248-T1/) | T1 | [lynnandtonic__PoZpjOr](https://codepen.io/lynnandtonic/pen/PoZpjOr) | 折痕海报、纸面光影 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程：GT 已核对（两处待定：外链重置样式表/G4、窄屏横向滚动），input_full 已写，待用户审核 GT 与第一步 |
 | [case-249-T3](case-249-T3/) | T3 | [ricardoolivaalonso__RwBZMGB](https://codepen.io/ricardoolivaalonso/pen/RwBZMGB) | 开盖随身听、内腔层次 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
 | [case-250-T1](case-250-T1/) | T1 | [thebabydino__NLWdwz](https://codepen.io/thebabydino/pen/NLWdwz) | 圆片信息图、编号叠盖 | gt_ready | duet | 2026-12-22 | pending | 按案例构建流程重做：沿用 GT，待用户确认后做第一步 input_full |
