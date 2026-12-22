@@ -1,6 +1,6 @@
 # Simple CSS/SCSS 3D Bookshelf
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。按用户要求删除了旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`），需要时到 git 历史里找。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），按用户决定删了外链 normalize.css，第一步 [input_full.json](input_full.json) 已写，等用户审核。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。按用户要求删除了旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`），需要时到 git 历史里找。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），按用户决定删了外链 normalize.css、加长了墙和地板；第一步 [input_full.json](input_full.json) 用户已通过，第二步规则草稿见 `rules_drafts/manual_v1/`。
 
 来源：<https://codepen.io/ehckk/pen/WNzGYKy>（作者 ehckk，CodePen 公开作品，默认 MIT 许可）
 
@@ -21,13 +21,14 @@
 
 ## GT 相对来源的改动（2026-11-24，duet）
 
-`ground_truth.html` 由 `source.html` 复制，只删了与评分无关的 CodePen 样板，`<style>` 和作品的 HTML 逐字未动。完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
+`ground_truth.html` 由 `source.html` 复制，只删了与评分无关的 CodePen 样板，作品的 HTML 逐字未动，样式只改了 2026-12-22 表中列出的墙和地板三处。完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
 
 | 改动 | 原因 |
 |---|---|
 | 删除 `apple-touch-icon`、`icon`、`mask-icon` 三个图标链接和 `apple-mobile-web-app-title` 元信息 | CodePen 页面样板，与作品和评分无关，且是外部请求 |
 | 删除 `<link rel="canonical">` | CodePen 样板；来源链接已记在本 README 和 metadata.json |
 | `<body translate="no">` 改为 `<body>` | CodePen 给页面加的属性，与渲染无关 |
+| 加长后墙、地板和右墙（2026-12-22） | 用户原话“按照以上建议改GT”。原来约 1900 宽时页面左边缘、约 2500 宽时右边缘露出藏青格纹底色，两面墙相交处还有一条细蓝缝。后墙和地板向页面左侧加长一半，右墙和地板向页面右前方加长约四分之一，右墙越过墙角 1rem 盖住细缝。1280 宽下只有墙角那一列约 90 个像素变化（细缝消失），其余逐像素相同；2560 宽以内不再露底 |
 | 删除外链 normalize.css 5.0.0（2026-12-22） | 用户原话“删掉”；外链样式表使 G4 不通过。删后 7 个视口截图与删前逐像素相同，页面不再有外部请求 |
 
 未改但需要知道的地方：
@@ -50,5 +51,5 @@ GT 无任何动态：无动画、无过渡、无悬停或点击效果，也没�
 | 步 | 产物 | 状态 |
 |---|---|---|
 | 准备 | [review_20261222/](review_20261222/static_check.md) | 已核对；外链 normalize.css 按用户“删掉”已删，画面不变 |
-| 第一步 | [input_full.json](input_full.json) | 2026-12-22 写完，待用户审核 |
+| 第一步 | [input_full.json](input_full.json) | 用户 2026-12-22 通过（原话：“可以，按照以上建议改GT，然后开始第二步。”）；按改后的 GT 删去 1.1 的格纹底色一句 |
 | 第二步起 | — | 未开始 |
