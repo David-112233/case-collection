@@ -1,0 +1,10 @@
+# case-247 评测记录（R02_20261117_static-v3）
+
+- 规则：`rules_drafts/manual_v1`（242 条，用户 2026-12-22 09:17Z 冻结，生成前）。模块上限 M1 背景与页面 0.5 / M2 右下角按钮 1 / M3 投影 0.5 / M4 工作室 8。
+- 发布包：`runtime/release_candidate_01.json`（RUNNABLE_CANDIDATE）。评测准备照 case-243（SwiftShader、固定区域放大图、`--evidence-file`）和 case-237（点击定位器、动作态放大图）改写；6 条程序判定（SR-01.C3、DR-01.C1/C2/C3、DR-03.C1/C6），GT 与 8 种合成变体单测见 `preparation/technical_tests_program_proofs.json`。
+- 提示词冗余控制：每个静态状态一张整页图 + 一张 2 倍房间区域放大图；动作态每态一张视口截图 + 一张同区域 2 倍放大图；不附原始 html/body 采证事实；严重度单理由；每个动态规则状态读固定的一组截图，同状态的条件同批。
+- 生成：`generation/case-247_3models_non_thinking_20261222_01`，三模型关推理均 COMPLETE，kimi 0.90、qwen 0.58、deepseek 0.19 元（每份在用户 09:36Z 定的 2 元生成额度内）。
+- GT：门禁全过（normalize.css 已内嵌，G4 通过）。接口第一批 HTTP 400，运行时把 0.739 元按未知计费保留并停下；同一请求单独重发一次正常（0.153 元，见 `diagnostics/gt_batch001_transport_400.json`），确认是偶发。按用户原话“剩余没判完的条件你亲自做Judge来评”，GT 程序判 6 条、Claude 判 236 条，全部通过（`agent_judge_gt/gt_supplement.json`）。release_ready 未写（GT 运行记录是 PARTIAL）。
+- 模型 Judge：每份 3 元上限。运行时把每个 16 条的固定批拆成 10+6 两次请求，三份分别在 2.46 / 2.50 / 2.28 元时到上限，kimi 52、qwen 44、deepseek 45 条没送出。用户 10:06Z 选“我来判”，没有补判运行。
+- kimi 的按钮没有 `.btn` 类，落在页面左上角且无图标；定位器只在右下角找按钮，44 条动态条件采证被挡（评测侧缺口），由 Claude 点 kimi 自己的按钮补判。
+- 裁定：`adjudicate_round_score.py` → `round_final_score.json`。待用户确认。
