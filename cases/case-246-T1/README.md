@@ -1,6 +1,6 @@
 # Simple CSS/SCSS 3D Bookshelf
 
-> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`，从“确认 GT”开始，下一步是第一步 `input_full.json`。旧流程的 `input.json` 和规则草稿移到 `versions/pre-dec054/`，**不要参照它们写新版**。本文下面提到它们的内容已过时。
+> **2026-12-22 起按案例构建流程重做（DEC-054）。** 沿用现有 `ground_truth.html`。按用户要求删除了旧流程的文件（`versions/pre-dec054/` 里的旧 input 与规则草稿、`input_problem.md`、`review_20261124/`），需要时到 git 历史里找。当前进度：GT 已核对（[review_20261222](review_20261222/static_check.md)），第一步 [input_full.json](input_full.json) 已写，等用户审核。
 
 来源：<https://codepen.io/ehckk/pen/WNzGYKy>（作者 ehckk，CodePen 公开作品，默认 MIT 许可）
 
@@ -21,7 +21,7 @@
 
 ## GT 相对来源的改动（2026-11-24，duet）
 
-`ground_truth.html` 由 `source.html` 复制，只删了与评分无关的 CodePen 样板，`<style>` 和作品的 HTML 逐字未动。完整差异见 [review_20261124/source_to_gt.diff](review_20261124/source_to_gt.diff)。
+`ground_truth.html` 由 `source.html` 复制，只删了与评分无关的 CodePen 样板，`<style>` 和作品的 HTML 逐字未动。完整差异见 [review_20261222/source_to_gt.diff](review_20261222/source_to_gt.diff)。
 
 | 改动 | 原因 |
 |---|---|
@@ -32,18 +32,22 @@
 未改但需要知道的地方：
 
 - **无动画、无交互、无脚本。** 来源没有关键帧、过渡、悬停或任何脚本，GT 不需要固定静止状态。
-- **保留的外部资源：** 作者在 CodePen 设置里选的 normalize.css 5.0.0（public.codepenassets.com）。作品自己的 `*` 规则已把内外边距清零，按源码推断这份样式对画面影响很小。
-- **规模：** 一个书架（五层、两侧外板、背板、底板、四条腿）、120 本书和一面墙，全部用 CSS 3D 盒子拼成，书的颜色和高度由 SCSS 编译出的逐本规则决定。
-- **来源自带的瑕疵：** 地板平面与书架相交，一块地板盖在最下层中部的书前面。GT 未改，待用户定，见 [input_problem.md](input_problem.md) 第 2 节。
+- **保留的外部资源：** 作者在 CodePen 设置里选的 normalize.css 5.0.0（public.codepenassets.com）。2026-12-22 核对：删掉后各视口截图逐像素相同，但留着会使 G4 不通过，是否删除待用户定。
+- **规模：** 一个书架（五层、两侧外板、背板、底板、四条腿）、120 本书、两面墙和地板，全部用 CSS 3D 盒子拼成，书的颜色和高度由 SCSS 编译出的逐本规则决定。
+- **旧记录的“地板盖住最下层的书”不成立：** 那是无头浏览器不开 3D 渲染时的错误画面，用软件渲染参数截图时不存在，见 [review_20261222/static_check.md](review_20261222/static_check.md)。
 
 ## GT 自检
 
-见 [review_20261124/static_check.md](review_20261124/static_check.md)。经 raw.githack.com 在云端浏览器打开 GT，在 1280 和 500 宽截图并放大核对，截图未入库；本地可运行 `review_20261124/shot_gt.py` 重新得到截图和测量。
+见 [review_20261222/static_check.md](review_20261222/static_check.md)。用 ANGLE SwiftShader 软件渲染参数截图核对；不加参数时无头 Chromium 会丢掉一块后墙，画面不对。
 
 ## 档位复核
 
 GT 无任何动态：无动画、无过渡、无悬停或点击效果，也没有脚本。按难度模型 v2.1 仍为 **T1**，与目录名一致，不需要 retier。
 
-## input
+## 案例构建进度（DEC-054）
 
-[input.json](input.json) 由 GT 写出，问题与取舍见 [input_problem.md](input_problem.md)。外观已按截图核对。阶段 `input_draft`：等用户审核 GT 与 input，规则草稿和 `generation_prompt.txt` 尚未写。
+| 步 | 产物 | 状态 |
+|---|---|---|
+| 准备 | [review_20261222/](review_20261222/static_check.md) | 已核对；外链 normalize.css 是否删除待用户定 |
+| 第一步 | [input_full.json](input_full.json) | 2026-12-22 写完，待用户审核 |
+| 第二步起 | — | 未开始 |
