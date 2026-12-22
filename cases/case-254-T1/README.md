@@ -48,3 +48,8 @@
 ## 第二步：规则草稿 manual_v1（2026-12-22）
 
 [rules_drafts/manual_v1/eval_rules.json](rules_drafts/manual_v1/eval_rules.json) 由同目录的 `build_rules.py` 从 input_full.json 生成：14 条 Requirement、188 条 mandatory Evidence，按能独立失败的事实划分，并列对象的同一事实合为一条。模块上限由用户定为 4 组：页面与背景 0.5、灯塔光束和礁石 3、海面水波纹与帆船 3、星星月亮和远山 3.5。审核要点见 [review.md](rules_drafts/manual_v1/review.md)。
+
+## 第三步：最终 input（2026-12-22）
+
+用户原话：“可以开始第三步”。[input.json](input.json) 由 input_full 改写成 15 个自然段，删掉的句子和换成大致说法的数值见 [input_condense.md](input_condense.md)。规则未改，拿 188 条逐条对照过，没有需要补回的。
+
