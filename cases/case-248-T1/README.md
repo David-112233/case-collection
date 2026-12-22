@@ -26,15 +26,17 @@
 | 改动 | 原因 |
 |---|---|
 | 删除 apple-touch-icon、`apple-mobile-web-app-title`、favicon、mask-icon、canonical、`stopExecutionOnTimeout` 脚本，`<body translate="no">` 改为 `<body>`，删除脚本块里的 `//# sourceURL=pen.js` | CodePen 样板，与作品和评分无关（用户同意删除） |
+| 外链的 `reset-2.0.min.css` 改为内联 `<style>`，内容原样（2026-12-22） | 用户：“把外链样式表内联，窄屏保留现状。” GT 自检 G4 要求页面 CSS 内嵌；三个宽度截图逐像素不变 |
 
-- **保留不动：** CodePen 重置样式表 `reset-2.0.min.css`（作者在 pen 设置里选用的重置，影响默认边距等版式，属于作品的一部分）；脚本块里只剩作者署名注释，没有可执行代码；三张海报图片（assets.codepen.io）。
+- **保留：** CodePen 重置样式表 `reset-2.0.min.css`（作者在 pen 设置里选用的重置，影响默认边距等版式，属于作品的一部分；2026-12-22 按用户要求由外链改为内联，内容不变）；脚本块里只剩作者署名注释，没有可执行代码；三张海报图片（assets.codepen.io）。
 - **静止状态：** 来源本身没有动画、过渡和交互，默认画面就是静止画面，无须另选。
 - **档位复核：** GT 无动态、无交互，仍为 **T1**，目录名不变。
-- **确认 GT（2026-12-22）：** 见 [review_20261222/static_check.md](review_20261222/static_check.md)。渲染正确；外链重置样式表会让 GT 自检 G4 不通过，内容区固定宽度、窄屏出现横向滚动条，这两项待用户定。
+- **确认 GT（2026-12-22）：** 见 [review_20261222/static_check.md](review_20261222/static_check.md)。渲染正确。用户定：“把外链样式表内联，窄屏保留现状。”已把重置样式表原样内联，改前改后三个宽度的截图逐像素相同；窄屏横向滚动保留。
 
 ## 案例构建进度（DEC-054）
 
 | 步 | 产物 | 状态 |
 |---|---|---|
-| 准备：确认 GT | [review_20261222/](review_20261222/static_check.md) | 已核对，待用户确认 |
-| 第一步 | [input_full.json](input_full.json) | 已写（2026-12-22），待用户审核 |
+| 准备：确认 GT | [review_20261222/](review_20261222/static_check.md) | 用户已定两处，重置样式表已内联 |
+| 第一步 | [input_full.json](input_full.json) | 用户通过（2026-12-22） |
+| 第二步 | [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md) | 草稿，待用户审核 |
