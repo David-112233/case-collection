@@ -96,4 +96,4 @@
 - eval_rules.json（由 build_rules.py 生成）：第 3 项 14 条按表改了说法；第 4 项两条宽限写进 22 条条件的 `note`；74 条来源改为 input.json 的段落（F1–F10），其中 5 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
 - **评测准备时必须做：** `note` 只有接上 `scripts/case_tools/evaluation_common/` 的公共代码才会发给判分模型；接好后用 `judge_notes.py` 的命令行核对真正发出的文字，`differ_from_rules` 必须为空。
 - 条件数（74）、合并条数（16）和模块上限（1 / 3.5 / 5.5）不变。
-- `check_rules.py` 按 input.json 校验通过。等用户冻结。
+- `check_rules.py` 按 input.json 校验通过。用户 2026-12-27 已冻结（“冻结并做到 GT 自检”）。

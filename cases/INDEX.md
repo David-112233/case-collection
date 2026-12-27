@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 178，rules_draft 1，consistency_review 5，frozen 5，reported 19
+阶段分布：gt_ready 178，rules_draft 1，consistency_review 4，frozen 6，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@
 | [case-256-T1](case-256-T1/) | T1 | [Bathansneard__RwPjjKL](https://codepen.io/Bathansneard/pen/RwPjjKL) | OKAY厚字、字形盖压 | frozen | duet | 2026-12-27 | pending | 用户“开始，做到自检停”：评测准备、发布包和 GT 自检完成，79 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | frozen | duet | 2026-12-27 | pending | 用户“仿照case-255继续进行下一步评测”：评测准备、发布包和 GT 自检完成，164 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | frozen | duet | 2026-12-27 | pending | 用户“仿照case-255继续进行下一步评测”：评测准备、发布包和 GT 自检完成，95 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
-| [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | consistency_review | duet | 2026-12-27 | pending | 第四步已按清单修改（规则 14 条改说法、22 条加备注），共 74 条，待用户冻结。用户原话：都按清单改 |
+| [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | frozen | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：冻结并做到 GT 自检。GT、input.json、规则（74 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
 | [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | frozen | duet | 2026-12-27 | pending | 用户“冻结并做到 GT 自检”：评测准备、发布包和 GT 自检完成，59 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | consistency_review | duet | 2026-12-27 | pending | 第四步已按清单修改（GT、input 未改，规则 11 条，现为 92 条，来源换到最终 input.json），待用户决定是否冻结；用户原话：按清单改 |
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | consistency_review | duet | 2026-12-27 | pending | 第四步已按用户“都按清单改”修改（GT 边缘细线已修，6 条规则放宽），待用户冻结 |
