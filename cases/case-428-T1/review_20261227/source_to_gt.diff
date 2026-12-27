@@ -1,0 +1,175 @@
+--- source.html
++++ ground_truth.html
+@@ -4,3 +4,2 @@
+ <head>
+-  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+   <meta charset="UTF-8">
+@@ -8,19 +7,5 @@
+ 
+-    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+-
+-    <meta name="apple-mobile-web-app-title" content="CodePen">
+-
+-    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+-
+-    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+-
+-
+-
+-  
+-    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+-
+-
++  
+   <title>Vintage Analog TV</title>
+ 
+-    <link rel="canonical" href="https://codepen.io/jkantner/pen/ErQNQW">
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+@@ -46,3 +31,3 @@
+ }
+-img, canvas {
++.snow {
+ 	display: block;
+@@ -89,3 +74,3 @@
+ }
+-.screen, .screen-inset, .screen-frame, canvas, img {
++.screen, .screen-inset, .screen-frame, .snow {
+ 	position: absolute;
+@@ -229,3 +214,2 @@
+ 	text-transform: uppercase;
+-	transition: transform 0.2s ease-in-out;
+ 	width: 6em;
+@@ -282,12 +266,17 @@
+ .pristine {
+-	animation: glow 1.5s linear infinite;
+ 	box-shadow: 0 0 1em #ff0;
+ }
+-.hide {
+-	display: none;
+-}
+-
+-@keyframes glow {
+-	from, to {box-shadow: 0 0 1em 0 #ff0 }
+-	50% { box-shadow: 0 0 3em 0 #ff0 }
++
++/* 雪花屏用固定的噪点图代替每秒重画的画布 */
++.snow {
++  width: 380px;
++  height: 280px;
++  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='280'%3E%3Cfilter id='n' color-interpolation-filters='sRGB' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='1.3 0 0 0 0.1 1.3 0 0 0 0.1 1.3 0 0 0 0.1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='380' height='280' filter='url(%23n)'/%3E%3C/svg%3E");
++}
++
++/* 窄屏等比缩小 */
++@media (max-width: 539px) {
++  body {
++    zoom: calc(100vw / 540px);
++  }
+ }
+@@ -297,3 +286,3 @@
+ 
+-<body translate="no">
++<body>
+   <main>
+@@ -301,4 +290,3 @@
+ 		<div class="screen-container">
+-			<canvas id="static" width="380" height="280"></canvas>
+-			<img id="displayed" src="" alt="Nothing" width="380" height="280">
++			<div class="snow"></div>
+ 			<div class="screen">
+@@ -340,96 +328,2 @@
+   
+-    <script id="rendered-js" >
+-document.addEventListener("DOMContentLoaded", tv);
+-function tv() {
+-  var cnv = document.getElementById("static"),
+-  c = cnv.getContext("2d"),
+-  cw = cnv.offsetWidth,
+-  ch = cnv.offsetHeight,
+-  staticScrn = c.createImageData(cw, ch),
+-  staticFPS = 30,
+-  isStatic = false,
+-  staticTO,
+-  gifData = [
+-  {
+-    file: "https://assets.codepen.io/416221/willie.gif",
+-    desc: "Steamboat Willie (Mickey Mouse) steering a ship" },
+-
+-  {
+-    file: "https://assets.codepen.io/416221/skeletons.gif",
+-    desc: "Spooky scary skeletons sending shivers down your spine" },
+-
+-  {
+-    file: "https://assets.codepen.io/416221/kingkong.gif",
+-    desc: "King Kong waving on Empire State Building" },
+-
+-  {
+-    file: "https://assets.codepen.io/416221/tracks.gif",
+-    desc: "Looking at train tracks from behind a train" },
+-
+-  {
+-    file: "https://assets.codepen.io/416221/nuke.gif",
+-    desc: "Nuclear explosion at sea" }],
+-
+-
+-  gifs = [],
+-  channel = 0;
+-
+-  for (g in gifData) {
+-    gifs.push(new Image());
+-    gifs[g].src = gifData[g].file;
+-    gifs[g].alt = gifData[g].desc;
+-  }
+-
+-  /* Static */
+-  var runStatic = function () {
+-    isStatic = true;
+-    c.clearRect(0, 0, cw, ch);
+-
+-    for (var i = 0; i < staticScrn.data.length; i += 4) {if (window.CP.shouldStopExecution(0)) break;
+-      let shade = 127 + Math.round(Math.random() * 128);
+-      staticScrn.data[0 + i] = shade;
+-      staticScrn.data[1 + i] = shade;
+-      staticScrn.data[2 + i] = shade;
+-      staticScrn.data[3 + i] = 255;
+-    }window.CP.exitedLoop(0);
+-    c.putImageData(staticScrn, 0, 0);
+-
+-    staticTO = setTimeout(runStatic, 1e3 / staticFPS);
+-  };
+-  runStatic();
+-
+-  /* Channels */
+-  var changeChannel = function () {
+-    var displayed = document.getElementById("displayed");
+-
+-    ++channel;
+-    if (channel > gifData.length)
+-    channel = 1;
+-
+-    this.classList.remove("pristine");
+-    this.style.transform = `rotate(${channel * 360 / (gifData.length + 1)}deg)`;
+-
+-    cnv.classList.remove("hide");
+-    displayed.classList.add("hide");
+-
+-    if (!isStatic)
+-    runStatic();
+-
+-    setTimeout(function () {
+-      cnv.classList.add("hide");
+-      displayed.classList.remove("hide");
+-
+-      displayed.src = gifs[channel - 1].src;
+-      displayed.alt = gifs[channel - 1].alt;
+-
+-      isStatic = false;
+-
+-      clearTimeout(staticTO);
+-    }, 300);
+-  };
+-  document.getElementById("channel").addEventListener("click", changeChannel);
+-}
+-//# sourceURL=pen.js
+-  </script>
+-
+   

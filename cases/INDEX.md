@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 159，rules_draft 1，consistency_review 3，frozen 5，reported 19
+阶段分布：gt_ready 169，rules_draft 1，consistency_review 3，frozen 5，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -193,3 +193,13 @@
 | [case-420-T3](case-420-T3/) | T3 | [mecarter__KKevor](https://codepen.io/mecarter/pen/KKevor) | JS808 鼓机面板 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-421-T1](case-421-T1/) | T1 | [jonDiaz__vMKogO](https://codepen.io/jonDiaz/pen/vMKogO) | 等轴三维手机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-422-T1](case-422-T1/) | T1 | [ricardoolivaalonso__zYxGrdR](https://codepen.io/ricardoolivaalonso/pen/zYxGrdR) | 等轴电子琴 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-423-T1](case-423-T1/) | T1 | [ivorjetski__ExaKmjw](https://codepen.io/ivorjetski/pen/ExaKmjw) | 悬空的红心 K 扑克牌 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-424-T1](case-424-T1/) | T1 | [SiminR__MWbmVar](https://codepen.io/SiminR/pen/MWbmVar) | 圆框里的折纸鸟 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-425-T1](case-425-T1/) | T1 | [ArshiShayesta__xgbdaN](https://codepen.io/ArshiShayesta/pen/xgbdaN) | 金属咖啡机与玻璃杯 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-426-T1](case-426-T1/) | T1 | [widmanski__wvaaBQ](https://codepen.io/widmanski/pen/wvaaBQ) | 三维红蓝椅 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-427-T3](case-427-T3/) | T3 | [jkantner__RwKxwdr](https://codepen.io/jkantner/pen/RwKxwdr) | 拟物计算器 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-428-T1](case-428-T1/) | T1 | [jkantner__ErQNQW](https://codepen.io/jkantner/pen/ErQNQW) | 木壳老式电视雪花屏 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-429-T1](case-429-T1/) | T1 | [sn236__BadXOwp](https://codepen.io/sn236/pen/BadXOwp) | 描边复古拨盘电话 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-430-T1](case-430-T1/) | T1 | [robrehrig__AooLxK](https://codepen.io/robrehrig/pen/AooLxK) | 斜放的黑胶唱机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-431-T3](case-431-T3/) | T3 | [mavrK__rWyNKQ](https://codepen.io/mavrK/pen/rWyNKQ) | 方块搭成的等轴水上建筑 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-432-T1](case-432-T1/) | T1 | [Alireza29675__YVMBOg](https://codepen.io/Alireza29675/pen/YVMBOg) | 阳光斜照的俯视卧室 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
