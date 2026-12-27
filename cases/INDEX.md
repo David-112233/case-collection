@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 13，full_draft 3，rules_draft 1，reported 19
+阶段分布：gt_ready 22，full_draft 3，rules_draft 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -42,3 +42,12 @@
 | [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-274-T1](case-274-T1/) | T1 | [thebabydino__XWJaXRp](https://codepen.io/thebabydino/pen/XWJaXRp) | 镂空圆徽章、斜向边饰 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-275-T1](case-275-T1/) | T1 | [towc__WbQLva](https://codepen.io/towc/pen/WbQLva) | 彩珠双环、内外互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-276-T3](case-276-T3/) | T3 | [MandySVG__KKWdaeg](https://codepen.io/MandySVG/pen/KKWdaeg) | 深海拉绳灯、显露鱼身 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-277-T1](case-277-T1/) | T1 | [SE-Sam__mddBOYz](https://codepen.io/SE-Sam/pen/mddBOYz) | 双岛建筑桥、跨空连接 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-278-T2](case-278-T2/) | T2 | [creme__bXNoQv](https://codepen.io/creme/pen/bXNoQv) | 透明游戏罐、液面与手柄 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-279-T1](case-279-T1/) | T1 | [jannypie__XWmPXP](https://codepen.io/jannypie/pen/XWmPXP) | 泰姬陵立面、圆顶互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-280-T1](case-280-T1/) | T1 | [keirafoxy__eYGdvXX](https://codepen.io/keirafoxy/pen/eYGdvXX) | 雪罩小屋、弧窗裁切 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
