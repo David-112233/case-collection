@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 186，full_draft 3，consistency_review 1，frozen 8，reported 19
+阶段分布：gt_ready 185，full_draft 4，consistency_review 1，frozen 8，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | frozen | duet | 2026-12-27 | pending | 用户“冻结，并开始评测，做到 GT 自检停”：评测准备、发布包和 GT 自检完成，92 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | frozen | duet | 2026-12-27 | pending | 用户“冻结，做到自检停”：评测准备、发布包和 GT 自检完成，94 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | consistency_review | duet | 2026-12-27 | pending | 第四步已按用户“都按清单改”修改（input 2 句、规则 9 条，来源换到 input.json），待用户冻结 |
-| [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
+| [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 有三处问题待用户定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 两处来源瑕疵待用户决定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
