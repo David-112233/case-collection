@@ -1,0 +1,422 @@
+--- source.html
++++ ground_truth.html
+@@ -8,19 +8,5 @@
+ 
+-    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+-
+-    <meta name="apple-mobile-web-app-title" content="CodePen">
+-
+-    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+-
+-    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+-
+-
+-
+-  
+-    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+-
+-
++  
+   <title>Habbo Hotel Isometric Perspective - 26.565 degrees (arctangent of 0.5).</title>
+ 
+-    <link rel="canonical" href="https://codepen.io/PortalPacific/pen/ZEZJKyv">
+   
+@@ -43,2 +29,14 @@
+ }
++
++/* 窄屏等比缩小 */
++@media (max-width: 859px) {
++  body {
++    overflow-x: hidden;
++  }
++
++  svg {
++    margin-left: -110px;
++    zoom: calc(100vw / 750px);
++  }
++}
+ </style>
+@@ -47,169 +45,216 @@
+ 
+-<body translate="no">
+-  <svg width="960px" height="500px"></svg><svg width="960px" height="500px"></svg>
+-  <script src='https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js'></script>
+-    <script id="rendered-js" >
+-(function () {
+-  var color, data, enter_pipedons, height, iso_layout, isometric, parallelepipedon, path_generator, pipedons, svg, treemap, vis, width, zoom, zoomable_layer;
+-
+-  svg = d3.select('svg');
+-
+-  width = svg.node().getBoundingClientRect().width;
+-
+-  height = svg.node().getBoundingClientRect().height;
+-
+-  zoomable_layer = svg.append('g');
+-
+-  zoom = d3.behavior.zoom().scaleExtent([1.2, 10]).on('zoom', function () {
+-    return zoomable_layer.attr({
+-      transform: "translate(" + zoom.translate() + ")scale(" + zoom.scale() + ")" });
+-
+-  });
+-
+-  svg.call(zoom);
+-
+-  vis = zoomable_layer.append('g').attr({
+-    "class": 'vis',
+-    transform: "translate(" + width / 2 + "," + height / 3 + ")" });
+-
+-
+-  isometric = function (_3d_p) {
+-    var angle = Math.atan(0.5); // approximately 26.565 degrees
+-    var cos_angle = Math.cos(angle);
+-    var sin_angle = Math.sin(angle);
+-    return [
+-    _3d_p[0] * cos_angle - _3d_p[1] * cos_angle,
+-    _3d_p[0] * sin_angle + _3d_p[1] * sin_angle - _3d_p[2]];
+-
+-  };
+-
+-  parallelepipedon = function (d) {
+-    var fb, ft, mlb, mlt, mrb, mrt, nb, nt;
+-    if (!(d.x != null)) {
+-      d.x = 0;
+-    }
+-    if (!(d.y != null)) {
+-      d.y = 0;
+-    }
+-    if (!(d.h != null)) {
+-      d.h = 0;
+-    }
+-    if (!(d.dx != null)) {
+-      d.dx = 10;
+-    }
+-    if (!(d.dy != null)) {
+-      d.dy = 10;
+-    }
+-    if (!(d.dh != null)) {
+-      d.dh = 10;
+-    }
+-    fb = isometric([d.x, d.y, d.h], mlb = isometric([d.x + d.dx, d.y, d.h], nb = isometric([d.x + d.dx, d.y + d.dy, d.h], mrb = isometric([d.x, d.y + d.dy, d.h], ft = isometric([d.x, d.y, d.h + d.dh], mlt = isometric([d.x + d.dx, d.y, d.h + d.dh], nt = isometric([d.x + d.dx, d.y + d.dy, d.h + d.dh], mrt = isometric([d.x, d.y + d.dy, d.h + d.dh]))))))));
+-    d.iso = {
+-      face_bottom: [fb, mrb, nb, mlb],
+-      face_left: [mlb, mlt, nt, nb],
+-      face_right: [nt, mrt, mrb, nb],
+-      face_top: [ft, mrt, nt, mlt],
+-      outline: [ft, mrt, mrb, nb, mlb, mlt],
+-      far_point: fb };
+-
+-    return d;
+-  };
+-
+-  iso_layout = function (data, shape, scale) {
+-    if (!(scale != null)) {
+-      scale = 1;
+-    }
+-    data.forEach(function (d) {
+-      return shape(d, scale);
+-    });
+-    return data.sort(function (a, b) {
+-      return b.dh - a.dh;
+-    });
+-  };
+-
+-  path_generator = function (d) {
+-    return 'M' + d.map(function (p) {
+-      return p.join(' ');
+-    }).join('L') + 'z';
+-  };
+-
+-  treemap = d3.layout.treemap().size([300, 300]).value(function (d) {
+-    return d.area;
+-  }).sort(function (a, b) {
+-    return a.dh - b.dh;
+-  }).ratio(1).round(false);
+-
+-  color = d3.scale.category20();
+-
+-  data = d3.range(30).map(function () {
+-    return {
+-      area: Math.random(),
+-      dh: Math.random() * 150 };
+-
+-  });
+-
+-  data = treemap.nodes({
+-    children: data }).
+-  filter(function (n) {
+-    return n.depth === 1;
+-  });
+-
+-  iso_layout(data, parallelepipedon);
+-
+-  pipedons = vis.selectAll('.pipedon').data(data);
+-
+-  enter_pipedons = pipedons.enter().append('g').attr({
+-    "class": 'pipedon' });
+-
+-
+-  enter_pipedons.append('path').attr({
+-    "class": 'iso face bottom',
+-    d: function (d) {
+-      return path_generator(d.iso.face_bottom);
+-    } });
+-
+-
+-  enter_pipedons.append('path').attr({
+-    "class": 'iso face left template',
+-    d: function (d) {
+-      return path_generator(d.iso.face_left);
+-    },
+-    fill: function (d, i) {
+-      return color(i);
+-    } });
+-
+-
+-  enter_pipedons.append('path').attr({
+-    "class": 'iso face right',
+-    d: function (d) {
+-      return path_generator(d.iso.face_right);
+-    },
+-    fill: function (d) {
+-      color = d3.hcl(d3.select(this.parentNode).select('.template').style('fill'));
+-      return d3.hcl(color.h, color.c, color.l - 12);
+-    } });
+-
+-
+-  enter_pipedons.append('path').attr({
+-    "class": 'iso face top',
+-    d: function (d) {
+-      return path_generator(d.iso.face_top);
+-    },
+-    fill: function (d) {
+-      color = d3.hcl(d3.select(this.parentNode).select('.template').style('fill'));
+-      return d3.hcl(color.h, color.c, color.l + 12);
+-    } });
+-
+-
+-  enter_pipedons.append('path').attr({
+-    "class": 'iso outline',
+-    d: function (d) {
+-      return path_generator(d.iso.outline);
+-    } });
+-
+-
+-}).call(this);
+-//# sourceURL=pen.js
+-  </script>
+-
++<body>
++  <svg width="960px" height="500px"><g><g class="vis" transform="translate(480,166.67)">
++    <g class="pipedon">
++      <path class="iso face bottom" d="M0 0L-10.74 5.37L257.59 139.53L268.33 134.16z"/>
++      <path class="iso face left template" d="M268.33 134.16L268.33 -4.49L257.59 0.88L257.59 139.53z" fill="#1f77b4"/>
++      <path class="iso face right" d="M257.59 0.88L-10.74 -133.28L-10.74 5.37L257.59 139.53z" fill="#005a94"/>
++      <path class="iso face top" d="M0 -138.65L-10.74 -133.28L257.59 0.88L268.33 -4.49z" fill="#4c96d5"/>
++      <path class="iso outline" d="M0 -138.65L-10.74 -133.28L-10.74 5.37L257.59 139.53L268.33 134.16L268.33 -4.49z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-10.74 5.37L-10.75 5.38L4.6 13.05L4.62 13.04z"/>
++      <path class="iso face left template" d="M4.62 13.04L4.62 -125.07L4.6 -125.06L4.6 13.05z" fill="#aec7e8"/>
++      <path class="iso face right" d="M4.6 -125.06L-10.75 -132.74L-10.75 5.38L4.6 13.05z" fill="#8ea6c6"/>
++      <path class="iso face top" d="M-10.74 -132.75L-10.75 -132.74L4.6 -125.06L4.62 -125.07z" fill="#cfe9ff"/>
++      <path class="iso outline" d="M-10.74 -132.75L-10.75 -132.74L-10.75 5.38L4.6 13.05L4.62 13.04L4.62 -125.07z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-10.75 5.38L-268.33 134.16L-252.98 141.84L4.6 13.05z"/>
++      <path class="iso face left template" d="M4.6 13.05L4.6 -123.2L-252.98 5.59L-252.98 141.84z" fill="#ff7f0e"/>
++      <path class="iso face right" d="M-252.98 5.59L-268.33 -2.09L-268.33 134.16L-252.98 141.84z" fill="#d85f00"/>
++      <path class="iso face top" d="M-10.75 -130.87L-268.33 -2.09L-252.98 5.59L4.6 -123.2z" fill="#ff9f37"/>
++      <path class="iso outline" d="M-10.75 -130.87L-268.33 -2.09L-268.33 134.16L-252.98 141.84L4.6 13.05L4.6 -123.2z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M4.62 13.04L-51.57 41.14L4.7 69.27L60.89 41.18z"/>
++      <path class="iso face left template" d="M60.89 41.18L60.89 -90.5L4.7 -62.4L4.7 69.27z" fill="#ffbb78"/>
++      <path class="iso face right" d="M4.7 -62.4L-51.57 -90.54L-51.57 41.14L4.7 69.27z" fill="#db9b59"/>
++      <path class="iso face top" d="M4.62 -118.63L-51.57 -90.54L4.7 -62.4L60.89 -90.5z" fill="#ffdc98"/>
++      <path class="iso outline" d="M4.62 -118.63L-51.57 -90.54L-51.57 41.14L4.7 69.27L60.89 41.18L60.89 -90.5z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M60.89 41.18L4.7 69.27L75.88 104.86L132.07 76.77z"/>
++      <path class="iso face left template" d="M132.07 76.77L132.07 -44.34L75.88 -16.25L75.88 104.86z" fill="#2ca02c"/>
++      <path class="iso face right" d="M75.88 -16.25L4.7 -51.84L4.7 69.27L75.88 104.86z" fill="#008004"/>
++      <path class="iso face top" d="M60.89 -79.93L4.7 -51.84L75.88 -16.25L132.07 -44.34z" fill="#54c14c"/>
++      <path class="iso outline" d="M60.89 -79.93L4.7 -51.84L4.7 69.27L75.88 104.86L132.07 76.77L132.07 -44.34z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M132.07 76.77L75.88 104.86L101.29 117.57L157.48 89.48z"/>
++      <path class="iso face left template" d="M157.48 89.48L157.48 -23.33L101.29 4.76L101.29 117.57z" fill="#98df8a"/>
++      <path class="iso face right" d="M101.29 4.76L75.88 -7.94L75.88 104.86L101.29 117.57z" fill="#77bd6b"/>
++      <path class="iso face top" d="M132.07 -36.04L75.88 -7.94L101.29 4.76L157.48 -23.33z" fill="#baffaa"/>
++      <path class="iso outline" d="M132.07 -36.04L75.88 -7.94L75.88 104.86L101.29 117.57L157.48 89.48L157.48 -23.33z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M157.48 89.48L101.29 117.57L130.17 132.01L186.36 103.91z"/>
++      <path class="iso face left template" d="M186.36 103.91L186.36 -2.27L130.17 25.82L130.17 132.01z" fill="#d62728"/>
++      <path class="iso face right" d="M130.17 25.82L101.29 11.38L101.29 117.57L130.17 132.01z" fill="#af000d"/>
++      <path class="iso face top" d="M157.48 -16.71L101.29 11.38L130.17 25.82L186.36 -2.27z" fill="#fd4f44"/>
++      <path class="iso outline" d="M157.48 -16.71L101.29 11.38L101.29 117.57L130.17 132.01L186.36 103.91L186.36 -2.27z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M186.36 103.91L130.17 132.01L201.4 167.63L257.59 139.53z"/>
++      <path class="iso face left template" d="M257.59 139.53L257.59 36.26L201.4 64.35L201.4 167.63z" fill="#ff9896"/>
++      <path class="iso face right" d="M201.4 64.35L130.17 28.73L130.17 132.01L201.4 167.63z" fill="#db7877"/>
++      <path class="iso face top" d="M186.36 0.64L130.17 28.73L201.4 64.35L257.59 36.26z" fill="#ffb9b6"/>
++      <path class="iso outline" d="M186.36 0.64L130.17 28.73L130.17 132.01L201.4 167.63L257.59 139.53L257.59 36.26z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-51.57 41.14L-97.21 63.96L-32.19 96.47L13.45 73.65z"/>
++      <path class="iso face left template" d="M13.45 73.65L13.45 -21.74L-32.19 1.08L-32.19 96.47z" fill="#9467bd"/>
++      <path class="iso face right" d="M-32.19 1.08L-97.21 -31.43L-97.21 63.96L-32.19 96.47z" fill="#74499c"/>
++      <path class="iso face top" d="M-51.57 -54.25L-97.21 -31.43L-32.19 1.08L13.45 -21.74z" fill="#b586df"/>
++      <path class="iso outline" d="M-51.57 -54.25L-97.21 -31.43L-97.21 63.96L-32.19 96.47L13.45 73.65L13.45 -21.74z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-97.21 63.96L-140.14 85.42L-75.11 117.93L-32.19 96.47z"/>
++      <path class="iso face left template" d="M-32.19 96.47L-32.19 9.86L-75.11 31.32L-75.11 117.93z" fill="#c5b0d5"/>
++      <path class="iso face right" d="M-75.11 31.32L-140.14 -1.19L-140.14 85.42L-75.11 117.93z" fill="#a490b4"/>
++      <path class="iso face top" d="M-97.21 -22.66L-140.14 -1.19L-75.11 31.32L-32.19 9.86z" fill="#e7d1f7"/>
++      <path class="iso outline" d="M-97.21 -22.66L-140.14 -1.19L-140.14 85.42L-75.11 117.93L-32.19 96.47L-32.19 9.86z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-140.14 85.42L-202.63 116.67L-137.6 149.18L-75.11 117.93z"/>
++      <path class="iso face left template" d="M-75.11 117.93L-75.11 34.33L-137.6 65.57L-137.6 149.18z" fill="#8c564b"/>
++      <path class="iso face right" d="M-137.6 65.57L-202.63 33.06L-202.63 116.67L-137.6 149.18z" fill="#6c3a30"/>
++      <path class="iso face top" d="M-140.14 1.81L-202.63 33.06L-137.6 65.57L-75.11 34.33z" fill="#ad7468"/>
++      <path class="iso outline" d="M-140.14 1.81L-202.63 33.06L-202.63 116.67L-137.6 149.18L-75.11 117.93L-75.11 34.33z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-202.63 116.67L-252.98 141.84L-187.95 174.35L-137.6 149.18z"/>
++      <path class="iso face left template" d="M-137.6 149.18L-137.6 67.75L-187.95 92.93L-187.95 174.35z" fill="#c49c94"/>
++      <path class="iso face right" d="M-187.95 92.93L-252.98 60.41L-252.98 141.84L-187.95 174.35z" fill="#a37d75"/>
++      <path class="iso face top" d="M-202.63 35.24L-252.98 60.41L-187.95 92.93L-137.6 67.75z" fill="#e6bcb4"/>
++      <path class="iso outline" d="M-202.63 35.24L-252.98 60.41L-252.98 141.84L-187.95 174.35L-137.6 149.18L-137.6 67.75z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M13.45 73.65L-19.14 89.95L77.89 138.46L110.48 122.17z"/>
++      <path class="iso face left template" d="M110.48 122.17L110.48 42.26L77.89 58.55L77.89 138.46z" fill="#e377c2"/>
++      <path class="iso face right" d="M77.89 58.55L-19.14 10.04L-19.14 89.95L77.89 138.46z" fill="#c057a1"/>
++      <path class="iso face top" d="M13.45 -6.26L-19.14 10.04L77.89 58.55L110.48 42.26z" fill="#ff98e4"/>
++      <path class="iso outline" d="M13.45 -6.26L-19.14 10.04L-19.14 89.95L77.89 138.46L110.48 122.17L110.48 42.26z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M110.48 122.17L77.89 138.46L94.23 146.63L126.82 130.34z"/>
++      <path class="iso face left template" d="M126.82 130.34L126.82 53.38L94.23 69.67L94.23 146.63z" fill="#f7b6d2"/>
++      <path class="iso face right" d="M94.23 69.67L77.89 61.5L77.89 138.46L94.23 146.63z" fill="#d496b1"/>
++      <path class="iso face top" d="M110.48 45.21L77.89 61.5L94.23 69.67L126.82 53.38z" fill="#ffd7f4"/>
++      <path class="iso outline" d="M110.48 45.21L77.89 61.5L77.89 138.46L94.23 146.63L126.82 130.34L126.82 53.38z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M126.82 130.34L94.23 146.63L168.81 183.92L201.4 167.63z"/>
++      <path class="iso face left template" d="M201.4 167.63L201.4 91.31L168.81 107.6L168.81 183.92z" fill="#7f7f7f"/>
++      <path class="iso face right" d="M168.81 107.6L94.23 70.31L94.23 146.63L168.81 183.92z" fill="#616161"/>
++      <path class="iso face top" d="M126.82 54.02L94.23 70.31L168.81 107.6L201.4 91.31z" fill="#9e9e9e"/>
++      <path class="iso outline" d="M126.82 54.02L94.23 70.31L94.23 146.63L168.81 183.92L201.4 167.63L201.4 91.31z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-19.14 89.95L-83.78 122.27L-37.91 145.2L26.74 112.88z"/>
++      <path class="iso face left template" d="M26.74 112.88L26.74 42.7L-37.91 75.02L-37.91 145.2z" fill="#c7c7c7"/>
++      <path class="iso face right" d="M-37.91 75.02L-83.78 52.08L-83.78 122.27L-37.91 145.2z" fill="#a6a6a6"/>
++      <path class="iso face top" d="M-19.14 19.76L-83.78 52.08L-37.91 75.02L26.74 42.7z" fill="#e9e9e9"/>
++      <path class="iso outline" d="M-19.14 19.76L-83.78 52.08L-83.78 122.27L-37.91 145.2L26.74 112.88L26.74 42.7z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-83.78 122.27L-118.23 139.49L-72.35 162.43L-37.91 145.2z"/>
++      <path class="iso face left template" d="M-37.91 145.2L-37.91 81.61L-72.35 98.83L-72.35 162.43z" fill="#bcbd22"/>
++      <path class="iso face right" d="M-72.35 98.83L-118.23 75.9L-118.23 139.49L-72.35 162.43z" fill="#999d00"/>
++      <path class="iso face top" d="M-83.78 58.67L-118.23 75.9L-72.35 98.83L-37.91 81.61z" fill="#dfde48"/>
++      <path class="iso outline" d="M-83.78 58.67L-118.23 75.9L-118.23 139.49L-72.35 162.43L-37.91 145.2L-37.91 81.61z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-118.23 139.49L-152.77 156.76L-106.89 179.7L-72.35 162.43z"/>
++      <path class="iso face left template" d="M-72.35 162.43L-72.35 110.81L-106.89 128.08L-106.89 179.7z" fill="#dbdb8d"/>
++      <path class="iso face right" d="M-106.89 128.08L-152.77 105.14L-152.77 156.76L-106.89 179.7z" fill="#b9ba6e"/>
++      <path class="iso face top" d="M-118.23 87.87L-152.77 105.14L-106.89 128.08L-72.35 110.81z" fill="#fefdad"/>
++      <path class="iso outline" d="M-118.23 87.87L-152.77 105.14L-152.77 156.76L-106.89 179.7L-72.35 162.43L-72.35 110.81z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-152.77 156.76L-187.95 174.35L-142.08 197.29L-106.89 179.7z"/>
++      <path class="iso face left template" d="M-106.89 179.7L-106.89 129.39L-142.08 146.98L-142.08 197.29z" fill="#17becf"/>
++      <path class="iso face right" d="M-142.08 146.98L-187.95 124.05L-187.95 174.35L-142.08 197.29z" fill="#009dae"/>
++      <path class="iso face top" d="M-152.77 106.45L-187.95 124.05L-142.08 146.98L-106.89 129.39z" fill="#52e0f1"/>
++      <path class="iso outline" d="M-152.77 106.45L-187.95 124.05L-187.95 174.35L-142.08 197.29L-106.89 179.7L-106.89 129.39z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M26.74 112.88L-16.54 134.52L67.32 176.46L110.6 154.82z"/>
++      <path class="iso face left template" d="M110.6 154.82L110.6 104.98L67.32 126.62L67.32 176.46z" fill="#9edae5"/>
++      <path class="iso face right" d="M67.32 126.62L-16.54 84.69L-16.54 134.52L67.32 176.46z" fill="#7db9c3"/>
++      <path class="iso face top" d="M26.74 63.05L-16.54 84.69L67.32 126.62L110.6 104.98z" fill="#c0fcff"/>
++      <path class="iso outline" d="M26.74 63.05L-16.54 84.69L-16.54 134.52L67.32 176.46L110.6 154.82L110.6 104.98z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M110.6 154.82L67.32 176.46L82.61 184.1L125.89 162.46z"/>
++      <path class="iso face left template" d="M125.89 162.46L125.89 117.81L82.61 139.45L82.61 184.1z" fill="#1f77b4"/>
++      <path class="iso face right" d="M82.61 139.45L67.32 131.81L67.32 176.46L82.61 184.1z" fill="#005a94"/>
++      <path class="iso face top" d="M110.6 110.17L67.32 131.81L82.61 139.45L125.89 117.81z" fill="#4c96d5"/>
++      <path class="iso outline" d="M110.6 110.17L67.32 131.81L67.32 176.46L82.61 184.1L125.89 162.46L125.89 117.81z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M125.89 162.46L82.61 184.1L125.53 205.56L168.81 183.92z"/>
++      <path class="iso face left template" d="M168.81 183.92L168.81 139.69L125.53 161.33L125.53 205.56z" fill="#aec7e8"/>
++      <path class="iso face right" d="M125.53 161.33L82.61 139.87L82.61 184.1L125.53 205.56z" fill="#8ea6c6"/>
++      <path class="iso face top" d="M125.89 118.23L82.61 139.87L125.53 161.33L168.81 139.69z" fill="#cfe9ff"/>
++      <path class="iso outline" d="M125.89 118.23L82.61 139.87L82.61 184.1L125.53 205.56L168.81 183.92L168.81 139.69z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-16.54 134.52L-126.23 189.36L-110.19 197.38L-0.51 142.54z"/>
++      <path class="iso face left template" d="M-0.51 142.54L-0.51 100L-110.19 154.84L-110.19 197.38z" fill="#ff7f0e"/>
++      <path class="iso face right" d="M-110.19 154.84L-126.23 146.82L-126.23 189.36L-110.19 197.38z" fill="#d85f00"/>
++      <path class="iso face top" d="M-16.54 91.98L-126.23 146.82L-110.19 154.84L-0.51 100z" fill="#ff9f37"/>
++      <path class="iso outline" d="M-16.54 91.98L-126.23 146.82L-126.23 189.36L-110.19 197.38L-0.51 142.54L-0.51 100z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-126.23 189.36L-142.08 197.29L-126.04 205.31L-110.19 197.38z"/>
++      <path class="iso face left template" d="M-110.19 197.38L-110.19 156.36L-126.04 164.28L-126.04 205.31z" fill="#ffbb78"/>
++      <path class="iso face right" d="M-126.04 164.28L-142.08 156.27L-142.08 197.29L-126.04 205.31z" fill="#db9b59"/>
++      <path class="iso face top" d="M-126.23 148.34L-142.08 156.27L-126.04 164.28L-110.19 156.36z" fill="#ffdc98"/>
++      <path class="iso outline" d="M-126.23 148.34L-142.08 156.27L-142.08 197.29L-126.04 205.31L-110.19 197.38L-110.19 156.36z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-0.51 142.54L-67.64 176.1L-14.88 202.48L52.25 168.92z"/>
++      <path class="iso face left template" d="M52.25 168.92L52.25 132.62L-14.88 166.18L-14.88 202.48z" fill="#2ca02c"/>
++      <path class="iso face right" d="M-14.88 166.18L-67.64 139.8L-67.64 176.1L-14.88 202.48z" fill="#008004"/>
++      <path class="iso face top" d="M-0.51 106.24L-67.64 139.8L-14.88 166.18L52.25 132.62z" fill="#54c14c"/>
++      <path class="iso outline" d="M-0.51 106.24L-67.64 139.8L-67.64 176.1L-14.88 202.48L52.25 168.92L52.25 132.62z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-67.64 176.1L-91.41 187.99L-38.65 214.37L-14.88 202.48z"/>
++      <path class="iso face left template" d="M-14.88 202.48L-14.88 170.9L-38.65 182.78L-38.65 214.37z" fill="#98df8a"/>
++      <path class="iso face right" d="M-38.65 182.78L-91.41 156.41L-91.41 187.99L-38.65 214.37z" fill="#77bd6b"/>
++      <path class="iso face top" d="M-67.64 144.52L-91.41 156.41L-38.65 182.78L-14.88 170.9z" fill="#baffaa"/>
++      <path class="iso outline" d="M-67.64 144.52L-91.41 156.41L-91.41 187.99L-38.65 214.37L-14.88 202.48L-14.88 170.9z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-91.41 187.99L-126.04 205.31L-73.29 231.68L-38.65 214.37z"/>
++      <path class="iso face left template" d="M-38.65 214.37L-38.65 185.42L-73.29 202.74L-73.29 231.68z" fill="#d62728"/>
++      <path class="iso face right" d="M-73.29 202.74L-126.04 176.36L-126.04 205.31L-73.29 231.68z" fill="#af000d"/>
++      <path class="iso face top" d="M-91.41 159.05L-126.04 176.36L-73.29 202.74L-38.65 185.42z" fill="#fd4f44"/>
++      <path class="iso outline" d="M-91.41 159.05L-126.04 176.36L-126.04 205.31L-73.29 231.68L-38.65 214.37L-38.65 185.42z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M52.25 168.92L21.79 184.15L95.07 220.79L125.53 205.56z"/>
++      <path class="iso face left template" d="M125.53 205.56L125.53 180.73L95.07 195.96L95.07 220.79z" fill="#ff9896"/>
++      <path class="iso face right" d="M95.07 195.96L21.79 159.32L21.79 184.15L95.07 220.79z" fill="#db7877"/>
++      <path class="iso face top" d="M52.25 144.09L21.79 159.32L95.07 195.96L125.53 180.73z" fill="#ffb9b6"/>
++      <path class="iso outline" d="M52.25 144.09L21.79 159.32L21.79 184.15L95.07 220.79L125.53 205.56L125.53 180.73z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M21.79 184.15L-31.99 211.04L41.3 247.68L95.07 220.79z"/>
++      <path class="iso face left template" d="M95.07 220.79L95.07 212.56L41.3 239.45L41.3 247.68z" fill="#9467bd"/>
++      <path class="iso face right" d="M41.3 239.45L-31.99 202.8L-31.99 211.04L41.3 247.68z" fill="#74499c"/>
++      <path class="iso face top" d="M21.79 175.92L-31.99 202.8L41.3 239.45L95.07 212.56z" fill="#b586df"/>
++      <path class="iso outline" d="M21.79 175.92L-31.99 202.8L-31.99 211.04L41.3 247.68L95.07 220.79L95.07 212.56z"/>
++    </g>
++    <g class="pipedon">
++      <path class="iso face bottom" d="M-31.99 211.04L-73.29 231.68L0 268.33L41.3 247.68z"/>
++      <path class="iso face left template" d="M41.3 247.68L41.3 239.6L0 260.25L0 268.33z" fill="#c5b0d5"/>
++      <path class="iso face right" d="M0 260.25L-73.29 223.6L-73.29 231.68L0 268.33z" fill="#a490b4"/>
++      <path class="iso face top" d="M-31.99 202.95L-73.29 223.6L0 260.25L41.3 239.6z" fill="#e7d1f7"/>
++      <path class="iso outline" d="M-31.99 202.95L-73.29 223.6L-73.29 231.68L0 268.33L41.3 247.68L41.3 239.6z"/>
++    </g>
++    </g>
++    </g></svg>
+   

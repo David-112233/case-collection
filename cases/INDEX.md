@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 69，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 75，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -98,3 +98,9 @@
 | [case-325-T2](case-325-T2/) | T2 | [alexanderisora__QEZBaE](https://codepen.io/alexanderisora/pen/QEZBaE) | 输送带／机壳遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-326-T1](case-326-T1/) | T1 | [thelittleblacksmith__jVLdEz](https://codepen.io/thelittleblacksmith/pen/jVLdEz) | 夜间列车／拱桥压边 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-327-T1](case-327-T1/) | T1 | [viktorkovalenko__OJxVRLB](https://codepen.io/viktorkovalenko/pen/OJxVRLB) | 笔记本铰链／拖转视角 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-328-T1](case-328-T1/) | T1 | [SitePoint__NWpoKLd](https://codepen.io/SitePoint/pen/NWpoKLd) | 半透明长方体／切面穿插 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-329-T1](case-329-T1/) | T1 | [TurkAysenur__oNbNmxY](https://codepen.io/TurkAysenur/pen/oNbNmxY) | 灯罩光域／斜切夜车 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-330-T1](case-330-T1/) | T1 | [accudio__eYBYEWz](https://codepen.io/accudio/pen/eYBYEWz) | 山湖远景／前景林线 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-331-T1](case-331-T1/) | T1 | [pmk__KwvQXz](https://codepen.io/pmk/pen/KwvQXz) | 折扇开合／共用转轴 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-332-T2](case-332-T2/) | T2 | [PortalPacific__ZEZJKyv](https://codepen.io/PortalPacific/pen/ZEZJKyv) | 彩色块体／错层遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-333-T1](case-333-T1/) | T1 | [T0ASTY__KevbBj](https://codepen.io/T0ASTY/pen/KevbBj) | 房屋构件／滑入贴合 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
