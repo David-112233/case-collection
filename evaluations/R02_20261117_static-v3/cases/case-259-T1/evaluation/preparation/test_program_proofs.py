@@ -66,7 +66,8 @@ function draw(){
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){
     if(P.box&&(X(c)<P.box||X(c+1)>W-P.box||Y(r)<P.box||Y(r+1)>H-P.box))continue;
     const up=(c+r)%%2==0,here=inside(c+.5,r+.5),edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,z])=>inside(c+.5+a,r+.5+z)!=here)&&!here;
-    piece(!up,c,r,false,P.gaps&&edge);piece(up,c,r,true,false)}
+    const cut=P.gaps&&edge;        // at a gap the strand that would lie on top is cut and the other one runs through
+    if(cut){piece(up,c,r,false,true);piece(!up,c,r,false,false)}else{piece(!up,c,r,false,false);piece(up,c,r,true,false)}}
 }
 draw();addEventListener('resize',draw);
 </script>%s</body></html>"""

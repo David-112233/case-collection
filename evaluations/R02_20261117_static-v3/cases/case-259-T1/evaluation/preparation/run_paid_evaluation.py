@@ -40,7 +40,7 @@ TOTAL_CAP = None   # user 2026-12-22 08:55Z: "现在开始没有总额，只有G
 # the earlier run of that subject never got a Judge answer for; every other condition is left out of the API run.
 GENERATION = None   # set when the generation batch exists
 GENERATION_BY_SUBJECT = {}
-RULES_WRITTEN_UTC = "2026-12-27T12:39:39+00:00"   # freeze commit f85aa1c5; update if the GT self-check changes a rule
+RULES_WRITTEN_UTC = "2026-12-27T13:32:12+00:00"   # correction after the GT self-check (frozen 2026-12-27T12:39:39+00:00)
 CLARIFIED_UTC = None                               # no Judge-visible wording clarified so far
 # Chronology: rules never enter the generation prompt; the check below requires generation dispatch after the rules were written.
 

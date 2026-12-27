@@ -4,6 +4,7 @@ User 2026-12-27: "GT自检不需要调用接口，而是直接由你来评分即
 (paid_runs/GT, Judge cap 0, 0 requests sent) gave the captures, the gates and 25 program verdicts; the other 49
 conditions are judged here one by one against the frozen check text, from the page captures, the enlarged views that the
 Judge would get and gt_weave_check.py (which strand is on top, cut or not, at each of the 1260 crossings of the page).
+First run found SR-06.C6 and input.json paragraph 9 inverted; corrected on the user's “改正并复查”, and this is the rerun.
 Running: python agent_judge_gt/gt_self_check.py  -> agent_judge_gt/gt_self_check.json
 """
 import json
@@ -23,7 +24,7 @@ PASS = {
  "SR-02.C11": "带子为带粉调的浅色，中间值约 rgb(232,214,220)。",
  "SR-02.C12": "沿长度方向由近白渐变到浅粉紫，没有硬边。",
  "SR-02.C13": "正常交叉点正中都不低于 rgb(252,247,250)，是整根带子最亮的地方。",
- "SR-02.C14": "紧贴上面带子两侧的一段最深，约 rgb(210,180,197)，浅粉紫色。",
+ "SR-02.C14": "紧贴上面带子两侧的一段最深，约 rgb(213,185,200)，浅粉紫色。",
  "SR-02.C15": "每根带子两边都有黑边。",
  "SR-02.C16": "黑边约 1 像素，带宽的十分之一，1 倍截图上也看得清。",
  "SR-03.C1": "断口以外的 1190 个交叉点全部一上一下交替。",
@@ -55,6 +56,7 @@ PASS = {
  "SR-06.C3": "70 处断口首尾相连成一条，从左下肩部绕过头顶到右下胸前，没有缺口。",
  "SR-06.C4": "轮廓以外和以内没有散落的断口。",
  "SR-06.C5": "每处断口都只断一根，另一根连续通过。",
+ "SR-06.C6": "70 处断口断开的都是按织法本来压在上面的那根，连续通过的是本来在下面的那根。把 GT 的断口去掉、画成完整编织再比，结果相同。",
  "SR-06.C7": "断头都是圆头。",
  "SR-06.C8": "黑边沿圆头连续包住，与两侧黑边相连。",
  "SR-06.C9": "断头与中间带子之间露出背景色。",
@@ -63,11 +65,7 @@ PASS = {
  "SR-06.C12": "断口处连续带子的正中不超过 rgb(239,229,229)，比正常交叉点（252,247,250）平淡，仍是浅粉白。",
  "SR-07.C2": "深色区域的边缘沿断口走，形状与人像一致。",
 }
-FAIL = {
- "SR-06.C6": "规则写反了，不是 GT 有错：70 处断口断开的全是按织法本来压在上面的那根，连续通过的是本来在下面的那根。"
-             "把 GT 的断口去掉、画成完整编织再比，70 处的上下关系都与断口处相反。",
-}
-JUDGED = {**{k: ("PASS", v) for k, v in PASS.items()}, **{k: ("FAIL", v) for k, v in FAIL.items()}}
+JUDGED = {k: ("PASS", v) for k, v in PASS.items()}
 
 rows = json.loads((RUN / "evidence_verdicts.json").read_text(encoding="utf-8"))
 gates = json.loads((RUN / "gate_results.json").read_text(encoding="utf-8"))
@@ -92,7 +90,7 @@ verdicts = [{"evidence_id": r["evidence_id"], "verdict": JUDGED.get(r["evidence_
              "decided_by": "claude_agent" if r["evidence_id"] in JUDGED else "program",
              "reason": JUDGED[r["evidence_id"]][1] if r["evidence_id"] in JUDGED else r["reason"]} for r in rows]
 out = {"case_id": "case-259", "subject": "GT", "date": "2026-12-27",
-       "user_words": ["GT自检不需要调用接口，而是直接由你来评分即可", "冻结并做到 GT 自检"],
+       "user_words": ["GT自检不需要调用接口，而是直接由你来评分即可", "冻结并做到 GT 自检", "改正并复查"],
        "run": "paid_runs/GT, 0 API requests, 0 CNY",
        "judge_text_check": {"requests": requests, "with_note": with_note, "differ_from_rules": wrong},
        "weave_check": weave,
