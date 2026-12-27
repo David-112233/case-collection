@@ -107,6 +107,8 @@ python scripts/model_output_generation/generate_kimi_k3_output.py <案例> --rou
 
 新案例的 `preparation/` 脚本**不是从零写**：选一个最相近的样板（静态单页选 case-227/230，有悬停交互的选 case-232；input 与规则写法看 case-231），把 `evaluation/preparation/`、`runtime/` 复制到新案例对应路径，改案例编号、目标、状态和程序判定，再跑 `test_program_proofs.py`。复制来源要在新脚本文件头注明。
 
+- **Judge 分批与费用预留（用户 2026-12-27 “两处都改”）：** 样板 `build_light_plan.py` 的 `RUNTIME_KEYS` 里写着 `"light_output_token_multiplier": 2`，它让每批 16 条的输出预估超过 6000，运行时拆成 10+6 两次请求，提示词和图片重复发送，约多花 25%。**新案例复制样板后把它改成 1.3**，16 条就能一次发出（已用 case-247/249/254 的真实请求离线重排核对）。`cost_control.py` 的预留已改为按字符数和 28 像素图块估算（只对 qwen3.8-max；按 case-243 到 254 的 484 次真实请求校准，文字留约 1.5 倍、图片约 1.3 倍余量；其他模型仍用旧的按字节估算），预留从每次约 0.73 元降到约 0.45 元（16 条一批），每份 3 元额度最后闲置的部分随之变小。接口返回 HTTP 400 的请求记为 `REJECTED_UNBILLED`，不再占额度（用户 2026-12-22 定的“按没计费”）。复制样板的 `run_paid_evaluation.py` 时，`budget_summary` 里计算未知占用改用 `cost_control.held_reserved_cny(attempts)`，不要再写 `status not in {'SETTLED','NOT_SENT'}`；case-254 那种手写的 `REJECTED_UNBILLED` 名单不再需要。
+
 ## 8. 与本地环境相关的两点
 
 - 运行政策 `evaluation_policy_runtime.json` 记录的是本地实测环境（Windows、Playwright 1.62.0、Chromium 151、1280×900、zh-CN）。**云端的环境不同，用户已说明不要求一致**：评分有出入由用户在本地复核。Duet 在云端运行时，把云端实际环境如实记在 `environment_check.json`，不要伪造成与本地相同。

@@ -7,6 +7,7 @@ One ledger has one exclusive process owner, and one serial transport at a time.
 from __future__ import annotations
 import json
 import copy
+import math
 import os
 import threading
 import time
@@ -38,9 +39,28 @@ def cost(usage, prices=PRICES):
                   + Decimal(usage['completion_tokens'])*Decimal(str(prices['output'])))/Decimal(1000000))
 
 
+# Calibrated token bounds (user 2026-12-27 "两处都改"). Measured offline on 484 settled Judge requests of
+# case-243..254 whose exact prompt was rebuilt from the run records (prompt_sha256 matched the ledger):
+# provider text tokens <= 0.442 per character (median 0.407) and image tokens <= 0.77 per 28x28 patch
+# (median 0.749). The bounds below keep about 1.5x (text) and 1.3x (images) headroom over those maxima.
+# The old byte-based bound reserved 4-5x the real charge (0.73 CNY for a 0.15 CNY request), so a 3 CNY
+# subject cap stopped with 0.5-0.7 CNY unused. Models without a calibration keep the old bound.
+TOKEN_BOUNDS = {'qwen3.8-max': {'text_tokens_per_character': 0.66, 'image_patch_px': 28, 'image_tokens_extra': 256}}
+# Ledger rows whose reservation is not held: known cost, never sent, or refused by the endpoint with
+# HTTP 400 (user 2026-12-22 09:51Z on case-254: "按没计费，继续接口判").
+NOT_HELD_STATUSES = frozenset({'SETTLED', 'NOT_SENT', 'REJECTED_UNBILLED'})
+
+
+def held_reserved_cny(attempts):
+    """Reservations still occupying a cap; runners summing several ledgers should use this."""
+    return sum(a['reserved_cny'] for a in attempts if a['status'] not in NOT_HELD_STATUSES)
+
+
 def reservation(prompt, images, config):
-    # UTF-8 bytes bound text tokenization conservatively; images get a large
-    # explicit service-cap allowance (never estimated from base64 character size).
+    # Text: calibrated characters-to-tokens bound where measured, else UTF-8 bytes (very conservative).
+    # Images: a large explicit service-cap allowance (never estimated from base64 character size),
+    # narrowed by PNG dimensions.
+    bounds = TOKEN_BOUNDS.get(config.get('model', 'qwen3.8-max'))
     image_tokens=0
     for url in images:
         # PNG dimensions allow a conservative patch-count bound without sending
@@ -50,10 +70,18 @@ def reservation(prompt, images, config):
             header=base64.b64decode(url.split(',',1)[1][:44])
             if header[:8]==b'\x89PNG\r\n\x1a\n':
                 w,h=struct.unpack('>II',header[16:24])
-                bound=min(bound,((w+13)//14)*((h+13)//14)+2048)
+                if bounds:
+                    px=bounds['image_patch_px']
+                    bound=min(bound,((w+px-1)//px)*((h+px-1)//px)+bounds['image_tokens_extra'])
+                else:
+                    bound=min(bound,((w+13)//14)*((h+13)//14)+2048)
         except Exception:pass
         image_tokens+=bound
-    tokens = len(prompt.encode('utf8')) + 1024 + image_tokens
+    if bounds:
+        text_tokens = math.ceil(len(prompt) * bounds['text_tokens_per_character'])
+    else:
+        text_tokens = len(prompt.encode('utf8'))
+    tokens = text_tokens + 1024 + image_tokens
     prices = MODEL_PRICES[config.get('model', 'qwen3.8-max')]
     return (tokens*prices['input'] + config['max_output_tokens']*prices['output'])/1000000
 
@@ -83,7 +111,7 @@ class CostClient:
             self.calls = len(self.state['attempts'])
             if self.state['config_sha256'] != fingerprint(config):
                 self.close(); raise ValueError('budget config changed')
-            self.halted = any(a['status'] not in {'SETTLED','NOT_SENT'} for a in self.state['attempts'])
+            self.halted = any(a['status'] not in NOT_HELD_STATUSES for a in self.state['attempts'])
         else:
             self.state = {'budget_cny': config.get('budget_cny',9.5), 'config_sha256':fingerprint(config),
                           'credential_profile':self.credential_profile,'credential_profile_path':self.credential_profile_path,
@@ -102,7 +130,7 @@ class CostClient:
 
     def _update_totals(self):
         self.state['settled_cny'] = sum(a.get('cost_cny',0) for a in self.state['attempts'])
-        self.state['unknown_reserved_cny'] = sum(a['reserved_cny'] for a in self.state['attempts'] if a['status'] not in {'SETTLED','NOT_SENT'})
+        self.state['unknown_reserved_cny'] = held_reserved_cny(self.state['attempts'])
 
     def save(self):
         self._update_totals()
@@ -257,8 +285,13 @@ class CostClient:
             try:
                 raw = send()
                 usage = raw['usage']; actual = cost(usage, self.prices)
-            except Exception:
-                row['status'] = 'BILLING_UNKNOWN' if self.dispatched else 'NOT_SENT'
+            except Exception as exc:
+                if self.dispatched and isinstance(exc, TransportError) and exc.status_code == 400:
+                    # The endpoint refused the request outright (no usage returned); counted as unbilled
+                    # per the user's decision. The run still stops; a retry is a new, deliberate run.
+                    row.update(status='REJECTED_UNBILLED', http_status=400)
+                else:
+                    row['status'] = 'BILLING_UNKNOWN' if self.dispatched else 'NOT_SENT'
                 self.halted = True; self.save(); raise
             row.update(status='SETTLED',usage=usage,cost_cny=actual,model=raw.get('model'),request_id=raw.get('request_id'))
             if actual > amount or raw.get('model') != self.model: self.halted = True
