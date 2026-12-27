@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 27，rules_draft 3，input_draft 1，reported 19
+阶段分布：gt_ready 31，rules_draft 3，input_draft 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -56,3 +56,7 @@
 | [case-283-T1](case-283-T1/) | T1 | [tipadev__mGmPxY](https://codepen.io/tipadev/pen/mGmPxY) | 紫色双塔、凹口与互遮 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-284-T1](case-284-T1/) | T1 | [aybukeceylan__WNNwpqK](https://codepen.io/aybukeceylan/pen/WNNwpqK) | 群山落日／坡面遮挡／水面亮带 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-285-T1](case-285-T1/) | T1 | [creativeocean__OJGEpwy](https://codepen.io/creativeocean/pen/OJGEpwy) | 嵌套轨道／滚珠遮挡 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-286-T2](case-286-T2/) | T2 | [regme__rNeQEm](https://codepen.io/regme/pen/rNeQEm) | 字符户型／墙线阴影 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-287-T2](case-287-T2/) | T2 | [Derzone__EdOmWm](https://codepen.io/Derzone/pen/EdOmWm) | 等轴楼层／抽片分离 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-288-T2](case-288-T2/) | T2 | [Webmassa__dOvxqN](https://codepen.io/Webmassa/pen/dOvxqN) | 彩色住宅规划／倾斜俯视 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-289-T3](case-289-T3/) | T3 | [davidkpiano__xLKBpM](https://codepen.io/davidkpiano/pen/xLKBpM) | 可变房间／立面重排 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
