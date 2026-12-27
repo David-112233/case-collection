@@ -2,10 +2,10 @@
 
 来源：<https://codepen.io/eminqasimov/pen/QoJOKY>（作者 eminqasimov，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C075；档位：T1（按 GT 判定：GT 去掉了开箱动画，没有脚本和交互，按难度模型 v2.1 为 T1）。
-- 特色：闭合纸箱、顶盖接缝
+- 特色：闭合纸箱、顶盖接缝（采集时的描述；GT 实际是箱盖翻开的敞口纸箱）
 
 | 文件 | 说明 |
 |---|---|
@@ -14,10 +14,11 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
+| `input_full.json` | 第一步：由 GT 写的完整版需求，待用户审核 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核 `input_full.json` 和下面的瑕疵；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步（写规则）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -35,5 +36,16 @@
 - **保留的交互：** 无。
 - **外部资源：** 无。
 - **窄屏：** 不足 420px 时等比缩小。
-- **来源自带、未改：** 无。
+- **来源自带、未改：** 见下面“第一步核对 GT”。
 - **自检：** 见 [review_20261227/static_check.md](review_20261227/static_check.md)。
+
+## 第一步核对 GT（2026-12-27）
+
+代码里没有动画、过渡、悬停效果、声音、脚本和外链资源，画面静止。来源自带两处小瑕疵，GT 还没改，等用户决定：
+
+| 瑕疵 | 现象（1280×900） | 建议改法 |
+|---|---|---|
+| 左后箱盖上的玫红小点 | 箱盖上斜着排开三个单像素的点，透出背景色；放大后点会出现在别的面上 | 六个箱面和四片箱盖改为各自定位、按前后顺序叠放，不再由浏览器切开拼接 |
+| 箱内竖缝透出背景色 | 两面内壁之间的细线偏暗紫红，应为近黑 | 在缝后面垫 2 像素深色 |
+
+试改前后对比：[fix_trial_before_after.png](review_20261227/fix_trial_before_after.png)（上为现状，下为试改）。1280×900、1920×1080、768×1024 下只有这两处及边缘共约 70 个像素变化；375×667 下多出一些边缘抗锯齿的细微差别。
