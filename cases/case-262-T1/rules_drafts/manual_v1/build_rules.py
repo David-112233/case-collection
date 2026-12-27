@@ -1,11 +1,16 @@
-"""Build eval_rules.json and the listing part of review.md for case-262 (step 2: rules from input_full.json).
+"""Build eval_rules.json and the listing part of review.md for case-262.
+Rules were derived from input_full.json (step 2, input_full_refs); after step 4 every condition cites the final input.json
+(source_refs F1-F9, see final_sources.py), literally or as an inference with its basis.
 Run from the repo root: python cases/case-262-T1/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
 
+from final_sources import S
+
 CASE = Path(__file__).resolve().parents[2]
 OUTDIR = CASE / 'rules_drafts' / 'manual_v1'
 INPUT = CASE / 'input_full.json'
+FINAL = CASE / 'input.json'
 inp = json.loads(INPUT.read_text(encoding='utf-8'))
 FR = 'functional_requirements'
 assert not inp['motion_constraints'] and not inp['forbidden']
@@ -68,7 +73,7 @@ ev('1.3', '水平、垂直都居中', '海报在页面中水平居中，左右�
 ev('1.3', '水平、垂直都居中', '海报在页面中垂直居中，上下的黑色一样高。', P, 'vc', members=['1920×1080', '500×800'])
 ev('1.4', '高度约为宽度的 1.4 倍', '海报是竖放的长方形，高度约为宽度的 1.4 倍；接近正方形、横版或明显更细长不满足。', P, 'all', members=ALL)
 ev('1.5', '海报高度正好等于页面高度，上下不留空', '1280×800 下海报从页面顶边一直到底边，上下没有黑边，也没有被切掉。', P)
-ev('1.5', '海报四周都露出黑色背景，上下各只有窄窄一条', '1920×1080 下海报上下各露出窄窄一条黑色；上下不留空，或黑边超过页面高度的十分之一不满足。', P, 'tall')
+ev('1.5', '海报四周都露出黑色背景，上下各只有窄窄一条', '1920×1080 下海报上下各露出窄窄一条黑色；上下不留空，或黑边明显很宽不满足。', P, 'tall')
 ev('1.5', '页面再大，海报也不再变大', '页面从 1920×1080 变到 2560×1440 时，海报大小不变；跟着变大不满足。', P, 'big')
 ev('1.5+1.6', '页面比海报窄时，海报连同字母和小字一起等比缩小到放得下', '500×800 下整张海报缩小到页面宽度以内，左右没有被切掉；海报被切掉一部分不满足。', P, 'narrow')
 ev('1.5', '海报连同字母和小字一起等比缩小', '页面从 1280×800 变到 500×800 时，三个大字母和小字相对海报的大小、位置和换行都不变；字母或小字大小固定、重新换行或挪位不满足。海报本身没有缩小由上一条判，本条不看。', PJ, 'scale', members=['大字母', '小字'])
@@ -105,7 +110,7 @@ ev('2.3.3', '顶端平直', 'j 的竖笔顶端是水平切平的；斜切、圆�
 ev('2.3.3', '约在海报从上往下五分之二的位置', 'j 的竖笔顶端约在海报从上往下五分之二的位置；不到三分之一，或超过一半不满足。', PJ)
 ev('2.3.4+2.3.1', '竖笔下端向左下方弯成弧形，越过竖笔的左边缘继续向左', 'j 的竖笔下端向左弯成一个弧形的钩，钩越过竖笔的左边缘；没有弯钩、折角而不是弧形，或弯向右边不满足。', J, key='hook')
 ev('2.3.4', '末端被海报左边缘竖直切断，黑色背景上看不到它', 'j 的弯钩一直伸到海报左边缘，在那里被竖直切断；在海报里就收了尾，或伸出海报、露在黑色背景上不满足。', PJ)
-ev('2.3.4+2.2', '弯钩的最低处接近海报底边，只留一条窄窄的红色', 'j 弯钩的最低处接近海报底边，下面只留一条窄窄的红色；被底边切掉，或留空超过海报高度的十分之一不满足。', PJ)
+ev('2.3.4+2.2', '弯钩的最低处接近海报底边，只留一条窄窄的红色', 'j 弯钩的最低处接近海报底边，下面只留一条窄窄的红色；被底边切掉，或下面空出一大片红色不满足。', PJ)
 
 req('SR-04', '字母 m', 'letter.m')
 ev('2.4.1', '左竖笔、中竖笔和两个拱', 'm 能看到左竖笔、中竖笔和它们上方向右的两个拱；缺少其中任何一部分不满足。第三条竖笔由最后一条判。', PJ, members=['左竖笔', '中竖笔', '第一个拱', '第二个拱'], key='m_parts')
@@ -117,7 +122,7 @@ ev('2.4.3', '两条竖笔之间的红色空档约为竖笔宽度的 1.5 倍', 'm
 ev('2.4.3', '左竖笔的顶端平直，转角为直角', 'm 的左竖笔顶端是水平切平的，转角为直角；斜切或圆角不满足。', J)
 ev('2.4.4', '拱顶为圆弧', 'm 的两个拱都是圆弧形；尖顶、平顶或方角的拱不满足。', J, members=['第一个拱', '第二个拱'])
 ev('2.4.4', '两个拱大小、形状基本相同', 'm 的两个拱高度和弧度基本相同，只比较海报里看得到的部分。', J)
-ev('2.4.4', '略高于左竖笔的顶端', 'm 的拱顶比左竖笔的顶端略高一点；比左竖笔低，或高出一大截（超过竖笔宽度的一半）不满足。', PJ, 'zoom')
+ev('2.4.4', '略高于左竖笔的顶端', 'm 的拱顶比左竖笔的顶端略高一点；比左竖笔低，或高出一大截不满足。', PJ, 'zoom')
 ev('2.4.4', '各有一个向下的红色尖形缺口', 'm 的左竖笔与第一个拱之间、两个拱之间的上沿各有一个向下的尖形红色缺口；上沿连成一条平线，没有缺口不满足。', J, 'zoom', members=['左竖笔与第一个拱之间', '两个拱之间'])
 ev('2.4.5+2.4.1+2.4.2', '第二个拱刚过拱顶就被海报右边缘竖直切断，黑色背景上看不到它', 'm 的第二个拱一直伸到海报右边缘，过了拱顶不远就被竖直切断，看不到第三条竖笔；没伸到右边缘、露出第三条竖笔，或伸出海报露在黑色背景上不满足。', PJ)
 
@@ -129,11 +134,11 @@ ev('3.1+1.8', '均匀的黑色', 'a 是均匀的一种颜色，没有渐变、�
 ev('1.8', '没有渐变、描边、阴影和纹理', 'a 的边缘清晰，没有另加的描边或轮廓线。', J, 'zoom')
 ev('1.8', '没有渐变、描边、阴影和纹理', 'a 没有投影、内阴影或发光。', J, 'zoom')
 ev('3.2', '无衬线的小写字母', 'a 是无衬线体；衬线体、手写体或像素字不满足。', J)
-ev('3.2', '笔画与 j、m 差不多粗', 'a 的笔画与 j、m 的竖笔差不多粗；不到它们的一半，或明显更粗不满足。', PJ)
+ev('3.2', '笔画与 j、m 差不多粗', 'a 的笔画与 j、m 的竖笔差不多粗；明显更细，或明显更粗不满足。', PJ)
 ev('3.2', '上方有弯钩、下方有圆肚的双层写法', 'a 是双层写法，上方有弯钩，下方有圆肚；写成一个圆圈加一条竖线不满足。', J)
 ev('3.3', '高度与 m 接近', 'a 的高度与 m 接近；明显比 m 高或矮不满足。', PJ)
 ev('3.3', '上下位置也与 m 大致相同', 'a 与 m 上下大致对齐，没有整体偏高或偏低。', PJ)
-ev('3.3+3.6', '左端在 j 的竖笔里，紧贴竖笔的左边缘', 'a 的左端落在 j 的竖笔里，几乎碰到竖笔的左边缘；离左边缘还有很大一块灰白色（超过竖笔宽度的四分之一），或超出竖笔左边缘被切掉一大块不满足。', PJ, 'zoom')
+ev('3.3+3.6', '左端在 j 的竖笔里，紧贴竖笔的左边缘', 'a 的左端落在 j 的竖笔里，几乎碰到竖笔的左边缘；离左边缘明显空出一块灰白色，或超出竖笔左边缘被切掉一大块不满足。', PJ, 'zoom')
 
 req('SR-06', 'a 透过 j 和 m 露出来的效果', 'overlap', 'relation')
 ev('3.4', 'j 与 m 之间的空隙、m 第一个拱下方的空档都是完整的红色，看不到 a', '黑色只出现在 j 和 m 的笔画里；j 与 m 之间的空隙、m 第一个拱下方的空档都是完整的红色，露出黑色不满足。', PJ, members=['j 与 m 之间的空隙', 'm 第一个拱下方的空档'])
@@ -156,7 +161,7 @@ ev('4.1', '前三组在海报右上部、m 的上方，从上到下排列', '前
 ev('4.1', '第四组单独在海报右下部、m 的下方', '第四组单独在海报的右下部、m 的下方。', PJ)
 ev('4.2', '八行全部右对齐，右边缘在同一条竖线上', '八行小字都是右对齐，右边缘在同一条竖线上；左对齐、居中或参差不齐不满足。', P)
 ev('4.2', '与海报右边缘的距离约为海报宽度的十八分之一', '小字的右边缘与海报右边缘之间留有约为海报宽度十八分之一的空；贴住边缘，或超过海报宽度的十分之一不满足。', P)
-ev('4.3', '同组两行靠得很近', '同一组的两行紧挨着，行间的空白不到一行字的高度。', P, members=['第一组', '第二组', '第三组', '第四组'])
+ev('4.3', '同组两行靠得很近', '同一组的两行紧挨着，明显比组与组之间近；拉开得像两组不满足。', P, members=['第一组', '第二组', '第三组', '第四组'])
 ev('4.3', '前三组之间的空白大致相等', '第一、二组之间与第二、三组之间的空白大致相等。', P)
 ev('4.3', '约为两行字的高度', '前三组之间的空白约为两行字的高度；不到一行字，或超过四行字不满足。', P, members=['第一、二组之间', '第二、三组之间'])
 ev('4.3', '第一组的上方留有约为海报高度十分之一的空白', '第一组上方的空白约为海报高度的十分之一；几乎贴着顶边，或超过六分之一不满足。', P)
@@ -177,8 +182,18 @@ ev('4.5', '字号约为海报高度的五十分之一', '小字很小，字号�
 ev('4.5', '颜色为黑色', '小字都是黑色；白色、灰白色或其他颜色不满足。', PJ, members=['第一组', '第二组', '第三组', '第四组'])
 
 # ================================================================ assemble
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {'F' + b.split('. ', 1)[0]: b for b in final[FR].split('\n\n')}
+assert list(S) == [f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']]
+for r in R:
+    for e in r['mandatory_evidence']:
+        para, quote, basis = S[f"{r['id']}.{e['id']}"]
+        assert quote in PARA[para], (r['id'], e['id'], quote)
+        e['input_full_refs'] = e['source_refs']
+        e['source_refs'], e['source_quote'] = [para], quote
+        e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
-used = {x for e in EV.values() for x in e['source_refs']}
+used = {x for e in EV.values() for x in e['input_full_refs']}
 assert set(ITEMS) - used == HEADINGS, sorted(set(ITEMS) - used)
 
 
@@ -214,16 +229,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-262',
     'tier': 'T1',
-    'rule_status': 'DRAFT_STEP2_PASSED_BY_USER',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step1_passed_by_user',
-                     'note': '第二步依据完整版；第四步一致性检查后改为引用最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27“都按清单改”），来源改为最终 input.json 的段落（F1–F9）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 不作要求来源；第四步用于核对。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -287,9 +302,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json', 'every input_full item is cited by at least one rule',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is cited by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': len(EV), 'dynamic': 0, 'total': len(EV)},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -302,7 +317,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:
