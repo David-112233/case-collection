@@ -1,7 +1,8 @@
-"""Build eval_rules.json and the listing part of review.md for case-263 (step 2 of case-construction).
-Every condition cites input_full.json: source_refs are its item numbers, source_quote is a literal piece of the first item.
+"""Build eval_rules.json and the listing part of review.md for case-263.
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-263-T1/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -60,7 +61,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -82,14 +83,14 @@ ev('1.1', '没有文字、按钮、云朵和人物', '画面上没有明显多�
 ev('1.8', '不出现滚动条', '三个视口下都没有滚动条，也不能滚动。', P, 'three', members=['1280×900', '1920×1080', '500×800'])
 
 req('SR-02', '地面：草地、马路和小路', 'ground', 'region')
-ev('2.1+1.1', '一条很窄的横条，横贯整个页面宽度', '页面下方有一条很窄的草地，横贯整个页面宽度；没有草地、只在楼前一小段，或高得占了页面的十分之一以上不满足。', PJ, key='grass')
+ev('2.1+1.1', '一条很窄的横条，横贯整个页面宽度', '页面下方有一条很窄的草地，横贯整个页面宽度；没有草地、只在楼前一小段，或明显是一大片草地不满足。', PJ, key='grass')
 ev('2.1', '黄绿色', '草地为黄绿色；深绿、棕色或其他色系不满足。', PJ)
 ev('2.2+1.1', '紧接在草地下面，横贯整个页面宽度，一直到页面底边', '草地下面紧接着一条马路，横贯整个页面宽度，一直铺到页面底边；没有马路、两者之间有空隙，或底边露出别的颜色不满足。', PJ, key='road')
 ev('2.2', '深灰色', '马路为深灰色；纯黑、浅灰或其他色系不满足。', PJ)
 ev('2.2', '高度约为草地的一倍半', '马路比草地高，约为草地的一倍半；比草地还窄，或超过草地的三倍不满足。', P)
-ev('2.2', '没有车道线', '马路上没有画车道线、斑马线或路沿。', J)
+ev('2.2', '没有车道线', '马路上没有画车道线、斑马线这类路面标线。', J)
 ev('2.3', '在大门正下方竖着穿过草地，把大门和马路连起来', '大门正下方有一条小路竖着穿过草地，把大门和马路连起来；没有小路、位置不在门下，或没有接到马路不满足。', PJ, 'zoom', key='path')
-ev('2.3', '宽度与大门差不多', '小路的宽度与大门差不多；窄成一条线，或宽到大门的两倍不满足。', P, 'zoom')
+ev('2.3', '宽度与大门差不多', '小路的宽度与大门差不多；明显比大门窄得多或宽得多不满足。', P, 'zoom')
 ev('2.3', '颜色与马路相同，和马路连成一片', '小路与马路颜色相同，连成一片，中间看不到分界。', PJ, 'zoom')
 
 req('SR-03', '楼前的两棵树', 'trees', 'element')
@@ -97,7 +98,7 @@ ev('3.1+1.1', '两棵', '楼前有两棵树；没有树或数量不是两棵不�
 ev('3.1', '左边一棵在左起第一、第二根柱子之间', '左边的树在大门左侧，位于左起第一、第二根柱子之间；离开门廊或挡在大门前不满足。', PJ)
 ev('3.1', '右边一棵在最右边那根柱子前面略偏右', '右边的树在大门右侧，位于最右边那根柱子前面略偏右，离大门比左边那棵远；与左边那棵左右对称，或离开柱子很远不满足。', PJ)
 ev('3.1', '大小相同', '两棵树大小相同；明显一大一小不满足。', P)
-ev('3.2', '高度接近主楼墙面高度的一半', '树高接近主楼墙面高度的一半，树顶大约与一、二层之间的楼层线齐平；不到墙高的三分之一，或高到二层窗户以上不满足。', PJ, members=['左边的树', '右边的树'])
+ev('3.2', '高度接近主楼墙面高度的一半', '树高接近主楼墙面高度的一半，树顶大约与一、二层之间的楼层线齐平；明显矮得多或高得多不满足。', PJ, members=['左边的树', '右边的树'])
 ev('3.3', '深棕色的细短竖条，位于树冠正下方', '树冠正下方有一根细短的树干；没有树干，或粗得像柱子不满足。', PJ, 'zoom', members=['左边的树', '右边的树'], key='trunk')
 ev('3.3', '深棕色', '树干为深棕色；绿色、黑色、浅黄色不满足。', PJ, 'zoom', members=['左边的树', '右边的树'], key='trunk_c')
 ev('3.3', '底端落在草地中间', '树干的底端落在草地上；悬空、只到墙脚，或伸到马路里不满足。', PJ, 'zoom', members=['左边的树', '右边的树'], key='trunk_b')
@@ -121,7 +122,7 @@ ev('4.2', '没有瓦片纹理', '屋顶是一整块纯色，没有瓦片、条�
 ev('4.3', '四个，大小和样式相同', '屋顶上有四个烟囱；没有烟囱或数量不是四个不满足。', PJ, key='chimney')
 ev('4.3', '大小和样式相同', '四个烟囱的大小和样式相同。', PJ, 'zoom', key='ch_same')
 ev('4.3', '立在屋顶的上边沿', '烟囱立在屋顶的上边沿，伸到天空里；悬空，或整个画在屋顶中间不满足。', J, 'zoom', members=['四个烟囱'], key='ch_on')
-ev('4.3', '靠中间的两个在小塔两侧', '靠中间的两个烟囱在小塔的左右两侧，离小塔不远，不被它挡住。', PJ, members=['左侧', '右侧'], key='ch_in')
+ev('4.3', '靠中间的两个在小塔两侧', '靠中间的两个烟囱分别在小塔的左右两侧，不被它挡住。', PJ, members=['左侧', '右侧'], key='ch_in')
 ev('4.3', '靠外的两个在老虎窗正上方', '靠外的两个烟囱在两个老虎窗的正上方；明显错开不满足。', PJ, members=['左侧', '右侧'], key='ch_out')
 ev('4.3', '顶端是略宽的浅灰色窄条', '烟囱顶端有一条比主体略宽的窄条，颜色比主体浅；没有这一条，或与主体同宽、同色不满足。', PJ, 'zoom', members=['四个烟囱'], key='ch_cap')
 ev('4.3', '中间是中灰色的方块', '烟囱主体是中灰色的方块，比屋顶浅；与屋顶同色、红砖色不满足。', PJ, 'zoom', members=['四个烟囱'], key='ch_body')
@@ -164,7 +165,7 @@ ev('5.1+1.6', '两座，样式完全相同，立在主楼的左右两端', '主�
 ev('5.1', '样式完全相同', '两座塔楼的大小和样式相同，左右对称。', PJ, key='tw_same')
 ev('5.1', '挡在主楼前面', '塔楼在主楼前面，挡住主楼屋顶的两个下角；屋顶的角画在塔楼上面，或塔楼与主楼之间有空隙不满足。', J, 'zoom', members=['左塔楼', '右塔楼'], key='tw_front')
 ev('5.2', '每座的宽度约为整座大楼宽度的八分之一', '每座塔楼的宽度约为整座大楼宽度的八分之一；不到十六分之一或超过五分之一不满足。', P, members=['左塔楼', '右塔楼'], key='tw_w')
-ev('5.2', '比主楼墙面略高', '塔楼的墙面比主楼墙面略高；一样高、更矮，或高出一层以上不满足。', P, members=['左塔楼', '右塔楼'], key='tw_h')
+ev('5.2', '比主楼墙面略高', '塔楼的墙面比主楼墙面略高；一样高、更矮，或高出一大截不满足。', P, members=['左塔楼', '右塔楼'], key='tw_h')
 ev('5.3', '比主楼墙面浅一点的橙黄色', '塔楼墙面为橙黄色，比主楼墙面浅一点，看得出分界；与主楼完全同色或更深不满足。', PJ, 'zoom', members=['左塔楼', '右塔楼'], key='tw_c')
 ev('5.3', '墙面最顶端有一条深橙色横条', '塔楼墙面最顶端、屋顶下面有一条深橙色横条。', PJ, 'zoom', members=['左塔楼', '右塔楼'], key='tw_top')
 ev('5.3', '下面还有两条同色的楼层线把墙面分成三层', '塔楼墙面被两条深橙色楼层线分成三层；没有楼层线或层数不同不满足。', PJ, members=['左塔楼', '右塔楼'], key='tw_band')
@@ -180,7 +181,7 @@ req('SR-08', '两端塔楼的大窗', 'towers.windows', 'element')
 ev('5.6', '每座三扇，每层一扇', '每座塔楼有三扇大窗，每层一扇；数量不对不满足。', PJ, members=['左塔楼', '右塔楼'], key='big')
 ev('5.6', '左右居中，上下对齐', '塔楼的大窗在塔身里左右居中，上下对齐。', P, members=['左塔楼', '右塔楼'], key='big_al')
 ev('5.7', '接近正方形', '大窗接近正方形；明显竖长或横长不满足。', P, 'zoom', members=['六扇大窗'], key='big_sq')
-ev('5.7', '宽度略多于塔楼宽度的一半', '大窗的宽度略多于塔楼宽度的一半；不到三分之一，或几乎占满塔身不满足。', P, 'zoom', members=['六扇大窗'], key='big_w')
+ev('5.7', '宽度略多于塔楼宽度的一半', '大窗的宽度略多于塔楼宽度的一半；明显窄得多，或几乎占满塔身不满足。', P, 'zoom', members=['六扇大窗'], key='big_w')
 ev('5.7', '共十六小格', '大窗被分成四行四列，共十六小格；只有四格，或格数明显不同不满足。', PJ, 'zoom', members=['六扇大窗'], key='big_grid')
 ev('5.7', '粗的十字窗棂分成四大格，每一大格又被细的十字窗棂分成四小格', '大窗的窗棂有粗细两级：正中的十字粗，四个大格里的十字细；全部一样粗不满足。', J, 'zoom', members=['六扇大窗'], key='big_two')
 ev('5.8', '窗框左右两侧的外边各有一列奶白色的小圆点', '大窗窗框左右两侧的外边各有一列奶白色的小圆点；没有圆点，或只有一侧不满足。', J, 'zoom', members=['六扇大窗'], key='dots')
@@ -255,13 +256,13 @@ ev('7.11', '高度约为宽度的两倍多', '拱窗是竖长形，高度约为�
 ev('7.11', '一根竖窗棂和三根横窗棂把玻璃分成两列四行，共八格', '拱窗的玻璃被分成两列四行，共八格；没有窗棂或格数不同不满足。', PJ, 'zoom', key='arch_grid')
 ev('7.12', '一扇双开门，在中间两根柱子之间，底边接着小路', '中间两根柱子之间有一扇大门，底边落到地面、接着小路；没有门、不在正中，或悬在墙上不满足。', PJ, key='door')
 ev('7.12', '门的顶部是圆拱形', '门的顶部是圆拱形；方顶不满足。', J, 'zoom', key='door_top')
-ev('7.12', '高度略矮于一层', '门的高度略矮于一层；不到一层的六成，或高到二层不满足。', P, key='door_h')
+ev('7.12', '高度略矮于一层', '门的高度略矮于一层；明显矮一大截，或高到二层不满足。', P, key='door_h')
 ev('7.12', '浅黄色', '门板为浅黄色；棕色、白色或其他色系不满足。', PJ, 'zoom', key='door_c')
 ev('7.12', '正中一条深灰色细竖线分成左右两扇', '门的正中有一条深灰色细竖线，把门分成左右两扇；没有这条线，或不在正中不满足。', PJ, 'zoom', key='door_line')
 ev('7.13', '两个深灰色的小圆点，在中线左右两侧对称', '门上有两个深灰色的小圆点作把手，在中线左右两侧对称；没有，或只有一个不满足。', PJ, 'zoom', key='knobs')
 ev('7.13', '位于门高的中间', '两个把手位于门高的中间；明显靠上或靠下不满足。', P, 'zoom', key='knobs_h')
 ev('7.14', '沿门的拱形外面有一圈白边', '门的拱形外面有一圈白边；没有白边，或是深色边不满足。', PJ, 'zoom', key='door_frame')
-ev('7.14', '左右两侧的边缘被中间两根柱子挡住一点', '白边的左右两侧紧挨中间两根柱子，被柱子挡住一点；白边画在柱子上面，或两边离柱子很远不满足。', J, 'zoom', key='door_occ')
+ev('7.14', '左右两侧大部分被中间两根柱子挡住', '白边的左右两侧大部分被中间两根柱子挡住；白边画在柱子上面，或两侧离柱子很远不满足。', J, 'zoom', key='door_occ')
 
 # ================================================================ shadows on the wall, building as a whole
 req('SR-13', '主楼墙上的两片斜阴影', 'wall_shadows', 'element')
@@ -302,6 +303,23 @@ assert not missing, missing
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for k, e in EV.items():
+    paras, quote, basis = FS[k]
+    paras, parts = paras.split('+'), quote.split('；；')
+    assert all(any(q in PARA[x] for x in paras) for q in parts), k
+    e['source_refs'], e['source_quote'] = paras, '；'.join(parts)
+    e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+    e['source_basis'] = '推断：' + basis if basis else '明确写出'
+for r in R:
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
 
 
 def ids(rid, *skip):
@@ -362,7 +380,7 @@ SECTION = {'M1': {'1', 'M1'}, 'M2': {'1', '4', '5', '6', '7', '8'}, 'M3': {'2', 
 for m in MODULES:
     for q in R:
         if q['id'] in m['requirements']:
-            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
+            assert all(e['input_full_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -370,16 +388,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-263',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，两处都修”，两处指 GT 的来源瑕疵，已修）。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27“都按清单改”），来源改为最终 input.json 的段落（F1–F15、M1）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -442,7 +460,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -457,7 +475,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:
