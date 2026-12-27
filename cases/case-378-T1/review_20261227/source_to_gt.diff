@@ -1,0 +1,178 @@
+--- source.html
++++ ground_truth.html
+@@ -7,3 +7,2 @@
+ <style data-from="../../tokens.css">
+-/* Shared motion tokens. Every entry uses these; no raw cubic-bezier() anywhere else. */
+ :root {
+@@ -39,8 +38,2 @@
+    Every demo sits on a light table: a cool stage, white paper on top, blue pencil for guides, red for key marks. */
+-@font-face {
+-  font-family: "Host Grotesk";
+-  src: url("fonts/host-grotesk-vf.woff2") format("woff2");
+-  font-weight: 300 800;
+-  font-display: swap;
+-}
+ :root {
+@@ -105,37 +98,10 @@
+   appearance: none; margin: 0; width: 28px; height: 16px; border-radius: 8px; flex: none;
+-  background: var(--demo-line); position: relative; cursor: pointer; transition: background-color .2s;
+-}
++  background: var(--demo-line); position: relative; cursor: pointer;}
+ .switch input::after {
+   content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+-  background: var(--demo-paper); transition: translate .2s;
+-}
++  background: var(--demo-paper);}
+ .switch input:checked { background: var(--demo-ink); }
+ .switch input:checked::after { translate: 12px 0; }
+-@media (prefers-reduced-motion: reduce) {
+-  .switch input, .switch input::after { transition: none; }
+-}
+ </style>
+ <style data-from="../drift/style.css">
+-/*
+- * drift: slow ambient float. x, y and a slight tilt each run on their own cycle (7s, 11s, 13s).
+- * Because the lengths share no factor, the combined path only repeats every 1001s, so the eye
+- * never catches the loop. Uses the individual translate and rotate properties, which sit on top
+- * of the element's own transform instead of replacing it.
+- * Travel stays within --drift-amp (default 10px); keep it at 12px or less.
+- */
+-@property --drift-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+-@property --drift-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+-
+-@keyframes drift-x {
+-  from { --drift-x: calc(var(--drift-amp, 10px) * -.5); }
+-  to   { --drift-x: calc(var(--drift-amp, 10px) * .5); }
+-}
+-@keyframes drift-y {
+-  from { --drift-y: calc(var(--drift-amp, 10px) * .3); }
+-  to   { --drift-y: calc(var(--drift-amp, 10px) * -.3); }
+-}
+-@keyframes drift-tilt {
+-  from { rotate: -1.5deg; }
+-  to   { rotate: 1.5deg; }
+-}
+ .drift {
+@@ -144,38 +110,12 @@
+   transform-origin: center;
+-  animation:
+-    drift-x 7s ease-in-out infinite alternate,
+-    drift-y 11s ease-in-out infinite alternate,
+-    drift-tilt 13s ease-in-out infinite alternate;
+ }
+ 
+-/* phases: neighbours that start at different points never move in step */
+-.drift-2 { animation-delay: -3s, -7s, -2s; }
+-.drift-3 { animation-delay: -5s, -2s, -9s; }
++.drift-2 {}
++.drift-3 {}
+ 
+-/* drift-slow: for large or background shapes */
+-.drift-slow { animation-duration: 11s, 17s, 19s; }
++.drift-slow {}
+ 
+-@media (prefers-reduced-motion: reduce) {
+-  .drift { animation: none; translate: none; rotate: none; }
+-}
+ </style>
+ <style data-from="style.css">
+-/*
+- * paper: a cut-paper diorama that builds layer by layer, back to front.
+- * Layers are flat SVG shapes. Each carries the double paper shadow (an SVG filter in the markup)
+- * and its index in data-layer. One grain overlay sits over the whole scene.
+- * Layers slide up from below and land with a small overshoot. Upright pieces marked .fold hinge
+- * up from their base instead, like a pop-up book. The back card (layer 0) only fades.
+- * The scene is complete at rest: hidden start states only apply with play.js (.js) before .go.
+- */
+ .paper .layer { transform-box: fill-box; transform-origin: 50% 100%; }
+-.js .paper:not(.go) .layer,
+-.js .paper:not(.go) .paper-after { opacity: 0; }
+-.js .paper.go .layer {
+-  animation: paper-rise var(--dur-slow) var(--ease-paper) both;
+-  animation-delay: calc(var(--i, 0) * var(--stagger-paper));
+-}
+-.js .paper.go .layer.fold { animation-name: paper-fold; }
+-.js .paper.go .layer[data-layer="0"] { animation-name: paper-card; animation-timing-function: var(--ease-out); }
+-
+ .paper .layer[data-layer="1"]  { --i: 1; }
+@@ -193,29 +133,2 @@
+ 
+-@keyframes paper-rise {
+-  from { opacity: 0; transform: translateY(46%) rotate(var(--tilt, 0deg)); }
+-  60%  { opacity: 1; }
+-  to   { opacity: 1; transform: none; }
+-}
+-/* a hinge at the base: the piece stands up from flat and overshoots slightly before settling */
+-@keyframes paper-fold {
+-  from { opacity: 0; transform: scaleY(.04); }
+-  25%  { opacity: 1; }
+-  to   { opacity: 1; transform: none; }
+-}
+-@keyframes paper-card {
+-  from { opacity: 0; }
+-  to   { opacity: 1; }
+-}
+-
+-/*
+- * paper-after: anything (a headline, a button, ambient extras) that should arrive once the build
+- * has landed. Set --paper-layers on the scene or a parent to the highest data-layer number.
+- */
+-.js .paper.go .paper-after,
+-.js .go .paper-after {
+-  animation: paper-card var(--dur-base) var(--ease-out) both;
+-  animation-delay: calc(var(--paper-layers, 8) * var(--stagger-paper) + var(--dur-slow));
+-}
+-
+-/* paper-quick: the same build at twice the pace, for scenes that are not the page's hero */
+ .paper-quick { --stagger-paper: 250ms; }
+@@ -224,11 +137,2 @@
+ 
+-@media (prefers-reduced-motion: reduce) {
+-  .js .paper .layer,
+-  .js .paper:not(.go) .layer,
+-  .js .paper.go .layer,
+-  .js .paper .paper-after,
+-  .js .paper:not(.go) .paper-after,
+-  .js .paper.go .paper-after,
+-  .js .go .paper-after { opacity: 1; animation: none; }
+-}
+ </style>
+@@ -237,3 +141,2 @@
+ .trip { width: min(440px, 100%); padding: 6px; overflow: clip; }
+-/* a slightly quicker build than the pattern's hero pace, so the whole scene lands in about 3 seconds */
+ .paper-demo { --stagger-paper: 380ms; --paper-layers: 6; display: block; width: 100%; height: auto; border-radius: 4px; }
+@@ -253,34 +156,2 @@
+ </style>
+-<script data-from="../../play.js">
+-/*
+- * play.js: adds the class "go" to every [data-play] element (and every .reveal, for browsers
+- * without scroll timelines) when it enters the viewport.
+- * Load it in <head> without defer: it marks <html class="js"> before first paint, so hidden
+- * start states (written under .js) only apply when this script runs. No script, no hidden content.
+- */
+-(function () {
+-  var root = document.documentElement;
+-  root.classList.add("js");
+-
+-  function start() {
+-    var els = document.querySelectorAll("[data-play], .reveal");
+-    if (!("IntersectionObserver" in window)) {
+-      els.forEach(function (el) { el.classList.add("go"); });
+-      return;
+-    }
+-    var io = new IntersectionObserver(function (entries) {
+-      entries.forEach(function (entry) {
+-        if (entry.isIntersecting) {
+-          entry.target.classList.add("go");
+-          io.unobserve(entry.target);
+-        }
+-      });
+-    }, { threshold: 0.2 });
+-    els.forEach(function (el) { io.observe(el); });
+-  }
+-
+-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+-  else start();
+-})();
+-</script>
+ </head>

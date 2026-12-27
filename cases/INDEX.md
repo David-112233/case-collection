@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 110，full_draft 5，frozen 4，reported 19
+阶段分布：gt_ready 116，full_draft 5，frozen 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -30,8 +30,8 @@
 | [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | frozen | duet | 2026-12-27 | pending | GT、input.json、规则（164 条）和模块上限已冻结；评测做到 GT 自检停，生成等额度 |
 | [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | frozen | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：仿照case-255继续进行下一步评测。GT、input.json、规则（95 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
 | [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 用户未单独看过 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
-| [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | full_draft | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：请你仿照case-255-258，再开5个新任务分别处理case-259-263。第一步 input_full.json 已写，待用户审核 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
 | [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 用户未单独看过 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
+| [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | full_draft | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：请你仿照case-255-258，再开5个新任务分别处理case-259-263。第一步 input_full.json 已写，待用户审核 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
 | [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；两处 GT 瑕疵待用户决定 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
 | [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
@@ -144,3 +144,9 @@
 | [case-371-T1](case-371-T1/) | T1 | [amit_sheen__oNaNgJz](https://codepen.io/amit_sheen/pen/oNaNgJz) | 三立方体／逐段翻滚／相邻错位 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-372-T1](case-372-T1/) | T1 | [kevinnewcombe__MYKdjKX](https://codepen.io/kevinnewcombe/pen/MYKdjKX) | 透明花瓣／交叉旋叠／柔光混色 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-373-T1](case-373-T1/) | T1 | [Amir-Amar__QwLmoYB](https://codepen.io/Amir-Amar/pen/QwLmoYB) | 夜间列车／桁架遮挡／山脊藏月 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-374-T3](case-374-T3/) | T3 | [Enrichr-Dev__gbmZjKd](https://codepen.io/Enrichr-Dev/pen/gbmZjKd) | 环形卡片／侧卡透视／自动轮转 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-375-T3](case-375-T3/) | T3 | [RAFA3L__ZEmBzEv](https://codepen.io/RAFA3L/pen/ZEmBzEv) | 山景舷窗／天气拨盘／山脊遮日 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-376-T1](case-376-T1/) | T1 | [Evirtual__aquarium](https://css3dlab.edgarasneverdauskas.com/models/aquarium/) | 半透明水族箱／玻璃水线／水草鱼群 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-377-T1](case-377-T1/) | T1 | [mmrahmanbappi__stackyard072](https://mmrahmanbappi.github.io/100-css-designs/08-3d-depth/072-isometric/demo.html) | 等轴测仓储首屏／彩色货箱／传送带 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-378-T1](case-378-T1/) | T1 | [rujilabs__paper_diorama](https://motion.rujilabs.com/patterns/paper/) | 剪纸茶田／层层投影／屋树夹层 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-379-T1](case-379-T1/) | T1 | [kassandrasanch__VweNrRR](https://codepen.io/kassandrasanch/pen/VweNrRR) | 厨师机／金属高光／搅拌碗 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |

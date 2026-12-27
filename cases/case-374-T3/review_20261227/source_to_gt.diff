@@ -1,0 +1,86 @@
+--- source.html
++++ ground_truth.html
+@@ -8,19 +8,5 @@
+ 
+-    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+-
+-    <meta name="apple-mobile-web-app-title" content="CodePen">
+-
+-    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+-
+-    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+-
+-
+-
+   
+-    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+-
+-
+   <title>3D ring carousel</title>
+ 
+-    <link rel="canonical" href="https://codepen.io/Enrichr-Dev/pen/gbmZjKd">
+   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Parkinsans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap">
+@@ -47,3 +33,3 @@
+ 
+-<body translate="no">
++<body>
+   <div id="enrichr-root">
+@@ -60,9 +46,7 @@
+ // Enrichr Library · https://enrichr.dev
+-// Ring carousel: cards sit on a 3D ring that rotates one step at a time with an eased tween.
+-// mount(root, { count (3-12), radius (px), stepMs (autoplay interval), auto (1 or 0), hue (0-360) }) -> { update, next, prev, destroy }
++// Ring carousel: cards sit on a 3D ring that rotates one step per click.
+ function mount(root, o) {
+-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   var ring = root.querySelector(".ef-ring__ring");
+   var box = root.querySelector(".ef-ring");
+-  var opts = {},idx = 0,angle = 0,target = 0,raf = 0,timer = 0,visible = true,io = null;
++  var opts = {},idx = 0,angle = 0;
+ 
+@@ -90,6 +74,6 @@
+     }
+-    idx = 0;angle = 0;target = 0;
++    idx = 0;angle = 0;
+     ring.style.transform = "translateZ(-" + opts.radius + "px) rotateY(0deg)";
+-    schedule();
+   }
++  // 点击后直接转到位，不做缓动
+   function draw() {
+@@ -97,21 +81,10 @@
+   }
+-  function loop() {
+-    var d = target - angle;
+-    if (reduce || Math.abs(d) < 0.05) {angle = target;draw();raf = 0;return;}
+-    angle += d * 0.12;
+-    draw();
+-    raf = requestAnimationFrame(loop);
+-  }
+-  function go(dir) {idx += dir;target = -idx * step();if (!raf) raf = requestAnimationFrame(loop);}
+-  function schedule() {
+-    clearInterval(timer);
+-    if (opts.auto && !reduce) timer = setInterval(function () {if (visible) go(1);}, opts.stepMs);
+-  }
++  function go(dir) {idx += dir;angle = -idx * step();draw();}
+   function update(next) {
+     var prevCount = opts.count,prevRadius = opts.radius,prevHue = opts.hue;
+-    opts = Object.assign({ count: 6, radius: 220, stepMs: 2200, auto: 1, hue: 150 }, opts, next || {});
+-    if (opts.count !== prevCount || opts.radius !== prevRadius || opts.hue !== prevHue) build();else schedule();
++    opts = Object.assign({ count: 6, radius: 220, hue: 150 }, opts, next || {});
++    if (opts.count !== prevCount || opts.radius !== prevRadius || opts.hue !== prevHue) build();
+   }
+-  function prevBtn() {go(-1);schedule();}
+-  function nextBtn() {go(1);schedule();}
++  function prevBtn() {go(-1);}
++  function nextBtn() {go(1);}
+   function keys(e) {if (e.key === "ArrowLeft") {prevBtn();e.preventDefault();} else if (e.key === "ArrowRight") {nextBtn();e.preventDefault();}}
+@@ -122,4 +95,3 @@
+   box.addEventListener("keydown", keys);
+-  if ("IntersectionObserver" in window) {io = new IntersectionObserver(function (e) {visible = e[0].isIntersecting;});io.observe(root);}
+-  return { update: update, next: nextBtn, prev: prevBtn, destroy: function () {clearInterval(timer);cancelAnimationFrame(raf);if (io) io.disconnect();box.removeEventListener("keydown", keys);} };
++  return { update: update, next: nextBtn, prev: prevBtn, destroy: function () {box.removeEventListener("keydown", keys);} };
+ }
+@@ -131,4 +103,2 @@
+   "radius": 220,
+-  "stepMs": 2200,
+-  "auto": 1,
+   "hue": 150 });
