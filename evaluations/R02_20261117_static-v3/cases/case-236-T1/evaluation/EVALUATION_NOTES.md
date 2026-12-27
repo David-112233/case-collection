@@ -7,7 +7,7 @@
 - 规则：`rules_drafts/manual_v1`，37 条证据，用户 12-08 冻结（“确认冻结”）。
 - 模块上限（用户 12-08 指定）：页面与视角 1，机身、屏幕、手柄按键、肩键与接口 7，光影 2。
 - 本目录里的 input.json、ground_truth.html、rules_drafts 都是案例目录的原样副本。
-- 发布包只有 `runtime/release_candidate_01.json`。GT 的 SR-07.C1 判 FAIL，validation_01 和 release_ready_01 没有写，等用户决定（见下文）。
+- 发布包只有 `runtime/release_candidate_01.json`。GT 的 SR-07.C1 流水线判 FAIL，用户改判通过；validation_01 和 release_ready_01 按现状不写（见下文 2026-12-27）。
 - 本轮得分在 `round_final_score.json`，报告在 `../评测报告.md`，状态 USER_CONFIRMED_ADJUDICATIONS（用户 12-22 确认）。
 
 ### 时间顺序（UTC，2026-12-08）
@@ -86,8 +86,16 @@ Judge 合计 1.781 元，加生成共约 2.35 元，在 20 元以内，没有计
 - 环境：容器重建后内核构建号从 fc-v1362 变成 fc-v4990，第一次运行（`paid_runs/qwen3.8-max_retry02`）在环境检查停下，0 次调用。包装脚本接受只差内核构建号的 host_platform（其余检查必须全过），并在运行的 environment_check.json 里写明；第二次运行 `paid_runs/qwen3.8-max_retry03` 完成，Judge 0.661 元，PASS / FAIL / UNRESOLVED 为 27 / 9 / 1。重建发布包会改动 release_candidate_01 锁定、12-08 运行用过的准备文件，所以没有重建。
 - qwen3.8-max 既是被测模型又是 Judge。
 - 复核改判 11 处，写在 `adjudicate_round_score.py`；复核后 2.9 分，只看流水线 2.45 分。
-- GT SR-07.C1：用户改判通过，记在 `round_final_score.json` 的 gt 段，GT 运行目录不改。validation_record 只读 GT 运行记录，所以 validation_01、release_ready_01 仍未写。
+- GT SR-07.C1：用户改判通过，记在 `round_final_score.json` 的 `gt_note`，GT 运行目录不改。validation_record 只读 GT 运行记录，所以 validation_01、release_ready_01 未写（12-27 用户定为按现状记录，见下文）。
 - case-236 累计费用：生成 0.704 元，Judge 2.443 元，合计约 3.15 元。
+
+## 2026-12-27：按现状记录，不写 release_ready_01
+
+- 用户原话：“按现状记录”。
+- 原因：`runtime/release.py` 在 v6 政策下判 READY，只看 validation 记录；`runtime/validation_record.py` 要求 GT 运行（`paid_runs/GT`）每条 mandatory 条件都是 PASS、总分 10。那次运行 SR-07.C1 是 FAIL、9.75。v6 不读人工审批记录，没有人工裁定入口。
+- 不改原始运行记录（属于手工改判）；不改共享脚本（它们在发布包指纹里，会让本案例和其他案例的发布包失效）；不重跑 GT（要改冻结的 Judge 提示词，形成新发布包，与模型评分所用的 release_candidate_01 不一致）。
+- 2026-12-22 核对过 release_candidate_01 的 132 个文件，哈希都没变。三个模型都在这个包下评分，不写 release_ready_01 不影响任何分数。
+- 用户的改判记在 `round_final_score.json` 的 `gt_note`（由 `adjudicate_round_score.py` 生成），与 case-237、case-244 的处理一致。
 
 ## 环境
 
