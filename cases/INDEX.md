@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 2，full_draft 2，reported 19
+阶段分布：gt_ready 1，full_draft 3，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -27,5 +27,5 @@
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | reported | duet | 2026-12-22 | pending | 用户 11:13Z“确认分数”：kimi 1.25、qwen 6.0、deepseek 0（流水线 10.0/5.2/1.9） |
 | [case-255-T2](case-255-T2/) | T2 | [jhsu__DjPdNG](https://codepen.io/jhsu/pen/DjPdNG) | 折叠信息流、连续纸褶 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：你处理好之后就入库并推到main里面，我拉到本地看。GT 已做好，待用户本地查看 |
 | [case-256-T1](case-256-T1/) | T1 | [Bathansneard__RwPjjKL](https://codepen.io/Bathansneard/pen/RwPjjKL) | OKAY厚字、字形盖压 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核 / 用户通过 gt_ready：没问题，然后新开4个任务开始进行案例构建流程（就是上回评测那17个案例使用的流程，四步）……第一步完成后找我审核后开始第二步 |
-| [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：你处理好之后就入库并推到main里面，我拉到本地看。GT 已做好，待用户本地查看 |
+| [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | full_draft | duet | 2026-12-27 | pending | 第一步完成，待用户审核 input_full.json / 用户通过 gt_ready：没问题，然后新开4个任务开始进行案例构建流程 |
 | [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | full_draft | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：没问题，然后新开4个任务开始进行案例构建流程。第一步 input_full.json 已写，待用户审核 |

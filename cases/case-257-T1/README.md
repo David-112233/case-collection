@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/DanSmaR/pen/jOrNeWK>（作者 DanSmaR，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C054；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：木屋前廊、屋檐与围栏
@@ -13,11 +13,12 @@
 | `source.html` | 来源预览（去掉 CodePen 控制台包装） |
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
+| `input_full.json` | 第一步：由 GT 写的完整版需求 |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户在本地看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+下一步：用户审核 `input_full.json`；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步（写规则），每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -33,3 +34,12 @@
 - **外部资源：** 无。
 - **来源自带、未改：** 页面比视口高 16px，可以轻微上下滚动（来源如此），未改。
 - **自检：** 见 [review_20261227/static_check.md](review_20261227/static_check.md)。
+
+## 第一步：input_full.json（2026-12-27）
+
+GT 用户原话：“没问题”。[input_full.json](input_full.json) 按“页面整体 → 小人 → 木屋整体 → 地台 → 门前楼梯 → 围栏 → 主屋”写，左右以房子自身为准（面朝门外，左手边为左）。比例和角度按 1280×900 的渲染画面量取。没有动画和交互，`motion_constraints` 留空。
+
+写作时没有写进需求、留给用户定的地方：
+
+- 页面比视口高 16px，可以轻微滚动（来源如此），需求里没有提滚动。
+- 近看的小瑕疵没有写：楼梯最上一级踢面的下边缘有一处小错位，围栏横木和扶手的转角处有小尖角。
