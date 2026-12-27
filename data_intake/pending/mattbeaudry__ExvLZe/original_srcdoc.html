@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Interactive CSS Swiss Army Knife</title>
+
+    <link rel="canonical" href="https://codepen.io/mattbeaudry/pen/ExvLZe">
+  
+  
+  
+  
+<style>
+body { padding:30px; }
+p {
+  margin-left:100px;font-family:Helvetica;
+  font-size:1.4em;
+}
+.knife-wrap { 
+  position:relative;width:300px;height:500px;
+  /*background-color:#eee;*/
+  -webkit-transform:rotate(90deg);
+}
+.knife-body {
+  position:absolute;top:0px;left:0px;
+  height:250px;width:70px;border-radius:33px;
+  background-color:#a1211e;z-index:10;
+}
+.knife-tweezers {
+  position:absolute;top:235px;right:28px;
+  height:0px;width:12px;transition:all 0.5s;
+  background-color:silver;cursor:pointer;
+  border-bottom:solid 15px #939594;
+}
+.knife-tweezers.open { height:80px; }
+.knife-ring {
+  position:absolute;top:-2px;left:60px;
+  height:15px;width:12px;border-radius:6px 6px 0 0;
+  background-color:#c4c3bf;
+  -webkit-transform:rotate(45deg);
+}
+.knife-ringhole {
+  position:absolute;top:2px;left:2px;
+  height:8px;width:8px;border-radius:4px;
+  background-color:#fff;
+}
+.knife-blade {
+  position:absolute;top:15px;left:-5px;
+  height:200px;width:40px;border-radius:30% 30% 50% 50%;
+  background-color:silver; transition: all 0.5s;
+  -webkit-transform-origin: 20px 10px;cursor:pointer;
+}
+.knife-blade.open {
+  -webkit-transform:rotate(177deg);
+}
+.knife-tip {
+   position:absolute;top:179px;left:8px;
+   width: 0;height: 0;
+	border-left: 12px solid transparent;
+	border-right: 12px solid transparent;
+	border-top: 50px solid silver;
+}
+.knife-blade-opener {
+  position:absolute;top:65px;left:2px;
+  height:47px;width:3px;border-radius:100%;
+  background-color:#555;z-index:30;
+}
+.knife-body-top {z-index:20;transition:all 0.5s;}
+.knife-body-top.open {opacity:0.2;}
+.knife-logo {
+  position:absolute;top:50px;left:19px;
+  width:30px;height:30px;border-radius:13px;
+  border:solid 2px #fff;cursor:pointer;
+}
+.knife-logo-plus {
+  position:absolute;top:5px;left:12px;width:20px;height:20px;
+  background: #fff;width: 6px;height: 20px;position: relative;
+}
+.knife-logo-plus:before {
+  background: #fff;content: "";width: 20px;height:6px;
+  position: absolute;top: 7px;left: -7px;
+}
+.scissors-wrap {
+  position:absolute;cursor:pointer;transition:all 0.5s;
+  -webkit-transform-origin:66px 219px;
+}
+.scissors-wrap.open {
+  -webkit-transform:rotate(180deg);
+}
+.scissors-right {
+  position:absolute;top:105px;left:61px;
+  height:120px;width:10px;background:grey;
+  border-radius:0 4px 6px 6px;
+}
+.scissors-right-body {
+  position:absolute;top:-70px;left:-10px;
+  height:100px;width:12px;border-radius:50% 5% 30% 50%;
+  background-color:grey;
+}
+.scissors-right-tip {
+   position:absolute;top:-86px;left:-6px;
+   width: 0;height: 0;
+	border-bottom: 18px solid grey;
+	border-left: 8px solid transparent;
+}
+.scissors-left {
+  position:absolute;top:105px;left:55px;
+  height:120px;width:10px;background:silver;
+  border-radius:4px 0px 6px 6px;transition:all 0.5s;
+  -webkit-transform-origin:0px 0px;
+}
+.scissors-wrap.open .scissors-left {
+  -webkit-transform:rotate(20deg);
+}
+.scissors-left-body {
+  position:absolute;top:-70px;left:8px;
+  height:100px;width:12px;border-radius:5% 50% 50% 0%;
+  background-color:silver;
+}
+.scissors-left-tip {
+   position:absolute;top:-86px;left:8px;
+   width: 0;height: 0;
+	border-bottom: 18px solid silver;
+	border-right: 8px solid transparent;
+}
+.scissors-opener {
+  position:absolute;top:-46px;left:15px;
+  height:47px;width:3px;border-radius:100%;
+  background-color:#555;z-index:30;
+}
+.scissors-screw {
+  position:absolute;top:115px;left:59px;
+  width:6px;height:6px;border-radius:50%;
+  background-color:#555;
+}
+.scissors-basejoint {
+  position:absolute;top:216px;left:63px;
+  width:6px;height:6px;border-radius:50%;
+  background-color:silver;
+}
+.blade-basejoint {
+  position:absolute;top:8px;left:16px;
+  width:6px;height:6px;border-radius:50%;
+  background-color:#444;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <p>Click the tools to open them.</p>
+<div class="knife-wrap">
+  <div class="knife-body">
+    <div class="knife-ring">
+      <div class="knife-ringhole"></div>
+    </div>
+    <div class="knife-blade">
+      <div class="knife-tip"></div>
+      <div class="knife-blade-opener"></div>
+      <div class="blade-basejoint"></div>
+    </div>
+    <div class="scissors-wrap">
+      <div class="scissors-right">
+        <div class="scissors-right-body"></div>
+        <div class="scissors-right-tip"></div>
+      </div>
+      <div class="scissors-left">
+        <div class="scissors-left-body"></div>
+        <div class="scissors-left-tip"></div>
+        <div class="scissors-opener"></div>
+      </div>
+      <div class="scissors-screw"></div>
+      <div class="scissors-basejoint"></div>
+    </div>
+  </div>
+  <div class="knife-body knife-body-top">
+    <div class="knife-tweezers"></div>
+    <div class="knife-logo">
+      <div class="knife-logo-plus"></div>
+    </div>
+  </div>
+</div>
+  <script src='//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
+    <script id="rendered-js" >
+$('.knife-blade').on("click", function () {
+  $('.knife-blade').toggleClass('open');
+});
+$('.knife-tweezers').on("click", function () {
+  $(this).toggleClass('open');
+});
+$('.scissors-wrap').on("click", function () {
+  $(this).toggleClass('open');
+});
+$('.knife-logo').on("click", function () {
+  $('.knife-body-top').toggleClass('open');
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

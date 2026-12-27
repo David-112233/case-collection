@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>CSS Keyboard 3D</title>
+
+    <link rel="canonical" href="https://codepen.io/iAmDaniel02/pen/GXjprd">
+  
+  
+  
+  
+<style>
+@import "https://fonts.googleapis.com/css?family=Questrial:300,400,500,600,700";
+@import "https://fonts.googleapis.com/css?family=Merriweather:300,400,500,600,700";
+@import "https://fonts.googleapis.com/css?family=Rubik:300,400,500,700";
+html, body, * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #333;
+  font-family: "Questrial", "Rubik", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  word-spacing: 0.2em;
+  text-decoration: none;
+  word-break: break-word;
+  text-rendering: optimizeLegibility;
+  -webkit-appearance: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  outline: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #fff;
+}
+
+.row, .row-first, .row-last {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.row {
+  padding: 0.5em 1em;
+}
+
+.row-first {
+  padding: 1em 1em 0.5em 1em;
+}
+
+.row-last {
+  padding: 0.5em 1em 1em 1em;
+}
+
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 2.1rem;
+  font-weight: 400;
+}
+
+h3 {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+h4 {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+h5 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+h6 {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+body {
+  perspective: 1000px;
+}
+
+#resetRotation {
+  width: fit-content;
+  padding: 0.5rem;
+  display: block;
+  font-size: 0.85rem;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0.25em;
+  background-color: #3498db;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+#resetRotation:hover {
+  background-color: #2386c8;
+}
+
+.rotations-grid {
+  display: grid;
+  margin: 0 auto;
+  width: 120px;
+  height: 120px;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 40px);
+  grid-template-areas: ". rotate-top ." "rotate-left . rotate-right" ". rotate-bottom .";
+}
+.rotations-grid button {
+  width: 100%;
+  border: 0;
+  background-color: #fff;
+  box-shadow: 0 0 0.3rem rgba(0, 0, 0, 0.3);
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.rotations-grid button:hover {
+  background-color: #fafafa;
+}
+.rotations-grid button ion-icon {
+  color: #555;
+}
+.rotations-grid #rotateLeft {
+  grid-area: rotate-left;
+}
+.rotations-grid #rotateTop {
+  grid-area: rotate-top;
+}
+.rotations-grid #rotateBottom {
+  grid-area: rotate-bottom;
+}
+.rotations-grid #rotateRight {
+  grid-area: rotate-right;
+}
+
+.keyboard {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  margin-top: 1.5rem;
+  background-color: #333;
+  position: relative;
+  perspective: 5000px;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition: transform 200ms;
+  transform: rotateX(0deg) scale(0.8);
+  -webkit-backface-visibility: hidden;
+  padding: 1rem;
+  display: grid;
+  grid-gap: 7px;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(5, 60px);
+  box-shadow: 0 0 0.5rem 0.1rem rgba(0, 0, 0, 0.3);
+}
+.keyboard .top, .keyboard .left, .keyboard .right, .keyboard .bottom, .keyboard .back {
+  position: absolute;
+  pointer-events: none;
+  background-color: #333;
+  border-radius: 0;
+}
+.keyboard .top, .keyboard .bottom {
+  width: 100%;
+  height: 1rem;
+}
+.keyboard .top {
+  top: 0px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+.keyboard .bottom {
+  bottom: 0px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+}
+.keyboard .left, .keyboard .right {
+  width: 1rem;
+  height: 100%;
+}
+.keyboard .left {
+  left: 0px;
+  transform-origin: center left;
+  transform: rotateY(90deg);
+}
+.keyboard .right {
+  right: 0px;
+  transform-origin: center right;
+  transform: rotateY(-90deg);
+}
+.keyboard .back {
+  background-color: #333;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, -1rem);
+}
+.keyboard > div {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  background-color: #333;
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition: transform 200ms;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0.35rem);
+  align-items: flex-start;
+  justify-content: left;
+  padding: 0.4rem 0 0 0.4rem;
+  font-size: 0.9rem;
+  transition: background-color 100ms, transform 100ms;
+}
+.keyboard > div .top, .keyboard > div .left, .keyboard > div .right, .keyboard > div .bottom, .keyboard > div .back {
+  position: absolute;
+  pointer-events: none;
+  background-color: #222222;
+  border-radius: 0;
+}
+.keyboard > div .top, .keyboard > div .bottom {
+  width: 100%;
+  left: 0px;
+  height: 0.35rem;
+}
+.keyboard > div .top {
+  top: 0px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+.keyboard > div .bottom {
+  bottom: 0px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+}
+.keyboard > div .left, .keyboard > div .right {
+  width: 0.35rem;
+  height: 100%;
+  top: 0px;
+}
+.keyboard > div .left {
+  left: 0px;
+  transform-origin: center left;
+  transform: rotateY(90deg);
+}
+.keyboard > div .right {
+  right: 0px;
+  transform-origin: center right;
+  transform: rotateY(-90deg);
+}
+.keyboard > div .back {
+  background-color: #333;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, -0.35rem);
+}
+.keyboard > div ion-icon {
+  color: #fff;
+}
+.keyboard > div:hover, .keyboard > div.active {
+  background-color: #444;
+  transform: translateZ(0.175rem);
+}
+.keyboard .key-enter {
+  flex-direction: column;
+}
+.keyboard .key-backspace ion-icon,
+.keyboard .key-tab ion-icon {
+  font-size: 1.25rem;
+}
+.keyboard .key-left-windows,
+.keyboard .key-right-windows {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.keyboard .key-backspace {
+  grid-column: 14/17;
+}
+.keyboard .key-tab {
+  grid-column: 1/3;
+}
+.keyboard .key-left-slash {
+  grid-column: 15/17;
+}
+.keyboard .key-caps-lock {
+  grid-column: 1/3;
+}
+.keyboard .key-enter {
+  grid-column: 14/17;
+}
+.keyboard .key-left-shift {
+  grid-column: 1/4;
+}
+.keyboard .key-right-shift {
+  grid-column: 14/17;
+}
+.keyboard .key-space {
+  grid-column: 5/12;
+}
+.keyboard .key-left-ctrl {
+  grid-column: 1/3;
+}
+.keyboard .key-right-ctrl {
+  grid-column: 15/17;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 400;
+  font-family: "Merriweather", "Rubik", sans-serif;
+  color: #555;
+  font-size: 2rem;
+}
+
+span {
+  text-align: center;
+  display: block;
+  font-size: 0.9rem;
+  color: #777;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div class="row-first">
+            <h1>CSS Keyboard</h1>
+            <span>Try pressing your keyboard keys</span>
+        </div>
+
+        <div class="row">
+            <button id="resetRotation">Reset rotation</button>
+        </div>
+
+        <div class="row">
+            <div class="rotations-grid">
+                <button id="rotateTop">
+                    <ion-icon name="ios-arrow-up"></ion-icon>
+                </button>
+                <button id="rotateBottom">
+                    <ion-icon name="ios-arrow-down"></ion-icon>
+                </button>
+                <button id="rotateLeft">
+                    <ion-icon name="ios-arrow-back"></ion-icon>
+                </button>
+                <button id="rotateRight">
+                    <ion-icon name="ios-arrow-forward"></ion-icon>
+                </button>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="keyboard">
+
+                <div class="top"></div>
+                <div class="left"></div>
+                <div class="right"></div>
+                <div class="bottom"></div>
+                <div class="back"></div>
+
+                <div class="key-tilda" data-key="Backquote">~<br>`
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-1" data-key="Digit1">!<br>1
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-2" data-key="Digit2">@<br>2
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-3" data-key="Digit3">#<br>3
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-4" data-key="Digit4">$<br>4
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-5" data-key="Digit5">%<br>5
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-6" data-key="Digit6">^<br>6
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-7" data-key="Digit7">&<br>7
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-8" data-key="Digit8">*<br>8
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-9" data-key="Digit9">(<br>9
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-0" data-key="Digit0">)<br>0
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-minus" data-key="Minus">-<br>_
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-plus" data-key="Equal">+<br>=
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-backspace" data-key="Backspace">
+                    <ion-icon name="ios-arrow-round-back"></ion-icon>
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+
+                <div class="key-tab" data-key="Tab">
+                    <ion-icon name="ios-swap"></ion-icon>
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-q" data-key="KeyQ">Q
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-w" data-key="KeyW">W
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-e" data-key="KeyE">E
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-r" data-key="KeyR">R
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-t" data-key="KeyT">T
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-y" data-key="KeyY">Y
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-u" data-key="KeyU">U
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-i" data-key="KeyI">I
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-o" data-key="KeyO">O
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-p" data-key="KeyP">P
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-bracket-open" data-key="BracketLeft">{<br>[
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-bracket-close" data-key="BracketRight">}<br>]
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-left-slash" data-key="Backslash">|<br>\
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+
+                <div class="key-caps-lock" data-key="CapsLock">Caps Lock
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-a" data-key="KeyA">A
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-s" data-key="KeyS">S
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-d" data-key="KeyD">D
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-f" data-key="KeyF">F
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-g" data-key="KeyG">G
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-h" data-key="KeyH">H
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-j" data-key="KeyJ">J
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-k" data-key="KeyK">K
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-l" data-key="KeyL">L
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+
+                </div>
+                <div class="key-punctuation" data-key="Semicolon">:<br>;
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-quote" data-key="Quote">"<br>'
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-enter" data-key="Enter">
+                    Enter
+                    <ion-icon name="ios-return-left"></ion-icon> 
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+
+                <div class="key-left-shift" data-key="ShiftLeft">Shift
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-z" data-key="KeyZ">Z
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-x" data-key="KeyX">X
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-c" data-key="KeyC">C
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-v" data-key="KeyV">V
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-b" data-key="KeyB">B
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-n" data-key="KeyN">N
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-m" data-key="KeyM">M
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-comma" data-key="Comma"><<br>,
+                <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div></div>
+                <div class="key-dot" data-key="Period">><br>.
+                <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div></div>
+                <div class="key-right-slash" data-key="Slash">?<br>/
+                <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div></div>
+                <div class="key-right-shift" data-key="ShiftRight">Shift
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+
+                <div class="key-left-ctrl" data-key="ControlLeft">Ctrl
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-left-windows" data-key="MetaLeft">
+                    <ion-icon name="logo-windows"></ion-icon>
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-left-alt" data-key="AltLeft">Alt
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-space" data-key="Space">
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-right-alt" data-key="AltRight">Alt
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-right-windows" data-key="MetaRight">
+                    <ion-icon name="logo-windows"></ion-icon>
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-context-menu" data-key="ContextMenu">
+                    <ion-icon name="ios-paper"></ion-icon>
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+                <div class="key-right-ctrl" data-key="ControlRight">Ctrl
+                    <div class="top"></div>
+                    <div class="left"></div>
+                    <div class="right"></div>
+                    <div class="bottom"></div>
+                    <div class="back"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <script src="https://unpkg.com/ionicons@4.2.4/dist/ionicons.js"></script>
+        <script src="resources/scripts/script.js"></script>
+  
+    <script id="rendered-js" >
+window.addEventListener('load', _ => {
+  captureKeys();
+  rotateKeyboard();
+});
+
+function captureKeys() {
+  window.addEventListener('keydown', e => {
+    e.preventDefault();
+    const key = e.code;
+    const keyboardKey = document.querySelector(`.keyboard div[data-key="${key}"`);
+    if (keyboardKey) {
+      keyboardKey.classList.add('active');
+    }
+  });
+  window.addEventListener('keyup', e => {
+    e.preventDefault();
+    const key = e.code;
+    const keyboardKey = document.querySelector(`div[data-key="${key}"`);
+    if (keyboardKey) {
+      keyboardKey.classList.remove('active');
+    }
+  });
+}
+
+function rotateKeyboard() {
+  let xAngle = 0;
+  let yAngle = 0;
+  let rotateInterval = 10;
+
+
+  const keyboard = document.querySelector('.keyboard');
+  const rotateTop = document.querySelector('#rotateTop');
+  const rotateBottom = document.querySelector('#rotateBottom');
+  const rotateLeft = document.querySelector('#rotateLeft');
+  const rotateRight = document.querySelector('#rotateRight');
+  const resetRotation = document.querySelector('#resetRotation');
+  resetRotation.addEventListener('click', _ => {
+    xAngle = 0;
+    yAngle = 0;
+    setTransform();
+  });
+
+  window.addEventListener('keydown', e => {
+    const key = e.code;
+    switch (key) {
+      case "ArrowUp":
+        xAngle += rotateInterval;
+        setTransform();
+        break;
+      case "ArrowDown":
+        xAngle -= rotateInterval;
+        setTransform();
+        break;
+      case "ArrowLeft":
+        yAngle -= rotateInterval;
+        setTransform();
+        break;
+      case "ArrowRight":
+        yAngle += rotateInterval;
+        setTransform();
+        break;}
+
+  });
+
+
+  rotateTop.addEventListener('click', _ => {
+    xAngle += rotateInterval;
+    setTransform();
+  });
+  rotateBottom.addEventListener('click', _ => {
+    xAngle -= rotateInterval;
+    setTransform();
+  });
+  rotateLeft.addEventListener('click', _ => {
+    yAngle -= rotateInterval;
+    setTransform();
+  });
+  rotateRight.addEventListener('click', _ => {
+    yAngle += rotateInterval;
+    setTransform();
+  });
+
+  function setTransform() {
+    keyboard.style.transform = `rotateY(${yAngle}deg) rotateX(${xAngle}deg) scale(0.8)`;
+  }
+}
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

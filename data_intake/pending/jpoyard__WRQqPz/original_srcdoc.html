@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Rubik&#39;s Cube 3D</title>
+
+    <link rel="canonical" href="https://codepen.io/jpoyard/pen/WRQqPz">
+  
+  
+  
+  
+<style>
+.container {
+  --case-color: black;
+  --case-size: 64px;
+  --case-border-size: 2px;
+  --case-size-with-border: 68px;
+  --figure-size: 204px;
+  --container-size: var(--figure-size);
+  --container-top: 100px;
+  --container-left: 100px;
+  --transform-origin-x: 202px;
+  --transform-origin-y: 202px;
+  --z-translate: 100px;
+  width: var(--container-size);
+  height: var(--container-size);
+  position: relative;
+  perspective: 1000px;
+  top: var(--container-top);
+  left: var(--container-left);
+}
+
+.cube {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.cube figure {
+  margin: 0;
+  width: var(--figure-size);
+  height: var(--figure-size);
+  display: block;
+  position: absolute;
+  background: transparent;
+}
+
+.cube figure [class*=case-] {
+  margin: 0;
+  padding: 0;
+  width: var(--case-size);
+  height: var(--case-size);
+  display: block;
+  position: absolute;
+  background: var(--case-color);
+  border: var(--case-border-size) black solid;
+  border-radius: 5px;
+  line-height: var(--case-size);
+  font-size: 50px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
+
+.cube figure .case-1 {
+  top: 0;
+  left: 0;
+}
+
+.cube figure .case-2 {
+  top: 0;
+  left: var(--case-size-with-border);
+}
+
+.cube figure .case-3 {
+  top: 0;
+  left: calc(var(--case-size-with-border)*2);
+}
+
+.cube figure .case-4 {
+  top: var(--case-size-with-border);
+  left: 0;
+}
+
+.cube figure .case-5 {
+  top: var(--case-size-with-border);
+  left: var(--case-size-with-border);
+}
+
+.cube figure .case-6 {
+  top: var(--case-size-with-border);
+  left: calc(var(--case-size-with-border)*2);
+}
+
+.cube figure .case-7 {
+  top: calc(var(--case-size-with-border)*2);
+  left: 0;
+}
+
+.cube figure .case-8 {
+  top: calc(var(--case-size-with-border)*2);
+  left: var(--case-size-with-border);
+}
+
+.cube figure .case-9 {
+  top: calc(var(--case-size-with-border)*2);
+  left: calc(var(--case-size-with-border)*2);
+}
+
+.cube .front {
+  transform: rotateY( 0deg) translateZ(var(--z-translate));
+}
+
+.cube .back {
+  transform: rotateX( 180deg) translateZ(var(--z-translate));
+  background: hsla( 60, 100%, 50%, .5);
+}
+
+.cube .right {
+  transform: rotateY( 90deg) translateZ(var(--z-translate));
+  background: hsla( 120, 100%, 50%, .5);
+}
+
+.cube .left {
+  transform: rotateY( -90deg) translateZ(var(--z-translate));
+  background: hsla( 180, 100%, 50%, .5);
+}
+
+.cube .top {
+  transform: rotateX( 90deg) translateZ(var(--z-translate));
+  background: hsla( 240, 100%, 50%, .5);
+}
+
+.cube .bottom {
+  transform: rotateX( -90deg) translateZ(var(--z-translate));
+  background: hsla( 300, 100%, 50%, .5);
+}
+
+.cube {
+  transform: translateZ( calc(-1*var(--z-translate))));
+}
+
+.cube.show-front {
+  transform: translateZ(calc(-1*var(--z-translate))) rotateY( 0deg);
+}
+
+.cube.show-back {
+  transform: translateZ( calc(-1*var(--z-translate))) rotateX( -180deg);
+}
+
+.cube.show-right {
+  transform: translateZ( calc(-1*var(--z-translate))) rotateY( -90deg);
+}
+
+.cube.show-left {
+  transform: translateZ( calc(-1*var(--z-translate))) rotateY( 90deg);
+}
+
+.cube.show-top {
+  transform: translateZ( calc(-1*var(--z-translate))) rotateX( -90deg);
+}
+
+.cube.show-bottom {
+  transform: translateZ( calc(-1*var(--z-translate))) rotateX( 90deg);
+}
+
+.cube {
+  transition: transform 1s;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div ng-app="myApp" ng-controller="transformController as $ctrl">
+
+  <select name="select" ng-model="$ctrl.currentFigure">
+  <option ng-repeat="figure in $ctrl.figures" ng-value="{{figure}}" ng-selected="figure === $ctrl.currentFigure">{{figure}}</option> 
+</select>
+  <section class="container">
+    <div id="cube1" class="cube {{$ctrl.getCubeClass()}}">
+      <figure ng-repeat="figure in $ctrl.figures" ng-class="figure">
+        <div ng-repeat="case in [1,2,3,4,5,6,7,8,9]" ng-class="'case-'+case" style="--case-color:hsla( 0, 100%, 50%,1);">{{case}}</div>
+      </figure>
+    </div>
+
+  </section>
+</div>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.5.8/angular.min.js'></script>
+    <script id="rendered-js" >
+angular.module("myApp", []).
+controller('transformController', ['$scope', function ($scope) {
+  var self = this;
+  this.figures = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+  this.currentFigure = this.figures[0];
+  this.getCubeClass = function () {
+    return 'show-' + this.currentFigure;
+  };
+  this.firstLetter = function (figure) {
+    return figure.charAt(0).toUpperCase();
+  };
+}]);
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

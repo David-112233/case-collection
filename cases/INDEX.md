@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 178，input_draft 1，consistency_review 2，frozen 6，reported 19
+阶段分布：gt_ready 189，input_draft 1，consistency_review 2，frozen 6，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -212,3 +212,14 @@
 | [case-439-T1](case-439-T1/) | T1 | [cssmfcpro__PoGKPMv](https://codepen.io/cssmfcpro/pen/PoGKPMv) | 雪夜雪人与长椅 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-440-T1](case-440-T1/) | T1 | [johnnyfekete__NWRxmwG](https://codepen.io/johnnyfekete/pen/NWRxmwG) | 三维蝴蝶结礼盒 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-441-T3](case-441-T3/) | T3 | [toruskit__poYEJGB](https://codepen.io/toruskit/pen/poYEJGB) | 等轴抽象方块海报 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-442-T1](case-442-T1/) | T1 | [ivorjetski__OJXbvdL](https://codepen.io/ivorjetski/pen/OJXbvdL) | 湖心岛两棵大树和树屋，带水面倒影 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-443-T3](case-443-T3/) | T3 | [jh3y__KKVjLrx](https://codepen.io/jh3y/pen/KKVjLrx) | 三维笑脸烤面包机，点击弹出吐司 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-444-T3](case-444-T3/) | T3 | [ricardoolivaalonso__zYrgJzz](https://codepen.io/ricardoolivaalonso/pen/zYrgJzz) | 等轴测老式打印机，点击出纸 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-445-T3](case-445-T3/) | T3 | [Pedro-Ondiviela__ZEPOJjj](https://codepen.io/Pedro-Ondiviela/pen/ZEPOJjj) | 鱼缸和水龙头，点击加水 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-446-T1](case-446-T1/) | T1 | [lynnandtonic__poVxNMy](https://codepen.io/lynnandtonic/pen/poVxNMy) | 超现实风景：星空拱门和放射线地面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-447-T3](case-447-T3/) | T3 | [dffontes__PomVbyE](https://codepen.io/dffontes/pen/PomVbyE) | 手机电子登机牌，三套配色切换 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-448-T1](case-448-T1/) | T1 | [h20x__YQYrOa](https://codepen.io/h20x/pen/YQYrOa) | 三维魔方转到一半，带倒影 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-449-T1](case-449-T1/) | T1 | [chrismcnally__dYaobL](https://codepen.io/chrismcnally/pen/dYaobL) | 俯视六人餐桌和餐具 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-450-T1](case-450-T1/) | T1 | [travisw__JjoaadE](https://codepen.io/travisw/pen/JjoaadE) | 浅色深色两张新拟物天气界面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-451-T1](case-451-T1/) | T1 | [cassidoo__QMZmNV](https://codepen.io/cassidoo/pen/QMZmNV) | 白色旁轴相机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-452-T1](case-452-T1/) | T1 | [hylobates-lar__WNwRjbQ](https://codepen.io/hylobates-lar/pen/WNwRjbQ) | 高脚杯开胃酒，里面三块立体冰块 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+  
+
+  <title>Electronic Boarding pass</title>
+
+    <link rel="canonical" href="https://codepen.io/dffontes/pen/PomVbyE">
+  
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+
+  
+  
+<style>
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hind/v18/5aU69_a8oxmIRG4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hind/v18/5aU19_a8oxmIfJpbIRs.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hind/v18/5aU19_a8oxmIfNJdIRs.ttf) format('truetype');
+}
+html {
+  font-size: 1.8vmin;
+  font-family: "Hind", sans-serif;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #e3e9ef;
+}
+.m-device {
+  position: relative;
+  width: 35vmin;
+  height: 73.5vmin;
+  border-radius: 6vmin;
+  overflow: hidden;
+  box-shadow: 0 0 10vmin #000000aa, 0 0 20vmin #00000055, 0 2vmin 2vmin #00000088;
+  transition: background-color 0.44s ease-in-out;
+}
+.m-device:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-shadow: inset 0 0 0 1.4vmin #000;
+  pointer-events: none;
+  border-radius: inherit;
+}
+#theme1:checked ~ .m-device {
+  background-color: #fff;
+}
+#theme1:checked ~ .m-device .m-ticket {
+  color: #212325;
+}
+#theme1:checked ~ .m-device .m-ticket__codebar line {
+  stroke: #212325;
+}
+#theme1:checked ~ .m-device .a-ticket__title {
+  color: #f73033;
+}
+#theme2:checked ~ .m-device {
+  background-color: #212325;
+}
+#theme2:checked ~ .m-device .m-ticket {
+  color: #fff;
+}
+#theme2:checked ~ .m-device .m-ticket__codebar line {
+  stroke: #fff;
+}
+#theme2:checked ~ .m-device .a-ticket__title {
+  color: #f73033;
+}
+#theme3:checked ~ .m-device {
+  background-color: #ffb23a;
+}
+#theme3:checked ~ .m-device .m-ticket {
+  color: #fff;
+}
+#theme3:checked ~ .m-device .m-ticket__codebar line {
+  stroke: #212325;
+}
+#theme3:checked ~ .m-device .a-ticket__title {
+  color: #212325;
+}
+.m-ticket {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: color 0.44s ease-in-out;
+}
+.m-ticket__header {
+  padding: 1rem 0 0;
+  margin-bottom: -2.9rem;
+}
+.m-ticket__details {
+  padding: 0 2rem 0;
+}
+.m-ticket__detailsRow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.m-ticket__detailsRow + .m-ticket__detailsRow {
+  margin-top: 1rem;
+}
+.m-ticket__detail {
+  display: flex;
+}
+.m-ticket__detail + .m-ticket__detail {
+  margin-left: auto;
+}
+.m-ticket__codebar {
+  margin: auto 2rem 2rem;
+  position: sticky;
+  bottom: 0;
+}
+.m-ticket__codebar line {
+  transition: stroke 0.44s ease-in-out;
+}
+.a-ticket__headerItem {
+  font-weight: 700;
+  font-size: 12rem;
+  margin-left: -0.06em;
+  text-transform: uppercase;
+  line-height: 1em;
+  letter-spacing: -0.06em;
+}
+.a-ticket__headerItem + .a-ticket__headerItem {
+  margin-top: -0.2em;
+}
+.a-ticket__person {
+  font-size: 1.5rem;
+  margin: 1em 0;
+}
+.a-ticket__title {
+  color: #f73033;
+  font-weight: 500;
+  border-bottom: 2px solid currentcolor;
+  padding-bottom: 2px;
+  margin: 1em 0;
+  transition: color 0.44s ease-in-out;
+}
+.a-ticket__detailTitle {
+  margin-right: 0.5ch;
+}
+.a-ticket__detailTitle.-hidden {
+  display: none;
+}
+.a-ticket__detailValue,
+.a-ticket__detailTitle.-strong {
+  font-weight: 700;
+}
+.a-ticket__detailTitle,
+.a-ticket__detailValue {
+  text-transform: uppercase;
+}
+.m-theme {
+  margin: 2rem 0;
+  position: absolute;
+  bottom: 0;
+}
+.a-theme__check {
+  display: none;
+}
+.a-theme__selector {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border-width: 8px;
+  border-style: solid;
+  cursor: pointer;
+}
+.a-theme__selector.-theme1 {
+  border-color: #fff;
+  background-color: #212325;
+}
+#theme1:checked ~ .m-theme .a-theme__selector.-theme1 {
+  box-shadow: 0 0 6px 0px #0561b3;
+}
+.a-theme__selector.-theme2 {
+  border-color: #212325;
+  background-color: #fff;
+}
+#theme2:checked ~ .m-theme .a-theme__selector.-theme2 {
+  box-shadow: 0 0 6px 0px #0561b3;
+}
+.a-theme__selector.-theme3 {
+  border-color: #ffb23a;
+  background-color: #fff;
+}
+#theme3:checked ~ .m-theme .a-theme__selector.-theme3 {
+  box-shadow: 0 0 6px 0px #0561b3;
+}
+.a-reference {
+  position: absolute;
+  bottom: 0;
+  right: 14px;
+  font-size: 14px;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <input type="radio" name="theme" class="a-theme__check" id="theme1" checked>
+<input type="radio" name="theme" class="a-theme__check" id="theme2">
+<input type="radio" name="theme" class="a-theme__check" id="theme3">
+<div class="m-theme">
+	<label for="theme1" class="a-theme__selector -theme1"></label>
+	<label for="theme2" class="a-theme__selector -theme2"></label>
+	<label for="theme3" class="a-theme__selector -theme3"></label>
+</div>
+
+<div class="m-device">
+	<div class="m-ticket">
+		<div class="m-ticket__header">
+			<div class="a-ticket__headerItem">BWI</div>
+			<div class="a-ticket__headerItem">SAN</div>
+		</div>
+		<div class="m-ticket__details">
+			<div class="a-ticket__person">
+				MR. JOHN SMITH
+			</div>
+			<div class="a-ticket__title">
+				Boarding Pass
+			</div>
+			<div class="m-ticket__detailsRow">
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle -hidden">Origin</dt>
+					<dd class="a-ticket__detailValue">Baltimore</dd>
+				</dl>
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle -hidden">Destination</dt>
+					<dd class="a-ticket__detailValue">San Diego</dd>
+				</dl>
+			</div>
+			<div class="m-ticket__detailsRow">
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle">Flight</dt>
+					<dd class="a-ticket__detailValue">2005</dd>
+				</dl>
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle">Seat</dt>
+					<dd class="a-ticket__detailValue">11e</dd>
+				</dl>
+			</div>
+			<div class="m-ticket__detailsRow">
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle">Date</dt>
+					<dd class="a-ticket__detailValue">15AUG21</dd>
+				</dl>
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle">TIME</dt>
+					<dd class="a-ticket__detailValue">10:25AM</dd>
+				</dl>
+			</div>
+			<div class="m-ticket__detailsRow">
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle -strong">Terminal</dt>
+					<dd class="a-ticket__detailValue">1</dd>
+				</dl>
+				<dl class="m-ticket__detail">
+					<dt class="a-ticket__detailTitle -strong">Gate</dt>
+					<dd class="a-ticket__detailValue">B3</dd>
+				</dl>
+			</div>
+		</div>
+		<div class="m-ticket__codebar">
+			<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 92 25">
+				<line fill="none" style="stroke-width:1;" x1="0.5" y1="0" x2="0.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="3" y1="0" x2="3" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="6.5" y1="0" x2="6.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="9.5" y1="0" x2="9.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="11.5" y1="0" x2="11.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="14" y1="0" x2="14" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="16.5" y1="0" x2="16.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="19.5" y1="0" x2="19.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="21.5" y1="0" x2="21.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="23.5" y1="0" x2="23.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="26.5" y1="0" x2="26.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="29" y1="0" x2="29" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="31.5" y1="0" x2="31.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="35" y1="0" x2="35" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="37.5" y1="0" x2="37.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="39.5" y1="0" x2="39.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="42" y1="0" x2="42" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="44.5" y1="0" x2="44.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="47.5" y1="0" x2="47.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="49.5" y1="0" x2="49.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="51.5" y1="0" x2="51.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="54.5" y1="0" x2="54.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="57" y1="0" x2="57" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="59.5" y1="0" x2="59.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="61.5" y1="0" x2="61.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="64.5" y1="0" x2="64.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="67" y1="0" x2="67" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="69.5" y1="0" x2="69.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="71.5" y1="0" x2="71.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="75" y1="0" x2="75" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="77.5" y1="0" x2="77.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="79.5" y1="0" x2="79.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="81.5" y1="0" x2="81.5" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="83.5" y1="0" x2="83.5" y2="30" />
+				<line fill="none" style="stroke-width:2;" x1="87" y1="0" x2="87" y2="30" />
+				<line fill="none" style="stroke-width:1;" x1="90.5" y1="0" x2="90.5" y2="30" />
+			</svg>
+		</div>
+	</div>
+</div>
+<div class="a-reference">Base on <a href="https://dribbble.com/shots/9146965-Boarding-Pass-Design" target="_blank">this Dribbble shot</a> from Charles Postiaux.</div>
+  
+  
+  
+</body>
+
+</html>

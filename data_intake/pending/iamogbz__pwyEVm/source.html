@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Scrabble</title>
+
+    <link rel="canonical" href="https://codepen.io/iamogbz/pen/pwyEVm">
+  
+  
+  
+  
+<style>
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  border: none;
+  position: relative;
+}
+
+body {
+  height: 100vh;
+  background: white;
+}
+
+#js-board {
+  width: 542px;
+  height: 542px;
+  background-color: maroon;
+  min-width: 542px;
+  min-height: 542px;
+  border: outset darkred 6px;
+  margin: 40px auto;
+}
+#js-board .board {
+  background-color: white;
+  padding: 1px;
+}
+#js-board .board .row {
+  height: 36px;
+}
+#js-board .board .row .tile {
+  width: 32px;
+  height: 32px;
+  background-color: beige;
+  border: solid white 2px;
+  display: inline-block;
+  font: bold 70%/1.5 "Open Sans", sans-serif;
+  color: rgba(0, 0, 0, 0.6);
+}
+#js-board .board .row .tile::after {
+  width: 33%;
+  height: 33%;
+  background-color: transparent;
+  content: "0";
+  content: attr(data-value);
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 70%;
+  line-height: 140%;
+  text-align: right;
+  z-index: 999;
+}
+#js-board .board .row .tile.tile-ct {
+  background-color: pink;
+}
+#js-board .board .row .tile.tile-ct .decal::before, #js-board .board .row .tile.tile-ct input::before {
+  content: "★";
+  font-size: 200%;
+}
+#js-board .board .row .tile.tile-dl .decal::before, #js-board .board .row .tile.tile-dl input::before, #js-board .board .row .tile.tile-dl .decal::after, #js-board .board .row .tile.tile-dl input::after, #js-board .board .row .tile.tile-dw .decal::before, #js-board .board .row .tile.tile-dw input::before, #js-board .board .row .tile.tile-dw .decal::after, #js-board .board .row .tile.tile-dw input::after, #js-board .board .row .tile.tile-tw .decal::before, #js-board .board .row .tile.tile-tw input::before, #js-board .board .row .tile.tile-tw .decal::after, #js-board .board .row .tile.tile-tw input::after, #js-board .board .row .tile.tile-tl .decal::before, #js-board .board .row .tile.tile-tl input::before, #js-board .board .row .tile.tile-tl .decal::after, #js-board .board .row .tile.tile-tl input::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  height: calc(100% + 2px * 4);
+  z-index: 999;
+  transform: scaleX(0.7);
+}
+#js-board .board .row .tile.tile-dl .decal::after, #js-board .board .row .tile.tile-dl input::after, #js-board .board .row .tile.tile-dw .decal::after, #js-board .board .row .tile.tile-dw input::after, #js-board .board .row .tile.tile-tw .decal::after, #js-board .board .row .tile.tile-tw input::after, #js-board .board .row .tile.tile-tl .decal::after, #js-board .board .row .tile.tile-tl input::after {
+  transform: scaleY(0.7) rotate(90deg);
+}
+#js-board .board .row .tile.tile-dl {
+  background-color: lightcyan;
+}
+#js-board .board .row .tile.tile-dl .decal::before, #js-board .board .row .tile.tile-dl input::before, #js-board .board .row .tile.tile-dl .decal::after, #js-board .board .row .tile.tile-dl input::after {
+  background: linear-gradient(-45deg, transparent 50%, lightcyan 0), linear-gradient(45deg, transparent 50%, lightcyan 0), linear-gradient(-135deg, transparent 50%, lightcyan 0), linear-gradient(135deg, transparent 50%, lightcyan 0);
+  background-repeat: repeat-x;
+  background-position: 25% calc(100% + 2px), 25% calc(100% + 2px), 25% -2px, 25% -2px;
+  background-size: 33.3333333333% 12px;
+  width: 78%;
+  left: 11%;
+}
+#js-board .board .row .tile.tile-dw {
+  background-color: pink;
+}
+#js-board .board .row .tile.tile-dw .decal::before, #js-board .board .row .tile.tile-dw input::before, #js-board .board .row .tile.tile-dw .decal::after, #js-board .board .row .tile.tile-dw input::after {
+  background: linear-gradient(-45deg, transparent 50%, pink 0), linear-gradient(45deg, transparent 50%, pink 0), linear-gradient(-135deg, transparent 50%, pink 0), linear-gradient(135deg, transparent 50%, pink 0);
+  background-repeat: repeat-x;
+  background-position: 25% calc(100% + 2px), 25% calc(100% + 2px), 25% -2px, 25% -2px;
+  background-size: 33.3333333333% 12px;
+  width: 78%;
+  left: 11%;
+}
+#js-board .board .row .tile.tile-tw {
+  background-color: red;
+}
+#js-board .board .row .tile.tile-tw .decal::before, #js-board .board .row .tile.tile-tw input::before, #js-board .board .row .tile.tile-tw .decal::after, #js-board .board .row .tile.tile-tw input::after {
+  background: linear-gradient(-45deg, transparent 50%, red 0), linear-gradient(45deg, transparent 50%, red 0), linear-gradient(-135deg, transparent 50%, red 0), linear-gradient(135deg, transparent 50%, red 0);
+  background-repeat: repeat-x;
+  background-position: 25% calc(100% + 2px), 25% calc(100% + 2px), 25% -2px, 25% -2px;
+  background-size: 33.3333333333% 12px;
+  width: 78%;
+  left: 11%;
+}
+#js-board .board .row .tile.tile-tl {
+  background-color: skyblue;
+}
+#js-board .board .row .tile.tile-tl .decal::before, #js-board .board .row .tile.tile-tl input::before, #js-board .board .row .tile.tile-tl .decal::after, #js-board .board .row .tile.tile-tl input::after {
+  background: linear-gradient(-45deg, transparent 50%, skyblue 0), linear-gradient(45deg, transparent 50%, skyblue 0), linear-gradient(-135deg, transparent 50%, skyblue 0), linear-gradient(135deg, transparent 50%, skyblue 0);
+  background-repeat: repeat-x;
+  background-position: 25% calc(100% + 2px), 25% calc(100% + 2px), 25% -2px, 25% -2px;
+  background-size: 33.3333333333% 12px;
+  width: 78%;
+  left: 11%;
+}
+#js-board .board .row .tile .decal, #js-board .board .row .tile input {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  position: absolute;
+  text-align: center;
+  line-height: 32px;
+  text-transform: uppercase;
+  border-radius: 12%;
+  overflow: visible;
+  cursor: pointer;
+}
+#js-board .board .row .tile input {
+  font-size: 150%;
+  text-align: center;
+  text-indent: -15%;
+  z-index: 999;
+  color: transparent;
+}
+#js-board .board .row .tile input:focus {
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1) 10px, rgba(0, 0, 0, 0) 10px, rgba(0, 0, 0, 0) 20px);
+}
+#js-board .board .row .tile input.filled {
+  background-color: goldenrod;
+  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.6);
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div id="js-board"></div>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js'></script>
+    <script id="rendered-js" >
+class ScrabbleBoard {
+
+  /**
+   * Initialise scrabble board
+   */
+  constructor() {
+    this.board = document.getElementById("js-board");
+  }
+
+  /**
+   * Layout scrabble board
+   */
+  draw() {
+    var sb = this;
+    var boardSize = 14;
+    var tileScore = {};
+    var tileScoreIdx = { 'ct': [112], 'tw': [0, 7, 105],
+      'tl': [20, 76, 80], 'dw': [16, 32, 48, 64],
+      'dl': [3, 36, 45, 52, 92, 96, 108] };
+
+    if (sb.board !== null) {
+      var tabletop = $(sb.board);
+      var board = $('<div>').addClass('board');
+      // define a quarter of the board and use for x and y axis mirroring
+      for (var i = 0; i <= boardSize; i++) {if (window.CP.shouldStopExecution(0)) break;
+        var row = $('<div>').addClass('row');
+        for (var j = 0; j <= boardSize; j++) {if (window.CP.shouldStopExecution(1)) break;
+          var tile = $('<div>').addClass('tile').
+          attr({ 'data-row': i, 'data-col': j }).
+          append($('<div>').addClass('decal')).
+          append($('<input>').attr({ maxlength: 1, readonly: 1 }));
+          var ti = this.toTileIndex(i, j);
+          for (var t in tileScoreIdx) {
+            var idx = tileScoreIdx[t].indexOf(ti);
+            if (idx >= 0) {
+              tile.addClass('tile-' + t);
+              if (i !== boardSize / 2 || j !== boardSize / 2) {
+                tile.children('.decal').text(t.toUpperCase());
+              }
+              if (j <= boardSize) {
+                // flip col
+                var tiHMir = this.toTileIndex(i, boardSize - j);
+                tileScoreIdx[t].push(tiHMir);
+              }
+              if (i <= boardSize) {
+                // flip row
+                var tiVMir = this.toTileIndex(boardSize - i, j);
+                tileScoreIdx[t].push(tiVMir);
+              }
+              //tileScoreIdx[t].splice(idx, 1);
+              break;
+            }
+          }
+          row.append(tile);
+        }window.CP.exitedLoop(1);
+        board.append(row);
+      }window.CP.exitedLoop(0);
+      tabletop.append(board);
+      // listener for tile keydown event
+      tabletop.on('keydown', '.tile input', function (event) {
+        var elem = $(this);
+        var recordedKey = event.key;
+        var keyCode = event.keyCode;
+        // only update on alphabet char
+        if (keyCode >= 65 && keyCode <= 90) {
+          var letter = String.fromCharCode(97 + keyCode - 65);
+          elem.val(letter);
+          elem.addClass('filled');
+          elem.parent(".tile").attr("data-value", sb.letterValue(letter));
+        }
+        // clear on backspace or delete
+        else if (keyCode == 8 || keyCode == 46) {
+            elem.removeClass('filled');
+            elem.parent(".tile").removeAttr("data-value");
+          }
+        // allow change
+        return true;
+      });
+    } else {
+      console.log('board not defined');
+    }
+  }
+
+  /**
+   * Converts row and column to single index.
+   * @param {int} row
+   * @param {int} column
+   * @returns {int} -1 if row or column is out of range
+   */
+  toTileIndex(row, column) {
+    var boardLen = 15;
+    if (row < boardLen && row >= 0 && column < boardLen && column >= 0) {
+      return row * boardLen + column;
+    } else {
+      return -1;
+    }
+  }
+
+  /**
+   * Get the letter score value
+   */
+  letterValue(letter) {
+    var tileScore = {
+      0: '?', 1: 'a,e,i,l,n,o,r,s,t,u', 2: 'd,g',
+      3: 'b,c,m,p', 4: 'f,h,v,w,y', 5: 'k', 8: 'j,x', 10: 'q,z' };
+
+    if (letter.length === 1) {
+      for (var v in tileScore) {
+        if (tileScore[v].indexOf(letter.toLowerCase()) >= 0) {
+          return v;
+        }
+      }
+    }
+    return null;
+  }}
+
+
+var board = new ScrabbleBoard();
+board.draw();
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>
