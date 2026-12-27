@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/LiaTsernant/pen/RwJrzBg>（作者 LiaTsernant，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C064；档位：T1（按 GT 判定：GT 把飘雪改成固定雪点，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：冬夜纸雕、树枝遮月
@@ -17,7 +17,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。第一步 `input_full.json` 已写，等用户审核；GT 有 3 处建议修改，见 [gt_issues_step1.md](review_20261227/gt_issues_step1.md)，等用户决定。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
