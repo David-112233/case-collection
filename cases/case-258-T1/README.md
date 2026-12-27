@@ -19,7 +19,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核规则并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
+下一步：用户审核规则（模块上限已定）；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -49,4 +49,4 @@
 
 ## 第二步：规则（2026-12-27，duet）
 
-见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：11 条 Requirement、96 条条件。模块上限是建议值，待用户定。
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：11 条 Requirement、96 条条件。模块上限由用户定（用户原话：“按照我说的划分模块：页面整体1分、地面和阴影3分、所有盒子6分”），每个模块对应 input_full 的整节。

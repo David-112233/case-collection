@@ -89,6 +89,7 @@ ev('1.2', '没有文字、按钮和其他元素', '页面上没有明显多余�
 ev('1.4', '整个场景在页面正中', '地面看得见的部分在页面中水平、竖直都大致居中；明显偏向一边或一角不满足。', PJ, 'three', members=['1280×900', '1920×1080', '500×800'])
 ev('1.5', '约占页面宽度的四分之三', '地面看得见的部分约占页面宽度的四分之三；不到一半，或铺到页面左右边缘不满足。', PJ)
 ev('1.5', '高度的不到一半', '地面看得见的部分的高度不到页面高度的一半；超过三分之二或不到四分之一不满足。', PJ)
+ev('1.5', '每个大盒子的宽度约为页面宽度的二十分之一', '1280×900 下大盒子的宽度约为页面宽度的二十分之一；超过十分之一或不到四十分之一不满足。', P, target='boxes', key='box_w')
 ev('1.6', '页面更宽时，场景大小不变', '页面从 1280×900 变到 1920×1080 时，场景大小不变；跟着放大不满足。', P, 'xwide')
 ev('1.6', '页面更窄时，整个场景等比缩小', '页面变窄到 500×800 时，整个场景等比缩小，各部分的相对位置和比例不变；大小不变而被裁掉、只压缩一个方向或盒子散开不满足。', PJ, 'narrow')
 ev('1.7', '不出现滚动条', '三个视口下都没有滚动条，也不能滚动。', P, 'three', members=['1280×900', '1920×1080', '500×800'])
@@ -134,7 +135,6 @@ ev('3.1', '位于地面宽度的正中', '这一列盒子位于地面宽度的�
 ev('3.2', '相邻两个大盒子的间距相等', '相邻两个大盒子的实际间距相等，画面上只因近大远小而逐渐变小；忽远忽近不满足。', PJ)
 ev('3.2', '中间空出约三个盒子的宽度', '相邻两个大盒子之间空出约三个盒子的宽度；紧挨着、不到一个半或超过五个盒子宽不满足。', PJ)
 ev('3.3', '四个大盒子实际大小相同', '四个大盒子实际大小相同，画面上只因远近而略有差别；某个盒子明显大一号或小一号不满足。', PJ)
-ev('1.5', '每个大盒子的宽度约为页面宽度的二十分之一', '1280×900 下大盒子的宽度约为页面宽度的二十分之一；超过十分之一或不到四十分之一不满足。', P)
 
 req('SR-06', '盒子的朝向、可见面与立体明暗', 'boxes.form', 'element')
 ev('3.4+7.2', '所有盒子朝向一致，边与地面的边平行', '五个盒子（含小盒子）朝向一致，底边与地面的边平行；有盒子转了别的角度不满足。', PJ, 'zoom', members=['橙黄色盒子', '珊瑚红色盒子', '紫红色盒子', '深蓝紫色盒子', '小盒子'])
@@ -228,7 +228,7 @@ BOXES = ids('SR-06') + ids('SR-07')
 prerequisites = [
     pre(KEYS['floor'], ids('SR-03', KEYS['floor']) + ids('SR-04') + ids('SR-10') + ['SR-05.C3', 'SR-05.C4', 'SR-06.C1'], '确认没有地面；盒子自身的条件照常判'),
     pre(KEYS['dots'], ids('SR-04', KEYS['dots']) + [KEYS['shadow_through']], '确认地面上没有圆点'),
-    pre(KEYS['four'], ids('SR-05', KEYS['four']) + BOXES + ids('SR-10'), '确认缺少某个大盒子时，只阻断与它有关的条件和成员；只是数量偏多时照常判'),
+    pre(KEYS['four'], [KEYS['box_w']] + ids('SR-05', KEYS['four']) + BOXES + ids('SR-10'), '确认缺少某个大盒子时，只阻断与它有关的条件和成员；只是数量偏多时照常判'),
     pre(KEYS['seam'], after('seam_mid', 'seam_soft'), '确认盒子侧面没有暗带'),
     pre(KEYS['open'], ['SR-08.C7', 'SR-08.C8', 'SR-08.C9', 'SR-08.C10', 'SR-08.C11', 'SR-08.C12', 'SR-08.C13', 'SR-08.C14', 'SR-08.C15', KEYS['small_lid']], '确认没有翻开的盒盖；盒身的条件照常判'),
     pre(KEYS['lid_box'], after('lid_depth', 'lid_in', 'lid_in_dark'), '确认盒盖是一块平板；朝向和位置照常判'),
@@ -241,12 +241,16 @@ for x in prerequisites:
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
 MODULES = [
-    {'id': 'M1', 'name': '页面与背景', 'cap': 0.5, 'requirements': ['SR-01', 'DR-01']},
-    {'id': 'M2', 'name': '地面', 'cap': 2.0, 'requirements': ['SR-03', 'SR-04']},
-    {'id': 'M3', 'name': '视角、盒子排列与三个合着的盒子', 'cap': 3.0, 'requirements': ['SR-02', 'SR-05', 'SR-06', 'SR-07']},
-    {'id': 'M4', 'name': '打开的盒子与小盒子', 'cap': 3.0, 'requirements': ['SR-08', 'SR-09']},
-    {'id': 'M5', 'name': '阴影', 'cap': 1.5, 'requirements': ['SR-10']},
+    {'id': 'M1', 'name': '页面整体', 'cap': 1.0, 'requirements': ['SR-01', 'SR-02', 'DR-01']},
+    {'id': 'M2', 'name': '地面和阴影', 'cap': 3.0, 'requirements': ['SR-03', 'SR-04', 'SR-10']},
+    {'id': 'M3', 'name': '所有盒子', 'cap': 6.0, 'requirements': ['SR-05', 'SR-06', 'SR-07', 'SR-08', 'SR-09']},
 ]
+# every condition's module is the one its input_full section belongs to (user 2026-12-27)
+SECTION = {'M1': {'1', 'M1'}, 'M2': {'2', '4'}, 'M3': {'3', '5', '6', '7'}}
+for m in MODULES:
+    for q in R:
+        if q['id'] in m['requirements']:
+            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -299,7 +303,7 @@ rules = {
         'consequences': NOT_SEPARATE,
     },
     'score_modules': {
-        'status': '建议值，待用户定。按 input_full 1.2 的组成部分划分：背景单列，地面、阴影各一个；四个大盒子里，打开的一个连同小盒子单列，其余与视角、排列合为一个。',
+        'status': '用户 2026-12-27 定（“按照我说的划分模块：页面整体1分、地面和阴影3分、所有盒子6分”）。每个模块对应 input_full 的整节：页面整体=第 1 节和动效字段，地面和阴影=第 2、4 节，所有盒子=第 3、5、6、7 节。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -337,7 +341,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:

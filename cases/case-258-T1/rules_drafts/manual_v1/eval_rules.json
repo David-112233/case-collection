@@ -230,6 +230,31 @@
             "functional_requirements"
           ],
           "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "每个大盒子的宽度约为页面宽度的二十分之一",
+          "target": "boxes",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "1280×900 下大盒子的宽度约为页面宽度的二十分之一；超过十分之一或不到四十分之一不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "boxes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
             "1.6"
           ],
           "source_quote": "页面更宽时，场景大小不变",
@@ -249,7 +274,7 @@
           ]
         },
         {
-          "id": "C7",
+          "id": "C8",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -275,7 +300,7 @@
           ]
         },
         {
-          "id": "C8",
+          "id": "C9",
           "mandatory": true,
           "source": "input",
           "source_fields": [
@@ -1209,31 +1234,6 @@
           "check": "四个大盒子实际大小相同，画面上只因远近而略有差别；某个盒子明显大一号或小一号不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
-          "viewport": "wide",
-          "state": "default",
-          "required_objects": [
-            "boxes.layout"
-          ],
-          "sample_viewports": [
-            "wide"
-          ]
-        },
-        {
-          "id": "C8",
-          "mandatory": true,
-          "source": "input",
-          "source_fields": [
-            "functional_requirements"
-          ],
-          "source_refs": [
-            "1.5"
-          ],
-          "source_quote": "每个大盒子的宽度约为页面宽度的二十分之一",
-          "target": "boxes.layout",
-          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "1280×900 下大盒子的宽度约为页面宽度的二十分之一；超过十分之一或不到四十分之一不满足。",
-          "kind": "computed_or_geometry",
-          "decider": "program",
           "viewport": "wide",
           "state": "default",
           "required_objects": [
@@ -2844,54 +2844,40 @@
     }
   },
   "score_modules": {
-    "status": "建议值，待用户定。按 input_full 1.2 的组成部分划分：背景单列，地面、阴影各一个；四个大盒子里，打开的一个连同小盒子单列，其余与视角、排列合为一个。",
+    "status": "用户 2026-12-27 定（“按照我说的划分模块：页面整体1分、地面和阴影3分、所有盒子6分”）。每个模块对应 input_full 的整节：页面整体=第 1 节和动效字段，地面和阴影=第 2、4 节，所有盒子=第 3、5、6、7 节。",
     "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
     "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
     "modules": [
       {
         "id": "M1",
-        "name": "页面与背景",
-        "cap": 0.5,
+        "name": "页面整体",
+        "cap": 1.0,
         "requirements": [
           "SR-01",
+          "SR-02",
           "DR-01"
         ]
       },
       {
         "id": "M2",
-        "name": "地面",
-        "cap": 2.0,
+        "name": "地面和阴影",
+        "cap": 3.0,
         "requirements": [
           "SR-03",
-          "SR-04"
+          "SR-04",
+          "SR-10"
         ]
       },
       {
         "id": "M3",
-        "name": "视角、盒子排列与三个合着的盒子",
-        "cap": 3.0,
+        "name": "所有盒子",
+        "cap": 6.0,
         "requirements": [
-          "SR-02",
           "SR-05",
           "SR-06",
-          "SR-07"
-        ]
-      },
-      {
-        "id": "M4",
-        "name": "打开的盒子与小盒子",
-        "cap": 3.0,
-        "requirements": [
+          "SR-07",
           "SR-08",
           "SR-09"
-        ]
-      },
-      {
-        "id": "M5",
-        "name": "阴影",
-        "cap": 1.5,
-        "requirements": [
-          "SR-10"
         ]
       }
     ]
@@ -2956,13 +2942,13 @@
       {
         "prerequisite": "SR-05.C1",
         "blocked": [
+          "SR-01.C6",
           "SR-05.C2",
           "SR-05.C3",
           "SR-05.C4",
           "SR-05.C5",
           "SR-05.C6",
           "SR-05.C7",
-          "SR-05.C8",
           "SR-06.C1",
           "SR-06.C2",
           "SR-06.C3",
@@ -3100,7 +3086,7 @@
       },
       {
         "evidence_id": "SR-01.C6",
-        "target": "page",
+        "target": "boxes",
         "state": "default"
       },
       {
@@ -3110,6 +3096,11 @@
       },
       {
         "evidence_id": "SR-01.C8",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C9",
         "target": "page",
         "state": "default"
       },
@@ -3275,11 +3266,6 @@
       },
       {
         "evidence_id": "SR-05.C7",
-        "target": "boxes.layout",
-        "state": "default"
-      },
-      {
-        "evidence_id": "SR-05.C8",
         "target": "boxes.layout",
         "state": "default"
       },
