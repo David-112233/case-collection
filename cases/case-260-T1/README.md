@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/jermin/pen/beXaOx>（作者 jermin，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C058；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：断接立方、折梁错视
@@ -14,11 +14,12 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
-| `input_full.json` | 第一步：由 GT 写的完整版需求，待用户审核 |
+| `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，开始第二步”） |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，待用户审核并定模块上限 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核 `input_full.json`（GT 一起看）；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步（写规则），每步做完停下等用户。
+下一步：用户审核规则并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
