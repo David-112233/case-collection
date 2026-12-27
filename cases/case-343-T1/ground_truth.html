@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+  
+  <title>Generative Blocks</title>
+
+  
+  <style>
+button,hr,input{overflow:visible}audio,canvas,progress,video{display:inline-block}progress,sub,sup{vertical-align:baseline}html{font-family:sans-serif;line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0} menu,article,aside,details,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}figcaption,figure,main{display:block}figure{margin:1em 40px}hr{box-sizing:content-box;height:0}code,kbd,pre,samp{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}a:active,a:hover{outline-width:0}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}dfn{font-style:italic}mark{background-color:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}audio:not([controls]){display:none;height:0}img{border-style:none}svg:not(:root){overflow:hidden}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{}button,select{text-transform:none}[type=submit], [type=reset],button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:ButtonText dotted 1px}fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}[hidden],template{display:none}/*# sourceMappingURL=normalize.min.css.map */
+</style>
+
+  
+  
+<style>
+body {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  filter: none;
+  --width: 100px;
+  --mouseX: 0;
+  --mouseY: 0;
+  --translate: 0%, 0%;
+  --scale: 1;
+  --scale-2: 1;
+  background: #ece9ea;
+}
+body #wrap {
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 -1px 0 #000) drop-shadow(1px 1px 0 #000) drop-shadow(1px -1px 0 #000) drop-shadow(-1px 1px 0 #000) drop-shadow(-1px -1px 0 #000);
+  position: relative;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+body #plane {
+  z-index: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  transform-style: preserve-3d;
+  transform: scale(calc(0.75 + (var(--mouseY) / 3))) translateY(50px) rotateX(calc(35deg - (var(--mouseY) * -35deg))) rotate(calc(45deg + (var(--mouseX) * 180deg))) rotateY(-180deg);
+}
+body .box {
+  width: var(--width);
+  height: var(--width);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translate(var(--translate)) scale3d(calc(var(--scale-1) * 0.125), calc(var(--scale-2) * 0.125), calc(var(--size) * 0.005));
+  transform-origin: 50% 50% 50%;
+}
+body .box .side {
+  top: 0;
+  left: 0;
+  transform-origin: 50% 50% -100px;
+  --darken: var(--dark);
+  --darken-2: var(--dark-2);
+  --angle: 90deg;
+  --size: 200% 100%;
+  --position: 0% 0%;
+}
+body .box .side:before {
+  content: "";
+  background-image: linear-gradient(var(--angle), hsla(var(--color), var(--darken)) 50%, hsla(var(--color-2), var(--darken-2)) 50%);
+  background-size: var(--size);
+  background-position: var(--position);
+  --darken: calc(var(--dark) * 0.9);
+}
+body .box .side:first-of-type:before {
+  top: -100%;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  --angle: 0deg;
+  --size: 100% 200%;
+  --position: 0% calc(100% * var(--slide));
+  --darken: calc(var(--dark) * 1.025);
+  --darken-2: calc(var(--dark-2) * 1.025);
+}
+body .box .side:nth-of-type(2):before {
+  top: 100%;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  --angle: 0deg;
+  --size: 100% 200%;
+  --position: 0% calc(100% * var(--slide));
+}
+body .box .side:nth-of-type(3):before {
+  left: -100%;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  --darken: calc(var(--dark) * 0.95);
+  --darken-2: calc(var(--dark-2) * 0.95);
+  --angle: 90deg;
+  --position: calc(100% - (100% * var(--slide))) 0%;
+}
+body .box .side:nth-of-type(4):before {
+  left: 100%;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  --darken: calc(var(--dark) * 1.05);
+  --darken-2: calc(var(--dark-2) * 1.05);
+  --angle: 90deg;
+  --position: calc(100% - (100% * var(--slide))) 0%;
+}
+body .box .side:nth-of-type(5):before {
+  transform: translateZ(calc(var(--width) * -1));
+  --darken: calc(var(--dark) * 1.05);
+  --darken-2: calc(var(--dark-2) * 1.05);
+  --angle: 0deg;
+  --size: 100% 200%;
+  --position: 0% calc(100% * var(--slide));
+}
+body .box .side,
+body .box .side:before {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+/* 每块只显示一种颜色，色带的另一半不会露出 */
+body .box {
+  --color-2: 0, 0%;
+  --dark-2: 100%;
+}
+
+/* 窄屏等比缩小 */
+@media (max-width: 899px) {
+  body #plane {
+    zoom: calc(100vw / 900px);
+  }
+}
+</style>
+
+  </head>
+
+<body>
+  <div id='wrap'>
+  <div id='plane'>
+    <div class='box' style='--size: 319; --translate: -78%,47%; --scale-1: 5; --scale-2: 4; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 240; --translate: 31%,48%; --scale-1: 2; --scale-2: 3; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 323; --translate: -1%,1%; --scale-1: 2; --scale-2: 3; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 112; --translate: 25%,46%; --scale-1: 5; --scale-2: 3; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 453; --translate: -75%,-5%; --scale-1: 5; --scale-2: 3; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 354; --translate: 69%,-86%; --scale-1: 6; --scale-2: 2; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 103; --translate: -87%,58%; --scale-1: 3; --scale-2: 4; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 446; --translate: -87%,-32%; --scale-1: 1; --scale-2: 5; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 243; --translate: 70%,30%; --scale-1: 5; --scale-2: 6; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 123; --translate: -97%,-86%; --scale-1: 1; --scale-2: 6; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 360; --translate: 26%,-98%; --scale-1: 2; --scale-2: 5; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 389; --translate: -19%,-47%; --scale-1: 4; --scale-2: 1; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 428; --translate: -10%,75%; --scale-1: 6; --scale-2: 4; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 395; --translate: -14%,40%; --scale-1: 6; --scale-2: 2; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 172; --translate: -51%,60%; --scale-1: 1; --scale-2: 6; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 293; --translate: -80%,-72%; --scale-1: 4; --scale-2: 3; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 385; --translate: 92%,-47%; --scale-1: 2; --scale-2: 1; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 439; --translate: -71%,-66%; --scale-1: 3; --scale-2: 3; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 327; --translate: 93%,-97%; --scale-1: 2; --scale-2: 1; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 210; --translate: -6%,79%; --scale-1: 3; --scale-2: 5; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 420; --translate: 36%,-23%; --scale-1: 3; --scale-2: 6; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 361; --translate: 53%,33%; --scale-1: 6; --scale-2: 5; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 332; --translate: 79%,-36%; --scale-1: 2; --scale-2: 2; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 101; --translate: 18%,50%; --scale-1: 4; --scale-2: 1; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 219; --translate: -35%,76%; --scale-1: 3; --scale-2: 2; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 457; --translate: -1%,-52%; --scale-1: 3; --scale-2: 2; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 289; --translate: -63%,-65%; --scale-1: 1; --scale-2: 3; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 148; --translate: -63%,51%; --scale-1: 2; --scale-2: 3; --slide: 1; --color: 264, 100%; --dark: 71%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 205; --translate: -90%,-61%; --scale-1: 6; --scale-2: 3; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 418; --translate: -2%,43%; --scale-1: 5; --scale-2: 1; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 437; --translate: -49%,77%; --scale-1: 3; --scale-2: 4; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 384; --translate: 57%,52%; --scale-1: 1; --scale-2: 2; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 340; --translate: 69%,-32%; --scale-1: 3; --scale-2: 2; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 186; --translate: 32%,96%; --scale-1: 1; --scale-2: 3; --slide: 1; --color: 340, 7%; --dark: 92%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 440; --translate: -61%,-63%; --scale-1: 3; --scale-2: 5; --slide: 1; --color: 0, 0%; --dark: 100%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+    <div class='box' style='--size: 217; --translate: 36%,65%; --scale-1: 2; --scale-2: 6; --slide: 1; --color: 69, 100%; --dark: 48%;'>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+      <div class='side'></div>
+    </div>
+  </div>
+</div>
+  
+  
+</body>
+
+</html>

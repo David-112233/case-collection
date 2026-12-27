@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 82，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 86，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -111,3 +111,7 @@
 | [case-338-T3](case-338-T3/) | T3 | [honmanyau__vpzqpr](https://codepen.io/honmanyau/pen/vpzqpr) | 透明水岛／弧形楼梯换向 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-339-T1](case-339-T1/) | T1 | [josetxu__KKEvyYy](https://codepen.io/josetxu/pen/KKEvyYy) | 街机凹屏／前置摇杆 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-340-T1](case-340-T1/) | T1 | [srikant-code__OJMdqKW](https://codepen.io/srikant-code/pen/OJMdqKW) | 输送带环回／滚轮试管 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-341-T3](case-341-T3/) | T3 | [YusukeNakaya__VVQYdQ](https://codepen.io/YusukeNakaya/pen/VVQYdQ) | 白桥／透明体素水／线框 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-342-T1](case-342-T1/) | T1 | [amit_sheen__NWBwmmr](https://codepen.io/amit_sheen/pen/NWBwmmr) | 长短摆球／透视遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-343-T1](case-343-T1/) | T1 | [cobra_winfrey__GRGNbvb](https://codepen.io/cobra_winfrey/pen/GRGNbvb) | 随机积木簇／多面错叠 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-344-T3](case-344-T3/) | T3 | [josetxu__RwdGmqp](https://codepen.io/josetxu/pen/RwdGmqp) | 灯塔昼夜／水面倒影 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
