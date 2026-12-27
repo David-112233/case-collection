@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/amit_sheen/pen/WNEOPQa>（作者 amit_sheen，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C055；档位：T1（按 GT 判定：GT 去掉了全部循环动画，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：套盒传送带、盖壁遮挡
@@ -14,10 +14,11 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
+| `input_full.json` | 第一步：完整版需求 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户在本地看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+GT 用户已看过（用户原话：没问题）。下一步：用户审核第一步的 [input_full.json](input_full.json)，通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步，每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -35,3 +36,10 @@
 - **外部资源：** 无。
 - **来源自带、未改：** 无。
 - **自检：** 见 [review_20261227/static_check.md](review_20261227/static_check.md)。
+
+## 第一步：input_full.json（2026-12-27）
+
+[input_full.json](input_full.json) 按“页面整体 → 地面 → 盒子的共同特征 → 阴影 → 三个合着的盒子 → 打开的橙黄色盒子 → 小盒子”写，由简到难。大小以约 1280×900 的页面为准；角度、宽窄比按 GT 的几何尺寸投影计算，并与截图核对。没有交互，画面始终静止。
+
+- **左右的写法：** 盒子没有正反面，所以这里的左右都指页面方向，文件里已写明。
+- **未写入：** 浏览器拼接相交的立体面时，画面上会出现少量一两像素大的暗点（1280×900 约 24 个像素），不是设计内容。
