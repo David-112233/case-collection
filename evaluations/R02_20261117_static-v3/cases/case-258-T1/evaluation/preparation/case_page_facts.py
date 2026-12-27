@@ -132,7 +132,7 @@ def real_scroll(page, vp):
 
 
 def main(request_path, response_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[6] / "scripts/case_tools/evaluation_common"))
     import swiftshader_launch
     swiftshader_launch.install()
     from PIL import Image

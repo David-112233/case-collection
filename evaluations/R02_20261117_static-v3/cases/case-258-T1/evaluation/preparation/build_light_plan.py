@@ -22,7 +22,9 @@ from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents
             if (p / "scripts/eval_rules_generation/runtime/light_batching.py").is_file())
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
+
+import judge_notes
 
 from scripts.eval_rules_generation.runtime import light_judge_v1_2_2 as light
 from scripts.eval_rules_generation.runtime.common import fingerprint, read, sha, write
@@ -221,12 +223,13 @@ RUNTIME_KEYS = {
     # 1x) for the wide state; the crop is the bounding box of the clearly coloured pixels, for GT and every output alike.
     "case_detail_render": {"max_scale": 6, "max_side_px": 3400, "viewport": {"width": 1280, "height": 900},
                            "saturation_min": 12, "margin_px": 40, "max_area_share": 0.5,
-                           "fallback_region_fraction": [0.3, 0.22, 0.86, 0.58], "states": ["wide"],
-                           "state_viewports": {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
-                                               "narrow": {"width": 500, "height": 800}}},
+                           "fallback_region_fraction": [0.3, 0.22, 0.86, 0.58], "states": ["wide"]},
+    # Shared code (evaluation_common/visible_page.py): cut overflow that the page hides from the page image.
+    "visible_page": {"state_viewports": {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
+                                         "narrow": {"width": 500, "height": 800}}},
     # 2026-12-01 (as case-217/222): in-band continuous severity (DEC-049/051), graded in the same Judge call (DEC-052).
     "severity_scale": "continuous-band/1.0", "light_inline_severity": "continuous-band/1.0",
-    "redundancy_note": ("One page image per state: the viewport image where the page cannot be scrolled, else the full-document image; no crops,"
+    "redundancy_note": ("One page image per state, without overflow the page hides (visible_page); no crops,"
                         " no supplemental scroll views, nothing below the fold lost; plus one detail image of the boxes on the wide state (case_detail_render); raw html/body capture facts not"
                         " attached (include_capture_pseudo=false); a severity request whose failure fact repeats the"
                         " Judge reason sends that text once (light_severity_single_reason); DR-M1's two action-sequence states"
@@ -234,10 +237,11 @@ RUNTIME_KEYS = {
 }
 
 
-def runtime_config(template):
-    """Enabled runtime Judge config: the template plus the fixed run keys above."""
+def runtime_config(template, rules):
+    """Enabled runtime Judge config: the template, the fixed run keys above and the rules' notes (judge_notes.py)."""
     config = copy.deepcopy(template)
     config.update(copy.deepcopy(RUNTIME_KEYS))
+    config["condition_notes"] = judge_notes.condition_notes(rules)   # two waivers for the very dark box
     return config
 
 
@@ -278,7 +282,7 @@ def main():
         for filename, value in docs.items():
             write(destination / filename, value)
     if args.runtime and not args.validate_only:
-        write(args.runtime / "judge_config.json", runtime_config(docs["judge_config_template.json"]))
+        write(args.runtime / "judge_config.json", runtime_config(docs["judge_config_template.json"], read(CASE / "rules_drafts/manual_v1/eval_rules.json")))
         write(args.runtime / "judge_partition_plan.json", docs["judge_partition_plan.json"])
     print(json.dumps(docs["light_build_report.json"], ensure_ascii=False))
 

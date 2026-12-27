@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[6]
 sys.path.insert(0,str(ROOT))
-sys.path.insert(0,str(Path(__file__).resolve().parent))
+sys.path.insert(0,str(ROOT/'scripts/case_tools/evaluation_common'))
 import swiftshader_launch
 swiftshader_launch.install()
 from playwright.sync_api import sync_playwright

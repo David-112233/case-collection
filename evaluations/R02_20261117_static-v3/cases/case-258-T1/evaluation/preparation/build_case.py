@@ -5,7 +5,7 @@ before the Judge. Case-258 differences: three static capture states from render_
 condition; xwide 1920x1080 and narrow 500x800 only for the conditions whose sample_viewports list them), and a
 separately rendered detail image of the boxes for the wide state (detail_render.py, light_content_zoom.py) because a
 box is only about 64 px wide at 1x. Hover and click (DR-01.C2) are measured by the program probe.
-Every Chromium launch adds the SwiftShader flags (swiftshader_launch.py). Rules frozen 2026-12-27 by the user's
+Shared code comes from scripts/case_tools/evaluation_common (SwiftShader flags, rule notes sent to the Judge, visible page). Rules frozen 2026-12-27 by the user's
 words, before generation; the GT self-check is judged by the agent, without the Judge API (user 2026-12-27).
 """
 import os
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.eval_rules_generation.preparation.policy import read_json, save_json, preflight
 from scripts.eval_rules_generation.preparation.multi_case.compat import compile_bundle
 from scripts.eval_rules_generation.preparation.multi_case.run import build_binding, build_acquisition
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(ROOT / 'scripts/case_tools/evaluation_common'))
 import swiftshader_launch  # noqa: E402
 swiftshader_launch.install()
 
@@ -80,9 +80,8 @@ def scope_text(condition, st):
     else:
         where = ('the page screenshot of the ' + ', '.join(STATE_TEXT[s] for s in st)
                  + (' states' if len(st) > 1 else ' state and its enlarged detail image of the boxes'))
-    # The compiler drops the rule's `note`; two notes hold a waiver for the very dark box, so they go in the scope.
-    note = condition.get('note', '')
-    return (condition['check'] + note + ' Judge only this condition, on ' + where + '.'
+    # Kept for the record only: the runtime sends the condition text (plus its note, judge_notes.py), not the scope.
+    return (condition['check'] + ' Judge only this condition, on ' + where + '.'
             ' Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.')
 
 
@@ -138,7 +137,9 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_render.py', 'swiftshader_launch.py')] +
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_render.py')] +
+                                   ['scripts/case_tools/evaluation_common/' + name for name in
+                                    ('swiftshader_launch.py', 'judge_notes.py', 'visible_page.py')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
                                     'scripts/eval_rules_generation/runtime/semantic_policy_compatibility.py'],
         'supplemental_facts': {'enabled': False}})

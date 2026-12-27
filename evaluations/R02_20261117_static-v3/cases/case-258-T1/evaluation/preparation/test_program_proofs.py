@@ -71,17 +71,15 @@ for name, (html, expected) in cases.items():
 
 # detail image: coloured crop on GT, fixed region when nothing is coloured
 settings = {"max_scale": 6, "max_side_px": 3400, "viewport": {"width": 1280, "height": 900}, "saturation_min": 12,
-            "margin_px": 40, "max_area_share": 0.5, "fallback_region_fraction": [0.3, 0.22, 0.86, 0.58], "state_viewports": proofs.VIEWPORTS}
-for name, html, expected, scrollable in (
-        ("gt", gt, "coloured_pixels", False),
-        ("grey", gt.replace("</style>", "body{filter:grayscale(1)}</style>"), "fixed_region", False),
-        ("scrolls", cases["scrolls"][0], "coloured_pixels", True)):
+            "margin_px": 40, "max_area_share": 0.5, "fallback_region_fraction": [0.3, 0.22, 0.86, 0.58]}
+for name, html, expected in (("gt", gt, "coloured_pixels"),
+                             ("grey", gt.replace("</style>", "body{filter:grayscale(1)}</style>"), "fixed_region")):
     work = Path(tempfile.mkdtemp(prefix="c258z_"))
     (work / "s.html").write_text(html, encoding="utf-8")
     (work / "req.json").write_text(json.dumps({**settings, "html": str(work / "s.html"), "out": str(work / "d.png")}), encoding="utf-8")
     subprocess.run([sys.executable, "-I", str(HERE / "detail_render.py"), str(work / "req.json"), str(work / "r.json")], check=True, timeout=180)
     response = json.loads((work / "r.json").read_text(encoding="utf-8"))
-    match = response["status"] == "RENDERED" and response["crop_source"] == expected and set(response["scrollable"].values()) == {scrollable}
+    match = response["status"] == "RENDERED" and response["crop_source"] == expected
     ok &= match
     report["detail_" + name] = {"got": response, "expected": expected, "match": match, "file": str(work / "d.png")}
 report["all_match"] = bool(ok)

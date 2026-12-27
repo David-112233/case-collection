@@ -9,17 +9,13 @@ the same SwiftShader flags. A first 1x screenshot gives the crop: the bounding b
 margin. When nothing is coloured, or the colour covers most of the page (a tinted floor), a fixed page region is used.
 The crop is then rendered natively at the largest whole device scale that keeps it under max_side_px. Same procedure
 for GT and every output; no DOM, selector or output-specific location. The page screenshot stays the primary evidence.
-
-It also reports, per static state, whether a person can scroll the page (real mouse wheel and End key). A 3D scene often
-overflows a page whose overflow is hidden; the collector's full-document image is then wider than the page a person sees
-(GT: 1380 px for a 1280 px page), so light_content_zoom.py sends the viewport image instead for such states.
 """
 import io
 import json
 import sys
 from pathlib import Path
 
-VERSION = "case258-detail-render/1.1"
+VERSION = "case258-detail-render/1.2"
 
 
 def colour_box(image, spread):
@@ -44,7 +40,7 @@ def crop_box(image, s):
 
 
 def main(request_path, response_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[6] / "scripts/case_tools/evaluation_common"))
     import swiftshader_launch
     swiftshader_launch.install()
     from playwright.sync_api import sync_playwright
@@ -64,26 +60,12 @@ def main(request_path, response_path):
                 png = page.screenshot(scale="device", **({"clip": clip} if clip else {}))
                 page.close()
                 return Image.open(io.BytesIO(png)).convert("RGB")
-            def scrolls(viewport):
-                page = browser.new_page(viewport=viewport, device_scale_factor=1, locale="zh-CN", timezone_id="America/New_York")
-                page.goto(url, wait_until="load", timeout=30000)
-                page.wait_for_timeout(300)
-                page.mouse.move(viewport["width"] / 2, viewport["height"] / 2)
-                for dx, dy in ((0, 600), (600, 0)):
-                    page.mouse.wheel(dx, dy)
-                    page.wait_for_timeout(200)
-                page.keyboard.press("End")
-                page.wait_for_timeout(300)
-                moved = page.evaluate("()=>window.scrollX!==0||window.scrollY!==0")
-                page.close()
-                return moved
-            scrollable = {name: scrolls(vp) for name, vp in request["state_viewports"].items()}
             box, scale, source = crop_box(shot(1), request)
             shot(scale, {"x": box[0], "y": box[1], "width": box[2] - box[0], "height": box[3] - box[1]}).save(request["out"])
         finally:
             browser.close()
     Path(response_path).write_text(json.dumps({"version": VERSION, "status": "RENDERED", "crop_box_css_px": list(box),
-                                               "device_scale_factor": scale, "crop_source": source, "scrollable": scrollable}), encoding="utf-8")
+                                               "device_scale_factor": scale, "crop_source": source}), encoding="utf-8")
 
 
 if __name__ == "__main__":
