@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 116，rules_draft 5，frozen 4，reported 19
+阶段分布：gt_ready 124，rules_draft 5，frozen 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -150,3 +150,11 @@
 | [case-377-T1](case-377-T1/) | T1 | [mmrahmanbappi__stackyard072](https://mmrahmanbappi.github.io/100-css-designs/08-3d-depth/072-isometric/demo.html) | 等轴测仓储首屏／彩色货箱／传送带 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-378-T1](case-378-T1/) | T1 | [rujilabs__paper_diorama](https://motion.rujilabs.com/patterns/paper/) | 剪纸茶田／层层投影／屋树夹层 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-379-T1](case-379-T1/) | T1 | [kassandrasanch__VweNrRR](https://codepen.io/kassandrasanch/pen/VweNrRR) | 厨师机／金属高光／搅拌碗 | gt_ready | duet | 2026-12-27 | pending | 第二十一轮 C256–C265，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-380-T1](case-380-T1/) | T1 | [ricardo21ferreira__eYjQNex](https://codepen.io/ricardo21ferreira/pen/eYjQNex) |  | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-381-T3](case-381-T3/) | T3 | [ricardo21ferreira__WNKqQvv](https://codepen.io/ricardo21ferreira/pen/WNKqQvv) |  | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-382-T2](case-382-T2/) | T2 | [josetxu__RwxzwEa](https://codepen.io/josetxu/pen/RwxzwEa) |  | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-383-T1](case-383-T1/) | T1 | [Codewithshobhit__VwqWYXB](https://codepen.io/Codewithshobhit/pen/VwqWYXB) |  | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-384-T1](case-384-T1/) | T1 | [chanevsky__gOWXvyB](https://codepen.io/chanevsky/pen/gOWXvyB) |  | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-385-T2](case-385-T2/) | T2 | [Evirtual__package](https://css3dlab.edgarasneverdauskas.com/models/package/) | 礼盒立方体／丝带包边 | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-386-T1](case-386-T1/) | T1 | [Evirtual__blackhole](https://css3dlab.edgarasneverdauskas.com/models/blackhole/) | 倾斜吸积盘／明暗互遮／背后光环 | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-387-T1](case-387-T1/) | T1 | [Evirtual__campfire](https://css3dlab.edgarasneverdauskas.com/models/campfire/) | 交叠木柴／交叉火焰／石圈落地 | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
