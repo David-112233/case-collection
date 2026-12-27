@@ -102,7 +102,7 @@ design = {'case_id': CASE_ID, 'manual_rules_path': 'rules_drafts/manual_v1/eval_
     'sampling': {'layout_stability': {'consecutive_equal_samples': 3, 'sample_spacing_ms': 50, 'timeout_ms': 5000},
         'context_margin_px': 16, 'auxiliary_context_targets_by_evidence': {},
         'sampling_gaps': ['Static states 1280x900 and 768x1024 (rules render_baseline); narrow only feeds the conditions whose sample_viewports list it.',
-                          'Each static state adds one full-document image plus 2x zooms of two fixed regions (light_content_zoom.py): the band where the two letter rows meet, and the top of K. The rules mention 3x detail crops; the 2x zooms replace them to keep the prompt lean.',
+                          'Each static state adds one full-document image plus 2x zooms of four fixed regions (light_content_zoom.py): the hole of O, the top of K, the band where the two letter rows meet, and the lower left with the hole of A. The rules mention 3x detail crops; the 2x zooms replace them to keep the prompt lean.',
                           'Vertical scrolling and overflow are measured by the program probe.',
                           'Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py).']},
     'runtime_adapters': {'collector': 'policy-aware v2; JS and permitted external resources enabled', 'no_model_selectors': True},

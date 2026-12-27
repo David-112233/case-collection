@@ -51,7 +51,10 @@ cases = {
     "overflow_x_clip": (css("html,body{overflow-x:clip}figure{overflow-x:visible;overflow-y:clip}"), ALL),
     # hidden overflow sideways, and a page that really is longer: only the height and lower edge are open
     "overflow_x_hidden_longer": (css("html{overflow-x:hidden}figure{overflow:visible}"),
-                                 {"SR-01.C1": "PASS", "SR-01.C2": "JUDGE", "SR-01.C4": "PASS", "SR-01.C5": "PASS"}),
+                                 {"SR-01.C1": "PASS", "SR-01.C2": "JUDGE", "SR-01.C4": "JUDGE", "SR-01.C5": "PASS"}),
+    # the page scrolls, but its fixed height cuts the poster off before its bottom edge
+    "cut_off_below": (css("html{overflow-x:hidden}body{height:1300px;overflow:hidden}html{height:1300px;overflow-y:auto}"),
+                      {"SR-01.C4": "JUDGE", "SR-01.C2": "JUDGE", "SR-01.C5": "PASS"}),
     "narrow_centred": (css("figure{width:60%}"), {"SR-01.C1": "JUDGE", "SR-02.C2": "JUDGE"}),
     "uneven_border": (css(".border{border-left-width:.2em}"), {"SR-02.C3": "FAIL"}),
     "thin_border": (css(".border{border-width:.012em}"), {"SR-02.C4": "FAIL", "SR-02.C3": "PASS"}),
@@ -75,7 +78,14 @@ from PIL import Image
 regions = build_light_plan.RUNTIME_KEYS["case_content_zoom"]["region_fractions"]
 boxes = [zoom.region_box(Image.new("RGB", (1280, 1810)), r) for r in regions]
 report["zoom_region_boxes_1280"] = boxes
-ok &= boxes == [(486, 688, 1280, 1158), (589, 36, 1280, 434)]
+# where the GT shows the details the rules ask about (measured on the 1280 page image), each inside one zoom
+DETAILS = {"O hole": (253, 391, 557, 727), "K top": (625, 96, 926, 415), "K stem foot": (745, 740, 800, 832),
+           "O-A gap": (340, 900, 560, 1043), "Y arm tips": (520, 920, 1280, 960), "A hole": (308, 1240, 438, 1420),
+           "A right foot": (470, 1590, 772, 1758), "Y stem over A side": (725, 1340, 800, 1625)}
+inside = {name: any(b[0] <= x0 and b[1] <= y0 and b[2] >= x1 and b[3] >= y1 for b in boxes)
+          for name, (x0, y0, x1, y1) in DETAILS.items()}
+report["zoom_covers_details"] = inside
+ok &= all(inside.values())
 
 # Judge images: hidden overflow is cut off, an ordinary page is sent unchanged (visible_page.py through the zoom module)
 from playwright.sync_api import sync_playwright
@@ -104,11 +114,12 @@ for name, status in (("gt", "WHOLE_IMAGE_REACHABLE"), ("overflow_x_hidden", "HID
     zoom.image_sources(request, work, {"case_content_zoom": settings, "light_asset_directory": str(work / "crops")})
     sample, by_id = request["samples"][0], {a["asset_id"]: a for a in request["assets"]}
     sizes = [Image.open(zoom.legacy._source_path(by_id[a], work)).size for a in sample["asset_ids"]]
-    good = (sample["visible_page_status"] == status and sizes[0] == (1280, 1810) and len(sizes) == 3
-            and len(by_id) == 3 and (raw == sizes[0]) == (name == "gt"))
+    good = (sample["visible_page_status"] == status and sizes[0] == (1280, 1810) and len(sizes) == 5
+            and len(by_id) == 5 and (raw == sizes[0]) == (name == "gt"))
     ok &= good
     report["visible_page"][name] = {"raw_image": raw, "sent_images": sizes, "status": sample["visible_page_status"], "match": bool(good)}
 report["all_match"] = bool(ok)
 (HERE / "technical_tests_program_proofs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(inside)
 print(json.dumps({k: (v.get("got") if isinstance(v, dict) else v) for k, v in report.items()}, ensure_ascii=False, indent=0))
 sys.exit(0 if ok else 1)

@@ -10,8 +10,10 @@ scroll range of real wheel/keyboard input, no selectors:
   viewports => PASS; otherwise Judge.
 - SR-01.C2 height about 1.4 times the width: only when the border colour also reaches the page's bottom edge
   (page end = poster end); 1.3-1.5 at both viewports => PASS, below 1.15 or above 1.75 => FAIL, else Judge.
-- SR-01.C4 vertical scrolling at 1280x900: the window scrolls => PASS; it cannot scroll and a mouse wheel
-  changes nothing => FAIL; else Judge.
+- SR-01.C4 vertical scrolling at 1280x900 down to the poster's bottom edge: the window scrolls, and at the reachable
+  end the border colour touches the bottom edge or the reachable page has the poster's 1.3-1.5 height ratio => PASS
+  (a poster cut off by a page of fixed height stays with the Judge); it cannot scroll and a mouse wheel changes
+  nothing => FAIL; else Judge.
 - SR-01.C5 no horizontal scrolling at both viewports: PASS / FAIL from real input.
 - SR-02.C2 border touches all four page edges => PASS; otherwise Judge.
 - SR-02.C3 four sides equally thick: largest/smallest <= 1.1 => PASS, >= 1.3 => FAIL, else Judge.
@@ -24,7 +26,7 @@ from __future__ import annotations
 
 import copy
 
-VERSION = "case256-program-proofs/1.1"
+VERSION = "case256-program-proofs/1.2"
 CASE_ID = "case-256"
 PROGRAM_IDS = {"SR-01.C1", "SR-01.C2", "SR-01.C4", "SR-01.C5", "SR-02.C2", "SR-02.C3", "SR-02.C4"}
 VIEWPORTS = {"wide": {"width": 1280, "height": 900}, "narrow": {"width": 768, "height": 1024}}
@@ -96,8 +98,9 @@ def decide_row(eid, facts):
                 if any(r < 1.15 or r > 1.75 for r in ratios):
                     return "FAIL", "the poster's height is clearly not about 1.4 times its width", d
         elif eid == "SR-01.C4":
-            if wide["scroll"]["max_scroll"][1] >= 50:
-                return "PASS", "the page scrolls vertically at 1280x900", d
+            w, h = wide["border"]["size"]
+            if wide["scroll"]["max_scroll"][1] >= 50 and (_touches(wide, ("bottom",)) or 1.3 <= h / w <= 1.5):
+                return "PASS", "the page scrolls vertically at 1280x900 down to the poster's bottom edge", d
             if wide["scroll"]["max_scroll"][1] == 0 and wide["wheel_changed_share"] == 0:
                 return "FAIL", "the page cannot scroll vertically at 1280x900", d
         elif eid == "SR-01.C5":

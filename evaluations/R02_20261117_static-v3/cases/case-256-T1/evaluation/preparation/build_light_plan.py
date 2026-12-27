@@ -1,6 +1,6 @@
 """Prepare case-256 Light Judge 1.2.2 declarations without reading submissions.
 
-Copied from case-254 (same structure). Differences: case-256 identities and page label, two fixed zoom
+Copied from case-254 (same structure). Differences: case-256 identities and page label, four fixed zoom
 regions (light_content_zoom.py `region_fractions`), static states only, light_output_token_multiplier 1.3
 (user 2026-12-27 "两处都改"), and the budget: GT self-check without API (user 2026-12-27), each output's
 Judge run at most 3 CNY.
@@ -210,14 +210,15 @@ RUNTIME_KEYS = {
     "light_document_context_only": True, "light_severity_single_reason": True,
     # Neutral page label (the page has no text to take a default label from).
     "light_target_labels": {"page": "整页（竖版海报：边框和 O、K、A、Y 四个立体字母）"},
-    # Case-local 2x zooms of two fixed regions taken from the input (light_content_zoom.py region_fractions).
-    "case_content_zoom": {"scale": 2, "region_fractions": [[0.38, 0.38, 1.0, 0.64], [0.46, 0.02, 1.0, 0.24]], "max_side_px": 4096,
+    # Case-local 2x zooms of the four places the rules need detail for (light_content_zoom.py region_fractions).
+    "case_content_zoom": {"scale": 2, "region_fractions": [[0.10, 0.18, 0.50, 0.44], [0.46, 0.02, 1.0, 0.24],
+                                                             [0.20, 0.36, 1.0, 0.64], [0.10, 0.62, 0.64, 0.99]], "max_side_px": 4096,
                           # Hidden overflow is cut from the full-page image first (visible_page.py).
                           "visible_page_viewports": {"wide": {"width": 1280, "height": 900}, "narrow": {"width": 768, "height": 1024}}},
     # 2026-12-01 (as case-217/222): in-band continuous severity (DEC-049/051), graded in the same Judge call (DEC-052).
     "severity_scale": "continuous-band/1.0", "light_inline_severity": "continuous-band/1.0",
     "redundancy_note": ("One full-document image per state (light_document_context_only): no viewport copy, no crops,"
-                        " no supplemental scroll views, nothing below the fold lost; plus 2x zooms of two fixed regions (case_content_zoom);"
+                        " no supplemental scroll views, nothing below the fold lost; plus 2x zooms of four fixed regions (case_content_zoom);"
                         " raw html/body capture facts not attached (include_capture_pseudo=false); a severity request whose failure fact"
                         " repeats the Judge reason sends that text once (light_severity_single_reason)."),
 }
