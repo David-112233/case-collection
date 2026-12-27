@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 22，full_draft 3，input_draft 1，reported 19
+阶段分布：gt_ready 27，full_draft 3，input_draft 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -51,3 +51,8 @@
 | [case-278-T2](case-278-T2/) | T2 | [creme__bXNoQv](https://codepen.io/creme/pen/bXNoQv) | 透明游戏罐、液面与手柄 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-279-T1](case-279-T1/) | T1 | [jannypie__XWmPXP](https://codepen.io/jannypie/pen/XWmPXP) | 泰姬陵立面、圆顶互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-280-T1](case-280-T1/) | T1 | [keirafoxy__eYGdvXX](https://codepen.io/keirafoxy/pen/eYGdvXX) | 雪罩小屋、弧窗裁切 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-281-T1](case-281-T1/) | T1 | [mark854__yLMYoKj](https://codepen.io/mark854/pen/yLMYoKj) | 半透明方体水母、深浅叠面 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-282-T1](case-282-T1/) | T1 | [miocene__NWRWQpX](https://codepen.io/miocene/pen/NWRWQpX) | 纪念碑谷桥塔、悬梁阶梯 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-283-T1](case-283-T1/) | T1 | [tipadev__mGmPxY](https://codepen.io/tipadev/pen/mGmPxY) | 紫色双塔、凹口与互遮 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-284-T1](case-284-T1/) | T1 | [aybukeceylan__WNNwpqK](https://codepen.io/aybukeceylan/pen/WNNwpqK) | 群山落日／坡面遮挡／水面亮带 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-285-T1](case-285-T1/) | T1 | [creativeocean__OJGEpwy](https://codepen.io/creativeocean/pen/OJGEpwy) | 嵌套轨道／滚珠遮挡 | gt_ready | duet | 2026-12-27 | pending | 第四轮 C086–C095，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
