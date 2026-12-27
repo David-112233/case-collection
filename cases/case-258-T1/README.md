@@ -20,7 +20,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户确认第四步的问题清单 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) 后修改，再由用户冻结。
+下一步：第四步已改完，等用户冻结 input、GT 和规则；冻结后再按评测流程生成和评分（付费调用须用户授权）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -62,4 +62,4 @@
 
 ## 第四步：三方一致性检查（2026-12-27，duet）
 
-见 [rules_drafts/manual_v1/consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。同意过的放宽已改；其余 10 处只列问题和改法，等用户确认后再改。
+见 [rules_drafts/manual_v1/consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。同意过的放宽和清单里的 10 处（用户原话：“都按清单改”）都已改完，规则 95 条，来源换到最终 input.json。

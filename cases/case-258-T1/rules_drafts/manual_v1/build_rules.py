@@ -1,7 +1,8 @@
 """Build eval_rules.json and the listing part of review.md for case-258 (step 2 of case-construction).
-Every condition cites input_full.json: source_refs are its item numbers, source_quote is a literal piece of the first item.
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-258-T1/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -35,7 +36,7 @@ VP = {
     'zoom': (f'{W} 默认状态；给 Judge 附对应盒子的 6 倍放大截图（device_scale_factor 6）。', 'default', ['wide']),
     'xwide': (f'{W} 与 1920×1080 两个视口的默认状态，对比尺寸。', 'default', ['wide', 'xwide']),
     'narrow': (f'窄屏 500×800 默认状态，与{W}对比。', 'default', ['wide', 'narrow']),
-    'three': (f'{W}、1920×1080 与窄屏 500×800 三个视口的默认状态，并尝试滚动。', 'default', ['wide', 'xwide', 'narrow']),
+    'three': (f'{W}、1920×1080 与窄屏 500×800 三个视口的默认状态，并用真实的鼠标滚轮和键盘（End、方向键）试着滚动，不用脚本滚动。', 'default', ['wide', 'xwide', 'narrow']),
     'idle': (f'{W}；页面加载后指针停在空白处，间隔 2 秒连续截图。', 'idle', ['wide']),
     'poke': (f'{W}；指针依次悬停在五个盒子和地面上，再各点击一次，每次采证后移回空白处，与默认状态对比。', 'hover_click', ['wide']),
 }
@@ -63,7 +64,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -87,7 +88,7 @@ ev('1.1', '整页为纯黑色，没有渐变和纹理', '地面以外的页面�
 ev('1.2', '没有文字、按钮和其他元素', '页面上没有明显多余的内容，如标题、说明文字、按钮或另外的物体。盒子和地面自身多出的小装饰不影响本条。', PJ)
 ev('1.4', '整个场景在页面正中', '地面看得见的部分在页面中水平、竖直都大致居中；明显偏向一边或一角不满足。', PJ, 'three', members=['1280×900', '1920×1080', '500×800'])
 ev('1.5', '约占页面宽度的四分之三', '地面看得见的部分约占页面宽度的四分之三；不到一半，或铺到页面左右边缘不满足。', PJ)
-ev('1.5', '高度的不到一半', '地面看得见的部分的高度不到页面高度的一半；超过三分之二或不到四分之一不满足。', PJ)
+ev('1.5', '高度的不到一半', '地面看得见的部分的高度不到页面高度的一半；明显超过一半不满足。', PJ)
 ev('1.5', '每个大盒子的宽度约为页面宽度的二十分之一', '1280×900 下大盒子的宽度约为页面宽度的二十分之一；超过十分之一或不到四十分之一不满足。', P, target='boxes', key='box_w')
 ev('1.6', '页面更宽时，场景大小不变', '页面从 1280×900 变到 1920×1080 时，场景大小不变；跟着放大不满足。', P, 'xwide')
 ev('1.6', '页面更窄时，整个场景等比缩小', '页面变窄到 500×800 时，整个场景等比缩小，各部分的相对位置和比例不变；大小不变而被裁掉、只压缩一个方向或盒子散开不满足。', PJ, 'narrow')
@@ -95,13 +96,13 @@ ev('1.7', '不出现滚动条', '三个视口下都没有滚动条，也不能�
 
 req('SR-02', '视角与透视', 'scene.view', 'relation')
 ev('1.3', '从斜上方俯视', '视线从斜上方俯视场景：地面和盒子顶面都能看到，盒子的侧面也能看到；正俯视（看不到侧面）或平视（看不到顶面）不满足。', J)
-ev('1.3', '俯角约 30 度', '俯角约 30 度，盒子顶面在画面上是压扁的菱形，侧面的高度比顶面的高度大；顶面接近正方形或只剩一条线不满足。', PJ)
+ev('1.3', '俯角约 30 度', '俯角约 30 度，盒子顶面在画面上是压扁的菱形；顶面接近正方形或只剩一条线不满足。', PJ)
 ev('1.3+2.1+2.7+3.2+3.3', '近大远小明显', '场景有明显的近大远小，左下近、右上远：越往右上，地面两条长边靠得越近、盒子越小、盒子间距越小、圆点越小越密。没有近大远小或方向相反不满足。', PJ,
    members=['地面两条长边', '四个大盒子的大小', '盒子间距', '地面圆点'], key='persp')
 
 req('SR-03', '地面的形状与光照', 'floor', 'region')
 ev('2.1+1.2', '一块平整的长方形', '场景里有一块平整的长方形地面；没有地面，或地面是圆形、起伏的不满足。', PJ, key='floor')
-ev('2.1', '长约为宽的 2.5 倍', '地面是长条形，看得见的部分长约为宽的 2 倍以上（两端没入黑暗，全长看不到）；接近正方形不满足。', PJ)
+ev('2.1', '看得见的部分长约为宽的两倍', '地面看得见的部分是长条形，长约为宽的 2 倍（按地面上的实际长宽，不按截图上的外框）；接近正方形不满足。', PJ)
 ev('2.1+1.4', '长边从页面左下伸向右上', '地面的长边从页面左下伸向右上；水平、竖直或从左上伸向右下不满足。', PJ)
 ev('2.1', '没有厚度', '地面是一个平面，看不到侧边的厚度。', J)
 ev('2.1', '两条长边都是清晰的直线', '地面的两条长边都是笔直的；弯曲或锯齿状不满足。边缘与背景的明暗分界由 C13 判。', PJ, members=['上方长边', '下方长边'])
@@ -109,7 +110,7 @@ ev('2.1', '上方那条约上斜 12 度', '上方长边从左向右约上斜 12 
 ev('2.1', '下方那条约上斜 19 度', '下方长边从左向右约上斜 19 度；不到 12 度或超过 30 度不满足。', P)
 ev('2.2', '浅灰白色', '地面被照亮的部分是中性的浅灰白色；偏蓝、偏黄等明显有色彩的不满足。', PJ)
 ev('2.3', '最亮处接近白色', '地面最亮的地方接近白色；最亮处仍是中灰或更暗不满足。', PJ)
-ev('2.3', '在页面正中略偏上，位于黄色盒子和珊瑚红色盒子之间，更靠近珊瑚红色盒子', '地面最亮处在橙黄色盒子和珊瑚红色盒子之间，更靠近珊瑚红色盒子，大致在页面正中略偏上；在地面一端或别的盒子旁边不满足。', PJ)
+ev('2.3', '在页面正中略偏上，位于黄色盒子和珊瑚红色盒子之间，更靠近珊瑚红色盒子', '地面最亮处在橙黄色盒子和珊瑚红色盒子之间，更靠近珊瑚红色盒子；在地面一端或别的盒子旁边不满足。', PJ)
 ev('2.3', '从这里向四周均匀变暗', '地面从最亮处向四周逐渐变暗，经过中灰、深灰；整片一样亮、只朝一个方向变暗，或亮处边缘是一圈硬边不满足。', PJ, key='light')
 ev('2.4', '左端和右端都暗到与黑色背景融为一体，看不到地面的短边', '地面左右两端都暗到与黑色背景融为一体，看不到短边；短边清楚可见不满足。', PJ, members=['左端', '右端'], key='ends')
 ev('2.4', '两条长边的中段仍是灰色，与黑色背景的分界清楚', '两条长边的中段仍是灰色，与黑色背景的分界清楚；在到达长边之前就暗成黑色、看不出边缘不满足。', PJ, members=['上方长边', '下方长边'])
@@ -118,10 +119,10 @@ ev('2.4', '暗部的边界呈弧形', '地面两端没入黑暗的边界是弧�
 req('SR-04', '地面的圆点花纹', 'floor.dots', 'element')
 ev('2.5', '整片地面布满大小相同的浅色小圆点', '照亮的地面上布满小圆点；没有花纹，花纹是方格线、条纹，或圆点只在一小块区域不满足。', PJ, key='dots')
 ev('2.5', '大小相同', '圆点实际大小相同，画面上的大小差别只来自远近；大小混杂不满足。', J)
-ev('2.5', '直径约为大盒子宽度的五分之一', '圆点很小，直径约为大盒子宽度的五分之一；超过一半，或小到几乎看不见不满足。', PJ, 'zoom')
+ev('2.5', '圆点很小', '圆点很小，直径明显小于大盒子的边长；有边长的一半大，或小到看不见不满足。', PJ, 'zoom')
 ev('2.5', '边缘柔和', '圆点边缘柔和，向周围淡开；边缘是清晰的硬边不满足。', J, 'zoom')
 ev('2.5', '比周围地面亮', '圆点比周围的地面亮；是深色圆点或凹洞不满足。', PJ, 'zoom')
-ev('2.6', '同一行相邻两点的距离约等于一个大盒子的宽度', '圆点等距排列，同一行相邻两点的距离约等于一个大盒子的宽度；疏密不均，或间距不到一半、超过两倍不满足。', PJ, 'zoom')
+ev('2.6', '同一行相邻两点的距离约等于大盒子的边长', '圆点等距排列，同一行相邻两点的距离约等于大盒子的边长。和盒底同方向的边比，不和盒子看上去的宽度比；疏密不均，或间距不到边长的一半、超过两倍不满足。', PJ, 'zoom')
 ev('2.6', '每四个点围成的方格中央还有一个点，形成交错的点阵', '圆点排成交错的点阵：每四个点围成的方格中央还有一个点；只是普通的方格点阵或随机散点不满足。', J, 'zoom')
 ev('2.7', '圆点贴在地面上，看起来是扁的椭圆', '圆点贴在地面上，在画面上是压扁的椭圆；仍是正圆、像浮在画面上不满足。', J, 'zoom')
 ev('2.7', '随地面一起变暗，到两端看不见', '圆点随地面一起变暗，到两端看不见；在黑暗的两端仍明亮可见不满足。', PJ)
@@ -132,14 +133,14 @@ ev('3.1+5.3+5.4+5.5+6.1', '从左下到右上依次为橙黄色、珊瑚红色�
 ev('3.1', '沿地面长边方向排成一条直线', '四个大盒子排成一条直线，方向与地面长边一致；错落摆放、横排或与地面长边明显不平行不满足。', PJ)
 ev('3.1', '位于地面宽度的正中', '这一列盒子位于地面宽度的正中（按透视判，画面上离上方长边略近）；贴着一条长边不满足。', PJ)
 ev('3.2', '相邻两个大盒子的间距相等', '相邻两个大盒子的实际间距相等，画面上只因近大远小而逐渐变小；忽远忽近不满足。', PJ)
-ev('3.2', '中间空出约三个盒子的宽度', '相邻两个大盒子之间空出约三个盒子的宽度；紧挨着、不到一个半或超过五个盒子宽不满足。', PJ)
+ev('3.2', '中间的地面上还能再放下约三个同样的盒子', '按地面上的实际距离，相邻两个大盒子之间还能再放下约三个同样的盒子。因为斜着看，截图上的空隙只有盒子看上去宽度的 1 到 1.5 倍，这样的画面满足；几乎挨着，或空隙明显超过盒子看上去宽度的 3 倍不满足。', PJ)
 ev('3.3', '四个大盒子实际大小相同', '四个大盒子实际大小相同，画面上只因远近而略有差别；某个盒子明显大一号或小一号不满足。', PJ)
 
 req('SR-06', '盒子的朝向、可见面与立体明暗', 'boxes.form', 'element')
 ev('3.4+7.2', '所有盒子朝向一致，边与地面的边平行', '五个盒子（含小盒子）朝向一致，底边与地面的边平行；有盒子转了别的角度不满足。', PJ, 'zoom', members=['橙黄色盒子', '珊瑚红色盒子', '紫红色盒子', '深蓝紫色盒子', '小盒子'])
 ev('3.4', '每个盒子都有一条竖棱朝向观察者，能看到顶面、朝左下的侧面和朝右下的侧面', '每个盒子都有一条竖棱朝向观察者，能看到朝左下和朝右下的两个侧面；合着的盒子还能看到顶面。只看到一个侧面，或只是平面方块不满足。', J, 'zoom', members=['橙黄色盒子', '珊瑚红色盒子', '紫红色盒子', '深蓝紫色盒子', '小盒子'])
 ev('3.5', '橙黄色盒子朝右下的侧面约为朝左下侧面的 2 倍宽', '画面上，越靠左的盒子，朝右下的侧面比朝左下的侧面宽得越多；左边的盒子两面差不多宽，或朝左下的更宽不满足。', PJ, 'zoom')
-ev('3.5', '最右边的盒子两个侧面差不多宽', '画面上，最右边盒子的两个侧面差不多宽；一面明显是另一面的 1.5 倍以上不满足。', PJ, 'zoom')
+ev('3.5', '最右边的盒子两个侧面差不多宽', '画面上，最右边盒子的两个侧面差不多宽；一面明显比另一面宽不满足。', PJ, 'zoom')
 ev('3.6', '橙黄色盒子的竖棱在画面上接近竖直', '橙黄色盒子的竖棱在画面上接近竖直；明显歪斜不满足。', PJ, 'zoom')
 ev('3.6', '最右边的盒子上端向右歪约 10 度', '画面上，越往右的盒子看上去越向右歪；都完全直立，或向左歪不满足。不判具体角度。', PJ, 'zoom')
 ev('3.7', '棱角分明，没有圆角', '盒子棱角分明；有明显圆角不满足。', J, 'zoom', members=['橙黄色盒子', '珊瑚红色盒子', '紫红色盒子', '深蓝紫色盒子', '小盒子'])
@@ -209,6 +210,24 @@ STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
 
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for r in R:
+    for e in r['mandatory_evidence']:
+        paras, quote, basis = FS[f"{r['id']}.{e['id']}"]
+        paras, parts = paras.split('+'), quote.split('；；')
+        assert all(any(q in PARA[x] for x in paras) for q in parts), (r['id'], e['id'])
+        e['source_refs'] = paras
+        e['source_quote'] = '；'.join(parts)
+        e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+        e['source_basis'] = '推断：' + basis if basis else '明确写出'
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
+
 
 def ids(rid, *skip):
     return [k for k in EV if k.startswith(rid + '.') and k not in skip]
@@ -248,7 +267,7 @@ SECTION = {'M1': {'1', 'M1'}, 'M2': {'2', '4'}, 'M3': {'3', '5', '6', '7'}}
 for m in MODULES:
     for q in R:
         if q['id'] in m['requirements']:
-            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
+            assert all(e['input_full_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -256,16 +275,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-258',
     'tier': 'T1',
-    'rule_status': 'DRAFT_STEP2_APPROVED_NOT_FROZEN',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，开始第二步”）。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_CONSISTENCY_REVIEWED_NOT_FROZEN',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '用户 2026-12-27 通过第一步（“通过，开始第二步”）。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': '每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 只用于第四步核对和评测前的自测，不作要求来源。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -328,7 +347,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+                     'checked': ['source quotes are literal substrings of the final input.json paragraphs', 'step-4 consistency review against GT renders (user: 都按清单改)', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -341,9 +360,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input 段落 | 来源 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {('推断：' if e['source_basis'] != '明确写出' else '') + e['source_quote'] + ('（' + e['source_basis'][3:] + '）' if e['source_basis'] != '明确写出' else '')} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:
