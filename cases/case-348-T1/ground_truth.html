@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+  
+  <title>Interactive Cardboard Box (CSS 3D)</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}table{border-collapse:collapse;border-spacing:0}
+</style>
+
+  
+  
+<style>
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--depth-size: 190px;
+	--height-size: 260px;
+	--width-size: 260px;
+	--rotate-deg-y: 45deg;
+	--rotate-deg-z: -35deg;
+	--rotate-open: 120deg;
+	--tape-size: 18px;
+
+	--color-text: #65331a;
+
+	--color-brown-1: #ca915c;
+	--color-brown-2: #a6704e;
+	--color-brown-3: #9c6642;
+	--color-brown-outer-flaps: #e7bb8a;
+	--color-brown-inner-flaps: #dca270;
+
+	--color-bg-1: #d4e4e4;
+	--color-bg-2: #e5baa9;
+}
+
+body {
+	width: 100%;
+	height: 100vh;
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	flex-direction: column;
+	font-size: 30px;
+	background: var(--color-bg-1);
+	position: relative;
+}
+
+body:after {
+	content: "";
+	position: absolute;
+	right: 0;
+	z-index: -1;
+	width: 10%;
+	height: 0;
+	bottom: 0;
+	border-bottom: 100vh solid var(--color-bg-2);
+	border-left: 100vw solid transparent;
+}
+
+.container {
+	flex: 1;
+	display: flex;
+	width: 100%;
+	justify-content: center;
+	align-items: flex-end;
+	padding-bottom: calc(var(--tape-size) * 2);
+	z-index: 100;
+}
+
+.box {
+	perspective: 1000px;
+	filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+span svg {
+	color: var(--color-text);
+}
+
+.base {
+	width: var(--width-size);
+	height: var(--depth-size);
+	background: var(--color-brown-3);
+	transform-style: preserve-3d;
+	transform-origin: center center;
+	transform: rotateX(var(--rotate-deg-y)) rotateZ(var(--rotate-deg-z));
+	position: relative;
+}
+
+.base .back {
+	width: var(--width-size);
+	height: var(--height-size);
+	background: var(--color-brown-2);
+	transform-origin: top center;
+	transform: rotateX(90deg);
+	position: absolute;
+	transform-style: preserve-3d;
+}
+
+.base .right {
+	width: var(--height-size);
+	height: var(--depth-size);
+	background: var(--color-brown-1);
+	transform-origin: right center;
+	position: absolute;
+	right: 0;
+	transform: rotateY(90deg);
+	transform-style: preserve-3d;
+}
+
+.base .left {
+	width: var(--height-size);
+	height: var(--depth-size);
+	background: var(--color-brown-1);
+	transform-origin: left center;
+	position: absolute;
+	left: 0;
+	transform: rotateY(-90deg);
+	transform-style: preserve-3d;
+}
+
+.base .front {
+	width: var(--width-size);
+	height: var(--height-size);
+	background: var(--color-brown-2);
+	transform-origin: bottom center;
+	bottom: 0;
+	transform: rotateX(-90deg);
+	position: absolute;
+	transform-style: preserve-3d;
+}
+
+.outer-flap {
+	width: var(--width-size);
+	height: calc(var(--depth-size) / 2);
+	background: var(--color-brown-outer-flaps);
+	position: absolute;
+	transform-origin: top center;
+	transform-style: preserve-3d;
+	top: 0;
+}
+
+.outer-flap.blue {
+	transform: translateZ(var(--height-size)) rotateX(var(--rotate-open));
+}
+
+.outer-flap.pink {
+	transform: translateZ(var(--height-size)) translateY(var(--depth-size))
+		scaleY(-1) rotateX(var(--rotate-open));
+}
+
+.outer-flap:before,
+.left:before,
+.right:before,
+.back:before {
+	content: "";
+	position: absolute;
+	background: rgba(255, 255, 255, 0.4);
+}
+
+.outer-flap:before,
+.back:before {
+	width: var(--width-size);
+	bottom: 0;
+	transform: translateZ(1px);
+	height: var(--tape-size);
+}
+
+.left:before,
+.right:before {
+	transform: translateY(calc(var(--tape-size) * -1)) translateZ(1px);
+	width: calc(var(--height-size) / 2.5);
+	min-width: 60px;
+	height: calc(var(--tape-size) * 2);
+	top: 50%;
+}
+
+.left:before {
+	right: 0;
+}
+
+.right:before {
+	left: 0;
+}
+
+.back:before {
+	content: "|| |||| || || |";
+	letter-spacing: -1px;
+	width: 40px;
+	margin: calc(var(--tape-size) * 0.6);
+	background: rgba(255, 255, 255, 0.7);
+	transform-origin: bottom left;
+	transform: rotate(-8deg);
+	font-size: 16px;
+	line-height: 1;
+	font-size: normal;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: #000;
+	transform: translateZ(1px);
+}
+
+.inner-flap {
+	height: var(--depth-size);
+	width: var(--height-size);
+	max-width: 40%;
+	position: absolute;
+	background: var(--color-brown-inner-flaps);
+}
+
+.inner-flap.green {
+	transform: translateZ(calc(var(--height-size) - 1px))
+		rotateY(calc(var(--rotate-open) * -0.3));
+	transform-origin: right center;
+	right: 0;
+}
+
+.inner-flap.purple {
+	transform: translateZ(calc(var(--height-size) - 1px))
+		rotateY(calc(var(--rotate-open) * 0.3));
+	transform-origin: left center;
+	left: 0;
+}
+
+.front {
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-end;
+	flex-wrap: wrap;
+}
+
+.front .warnings {
+	display: flex;
+	flex-direction: row;
+	margin: calc(var(--tape-size) * 0.5);
+	transform: translateZ(1px);
+}
+
+.front .warnings span {
+	width: calc(var(--tape-size) * 1.8);
+	height: calc(var(--tape-size) * 1.8);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: 2px solid var(--color-text);
+	margin: calc(var(--tape-size) * 0.2);
+	border-radius: 3px;
+}
+
+.front .warnings span svg {
+	fill: currentColor;
+	width: calc(var(--tape-size) * 1.25);
+	height: calc(var(--tape-size) * 1.25);
+}
+
+.back span {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	transform: translateZ(1px) scale(-1);
+	position: absolute;
+	fill: currentColor;
+	color: var(--color-text);
+	font-family: sans-serif;
+	font-weight: bold;
+	font-size: calc(var(--tape-size) * 0.5);
+	top: 0;
+	right: 0;
+	margin: calc(var(--tape-size) * 0.8);
+	text-transform: uppercase;
+}
+
+.back span svg {
+	width: calc(var(--tape-size) * 2);
+	height: calc(var(--tape-size) * 2);
+	margin-bottom: calc(var(--tape-size) * 0.25);
+}
+
+.right,
+.left {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.left span.upside {
+	transform: rotate(90deg);
+	left: 0;
+}
+
+span.upside {
+	transform: translateZ(1px) rotate(-90deg);
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: calc(var(--depth-size) - calc(var(--tape-size) * 2));
+	padding: calc(var(--tape-size) * 1) 0;
+	text-align: center;
+	white-space: nowrap;
+	color: var(--color-text);
+	font-size: calc(var(--depth-size) * 0.11);
+	font-family: sans-serif;
+	font-weight: bold;
+	line-height: 2.5;
+}
+
+span.upside svg {
+	fill: currentColor;
+	width: calc(var(--tape-size) * 2);
+	height: calc(var(--tape-size) * 2);
+}
+
+.weight {
+	--color-weight: rgba(255, 255, 255, 0.7);
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: column;
+}
+
+.weight > span.icon {
+	width: 60px;
+	height: 60px;
+	position: relative;
+	align-items: flex-end;
+}
+
+.weight > span.icon > svg {
+	position: absolute;
+	fill: var(--color-weight);
+	width: 100%;
+	height: 100%;
+}
+
+/* 窄屏等比缩小 */
+@media (max-width: 449px) {
+  .container {
+    zoom: calc(100vw / 450px);
+  }
+}
+
+/* 滑杆区删掉后，纸箱留在原来的高度 */
+.container {
+  padding-bottom: calc(var(--tape-size) * 2 + 308px);
+}
+</style>
+
+  
+</head>
+
+<body>
+  <!-- #CodePenChallenge: Lightness -->
+
+<div class="container">
+	<div class="box">
+		<div class="base">
+			<div class="outer-flap blue"></div>
+			<div class="outer-flap pink"></div>
+			<div class="inner-flap green"></div>
+			<div class="inner-flap purple"></div>
+			<div class="back blue">
+				<span id="recycle">
+					<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+						<path d="M184.561 261.903c3.232 13.997-12.123 24.635-24.068 17.168l-40.736-25.455-50.867 81.402C55.606 356.273 70.96 384 96.012 384H148c6.627 0 12 5.373 12 12v40c0 6.627-5.373 12-12 12H96.115c-75.334 0-121.302-83.048-81.408-146.88l50.822-81.388-40.725-25.448c-12.081-7.547-8.966-25.961 4.879-29.158l110.237-25.45c8.611-1.988 17.201 3.381 19.189 11.99l25.452 110.237zm98.561-182.915l41.289 66.076-40.74 25.457c-12.051 7.528-9 25.953 4.879 29.158l110.237 25.45c8.672 1.999 17.215-3.438 19.189-11.99l25.45-110.237c3.197-13.844-11.99-24.719-24.068-17.168l-40.687 25.424-41.263-66.082c-37.521-60.033-125.209-60.171-162.816 0l-17.963 28.766c-3.51 5.62-1.8 13.021 3.82 16.533l33.919 21.195c5.62 3.512 13.024 1.803 16.536-3.817l17.961-28.743c12.712-20.341 41.973-19.676 54.257-.022zM497.288 301.12l-27.515-44.065c-3.511-5.623-10.916-7.334-16.538-3.821l-33.861 21.159c-5.62 3.512-7.33 10.915-3.818 16.536l27.564 44.112c13.257 21.211-2.057 48.96-27.136 48.96H320V336.02c0-14.213-17.242-21.383-27.313-11.313l-80 79.981c-6.249 6.248-6.249 16.379 0 22.627l80 79.989C302.689 517.308 320 510.3 320 495.989V448h95.88c75.274 0 121.335-82.997 81.408-146.88z"></path>
+					</svg>
+					Recycle
+				</span>
+			</div>
+			<div class="right">
+				<span class="upside">
+					<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+						<path fill="currentColor" d="M416 32H32C14.3 32 0 46.3 0 64v384c0 17.7 14.3 32 32 32h384c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32zM57.8 179l64-80c3-3.8 9.5-3.8 12.5 0l64 80c4.2 5.2.4 13-6.2 13h-32v112c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V192H64c-6.7 0-10.4-7.8-6.2-13zM384 408c0 4.4-3.6 8-8 8H72c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h304c4.4 0 8 3.6 8 8v16zm0-216h-32v112c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V192h-32c-6.7 0-10.4-7.8-6.2-13l64-80c3-3.8 9.5-3.8 12.5 0l64 80c4.1 5.2.4 13-6.3 13z"></path>
+					</svg>
+					THIS SIDE UP
+				</span>
+			</div>
+			<div class="left"><span class="upside">
+					<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+						<path fill="currentColor" d="M416 32H32C14.3 32 0 46.3 0 64v384c0 17.7 14.3 32 32 32h384c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32zM57.8 179l64-80c3-3.8 9.5-3.8 12.5 0l64 80c4.2 5.2.4 13-6.2 13h-32v112c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V192H64c-6.7 0-10.4-7.8-6.2-13zM384 408c0 4.4-3.6 8-8 8H72c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h304c4.4 0 8 3.6 8 8v16zm0-216h-32v112c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16V192h-32c-6.7 0-10.4-7.8-6.2-13l64-80c3-3.8 9.5-3.8 12.5 0l64 80c4.1 5.2.4 13-6.3 13z"></path>
+					</svg>
+					THIS SIDE UP
+				</span></div>
+			<div class="front">
+				<div class="warnings">
+					<span>
+						<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 512">
+							<path d="M216 464h-48V348.54c72.6-12.52 126.31-78.75 119.4-155.88L271.45 14.55C270.71 6.31 263.9 0 255.74 0H32.26c-8.15 0-14.97 6.31-15.7 14.55L.6 192.66C-6.31 269.79 47.4 336.03 120 348.54V464H72c-22.09 0-40 17.91-40 40 0 4.42 3.58 8 8 8h208c4.42 0 8-3.58 8-8 0-22.09-17.91-40-40-40zm-85.01-161.73c-51.16-7.1-87.28-52.88-82.58-105.33L61.75 48h164.5l13.34 148.94c4.7 52.45-31.42 98.23-82.58 105.33h-26.02z"></path>
+						</svg>
+					</span>
+
+					<span id="heavy">
+						<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+							<path d="M294.2 277.7c18 5 34.7 13.4 49.5 24.7l161.5-53.8c8.4-2.8 12.9-11.9 10.1-20.2L454.9 47.2c-2.8-8.4-11.9-12.9-20.2-10.1l-61.1 20.4 33.1 99.4L346 177l-33.1-99.4-61.6 20.5c-8.4 2.8-12.9 11.9-10.1 20.2l53 159.4zm281 48.7L565 296c-2.8-8.4-11.9-12.9-20.2-10.1l-213.5 71.2c-17.2-22-43.6-36.4-73.5-37L158.4 21.9C154 8.8 141.8 0 128 0H16C7.2 0 0 7.2 0 16v32c0 8.8 7.2 16 16 16h88.9l92.2 276.7c-26.1 20.4-41.7 53.6-36 90.5 6.1 39.4 37.9 72.3 77.3 79.2 60.2 10.7 112.3-34.8 113.4-92.6l213.3-71.2c8.3-2.8 12.9-11.8 10.1-20.2zM256 464c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48z"></path>
+						</svg>
+					</span>
+					<span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+							<path d="M575.2 253.8C546.3 132.5 434.3 57.7 312 48.9V24c0-13.3-10.7-24-24-24s-24 10.7-24 24v24.9C142.1 57.6 30.5 131.8.8 253.7c-5.9 23.6 22.3 43.8 43.6 25.5l.5-.4c49.2-45.8 89.5-28.1 125.3 27.7 11.3 17.8 34.8 16.9 45.6 0 13.5-20.9 27.6-40.2 48.2-48.8V440c0 13.2-10.8 24-24 24-10.2 0-19.3-6.4-22.7-16-4.4-12.5-18.1-19-30.6-14.6s-19 18.1-14.6 30.6c10.2 28.7 37.4 48 67.9 48 39.7 0 72-32.3 72-72V258c25.9 10.8 38 32.6 48.2 48.5 10.8 16.9 34.2 17.8 45.6 0 36.2-56 76.6-73.1 125.4-27.7l.5.4c21.1 18.2 49.3-1.7 43.5-25.4zm-191.4 1.5c-24-30-56.8-50.3-95.8-50.3-39.4 0-69.7 18.7-94.6 49.9-35.7-44.3-82.8-57.1-122.7-46.8C115 134.8 202 96 288 96c85.6 0 173.8 39 217.8 112.8-47.9-13.8-89.8 8.1-122 46.5z"></path>
+						</svg></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+  
+</body>
+
+</html>

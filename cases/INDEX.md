@@ -59,7 +59,7 @@
 | [case-286-T2](case-286-T2/) | T2 | [regme__rNeQEm](https://codepen.io/regme/pen/rNeQEm) | 字符户型／墙线阴影 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-287-T2](case-287-T2/) | T2 | [Derzone__EdOmWm](https://codepen.io/Derzone/pen/EdOmWm) | 等轴楼层／抽片分离 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-288-T2](case-288-T2/) | T2 | [Webmassa__dOvxqN](https://codepen.io/Webmassa/pen/dOvxqN) | 彩色住宅规划／倾斜俯视 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-289-T3](case-289-T3/) | T3 | [davidkpiano__xLKBpM](https://codepen.io/davidkpiano/pen/xLKBpM) | 可变房间／立面重排 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-289-T1](case-289-T1/) | T1 | [davidkpiano__xLKBpM](https://codepen.io/davidkpiano/pen/xLKBpM) | 可变房间／立面重排 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T3 改为 T1（按 GT 重新判定） |
 | [case-290-T1](case-290-T1/) | T1 | [gwenduling__bGNKwLe](https://codepen.io/gwenduling/pen/bGNKwLe) | 双层户型／家具墙体 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-291-T1](case-291-T1/) | T1 | [adevandry__dyjQopP](https://codepen.io/adevandry/pen/dyjQopP) | 沙漠远近层／岩峰遮日 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-292-T1](case-292-T1/) | T1 | [bteare__GbRJwo](https://codepen.io/bteare/pen/GbRJwo) | 三盆多肉／盆缘遮挡 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
@@ -82,7 +82,7 @@
 | [case-309-T3](case-309-T3/) | T3 | [MackFitz__bGZxQjw](https://codepen.io/MackFitz/pen/bGZxQjw) | 扭转曲面／三角拼片 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-310-T1](case-310-T1/) | T1 | [YusukeNakaya__NyrqmZ](https://codepen.io/YusukeNakaya/pen/NyrqmZ) | 半透明链节／双圈螺旋 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-311-T1](case-311-T1/) | T1 | [grantjenkins__PoQvPNR](https://codepen.io/grantjenkins/pen/PoQvPNR) | 风车叶轮／遮挡塔身 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-312-T3](case-312-T3/) | T3 | [itsnorbat__GpqqZG](https://codepen.io/itsnorbat/pen/GpqqZG) | 三向厚带编织／三角镂空 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-312-T1](case-312-T1/) | T1 | [itsnorbat__GpqqZG](https://codepen.io/itsnorbat/pen/GpqqZG) | 三向厚带编织／三角镂空 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T3 改为 T1（按 GT 重新判定） |
 | [case-313-T1](case-313-T1/) | T1 | [iwebstudent18__LKmJmL](https://codepen.io/iwebstudent18/pen/LKmJmL) | 双柱门廊／发光祭台 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-314-T1](case-314-T1/) | T1 | [josetxu__MWRgLjM](https://codepen.io/josetxu/pen/MWRgLjM) | 唱盘／拾音臂叠压 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-315-T1](case-315-T1/) | T1 | [josetxu__OJQpKRK](https://codepen.io/josetxu/pen/OJQpKRK) | 木条穿插／榫口厚度 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
@@ -94,7 +94,7 @@
 | [case-321-T2](case-321-T2/) | T2 | [jh3y__JjEegBK](https://codepen.io/jh3y/pen/JjEegBK) | 打印机机壳／嵌槽与托盘 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-322-T1](case-322-T1/) | T1 | [mbechara__RwXXoZr](https://codepen.io/mbechara/pen/RwXXoZr) | 机器人前臂／遮挡胸板 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-323-T1](case-323-T1/) | T1 | [ryanindustries8__oEpEaZ](https://codepen.io/ryanindustries8/pen/oEpEaZ) | 剧院壁灯／叠层透光 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-324-T3](case-324-T3/) | T3 | [GeorgePark__MqVoYP](https://codepen.io/GeorgePark/pen/MqVoYP) | 纸片小镇／滑块转向 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-324-T1](case-324-T1/) | T1 | [GeorgePark__MqVoYP](https://codepen.io/GeorgePark/pen/MqVoYP) | 纸片小镇／道路围合街区 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T3 改为 T1（按 GT 重新判定） |
 | [case-325-T2](case-325-T2/) | T2 | [alexanderisora__QEZBaE](https://codepen.io/alexanderisora/pen/QEZBaE) | 输送带／机壳遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-326-T1](case-326-T1/) | T1 | [thelittleblacksmith__jVLdEz](https://codepen.io/thelittleblacksmith/pen/jVLdEz) | 夜间列车／拱桥压边 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-327-T1](case-327-T1/) | T1 | [viktorkovalenko__OJxVRLB](https://codepen.io/viktorkovalenko/pen/OJxVRLB) | 笔记本铰链／拖转视角 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
@@ -118,7 +118,7 @@
 | [case-345-T3](case-345-T3/) | T3 | [YusukeNakaya__ZadZxL](https://codepen.io/YusukeNakaya/pen/ZadZxL) | 车门前盖／打开露舱 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-346-T2](case-346-T2/) | T2 | [josetxu__zYzOwMw](https://codepen.io/josetxu/pen/zYzOwMw) | 悬空框架／不可能阶梯 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-347-T2](case-347-T2/) | T2 | [nishigaba__PJaQNg](https://codepen.io/nishigaba/pen/PJaQNg) | 等轴积木／悬停单块升起 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-348-T3](case-348-T3/) | T3 | [JapperCat__ZEMVbMJ](https://codepen.io/JapperCat/pen/ZEMVbMJ) | 纸箱翻盖／角度滑杆／内壁显露 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-348-T1](case-348-T1/) | T1 | [JapperCat__ZEMVbMJ](https://codepen.io/JapperCat/pen/ZEMVbMJ) | 纸箱翻盖／内壁显露 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T3 改为 T1（按 GT 重新判定） |
 | [case-349-T1](case-349-T1/) | T1 | [alvaromontoro__vEKXxEX](https://codepen.io/alvaromontoro/pen/vEKXxEX) | 方块彭罗斯三角／端点叠遮／等轴错觉 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-350-T1](case-350-T1/) | T1 | [nwoye-ezekiel__ZEdBwvV](https://codepen.io/nwoye-ezekiel/pen/ZEdBwvV) | 浮岛城塔／屋顶遮挡／台阶门洞 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-351-T3](case-351-T3/) | T3 | [pehaa__ExjzwKy](https://codepen.io/pehaa/pen/ExjzwKy) | 森林解构／灌木遮熊／部件散开 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
@@ -131,7 +131,7 @@
 | [case-358-T1](case-358-T1/) | T1 | [hexagoncircle__zYrmVqb](https://codepen.io/hexagoncircle/pen/zYrmVqb) | 雨窗纱帘／透明纹理／窗台前景 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-359-T1](case-359-T1/) | T1 | [pyxofy__abMVewa](https://codepen.io/pyxofy/pen/abMVewa) | 航天飞机／储箱遮挡／双层烟幕 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-360-T1](case-360-T1/) | T1 | [Arthega__vYvggxj](https://codepen.io/Arthega/pen/vYvggxj) | 旋转金属戒环／内壁高光／独立环孔 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-361-T3](case-361-T3/) | T3 | [josetxu__xxmyPJo](https://codepen.io/josetxu/pen/xxmyPJo) | 科幻舱门／交错门缝／走廊纵深 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-361-T1](case-361-T1/) | T1 | [josetxu__xxmyPJo](https://codepen.io/josetxu/pen/xxmyPJo) | 科幻舱门／交错门缝／走廊纵深 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T3 改为 T1（按 GT 重新判定） |
 | [case-362-T1](case-362-T1/) | T1 | [peterwestendorp__DbwoyV](https://codepen.io/peterwestendorp/pen/DbwoyV) | 发光隧道／离散环段／径向纵深 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-363-T1](case-363-T1/) | T1 | [DanGasson__ZMWmNJ](https://codepen.io/DanGasson/pen/ZMWmNJ) | 复古双镜头／同轴镜桶／侧边齿轮 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-364-T1](case-364-T1/) | T1 | [Jordan__nQgYjv](https://codepen.io/Jordan/pen/nQgYjv) | 等轴断墙／墙体开口／内外间距 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
