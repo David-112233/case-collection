@@ -1,13 +1,11 @@
 """Where every condition of eval_rules.json comes from in the condensed input.json (step 3 check, used by step 4).
 FS[evidence id] = (paragraph, literal quote, basis). Paragraphs: F1-F11 functional_requirements, M1 motion_constraints.
 Quote parts joined by '；；' each occur literally in that paragraph (several paragraphs are joined by '+').
-basis is None when the fact is written out, otherwise the inference. LOOSER: input.json now says it more loosely than the
-condition; relax the condition in step 4 if the user agrees.
+basis is None when the fact is written out, otherwise the inference.
 Check: python cases/case-258-T1/rules_drafts/manual_v1/final_sources.py"""
 import json
 from pathlib import Path
 
-LOOSER = ['SR-06.C3', 'SR-06.C4', 'SR-06.C7']
 FS = {}
 
 
@@ -32,8 +30,8 @@ add('SR-04', [(1, 'F5', '布满一样大的浅色小圆点'), (2, 'F5', '一样�
 add('SR-05', [(1, 'F1', '四个一样大的大盒子'), (2, 'F7', '从左下到右上依次是鲜亮的橙黄色、鲜亮的珊瑚红色、偏暗的紫红色、接近黑色的深蓝紫色'), (3, 'F7', '沿着地面的长边方向排成一条直线'),
               (4, 'F7', '在地面宽度的正中'), (5, 'F7', '间隔都相等'), (6, 'F7', '相邻两个之间空出大约三个盒子的宽度'), (7, 'F1', '四个一样大的大盒子')])
 add('SR-06', [(1, 'F8', '朝向一致，边和地面的边平行'), (2, 'F8', '都有一条竖棱朝着我们，能看到左下和右下两个侧面'),
-              ([3, 4], 'F8', '越靠左的盒子，右下那面看上去比左下那面宽得越多'), (5, 'F8', '到最右边的盒子两面就差不多宽了'), (6, 'F8', '橙黄色盒子看上去是直立的'), (7, 'F8', '越往右的盒子看上去越向右歪'),
-              (8, 'F8', '棱角分明'), (9, 'F8', '每个盒子只有一种颜色'), (10, 'F8', '三个面的亮度差不多'), (11, 'F8', '每个面都是中间最亮，靠近边缘柔和地暗下去')])
+              (3, 'F8', '越靠左的盒子，右下那面看上去比左下那面宽得越多'), (4, 'F8', '到最右边的盒子两面就差不多宽了'), (5, 'F8', '橙黄色盒子看上去是直立的'), (6, 'F8', '越往右的盒子看上去越向右歪'),
+              (7, 'F8', '棱角分明'), (8, 'F8', '每个盒子只有一种颜色'), (9, 'F8', '三个面的亮度差不多'), (10, 'F8', '每个面都是中间最亮，靠近边缘柔和地暗下去')])
 add('SR-07', [(1, 'F9', '三个盒子都是正方体'), (2, 'F9', '盖得严严实实'), (3, 'F9', '两个侧面的正中都有一道横着的柔和暗带'), (4, 'F9', '盒身和盒盖一样高，所以两个侧面的正中'), (5, 'F9', '柔和暗带'),
               (6, 'F7', '鲜亮的珊瑚红色'), (7, 'F7', '偏暗的紫红色'), (8, 'F7', '接近黑色的深蓝紫色'), (9, 'F7', '仍然能看清它的轮廓和三个面')])
 add('SR-08', [(1, 'F10', '橙黄色的盒子打开着；；盒盖是'), (2, 'F7', '橙黄色的在页面中央偏左'), (3, 'F7+F10', '鲜亮的橙黄色；；里外都是橙黄色'), (4, 'F10', '盒身是没有顶的方盒'),
@@ -61,5 +59,5 @@ if __name__ == '__main__':
     rules = json.loads((case / 'rules_drafts/manual_v1/eval_rules.json').read_text(encoding='utf-8'))
     EV = {f"{r['id']}.{e['id']}": e for r in rules['static_requirements'] + rules['dynamic_requirements'] for e in r['mandatory_evidence']}
     bad = [k for k, (p, q, b) in FS.items() if not all(any(x in PARA[y] for y in p.split('+')) for x in q.split('；；'))]
-    print('conditions', len(EV), 'with source', len(FS), 'inferred', [k for k, v in FS.items() if v[2]], 'looser', LOOSER)
+    print('conditions', len(EV), 'with source', len(FS), 'inferred', [k for k, v in FS.items() if v[2]])
     print('quote not found:', bad, '| no source:', [k for k in EV if k not in FS], '| extra:', [k for k in FS if k not in EV])
