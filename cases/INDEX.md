@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 46，rules_draft 1，input_draft 3，reported 19
+阶段分布：gt_ready 50，rules_draft 1，input_draft 3，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -75,3 +75,7 @@
 | [case-302-T3](case-302-T3/) | T3 | [josetxu__OJmZxzX](https://codepen.io/josetxu/pen/OJmZxzX) | 厚金属五环／交错／材质切换 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-303-T1](case-303-T1/) | T1 | [thebabydino__bGxGOod](https://codepen.io/thebabydino/pen/bGxGOod) | 透明斜切面／立方体穿插 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-304-T3](case-304-T3/) | T3 | [tonkec__eREBqr](https://codepen.io/tonkec/pen/eREBqr) | 冰箱翻门／多层货架 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-305-T1](case-305-T1/) | T1 | [vuild__GXLXjQ](https://codepen.io/vuild/pen/GXLXjQ) | 挂钟叠盘／窗框／壁灯 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-306-T1](case-306-T1/) | T1 | [UMi101618__BarNVNY](https://codepen.io/UMi101618/pen/BarNVNY) | 剪纸鱼池／内凹色阶 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-307-T2](case-307-T2/) | T2 | [codekote__XOexgV](https://codepen.io/codekote/pen/XOexgV) | 落日卡片／山脊遮日 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-308-T1](case-308-T1/) | T1 | [josetxu__PoaQMgO](https://codepen.io/josetxu/pen/PoaQMgO) | 不可能瀑布／交错水槽 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
