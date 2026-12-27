@@ -1,6 +1,7 @@
 """Conservative case-257 program proofs before Light Judge.
 
-Adapted from case-254 (same transform interface, J1 slot replacement and subprocess probe case_page_facts.py).
+The transform interface and the J1 slot replacement are the ones every R02 case uses; what is measured and the limits
+are written for this case's SR-01.
 decide_row() returns PASS/FAIL only when the pixel measurement is certain; anything else keeps the row on its
 Judge route, and missing evidence never becomes FAIL.
 

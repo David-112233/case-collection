@@ -1,4 +1,4 @@
-"""Local directed checks for case-257 program proofs and the content-area zoom (0 API). Structure from case-254.
+"""Local directed checks for case-257 program proofs and the images sent to the Judge (0 API).
 
 Runs the probe on GT and on synthetic mutations of GT written to a temporary directory; never reads
 model outputs. Mutations edit GT text only to build the synthetic pages; the probe never uses class names.
@@ -13,8 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CASE = HERE.parents[1]
 ROOT = HERE.parents[5]
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(HERE), str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
 import case_program_proofs as proofs
 
 IDS = sorted(proofs.PROGRAM_IDS)
@@ -81,56 +80,79 @@ for name, (html, expected) in cases.items():
     ok &= match
     report[name] = {"got": got, "expected": expected, "match": match, "facts": facts}
 
-# content-area zoom on the GT screenshots
+# Images and text sent to the Judge, on GT and on pages with overflow that is hidden or reachable
 import light_content_zoom as zoom
+import detail_views
 from PIL import Image
 import swiftshader_launch
 swiftshader_launch.install()
 from playwright.sync_api import sync_playwright
-from build_light_plan import RUNTIME_KEYS
-settings = RUNTIME_KEYS["case_content_zoom"]
-work = Path(tempfile.mkdtemp(prefix="c257z_"))
-with sync_playwright() as pw:
-    b = pw.chromium.launch(channel="chromium", headless=True)
-    for key, vp in proofs.VIEWPORTS.items():
-        page = b.new_page(viewport=vp, device_scale_factor=1)
-        page.goto((CASE / "ground_truth.html").resolve().as_uri()); page.wait_for_timeout(800)
-        page.screenshot(path=str(work / (key + ".png")), full_page=True); page.close()
-        with Image.open(work / (key + ".png")) as im:
-            box = zoom.content_box(im, settings["tolerance"], settings["margin_px"])
-            share = (box[2] - box[0]) * (box[3] - box[1]) / (im.width * im.height)
-        report["zoom_box_gt_" + key] = {"box": box, "area_share": round(share, 4)}
-        ok &= share <= settings["max_area_share"] and max(box[2] - box[0], box[3] - box[1]) * settings["scale"] <= settings["max_side_px"]
-    b.close()
-# Images sent to the Judge: the overflow a page hides must be cut off, reachable overflow must stay
+import judge_notes
+from build_light_plan import MIRRORED_NOTE, RUNTIME_KEYS, mirrored_notes
+
+work = Path(tempfile.mkdtemp(prefix="c257v_"))
 zoom._ORIGINAL = lambda request, directory, config: request["assets"]
+SENT = {**RUNTIME_KEYS, "light_asset_directory": str(work / "sent")}
+PAGES = {"gt": {"wide": [1280, 916], "narrow": [500, 816]}, "hidden_overflow": {"wide": [1280, 900], "narrow": [500, 800]},
+         "reachable_overflow": {"wide": [1640, 1200], "narrow": [860, 1100]}}
+shots = {}
 with sync_playwright() as pw:
     b = pw.chromium.launch(channel="chromium", headless=True)
-    for name, page_sizes in (("gt", {"wide": [1280, 916], "narrow": [500, 816]}),
-                             ("hidden_overflow", {"wide": [1280, 900], "narrow": [500, 800]}),
-                             ("reachable_overflow", {"wide": [1640, 1200], "narrow": [860, 1100]})):
+    for name, sizes in PAGES.items():
         (work / (name + ".html")).write_text(cases[name][0], encoding="utf-8")
-        zoom.install({"case_content_zoom": settings}, work / (name + ".html"))
-        samples, assets = [], []
-        for state in page_sizes:
+        for state in sizes:
             page = b.new_page(viewport=proofs.VIEWPORTS[state], device_scale_factor=1)
             page.goto((work / (name + ".html")).as_uri()); page.wait_for_timeout(500)
             shot = work / f"{name}-{state}.png"
             page.screenshot(path=str(shot), full_page=True); page.close()
-            assets.append({"asset_id": "doc-" + state, "kind": "document_context", "sample_id": state, "path": shot.name,
-                           "absolute_path": str(shot), "sha256": zoom.sha(shot)})
-            samples.append({"sample_id": state, "state_templates": [state], "asset_ids": ["doc-" + state]})
-        captured = {a["asset_id"][4:]: list(Image.open(a["absolute_path"]).size) for a in assets}
-        request = {"samples": samples, "assets": assets}
-        sent = zoom.image_sources(request, work, {"case_content_zoom": settings, "light_asset_directory": str(work / "sent")})
-        pages = {a["sample_id"]: list(Image.open(a["absolute_path"]).size) for a in sent if a["kind"] == "document_context"}
-        zooms = {a["sample_id"]: a["crop_box"] for a in sent if a["kind"] == zoom.KIND}
-        good = pages == page_sizes and (name == "reachable_overflow" or all(len(s["asset_ids"]) == 2 for s in samples))
-        if name == "hidden_overflow":
-            good &= captured != page_sizes and zooms["wide"] == list(report["zoom_box_gt_wide"]["box"])
-        ok &= good
-        report["judge_images_" + name] = {"full_page_screenshot": captured, "page_image_sent": pages, "zoom_boxes": zooms, "match": good}
+            shots[name, state] = {"asset_id": "doc-" + state, "kind": "document_context", "sample_id": state, "path": shot.name,
+                                  "absolute_path": str(shot), "sha256": zoom.sha(shot)}
     b.close()
+
+
+def sent(name, evidence_id, states):
+    zoom.install(SENT, work / (name + ".html"))
+    request = {"evidence_id": evidence_id,
+               "samples": [{"sample_id": s, "state_templates": [s], "asset_ids": ["doc-" + s]} for s in states],
+               "assets": [dict(shots[name, s]) for s in states]}
+    assets = zoom.image_sources(request, work, SENT)
+    pages = {a["sample_id"]: list(Image.open(a["absolute_path"]).size) for a in assets if a["kind"] == "document_context"}
+    views = {a["asset_id"].rsplit("-", 1)[0]: a for a in assets if a["kind"] == zoom.KIND}
+    return pages, views
+
+
+view_boxes = {}
+for name, sizes in PAGES.items():
+    pages, views = sent(name, "SR-01.C10", ["wide", "narrow"])
+    good = pages == sizes and not views
+    good &= tuple(sent(name, "SR-06.C4", ["wide"])[1]) == detail_views.LOWER
+    upper = sent(name, "SR-12.C7", ["wide"])[1]
+    good &= tuple(upper) == detail_views.UPPER
+    both = {**upper, **sent(name, "SR-02.C1", ["wide"])[1]}
+    good &= tuple(both) == detail_views.UPPER + detail_views.LOWER
+    good &= not sent(name, "SR-03.C4", ["wide"])[1]
+    view_boxes[name] = {k: a["crop_box_css_px"] for k, a in both.items()}
+    captured = {s: list(Image.open(shots[name, s]["absolute_path"]).size) for s in sizes}
+    if name != "reachable_overflow":
+        good &= view_boxes[name] == view_boxes["gt"] and all(a["device_scale_factor"] == 3 for a in both.values())
+    if name == "hidden_overflow":
+        good &= captured != sizes
+    ok &= good
+    report["judge_images_" + name] = {"full_page_screenshot": captured, "page_image_sent": pages, "views": view_boxes[name],
+                                      "scale": sorted({a["device_scale_factor"] for a in both.values()}), "match": good}
+# Every rule id has a view choice, and the four views together cover the whole house box
+rules = json.loads((CASE / "rules_drafts/manual_v1/eval_rules.json").read_text(encoding="utf-8"))
+ids = [r["id"] + "." + c["id"] for r in rules["static_requirements"] for c in r["mandatory_evidence"]]
+ok &= all(isinstance(detail_views.views_for(e), tuple) for e in ids)
+# The left/right note goes to the conditions that name a side of the house, never to the one that judges the mirroring
+notes = judge_notes.condition_notes(rules, mirrored_notes())
+ok &= {"SR-04.C4", "SR-05.C2", "SR-11.C14", "SR-13.C17"} <= set(notes) and not {"SR-03.C1", "SR-01.C6", "SR-12.C7"} & set(notes)
+ok &= set(notes.values()) == {" 备注：" + MIRRORED_NOTE}
+report["conditions_with_left_right_note"] = sorted(notes)
+house = report["gt"]["facts"]["viewports"]["wide"]["box_loose"]
+g = view_boxes["gt"]
+ok &= (g["upper_left"][0] <= house[0] and g["upper_left"][1] <= house[1] and g["lower_right"][2] >= house[2]
+       and g["lower_right"][3] >= house[3] and g["upper_right"][0] < g["upper_left"][2] and g["lower_left"][1] < g["upper_left"][3])
 report["all_match"] = bool(ok)
 (HERE / "technical_tests_program_proofs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 for k, v in report.items():

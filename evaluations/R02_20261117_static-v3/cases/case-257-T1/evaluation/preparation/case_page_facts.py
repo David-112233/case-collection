@@ -1,16 +1,16 @@
-"""Case-257 fact probe, run as a separate process by case_program_proofs (structure from case-254).
+"""Case-257 fact probe, run as a separate process by case_program_proofs (written for this case).
 
 Usage: python -I case_page_facts.py <request.json> <response.json>
 
 Measures only; verdicts are made in case_program_proofs.py. Everything comes from full-page screenshots at
-1280x900, 1920x1080 and 500x800, cut to the part a person can reach (visible_extent.py); no selector, class name or DOM structure of the page is used:
+1280x900, 1920x1080 and 500x800, cut to the part a person can reach (evaluation_common/visible_page.py); no selector, class name or DOM structure of the page is used:
 - background: the colour of the four corners and the largest difference along the outer 2 px ring (SR-01.C1, C2);
 - content box: bounding box of pixels that differ from the corner colour, with a tight and a loose tolerance.
   When the two boxes differ (soft shadow, faint ground, gradient) or a separate piece (extra text) lies outside
   the largest one, or holds almost no background (a card or panel behind the house), the box is not
   certainly the house and the proofs leave the row to the Judge;
 - shrink comparison: the narrow content box scaled to the wide one, mean absolute difference (SR-01.C10).
-Chromium runs with the SwiftShader flags (swiftshader_launch.py), as for every capture of this case.
+Chromium runs with the SwiftShader flags (evaluation_common/swiftshader_launch.py), as for every capture of this case.
 Written 2026-12-27 before any case-257 model output exists; GT was used only to check the probe.
 """
 import io
@@ -18,7 +18,8 @@ import json
 import sys
 from pathlib import Path
 
-VERSION = "case257-page-facts/1.1"
+VERSION = "case257-page-facts/1.2"
+COMMON = Path(__file__).resolve().parents[6] / "scripts/case_tools/evaluation_common"
 TIGHT, LOOSE = 4, 24      # per-pixel colour distance from the corner colour that counts as content
 CELL = 4                  # grid cell (px) for the one-piece check
 
@@ -62,7 +63,8 @@ def measure(png, extent):
     from PIL import Image
     with Image.open(io.BytesIO(png)) as opened:
         full = opened.convert("RGB")
-    im = full.crop((0, 0, min(full.width, extent[0]), min(full.height, extent[1])))   # only what a person can reach
+    from visible_page import cut
+    im = cut(full, extent)   # only what a person can reach
     w, h = im.size
     corners = [im.getpixel(p) for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))]
     background = corners[0]
@@ -78,9 +80,9 @@ def measure(png, extent):
 
 
 def main(request_path, response_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.path.insert(0, str(COMMON))
     import swiftshader_launch
-    from visible_extent import reach
+    from visible_page import reach
     swiftshader_launch.install()
     from PIL import Image, ImageChops, ImageStat
     from playwright.sync_api import sync_playwright

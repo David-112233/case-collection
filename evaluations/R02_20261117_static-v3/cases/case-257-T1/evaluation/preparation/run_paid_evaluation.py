@@ -10,7 +10,7 @@ Budget for outputs (user 2026-12-22): "每份输出评测额度3元，不是生�
 Model outputs are admitted as existing files (DEC-030 subject identity); their chronology and input hash
 are checked against the generation status files. Generation batch
 generation/case-257_3models_non_thinking_20261227_01 (generate_batch.py, after the rules freeze).
-Every Chromium launch in this process carries the SwiftShader flags (swiftshader_launch.py).
+Every Chromium launch in this process carries the SwiftShader flags (evaluation_common/swiftshader_launch.py).
 """
 from __future__ import annotations
 
@@ -284,13 +284,17 @@ def run(release_path, subject, *, execute=False, evidence_file=None):
             clients.append(client)
             return client
         write(RUNS / (out.name + "_preflight.json"), check)
-        # Case-local content zoom (light_content_zoom.py): active only when the frozen Judge config opts in.
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        # Page cut and case-257 enlarged views (light_content_zoom.py), left/right note (judge_notes.py): active only when the
+        # frozen config opts in.
+        sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "scripts/case_tools/evaluation_common")]
         import swiftshader_launch
         swiftshader_launch.install()
         import light_content_zoom
         html = CASE / "ground_truth.html" if subject == "GT" else ROOT / subject_output(subject)[0]
-        light_content_zoom.install(read(ROOT / read(release_path)["paths"]["runtime"] / "judge_config.json"), html)
+        judge_config = read(ROOT / read(release_path)["paths"]["runtime"] / "judge_config.json")
+        light_content_zoom.install(judge_config, html)
+        import judge_notes
+        judge_notes.install(judge_config)
         if subset is not None:
             restrict_light_judge(subset)
         if subject == "GT":

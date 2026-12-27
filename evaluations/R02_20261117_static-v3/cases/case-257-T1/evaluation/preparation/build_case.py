@@ -1,11 +1,10 @@
 """Case-257 manual_v1: explicit preparation from source rules; never reads model HTML.
 
-Adapted from case-254: whole-page document_surface target, one full-document image per static state plus a
-case-local 2x zoom of the content area (the house), program proofs before the Judge. Case-257 differences:
-three static capture states from render_baseline (wide 1280x900 for every condition; xwide 1920x1080 for
+Whole-page target: a 3D CSS house has no part that every implementation exposes as an element, so all 164 conditions
+are read from pictures. Written for this case's rules: three static capture states from render_baseline (wide 1280x900 for every condition; xwide 1920x1080 for
 position and fixed size; narrow 500x800 for proportional shrinking) and no action sequence, because the page
 has no motion or interaction (motion_constraints is empty, no dynamic Requirement).
-Every Chromium launch adds the SwiftShader flags (swiftshader_launch.py). Rules frozen 2026-12-27 by the
+Shared code comes from scripts/case_tools/evaluation_common (SwiftShader flags, notes sent to the Judge, visible page). Rules frozen 2026-12-27 by the
 user's words before generation.
 """
 import os
@@ -18,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.eval_rules_generation.preparation.policy import read_json, save_json, preflight
 from scripts.eval_rules_generation.preparation.multi_case.compat import compile_bundle
 from scripts.eval_rules_generation.preparation.multi_case.run import build_binding, build_acquisition
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(ROOT / 'scripts/case_tools/evaluation_common'))
 import swiftshader_launch  # noqa: E402
 swiftshader_launch.install()
 
@@ -62,8 +61,9 @@ def state_list(condition):
 
 
 def scope_text(condition, st):
+    # Kept for the record only: the runtime sends the condition text (plus its note, judge_notes.py), not the scope.
     where = ('the full-page screenshot of the ' + ', '.join(STATE_TEXT[s] for s in st)
-             + (' states' if len(st) > 1 else ' state') + ' and its 2x zoom of the content area')
+             + (' states' if len(st) > 1 else ' state') + ' and its enlarged detail views')
     return (condition['check'] + ' Judge only this condition, on ' + where + '.'
             ' Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.')
 
@@ -87,8 +87,8 @@ design = {'case_id': CASE_ID, 'manual_rules_path': 'rules_drafts/manual_v1/eval_
     'sampling': {'layout_stability': {'consecutive_equal_samples': 3, 'sample_spacing_ms': 50, 'timeout_ms': 5000},
         'context_margin_px': 16, 'auxiliary_context_targets_by_evidence': {},
         'sampling_gaps': ['Static states 1280x900, 1920x1080 and 500x800 (rules render_baseline); xwide and narrow only feed the conditions whose sample_viewports list them.',
-                          'Each static state adds one full-document image plus one 2x zoom of its content area (the house); supplemental scroll views disabled to avoid duplicate images. The rules mention 3x detail crops; one 2x zoom per state replaces them to keep the prompt lean (as case-254).',
-                          'The page image sent to the Judge is cut to the part a person can reach (visible_extent.py), so overflow hidden by the page is not shown.',
+                          'Each static state adds one full-document image; the wide state also gets native 3x views of the parts each Requirement is about (detail_views.py, rules render_baseline.detail_crops); supplemental scroll views disabled to avoid duplicate images.',
+                          'The page image sent to the Judge is cut to the part a person can reach (evaluation_common/visible_page.py), so overflow hidden by the page is not shown.',
                           'Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py).']},
     'runtime_adapters': {'collector': 'policy-aware v2; JS and permitted external resources enabled', 'no_model_selectors': True},
     'design_notes': ['164 mandatory static conditions (score_modules M1 1.0 / M2 2.0 / M3 2.5 / M4 4.5 set by the user 2026-12-27; module scoring is applied at adjudication); whole-page target only.',
@@ -120,7 +120,9 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'visible_extent.py', 'swiftshader_launch.py')] +
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_views.py')] +
+                                   ['scripts/case_tools/evaluation_common/' + name for name in
+                                    ('swiftshader_launch.py', 'judge_notes.py', 'visible_page.py')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
                                     'scripts/eval_rules_generation/runtime/semantic_policy_compatibility.py'],
         'supplemental_facts': {'enabled': False}})

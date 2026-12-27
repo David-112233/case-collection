@@ -8,6 +8,7 @@ Pixel positions below are at 1280x900 unless a ratio is given.
 Running: python agent_judge_gt/gt_self_check.py  -> agent_judge_gt/gt_self_check.json
 """
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -178,6 +179,14 @@ budget = json.loads((RUN / "api_budget.json").read_text(encoding="utf-8"))
 open_ids = [r["evidence_id"] for r in rows if r["verdict"] == "UNRESOLVED"]
 assert set(open_ids) == set(PASS) and len(PASS) == len(open_ids), set(open_ids) ^ set(PASS)
 assert not budget["attempts"]
+# The text really sent for every condition is the rule text plus its note (evaluation_common/judge_notes.py)
+ROOT = HERE.parents[5]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common"), str(HERE.parent / "preparation")]
+import judge_notes
+from build_light_plan import mirrored_notes
+rules = json.loads((HERE.parents[1] / "rules_drafts/manual_v1/eval_rules.json").read_text(encoding="utf-8"))
+sent, noted, wrong = judge_notes.check_run(RUN, rules, mirrored_notes())
+assert sent == len(PASS) and not wrong, wrong
 verdicts = [{"evidence_id": r["evidence_id"], "verdict": "PASS" if r["evidence_id"] in PASS else r["verdict"],
              "decided_by": "claude_agent" if r["evidence_id"] in PASS else "program",
              "reason": PASS.get(r["evidence_id"], r["reason"])} for r in rows]
@@ -186,6 +195,7 @@ out = {"case_id": "case-257", "subject": "GT", "date": "2026-12-27",
        "run": "paid_runs/GT (release_candidate_01), 0 API requests, 0 CNY",
        "gates": {g["gate_id"]: g["verdict"] for g in gates},
        "counts": {f"{who} {verdict}": n for (who, verdict), n in Counter((v["decided_by"], v["verdict"]) for v in verdicts).items()},
+       "judge_text_check": {"requests": sent, "with_left_right_note": noted, "differ_from_rules": wrong},
        "verdicts": verdicts}
 (HERE / "gt_self_check.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(out["counts"], out["gates"])
+print(out["counts"], out["gates"], out["judge_text_check"])

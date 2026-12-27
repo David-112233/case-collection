@@ -1,9 +1,9 @@
 """Prepare case-257 Light Judge 1.2.2 declarations without reading submissions.
 
-Copied from case-254 (same structure). Differences: case-257 identities and page label, a content-area zoom
-(light_content_zoom.py) instead of a fixed region, static states only, light_output_token_multiplier 1.3
-(EVALUATION_FILE_MAP section 7), and the budget: no GT Judge run (user 2026-12-27: GT 自检不需要调用接口,
-而是直接由你来评分即可), each output's Judge run at most 3 CNY (user 2026-12-22).
+Plan-building steps are the ones every R02 case uses. What belongs to case-257 only: the page label, which enlarged
+views a request gets (detail_views.py), the left/right note (MIRRORED_NOTE, from the rules' measure_policy), the static
+capture groups, and the budget: no GT Judge run (user 2026-12-27: GT 自检不需要调用接口，而是直接由你来评分即可), each
+output's Judge run at most 3 CNY (user 2026-12-22).
 
 This is a case preparation helper, not an API runner. Inputs are frozen source and standard
 preparation artifacts. No verdicts, source HTML or prior scores participate in field selection or
@@ -22,7 +22,9 @@ from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents
             if (p / "scripts/eval_rules_generation/runtime/light_batching.py").is_file())
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
+
+import judge_notes
 
 from scripts.eval_rules_generation.runtime import light_judge_v1_2_2 as light
 from scripts.eval_rules_generation.runtime.common import fingerprint, read, sha, write
@@ -43,9 +45,8 @@ def source_record(path):
 def case_measurements(acquisition):
     """Whole-page target only: page-level CSS facts say nothing about the
     scene's parts, so no style/geometry facts are selected; the Judge reads the
-    full-page screenshot and its content-area zoom. Numeric tokens in case-257
-    conditions are angles, part counts, viewport sizes or proportions read from
-    the picture; the Judge applies the visual criterion only."""
+    full-page screenshot and the enlarged views. Digits in this case's conditions are roof and wall
+    angles, counts (stairs, rails, stripes), page widths or other condition numbers; the Judge applies the visual criterion only."""
     overrides, exceptions = {}, {}
     for condition in acquisition["conditions"]:
         eid, text = condition["evidence_id"], condition["source_check"]
@@ -54,7 +55,7 @@ def case_measurements(acquisition):
         if fields != selected:
             overrides[eid] = fields
         if light._numeric_tokens(text):
-            exceptions[eid] = "Digits are angles, part counts, viewport sizes or proportions seen in the picture, not CSS measurements; the Judge judges visually."
+            exceptions[eid] = "Digits are roof or wall angles, counts of stairs or stripes, page widths or condition numbers, not CSS measurements; the Judge judges visually."
     plan = light.build_measurement_plan(acquisition, overrides, exceptions)
     unresolved = [entry["evidence_id"] for entry in plan["conditions"]
                   if entry["status"] == "REVIEW_REQUIRED"]
@@ -180,7 +181,7 @@ def build_documents(acquisition, compiled, registry, input_data, destination,
         "required_member_fields": ["candidate_id"],
         "required_resolution_fields": ["status", "scope_complete", "members"],
         "candidate_identity": "Page-global candidate_id including text-run suffix; stable across tasks/states, never renumbered per Evidence.",
-        "visual_order": "Single whole-page target; the scene and its parts are located visually by the Judge from the full-page image and its content-area zoom.",
+        "visual_order": "Single whole-page target; the house and its parts are located visually by the Judge from the page image and the enlarged views.",
         "text_targets": "Bind visible text runs or generated-content identities; annotate noninteractive_text only where this case explicitly declares that role.",
         "parent_member_id": "Required for explicit parent_member_id role associations; never infer from matching expected content.",
         "multi_state_evidence": "Collect every required state once, return one Evidence verdict/severity; missing evaluator evidence remains UNRESOLVED.",
@@ -204,6 +205,20 @@ def build_documents(acquisition, compiled, registry, input_data, destination,
             "light_build_report.json": report}
 
 
+MIRRORED_NOTE = "房子左右画反只由 SR-03.C1 判；本条按画出来的正面、侧面和对应位置照常判，不因为画反算不满足。"
+# Conditions that name left or right but read the same on a mirrored house, or that judge the mirroring itself.
+NOT_AFFECTED = {"SR-03.C1", "SR-10.C1", "SR-11.C11", "SR-12.C1", "SR-13.C11"}
+
+
+def mirrored_notes():
+    """Case-257 extra notes for judge_notes.py: the rules' measure_policy.mirrored, for every condition that names a side of
+    the house. It is a policy of the whole rule file, not a condition's own note, so it would otherwise not be sent."""
+    rules = read(CASE / "rules_drafts/manual_v1/eval_rules.json")
+    ids = [r["id"] + "." + c["id"] for r in rules["static_requirements"] for c in r["mandatory_evidence"]
+           if re.search("[左右]", c["check"]) and r["id"] != "SR-01"]
+    return {eid: MIRRORED_NOTE for eid in ids if eid not in NOT_AFFECTED}
+
+
 RUNTIME_KEYS = {
     "enabled": True, "status": "AUTHORIZED_RUN_WITH_SUBJECT_SPECIFIC_CAP", "budget_cny": 3,
     "credential_profile": "legacy",
@@ -211,27 +226,28 @@ RUNTIME_KEYS = {
     "include_capture_pseudo": False, "light_output_token_multiplier": 1.3,
     # De-duplication switches (user 2026-11-24: avoid redundant Judge prompts).
     "light_document_context_only": True, "light_severity_single_reason": True,
-    # Neutral page label (the page has no text to take a default label from). It also carries the left/right
-    # convention of input paragraph 3, because the Judge sees only single conditions, not the input.
-    "light_target_labels": {"page": "整页（立体木屋和黑色小人；条件里部件的左右以房子自己为准，房子的右边在画面左侧）"},
-    # Case-local 2x zoom of the content area (light_content_zoom.py): bounding box of non-background pixels.
-    "case_content_zoom": {"scale": 2, "margin_px": 16, "tolerance": 8, "max_area_share": 0.85, "max_side_px": 4096,
-                          # The page image is first cut to what a person can reach in each state (visible_extent.py).
-                          "state_viewports": {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
-                                              "narrow": {"width": 500, "height": 800}}},
+    # Neutral page label (the page has no text to take a default label from). It also says
+    # that the enlarged views overlap (a window or the figure can show in two of them) and repeats the left/right convention.
+    "light_target_labels": {"page": "整页（立体木屋和黑色小人；detail_view 是同一页面的局部放大，互有重叠；条件里部件的左右以房子自己为准）"},
+    # Native 3x views of the parts a Requirement is about, as the rules' render_baseline.detail_crops asks.
+    "case_detail_views": "detail_views.py",
+    # Shared code (evaluation_common/visible_page.py): cut overflow that the page hides from the page image.
+    "visible_page": {"state_viewports": {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
+                                         "narrow": {"width": 500, "height": 800}}},
     # 2026-12-01 (as case-217/222): in-band continuous severity (DEC-049/051), graded in the same Judge call (DEC-052).
     "severity_scale": "continuous-band/1.0", "light_inline_severity": "continuous-band/1.0",
     "redundancy_note": ("One page image per state (light_document_context_only; overflow the page hides is cut off): no viewport copy, no crops,"
-                        " no supplemental scroll views, nothing below the fold lost; plus one 2x zoom of the content area (case_content_zoom); raw html/body capture facts not"
+                        " no supplemental scroll views, nothing below the fold lost; plus the enlarged views the Requirement needs (case_detail_views); raw html/body capture facts not"
                         " attached (include_capture_pseudo=false); a severity request whose failure fact repeats the"
                         " Judge reason sends that text once (light_severity_single_reason)."),
 }
 
 
 def runtime_config(template):
-    """Enabled runtime Judge config: the template plus the fixed run keys above."""
+    """Enabled runtime Judge config: the template, the fixed run keys above and the notes sent with the conditions."""
     config = copy.deepcopy(template)
     config.update(copy.deepcopy(RUNTIME_KEYS))
+    config["condition_notes"] = judge_notes.condition_notes(read(CASE / "rules_drafts/manual_v1/eval_rules.json"), mirrored_notes())
     return config
 
 
