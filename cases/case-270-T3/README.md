@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/vinnywoo/pen/pQLxRJ>（作者 vinnywoo，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C071；档位：T3（按 GT 判定：GT 没有动画和脚本；点击 Wire frame 后线框保持显示，再点关闭，按难度模型 v2.1 为 T3）。
 - 特色：体素心形、色块层叠
