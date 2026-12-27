@@ -215,10 +215,13 @@ RUNTIME_KEYS = {
     # convention of input paragraph 3, because the Judge sees only single conditions, not the input.
     "light_target_labels": {"page": "整页（立体木屋和黑色小人；条件里部件的左右以房子自己为准，房子的右边在画面左侧）"},
     # Case-local 2x zoom of the content area (light_content_zoom.py): bounding box of non-background pixels.
-    "case_content_zoom": {"scale": 2, "margin_px": 16, "tolerance": 8, "max_area_share": 0.85, "max_side_px": 4096},
+    "case_content_zoom": {"scale": 2, "margin_px": 16, "tolerance": 8, "max_area_share": 0.85, "max_side_px": 4096,
+                          # The page image is first cut to what a person can reach in each state (visible_extent.py).
+                          "state_viewports": {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
+                                              "narrow": {"width": 500, "height": 800}}},
     # 2026-12-01 (as case-217/222): in-band continuous severity (DEC-049/051), graded in the same Judge call (DEC-052).
     "severity_scale": "continuous-band/1.0", "light_inline_severity": "continuous-band/1.0",
-    "redundancy_note": ("One full-document image per state (light_document_context_only): no viewport copy, no crops,"
+    "redundancy_note": ("One page image per state (light_document_context_only; overflow the page hides is cut off): no viewport copy, no crops,"
                         " no supplemental scroll views, nothing below the fold lost; plus one 2x zoom of the content area (case_content_zoom); raw html/body capture facts not"
                         " attached (include_capture_pseudo=false); a severity request whose failure fact repeats the"
                         " Judge reason sends that text once (light_severity_single_reason)."),

@@ -3,7 +3,7 @@
 Usage: python -I case_page_facts.py <request.json> <response.json>
 
 Measures only; verdicts are made in case_program_proofs.py. Everything comes from full-page screenshots at
-1280x900, 1920x1080 and 500x800; no selector, class name or DOM structure of the page is used:
+1280x900, 1920x1080 and 500x800, cut to the part a person can reach (visible_extent.py); no selector, class name or DOM structure of the page is used:
 - background: the colour of the four corners and the largest difference along the outer 2 px ring (SR-01.C1, C2);
 - content box: bounding box of pixels that differ from the corner colour, with a tight and a loose tolerance.
   When the two boxes differ (soft shadow, faint ground, gradient) or a separate piece (extra text) lies outside
@@ -18,7 +18,7 @@ import json
 import sys
 from pathlib import Path
 
-VERSION = "case257-page-facts/1.0"
+VERSION = "case257-page-facts/1.1"
 TIGHT, LOOSE = 4, 24      # per-pixel colour distance from the corner colour that counts as content
 CELL = 4                  # grid cell (px) for the one-piece check
 
@@ -58,10 +58,11 @@ def main_piece(mask):
     return [v * CELL for v in best_box] if best_box else None
 
 
-def measure(png):
+def measure(png, extent):
     from PIL import Image
     with Image.open(io.BytesIO(png)) as opened:
-        im = opened.convert("RGB")
+        full = opened.convert("RGB")
+    im = full.crop((0, 0, min(full.width, extent[0]), min(full.height, extent[1])))   # only what a person can reach
     w, h = im.size
     corners = [im.getpixel(p) for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))]
     background = corners[0]
@@ -70,7 +71,7 @@ def measure(png):
     tight, loose = content_mask(im, background, TIGHT), content_mask(im, background, LOOSE)
     box = tight.getbbox()
     inside = round(tight.crop(box).histogram()[0] / ((box[2] - box[0]) * (box[3] - box[1])), 4) if box else None
-    facts = {"size": [w, h], "corners": corners, "ring_max_difference": ring,
+    facts = {"size": [w, h], "full_page_screenshot_size": list(full.size), "visible_extent": extent, "corners": corners, "ring_max_difference": ring,
              "box_tight": box, "box_loose": loose.getbbox(),
              "background_share_in_box": inside, "main_piece_box": main_piece(tight)}
     return im, facts
@@ -79,6 +80,7 @@ def measure(png):
 def main(request_path, response_path):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import swiftshader_launch
+    from visible_extent import reach
     swiftshader_launch.install()
     from PIL import Image, ImageChops, ImageStat
     from playwright.sync_api import sync_playwright
@@ -94,7 +96,8 @@ def main(request_path, response_path):
                 page.goto(url, wait_until="load", timeout=30000)
                 page.evaluate("async()=>{await document.fonts.ready;}")
                 page.wait_for_timeout(1000)
-                images[name], facts["viewports"][name] = measure(page.screenshot(full_page=True))
+                png = page.screenshot(full_page=True)
+                images[name], facts["viewports"][name] = measure(png, reach(page))
                 facts["viewports"][name]["viewport"] = vp
                 page.close()
         finally:

@@ -45,6 +45,9 @@ def body(extra):
 J = "JUDGE"
 C = lambda *n: ["SR-01.C%d" % k for k in n]
 HOUSE = C(5, 6, 7, 8, 9, 10)
+# Two dark blocks past the right and the bottom edge of the window: unseen when the page hides its overflow.
+OUTSIDE = ("<i style='position:absolute;left:calc(100vw + 60px);top:200px;width:300px;height:300px;background:#333'></i>"
+           "<i style='position:absolute;left:100px;top:calc(100vh + 100px);width:300px;height:200px;background:#333'></i>")
 cases = {
     "gt": (gt, ALL_PASS),
     "white_background": (css("body{background:#fff}"), {**ALL_PASS, "SR-01.C1": "FAIL"}),
@@ -57,6 +60,8 @@ cases = {
                           {e: J for e in C(5, 6, 7, 8, 9)}),
     "card_behind": (body("<i style='position:absolute;left:12px;top:30px;width:1090px;height:630px;background:#fff'></i>"),
                     {e: J for e in C(2, 7, 8)}),
+    "hidden_overflow": (css("html,body{overflow:hidden}") .replace("<body>", "<body>" + OUTSIDE, 1), ALL_PASS),
+    "reachable_overflow": (body(OUTSIDE), {e: J for e in C(5, 6, 7, 8, 9)}),
     "small_house": (css("body{zoom:.6}"), {"SR-01.C7": "FAIL", "SR-01.C8": "PASS"}),
     "lower_on_page": (css("article.scene{margin-top:230px}"), {"SR-01.C5": "FAIL", "SR-01.C8": "PASS", "SR-01.C9": "PASS"}),
     "stuck_right": (css("@media(min-width:1600px){article.scene{position:relative;left:380px}}"),
@@ -67,7 +72,7 @@ cases = {
 report = {}
 ok = True
 assert all(name == "gt" or html != gt for name, (html, _) in cases.items()), "a mutation did not apply"
-with ThreadPoolExecutor(max_workers=3) as pool:
+with ThreadPoolExecutor(max_workers=4) as pool:
     probed = dict(zip(cases, pool.map(lambda c: probe(c[0]), cases.values())))
 for name, (html, expected) in cases.items():
     results, facts = probed[name]
@@ -96,6 +101,35 @@ with sync_playwright() as pw:
             share = (box[2] - box[0]) * (box[3] - box[1]) / (im.width * im.height)
         report["zoom_box_gt_" + key] = {"box": box, "area_share": round(share, 4)}
         ok &= share <= settings["max_area_share"] and max(box[2] - box[0], box[3] - box[1]) * settings["scale"] <= settings["max_side_px"]
+    b.close()
+# Images sent to the Judge: the overflow a page hides must be cut off, reachable overflow must stay
+zoom._ORIGINAL = lambda request, directory, config: request["assets"]
+with sync_playwright() as pw:
+    b = pw.chromium.launch(channel="chromium", headless=True)
+    for name, page_sizes in (("gt", {"wide": [1280, 916], "narrow": [500, 816]}),
+                             ("hidden_overflow", {"wide": [1280, 900], "narrow": [500, 800]}),
+                             ("reachable_overflow", {"wide": [1640, 1200], "narrow": [860, 1100]})):
+        (work / (name + ".html")).write_text(cases[name][0], encoding="utf-8")
+        zoom.install({"case_content_zoom": settings}, work / (name + ".html"))
+        samples, assets = [], []
+        for state in page_sizes:
+            page = b.new_page(viewport=proofs.VIEWPORTS[state], device_scale_factor=1)
+            page.goto((work / (name + ".html")).as_uri()); page.wait_for_timeout(500)
+            shot = work / f"{name}-{state}.png"
+            page.screenshot(path=str(shot), full_page=True); page.close()
+            assets.append({"asset_id": "doc-" + state, "kind": "document_context", "sample_id": state, "path": shot.name,
+                           "absolute_path": str(shot), "sha256": zoom.sha(shot)})
+            samples.append({"sample_id": state, "state_templates": [state], "asset_ids": ["doc-" + state]})
+        captured = {a["asset_id"][4:]: list(Image.open(a["absolute_path"]).size) for a in assets}
+        request = {"samples": samples, "assets": assets}
+        sent = zoom.image_sources(request, work, {"case_content_zoom": settings, "light_asset_directory": str(work / "sent")})
+        pages = {a["sample_id"]: list(Image.open(a["absolute_path"]).size) for a in sent if a["kind"] == "document_context"}
+        zooms = {a["sample_id"]: a["crop_box"] for a in sent if a["kind"] == zoom.KIND}
+        good = pages == page_sizes and (name == "reachable_overflow" or all(len(s["asset_ids"]) == 2 for s in samples))
+        if name == "hidden_overflow":
+            good &= captured != page_sizes and zooms["wide"] == list(report["zoom_box_gt_wide"]["box"])
+        ok &= good
+        report["judge_images_" + name] = {"full_page_screenshot": captured, "page_image_sent": pages, "zoom_boxes": zooms, "match": good}
     b.close()
 report["all_match"] = bool(ok)
 (HERE / "technical_tests_program_proofs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

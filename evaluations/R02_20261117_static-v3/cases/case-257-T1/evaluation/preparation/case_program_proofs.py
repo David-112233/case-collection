@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import copy
 
-VERSION = "case257-program-proofs/1.0"
+VERSION = "case257-program-proofs/1.1"
 CASE_ID = "case-257"
 PROGRAM_IDS = {"SR-01." + c for c in ("C1", "C2", "C5", "C6", "C7", "C8", "C9", "C10")}
 VIEWPORTS = {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},

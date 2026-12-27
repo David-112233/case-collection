@@ -289,7 +289,8 @@ def run(release_path, subject, *, execute=False, evidence_file=None):
         import swiftshader_launch
         swiftshader_launch.install()
         import light_content_zoom
-        light_content_zoom.install(read(ROOT / read(release_path)["paths"]["runtime"] / "judge_config.json"))
+        html = CASE / "ground_truth.html" if subject == "GT" else ROOT / subject_output(subject)[0]
+        light_content_zoom.install(read(ROOT / read(release_path)["paths"]["runtime"] / "judge_config.json"), html)
         if subset is not None:
             restrict_light_judge(subset)
         if subject == "GT":

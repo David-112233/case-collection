@@ -17,10 +17,17 @@ selector, class name or model-specific location is used. The zoom is skipped
 (recorded, not a failure) when no content is found or when the content already
 covers most of the page, so it can never remove information: the full-page image
 is always sent as well.
+
+Before that, the full-page image is cut to the part a person can reach (visible_extent.py): a full-page screenshot
+also shows overflow that the page hides (found in case-258), which could shift or shrink the house in the picture.
 """
 from __future__ import annotations
 
 import copy
+import json
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 from scripts.eval_rules_generation.runtime import light_judge as legacy
@@ -29,6 +36,9 @@ from scripts.eval_rules_generation.runtime.common import fingerprint, sha
 
 KIND = "content_zoom"
 _ORIGINAL = light._image_sources
+HERE = Path(__file__).resolve().parent
+SUBJECT_HTML = None          # set by run_paid_evaluation.py before evaluate.run
+_EXTENT = {}
 
 
 def content_box(image, tolerance, margin):
@@ -48,6 +58,39 @@ def region_box(image, settings):
     """Fixed fraction of the image (case-254 `region_fraction`)."""
     l, t, r, b = settings["region_fraction"]
     return (round(l * image.width), round(t * image.height), round(r * image.width), round(b * image.height))
+
+
+def visible_extent(settings):
+    """Reachable page size per state of the current subject (visible_extent.py), measured once per subject."""
+    key = sha(Path(SUBJECT_HTML))
+    if key not in _EXTENT:
+        work = Path(tempfile.mkdtemp(prefix="case257_extent_"))
+        (work / "request.json").write_text(json.dumps({"html": str(SUBJECT_HTML), "viewports": settings["state_viewports"]}), encoding="utf-8")
+        subprocess.run([sys.executable, "-I", str(HERE / "visible_extent.py"), str(work / "request.json"),
+                        str(work / "response.json")], check=True, timeout=180, capture_output=True)
+        _EXTENT[key] = json.loads((work / "response.json").read_text(encoding="utf-8"))["extent"]
+    return _EXTENT[key]
+
+
+def seen_part(source, directory, crop_directory, extent):
+    """The document image cut to what a person can reach; the same asset when nothing is hidden."""
+    from PIL import Image
+    path = legacy._source_path(source, directory)
+    if sha(path) != source["sha256"]:
+        raise ValueError("Source image changed before cutting hidden overflow")
+    with Image.open(path) as image:
+        size = (min(image.width, extent[0]), min(image.height, extent[1]))
+        if size == image.size:
+            return source
+        identity = fingerprint({"source": source["sha256"], "visible_size": list(size)})
+        destination = Path(crop_directory) / ("page-" + identity + ".png")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if not destination.exists():
+            image.convert("RGB").crop((0, 0, *size)).save(destination)
+    return {"asset_id": "page-" + identity[:20], "kind": source["kind"], "sample_id": source.get("sample_id"),
+            "path": destination.name, "absolute_path": str(destination.resolve()), "sha256": sha(destination),
+            "width": size[0], "height": size[1], "crop_source_asset_id": source["asset_id"], "crop_box": [0, 0, *size],
+            "boundary": "full-document image without the overflow that the page hides"}
 
 
 def zoom_asset(source, directory, crop_directory, settings):
@@ -88,27 +131,37 @@ def image_sources(request, directory, config):
     crop_directory = config.get("light_asset_directory")
     if not crop_directory:
         raise ValueError("case_content_zoom requires light_asset_directory")
+    if SUBJECT_HTML is None:
+        raise ValueError("case_content_zoom requires the subject HTML path")
+    extent = visible_extent(settings)
     by_id = {a["asset_id"]: a for a in request["assets"]}
-    added = []
     for sample in request.get("samples", []):
         documents = [by_id[a] for a in sample.get("asset_ids", []) if by_id.get(a, {}).get("kind") == "document_context"]
         if len(documents) != 1:
             continue
-        asset, status = zoom_asset(documents[0], directory, crop_directory, settings)
+        states = [s for s in sample.get("state_templates", []) if s in extent]
+        if len(states) != 1:
+            raise ValueError("Sample without exactly one static state")
+        page = seen_part(documents[0], directory, crop_directory, extent[states[0]])
+        sample["page_image"] = "AS_CAPTURED" if page is documents[0] else "HIDDEN_OVERFLOW_CUT"
+        by_id[page["asset_id"]] = page
+        sample["asset_ids"] = [page["asset_id"] if a == documents[0]["asset_id"] else a for a in sample["asset_ids"]]
+        asset, status = zoom_asset(page, directory, crop_directory, settings)
         sample["content_zoom_status"] = status
         if asset and asset["asset_id"] not in sample["asset_ids"]:
             sample["asset_ids"].append(asset["asset_id"])
-            if asset["asset_id"] not in by_id:
-                by_id[asset["asset_id"]] = asset
-                added.append(asset)
-    request["assets"] = list(request["assets"]) + added
+            by_id[asset["asset_id"]] = asset
+    used = {a for sample in request.get("samples", []) for a in sample.get("asset_ids", [])}
+    request["assets"] = [a for key, a in by_id.items() if key in used]
     return request["assets"]
 
 
-def install(config):
+def install(config, subject_html=None):
     """Install only for a config that opts in; returns whether the wrapper is active."""
+    global SUBJECT_HTML
     if not config.get("case_content_zoom"):
         return False
+    SUBJECT_HTML = str(subject_html) if subject_html else None
     light._image_sources = image_sources
     return True
 

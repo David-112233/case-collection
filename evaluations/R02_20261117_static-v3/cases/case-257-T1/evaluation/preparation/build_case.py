@@ -88,6 +88,7 @@ design = {'case_id': CASE_ID, 'manual_rules_path': 'rules_drafts/manual_v1/eval_
         'context_margin_px': 16, 'auxiliary_context_targets_by_evidence': {},
         'sampling_gaps': ['Static states 1280x900, 1920x1080 and 500x800 (rules render_baseline); xwide and narrow only feed the conditions whose sample_viewports list them.',
                           'Each static state adds one full-document image plus one 2x zoom of its content area (the house); supplemental scroll views disabled to avoid duplicate images. The rules mention 3x detail crops; one 2x zoom per state replaces them to keep the prompt lean (as case-254).',
+                          'The page image sent to the Judge is cut to the part a person can reach (visible_extent.py), so overflow hidden by the page is not shown.',
                           'Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py).']},
     'runtime_adapters': {'collector': 'policy-aware v2; JS and permitted external resources enabled', 'no_model_selectors': True},
     'design_notes': ['164 mandatory static conditions (score_modules M1 1.0 / M2 2.0 / M3 2.5 / M4 4.5 set by the user 2026-12-27; module scoring is applied at adjudication); whole-page target only.',
@@ -119,7 +120,7 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'swiftshader_launch.py')] +
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'visible_extent.py', 'swiftshader_launch.py')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
                                     'scripts/eval_rules_generation/runtime/semantic_policy_compatibility.py'],
         'supplemental_facts': {'enabled': False}})
