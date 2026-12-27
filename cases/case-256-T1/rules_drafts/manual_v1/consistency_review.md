@@ -81,4 +81,4 @@
 
 - eval_rules.json（由 build_rules.py 生成）：第 3 项 11 条按表改了说法；79 条来源改为 input.json 的段落（F1–F9），其中 5 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
 - 条件数（79）、合并条数（26）和模块上限（1 / 0.5 / 8.5）不变。
-- `check_rules.py` 按 input.json 校验通过。冻结由用户做。
+- `check_rules.py` 按 input.json 校验通过。用户 2026-12-27 已冻结（“好的，可以冻结。然后请你复述下一步评测流程”）。

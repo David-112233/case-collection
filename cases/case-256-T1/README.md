@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/Bathansneard/pen/RwPjjKL>（作者 Bathansneard，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C053；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：OKAY厚字、字形盖压
@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-GT 用户已通过（2026-12-27 原话：“没问题”）。下一步：用户冻结 input、GT 和规则，之后按用户指示评测。
+GT 用户已通过（2026-12-27 原话：“没问题”）。用户 2026-12-27 已冻结 GT、`input.json` 和规则（“好的，可以冻结。然后请你复述下一步评测流程”）。下一步：等用户说开始，再做评测（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
