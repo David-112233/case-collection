@@ -79,4 +79,4 @@ input 用的是大致说法，规则却给了具体界限：
 - GT：灰白色改成只在 j、m 的形状里画。11 种视口改前改后对比，边缘细线全部消失，除最外一圈边缘外色值相差不超过 2/255；没有动画、脚本和外部请求。
 - eval_rules.json（由 build_rules.py 生成）：第 2 项 6 条按表改了说法；94 条来源改为 input.json 的段落（F1–F9），其中 5 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
 - 条件数（94）、合并条数（27）和模块上限（1 / 3.5 / 4 / 1.5）不变；input.json、input_full.json 没改。
-- `check_rules.py` 按 input.json 校验通过。待用户冻结。
+- `check_rules.py` 按 input.json 校验通过。用户 2026-12-27 已冻结（“冻结，做到自检停”）。
