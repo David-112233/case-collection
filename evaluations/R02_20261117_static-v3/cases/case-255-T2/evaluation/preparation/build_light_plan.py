@@ -22,7 +22,8 @@ from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents
             if (p / "scripts/eval_rules_generation/runtime/light_batching.py").is_file())
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
+import judge_notes  # noqa: E402
 
 from scripts.eval_rules_generation.runtime import light_judge_v1_2_2 as light
 from scripts.eval_rules_generation.runtime.common import fingerprint, read, sha, write
@@ -217,10 +218,10 @@ RUNTIME_KEYS = {
     "light_multistate_crop_only": True,
     # Rules render_baseline.detail_crops: one enlarged image of the region a condition is about, rendered at a higher
     # device scale (detail_render.py). Fractions of the 1280x900 viewport from where the input puts the parts.
+    "visible_page": {"state_viewports": {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
+                                         "short": {"width": 1280, "height": 640}, "narrow": {"width": 500, "height": 800}}},
     "case_detail_render": {
         "viewport": {"width": 1280, "height": 900},
-        # Sizes at which page_scroll.py checks whether the page can be scrolled (else the viewport image is sent).
-        "state_viewports": {"wide": [1280, 900], "xwide": [1920, 1080], "short": [1280, 640], "narrow": [500, 800]},
         "regions": {"panel": {"fraction": [0, 0, 0.3, 0.75], "scale": 3}, "feed": {"fraction": [0.36, 0, 0.92, 1], "scale": 2},
                     "fold": {"fraction": [0.4, 0.1, 0.88, 0.56], "scale": 3}, "button": {"fraction": [0, 0, 0.2, 0.25], "scale": 3}},
         "states": {"wide": [], "dr_open_default": [], "dr_hover": ["hover_open"], "dr_left": ["hover_open", "leave"],
@@ -242,6 +243,7 @@ def runtime_config(template):
     """Enabled runtime Judge config: the template plus the fixed run keys above."""
     config = copy.deepcopy(template)
     config.update(copy.deepcopy(RUNTIME_KEYS))
+    config["condition_notes"] = judge_notes.condition_notes(read(CASE / "rules_drafts/manual_v1/eval_rules.json"))
     return config
 
 

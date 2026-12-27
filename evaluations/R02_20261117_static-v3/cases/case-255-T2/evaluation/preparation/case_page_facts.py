@@ -39,7 +39,7 @@ def changed_share(a_png, b_png, box=None):
 
 def main(request_path, response_path):
     here = Path(__file__).resolve().parent
-    sys.path.insert(0, str(here))
+    sys.path[:0] = [str(here), str(here.parents[5] / "scripts/case_tools/evaluation_common")]
     import swiftshader_launch
     swiftshader_launch.install()
     import case_actions as act

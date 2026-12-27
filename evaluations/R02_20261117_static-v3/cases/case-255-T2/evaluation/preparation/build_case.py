@@ -5,7 +5,8 @@ before the Judge). Case-255 differences: static states from render_baseline (128
 1920x1080, 1280x640 and 500x800 only for SR-01.C11-C15); interaction sequences for DR-01..DR-03 with the case-local
 operations of case_actions.py (targets located by the texts and native controls the input names); one enlarged image
 of the region a condition is about (detail_render.py) instead of the upscaled zoom. Every Chromium launch adds the
-SwiftShader flags. Rules frozen 2026-12-27 by the user's words; no model output exists yet.
+SwiftShader flags. Code that is the same for every case (SwiftShader flags, rule notes, visible page) comes from
+scripts/case_tools/evaluation_common. Rules frozen 2026-12-27 by the user's words; no model output exists yet.
 """
 import os
 import sys
@@ -17,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.eval_rules_generation.preparation.policy import read_json, save_json, preflight
 from scripts.eval_rules_generation.preparation.multi_case.compat import compile_bundle
 from scripts.eval_rules_generation.preparation.multi_case.run import build_binding, build_acquisition
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / 'scripts/case_tools/evaluation_common')]
 import swiftshader_launch  # noqa: E402
 swiftshader_launch.install()
 import case_actions  # noqa: E402
@@ -110,23 +111,14 @@ def state_list(condition):
     return list(condition['sample_viewports'])
 
 
-# The compiler drops a rule's `note`, so the two notes of these rules go into the Judge's scope text. The first one says
-# how the unfolded height is found; it named the program, which does not measure it, so only the method is passed on.
-JUDGE_NOTES = {
-    '摊平高度由程序按同样文字在平铺评论里的行高估算。': '摊平高度按同样文字在平铺评论里的行高估算。',
-    '哪一行落在哪一段取决于字体的行高，差一行不判不满足。': '哪一行落在哪一段取决于字体的行高，差一行不判不满足。',
-}
-_notes = {c['note'] for r in manual['static_requirements'] + manual['dynamic_requirements'] for c in r['mandatory_evidence'] if c.get('note')}
-if _notes != set(JUDGE_NOTES):
-    raise ValueError('A rule note is not carried to the Judge: ' + str(_notes ^ set(JUDGE_NOTES)))
-
-
+# Kept for the record only: the runtime sends the condition text (plus its note, judge_notes.py) and the state names,
+# not the scope.
 def scope_text(condition, st):
     if st[0].startswith('dr_'):
         where = 'the 1280x900 screenshots of one interaction, in this order: ' + '; '.join(SHOT_LABELS[s] for s in st)
     else:
-        where = 'the page screenshot at ' + ', '.join(STATE_TEXT[s] for s in st) + ' (what a person sees; the whole document when the page scrolls) and the enlarged image of the region it is about where attached'
-    return (condition['check'] + JUDGE_NOTES.get(condition.get('note'), '') + ' Judge only this condition, on ' + where + '.'
+        where = 'the page screenshot at ' + ', '.join(STATE_TEXT[s] for s in st) + ' and the enlarged image of the region it is about where attached'
+    return (condition['check'] + ' Judge only this condition, on ' + where + '.'
             ' Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.')
 
 
@@ -152,7 +144,7 @@ design = {'case_id': CASE_ID, 'manual_rules_path': 'rules_drafts/manual_v1/eval_
                           'Each static state adds one full-document image; supplemental scroll views disabled to avoid duplicate images.',
                           'Conditions about the panel, the feed, the fold or the Open button also get one enlarged image of that region (detail_render.py).',
                           'Interactions: six sequences on isolated pages (case_actions.py); a target that cannot be located is an evaluator gap (UNRESOLVED).',
-                          'Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py).']},
+                          'Every Chromium launch adds the SwiftShader software-rendering flags (evaluation_common/swiftshader_launch.py).']},
     'runtime_adapters': {'collector': 'policy-aware v2; JS and permitted external resources enabled', 'no_model_selectors': True},
     'design_notes': ['202 mandatory (186 static + 16 dynamic; score_modules M1 1.0 / M2 1.5 / M3 2.0 / M4 5.5 set by the user 2026-12-27; module scoring is applied at adjudication); whole-page target only.',
                      'Resource/environment gaps remain UNRESOLVED.']}
@@ -183,8 +175,10 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_render.py', 'page_scroll.py', 'swiftshader_launch.py',
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_render.py',
                                      'case_actions.py', 'page_inventory.js')] +
+                                   ['scripts/case_tools/evaluation_common/' + name for name in
+                                    ('swiftshader_launch.py', 'judge_notes.py', 'visible_page.py')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
                                     'scripts/eval_rules_generation/runtime/semantic_policy_compatibility.py'],
         'supplemental_facts': {'enabled': False}})

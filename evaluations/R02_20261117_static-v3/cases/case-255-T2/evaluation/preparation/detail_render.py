@@ -18,7 +18,8 @@ VERSION = "case255-detail-render/1.0"
 
 
 def main(request_path, response_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    here = Path(__file__).resolve().parent
+    sys.path[:0] = [str(here), str(here.parents[5] / "scripts/case_tools/evaluation_common")]
     import swiftshader_launch
     swiftshader_launch.install()
     import case_actions

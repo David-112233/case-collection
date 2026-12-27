@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CASE, ROOT = HERE.parents[1], HERE.parents[5]
-sys.path[:0] = [str(HERE), str(ROOT)]
+sys.path[:0] = [str(HERE), str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
 import swiftshader_launch
 swiftshader_launch.install()
 import light_content_zoom as zoom
@@ -15,8 +15,8 @@ from scripts.eval_rules_generation.runtime.common import sha
 
 GT = (CASE / "ground_truth.html").read_text(encoding="utf-8")
 EXTRA = '<div style="position:absolute;left:1250px;top:1100px;width:300px;height:200px;background:#c00"></div></body>'
-CASES = {"gt": (GT, "viewport"), "hidden_overflow": (GT.replace("</body>", EXTRA, 1), "viewport"),
-         "scrolls": (GT.replace("</body>", EXTRA, 1).replace("</style>", "body{overflow:auto !important;height:auto;min-height:1400px}html{overflow:auto}</style>", 1), "document_context")}
+CASES = {"gt": (GT, [1280, 900]), "hidden_overflow": (GT.replace("</body>", EXTRA, 1), [1280, 900]),
+         "scrolls": (GT.replace("</body>", EXTRA, 1).replace("</style>", "body{overflow:visible !important;height:auto;min-height:1400px}</style>", 1), [1550, 1400])}
 config = json.loads((HERE.parent / "runtime/judge_config.json").read_text(encoding="utf-8"))
 report, ok = {}, True
 with sync_playwright() as pw:
@@ -31,8 +31,8 @@ with sync_playwright() as pw:
         request = {"evidence_id": "SR-01.C1", "assets": assets, "samples": [{"sample_id": "s0", "state_templates": ["wide"], "asset_ids": ["v", "d"], "snapshot": {"targets": {}}}]}
         zoom.install(config, work / "s.html")
         sent = zoom.image_sources(request, work, dict(config, light_asset_directory=str(work / "crops")))
-        got = [a["kind"] for a in sent]
-        report[name] = {"sent": got, "size": [[a["width"], a["height"]] for a in sent], "expected": expected, "match": got == [expected]}
+        got = [[a["width"], a["height"]] for a in sent]
+        report[name] = {"sent": got, "page_image": request["samples"][0].get("page_image"), "expected": expected, "match": got == [expected]}
         ok &= got == [expected]
     browser.close()
 report["all_match"] = ok
