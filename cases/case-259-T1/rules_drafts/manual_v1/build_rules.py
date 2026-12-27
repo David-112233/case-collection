@@ -1,11 +1,16 @@
-"""Build eval_rules.json and the listing part of review.md for case-259 (step 2: rules from input_full.json).
+"""Build eval_rules.json and the listing part of review.md for case-259.
+Rules were derived from input_full.json (step 2, input_full_refs); after step 4 every condition cites the final input.json
+(source_refs F1-F10, see final_sources.py), literally or as an inference with its basis.
 Run from the repo root: python cases/case-259-T1/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
 
+from final_sources import S
+
 CASE = Path(__file__).resolve().parents[2]
 OUTDIR = CASE / 'rules_drafts' / 'manual_v1'
 INPUT = CASE / 'input_full.json'
+FINAL = CASE / 'input.json'
 inp = json.loads(INPUT.read_text(encoding='utf-8'))
 FR = 'functional_requirements'
 assert not inp['motion_constraints'] and not inp['forbidden']
@@ -66,16 +71,16 @@ ev('1.2', '没有文字、按钮和其他元素', '页面上除编织面和人�
 ev('1.3+1.5', '编织面铺满整个页面', '编织面铺满整个页面，带子一直延伸到四边以外；四周留空，或长的一边两端露出没有编织的空白不满足。', PJ, 'all', members=VP3)
 ev('1.4', '不出现滚动条', '页面没有滚动条，也不能滚动。', P, 'all', members=VP3)
 ev('1.5', '随页面宽和高中较短的一边等比缩放', '页面尺寸变化时，编织面和人像一起按较短的一边等比缩放：与 1280×900 相比，1920×1080 下带子和人像都更大，500×800 下都更小，横竖比例不变。大小固定不变、被拉伸变形，或只有其中一样缩放不满足。', PJ, 'all', members=VP2)
-ev('1.5', '人像保持在页面正中的位置', '页面尺寸变化后，人像仍在页面正中的位置，没有跑到一边或一角，也没有被裁掉头部。1280×900 下的位置由 SR-04 判。', PJ, 'all', members=VP2, key='centered')
+ev('1.5', '人像保持在页面正中的位置', '页面尺寸变化后，人像仍在页面正中的位置；跑到一边或一角不满足。1280×900 下的位置由 SR-04 判。', PJ, 'all', members=VP2, key='centered')
 
 # ================================================================ M2 weave
 req('SR-02', '横竖两组带子', 'strands')
 ev('2.1.1+1.2', '横带和竖带两组，各自等间距平行排列', '页面上有横竖两组带子，每组都由许多根平行的带子组成；只有一组，或只画了方格线、看不出是有宽度的带子不满足。', PJ, key='weave')
 ev('2.1.1', '各自等间距平行排列', '同一组里相邻带子的间距相同；疏密不均不满足。', PJ, members=HV)
 ev('2.1.1+2.3', '横带的间距与竖带的间距相等', '横带的间距和竖带的间距大致相等，围成的空格接近正方形；空格明显是扁长方形或竖长方形不满足。', PJ)
-ev('2.1.1', '页面较短的一边上正好排三十根', '1280×900 下，从上到下约排三十根横带；不到二十根或超过四十根不满足。竖带的数量由间距相等决定，不另判。', PJ)
+ev('2.1.1', '页面较短的一边上正好排三十根', '1280×900 下，从上到下约排三十根横带；明显稀得多或密得多不满足。竖带的数量由间距相等决定，不另判。', PJ)
 ev('2.1.2', '所有带子一样粗', '所有带子粗细相同；横带和竖带明显不一样粗，或有的带子特别粗、特别细不满足。', PJ)
-ev('2.1.2+2.3', '粗细约为间距的三分之一', '带子的粗细约为相邻带子间距的三分之一，空格的边长约为带宽的两倍；细得像一条线（不到五分之一），或宽到几乎没有空格（超过一半）不满足。', PJ, 'zoom')
+ev('2.1.2+2.3', '粗细约为间距的三分之一', '空格的边长约为带宽的两倍；带子细得像一条线，或宽到几乎没有空格不满足。', PJ, 'zoom')
 ev('2.1.3+2.3', '带子不是笔直的，沿长度方向有轻微的波浪起伏', '带子沿长度方向有波浪起伏，边缘是弯的；完全笔直不满足。', J, 'zoom', members=HV, key='wave')
 ev('2.1.3', '幅度很小', '波浪的起伏很小，带子看上去仍基本是直的；弯成明显的蛇形或大波浪不满足。', PJ, 'zoom', members=HV)
 ev('2.1.3', '每经过两个交叉点起伏一次', '起伏的节奏跟着交叉点走：每经过两个交叉点起伏一次；一个起伏跨过很多格，或一格里弯好几次不满足。', J, 'zoom', members=HV)
@@ -85,7 +90,7 @@ ev('2.1.4', '沿长度方向渐变', '带子的颜色沿长度方向柔和地深
 ev('2.1.4', '压在上面的交叉点处最亮，接近白色', '带子在压在上面的交叉点处最亮，接近白色；最亮处在别的位置，或明显不够亮不满足。', PJ, 'zoom', members=HV)
 ev('2.1.4', '到被压住的交叉点旁最深，为浅粉紫色', '带子在快要钻到另一根带子下面的地方最深，为浅粉紫色；最深处在别的位置，或深成黑色、深紫色不满足。', PJ, 'zoom', members=HV)
 ev('2.1.5', '每根带子的两条边都有黑色细线', '每根带子的两条长边都有黑色描边；没有描边、只有一边有，或描边是别的颜色不满足。', PJ, 'zoom', members=HV, key='outline')
-ev('2.1.5', '约为带宽的十分之一', '黑色描边是细线，约为带宽的十分之一；粗到带宽的四分之一以上，或细得看不清不满足。', PJ, 'zoom')
+ev('2.1.5', '约为带宽的十分之一', '黑色描边是细线；明显粗重，或细得看不清不满足。', PJ, 'zoom')
 
 req('SR-03', '带子的交叉（只看人像轮廓断口以外的交叉点）', 'crossings', 'relation')
 ev('2.2.1', '一上一下交替地压过和穿过另一组带子', '沿着任意一根带子看，它一上一下交替地压过和穿过另一组带子；某组带子始终在上面，或连续压过两根以上不满足。', J, 'zoom', members=HV, key='alt')
@@ -101,11 +106,11 @@ ev('3.1.1+1.2', '一个人的头和肩的侧面剪影', '编织面里能看出�
 ev('3.1.1', '脸朝页面右侧', '人像的脸朝页面右侧；朝左不满足。', J, key='facing')
 ev('3.1.1', '没有单独画出的轮廓线', '人像没有另外画出的轮廓线，也不是用另一种颜色的带子拼成的图案。', J)
 ev('3.1.2', '头部大致在页面水平正中', '头部大致在页面水平正中；明显偏到左半边或右半边不满足。', PJ)
-ev('3.1.2', '头顶约在页面高度的十二分之一处', '头顶靠近页面顶边，约在页面高度的十二分之一处；贴到或超出顶边，或低于页面高度的五分之一不满足。', PJ)
-ev('3.1.2', '下巴约在页面高度的十分之七处', '下巴约在页面高度的十分之七处；高于一半，或低于六分之五不满足。', PJ)
-ev('3.1.2', '头宽约为页面宽度的五分之二', '头的最大宽度约为页面宽度的五分之二；不到四分之一，或超过五分之三不满足。', PJ)
+ev('3.1.2', '头顶约在页面高度的十二分之一处', '头顶靠近页面顶边，约在页面高度的十二分之一处；贴到或超出顶边，或明显低得多不满足。', PJ)
+ev('3.1.2', '下巴约在页面高度的十分之七处', '下巴约在页面高度的十分之七处；明显高得多或低得多不满足。', PJ)
+ev('3.1.2', '头宽约为页面宽度的五分之二', '头的最大宽度约为页面宽度的五分之二；明显窄得多或宽得多不满足。', PJ)
 ev('3.1.2', '肩部延伸到页面底边，并被底边切断', '1280×900 下，肩部一直延伸到页面底边并被切断；在底边以上就结束不满足。', PJ, key='bottom')
-ev('3.1.2', '在底边处宽约为页面宽度的一半', '肩部在页面底边处的宽度约为页面宽度的一半；不到三分之一，或超过三分之二不满足。', PJ)
+ev('3.1.2', '在底边处宽约为页面宽度的一半', '肩部在页面底边处的宽度约为页面宽度的一半；明显窄得多或宽得多不满足。', PJ)
 ev('3.1.2', '整体偏左', '肩部在底边处整体偏页面左侧；左右对称地居中，或偏右不满足。', PJ)
 ev('3.1.3', '人像下方也露出编织面', '500×800 下，肩部到页面底边之间还有一段正常的编织面；人像一直拉长到页面底边不满足。', PJ, 'tall')
 ev('3.1.3', '人像的下端不封口', '500×800 下，人像的下端没有横着的一排断口把它封起来，左右两条轮廓到肩部下方就停止。', J, 'tall')
@@ -116,11 +121,11 @@ ev('3.2.2', '较平，向两侧斜着下降', '头顶较平，向两侧斜着下
 ev('3.2.3', '约在头部一半高处向左最突出', '后脑（页面左侧）约在头部一半高处向左最突出；没有突出，或最突出处在头顶附近、脖子附近不满足。', J)
 ev('3.2.3', '再往下收进一点后竖直向下', '后脑从最突出处往下收进一点，然后大致竖直地向下到后颈；一直斜着收到后颈不满足。', J)
 ev('3.2.3', '到后颈处明显向右凹进', '后颈处轮廓明显向右凹进；后脑直接连到肩背、没有凹进不满足。', J)
-ev('3.2.4', '上面一处约在头部的三分之一高处', '脸部（页面右侧）的轮廓在头部约三分之一高处有一个向右的小尖凸；没有，或位置明显不对不满足。', J)
-ev('3.2.4', '下面一处约在头部的五分之三高处', '脸部（页面右侧）的轮廓在头部约五分之三高处另有一个向右的小尖凸；没有，或位置明显不对不满足。', J)
+ev('3.2.4', '上面一处约在头部的三分之一高处', '脸部（页面右侧）的轮廓在从头顶往下约三分之一的地方有一个向右的小尖凸；没有，或位置明显不对不满足。', J)
+ev('3.2.4', '下面一处约在头部的五分之三高处', '脸部（页面右侧）的轮廓在从头顶往下约五分之三的地方另有一个向右的小尖凸；没有，或位置明显不对不满足。', J)
 ev('3.2.4', '再往下逐渐向左收到下巴', '脸部下面的轮廓逐渐向左收到下巴；竖直到底没有下巴，或向右撇出不满足。', J)
 ev('3.2.5', '下巴下方向左凹进', '下巴下方的轮廓向左凹进，与后颈之间形成脖子；下巴直接连到胸前、没有凹进不满足。', J)
-ev('3.2.5', '最窄处约为头宽的一半', '脖子最窄处约为头宽的一半；不到三分之一，或超过四分之三不满足。', PJ)
+ev('3.2.5', '最窄处约为头宽的一半', '脖子最窄处约为头宽的一半；明显细得多，或和头差不多宽不满足。', PJ)
 ev('3.2.6', '左侧的肩背从后颈向左下方长长地斜下去，超出后脑很多', '左侧的肩背从后颈向左下方斜下去一长段，最左端比后脑更靠左很多；肩背平直伸出，或没有超出后脑不满足。', J)
 ev('3.2.6', '右侧的胸前先斜向右下', '右侧的胸前从脖子先斜向右下，位置大致在脸的正下方；像左侧肩背那样远远伸出脸外，或缩在脖子下面不满足。', J)
 ev('3.2.6', '接近竖直地到页面底边', '肩背和胸前的轮廓在靠近页面底边的一段都接近竖直；继续大幅向外斜不满足。', J, members=['左侧肩背', '右侧胸前'])
@@ -135,8 +140,8 @@ ev('3.3.2', '本来从下面穿过的那根带子断开', '断开的是按编织
 ev('3.3.3', '圆头', '断头是圆头；平直切断或尖头不满足。', J, 'zoom')
 ev('3.3.3', '黑色细边沿圆头连续包住', '黑色细边沿断头连续包住，与带子两侧的黑边连成一条；断头处没有描边不满足。', J, 'zoom')
 ev('3.3.4', '断头不碰到中间连续的带子', '断头与中间连续的带子之间有空隙，露出背景色；断头碰到带子，或伸到带子下面不满足。', J, 'zoom', key='clear')
-ev('3.3.4', '约半个带宽的空隙', '断头与中间带子之间的空隙约为半个带宽；窄得像一条线，或比一个带宽还宽不满足。', PJ, 'zoom')
-ev('3.3.5', '只剩一段两端都是圆头的小短条', '轮廓上有几段孤立的小短条：两端都是圆头，四周都是背景色，不碰到其他带子。数量和位置不要求与完整版相同。', J, 'zoom')
+ev('3.3.4', '约半个带宽的空隙', '断头与中间带子之间的空隙约为半个带宽；窄得像一条线，或明显宽得多不满足。', PJ, 'zoom')
+ev('3.3.5', '只剩一段两端都是圆头的小短条', '轮廓上有几段孤立的小短条：两端都是圆头，四周都是背景色，不碰到其他带子。有几段、在哪里都不限；轮廓上没有三个断口排成一条直线时，不判不满足。', J, 'zoom')
 ev('3.3.6', '明暗变化比正常交叉点弱，没有接近白色的亮斑', '连续通过断口的那一段带子为浅粉白色，明暗比正常交叉点平淡，没有接近白色的亮斑；与正常交叉点一样有明显亮斑，或换成别的颜色不满足。', PJ, 'zoom')
 
 req('SR-07', '轮廓内略深的背景', 'portrait.shade')
@@ -146,7 +151,7 @@ ev('3.4.2', '同色系、略暗的深蓝紫色', '深色与外面的背景同色
 ev('3.4.2', '与外面的背景只差一点', '内外的深浅只差一点；一眼看去就是一大块明显的深色不满足。', PJ)
 ev('3.4.2', '轮廓内部深浅均匀', '除靠近轮廓的过渡外，深色区域内部深浅均匀；中间深、四周浅，或上下深浅不同不满足。', PJ)
 ev('3.4.3', '没有清晰的边界', '深色区域的边缘柔和地过渡到外面的背景色；边缘是清晰的硬边不满足。', PJ, 'zoom', key='soft')
-ev('3.4.3', '约一个格子宽的范围内', '过渡的范围约为一个格子宽；超过三个格子，使人像的形状变得模糊不满足。', PJ)
+ev('3.4.3', '约一个格子宽的范围内', '过渡的范围约为一个格子宽；明显宽得多，使人像的形状变模糊不满足。', PJ)
 ev('3.4.4', '带子的颜色与轮廓外的带子相同，不变暗', '轮廓内带子的颜色与轮廓外的相同；带子也跟着变暗不满足。', PJ, 'zoom')
 
 # facing the wrong way is one fact (SR-04.C2); the left/right shape conditions are then read mirrored
@@ -156,9 +161,31 @@ for r_ in R:
         if (r_['id'] == 'SR-05' and e['id'] not in ('C1', 'C9')) or (r_['id'], e['id']) == ('SR-04', 'C10'):
             e['check'] = e['check'].replace(MERGE, '') + MIRROR + (MERGE if 'members' in e else '')
 
+# leniency agreed in step 4; notes are sent to the Judge by evaluation_common/judge_notes.py
+NOTES = {
+    '按大致位置看，差一格左右不算错。': [f'SR-05.C{i}' for i in (2, 3, 4, 5, 6, 7, 8, 10, 11, 12)],
+    '看普遍情况，整体正确、只有个别一两处画错时不判不满足。': [f'SR-03.C{i}' for i in range(1, 6)] + [f'SR-06.C{i}' for i in (2, 5, 6, 7, 8, 9, 10)],
+}
+for text, keys in NOTES.items():
+    for key in keys:
+        rid, cid = key.split('.')
+        e = next(e for r_ in R if r_['id'] == rid for e in r_['mandatory_evidence'] if e['id'] == cid)
+        assert 'note' not in e
+        e['note'] = text
+
 # ================================================================ assemble
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {'F' + b.split('. ', 1)[0]: b for b in final[FR].split('\n\n')}
+assert list(S) == [f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']]
+for r in R:
+    for e in r['mandatory_evidence']:
+        para, quote, basis = S[f"{r['id']}.{e['id']}"]
+        assert quote in PARA[para], (r['id'], e['id'], quote)
+        e['input_full_refs'] = e['source_refs']
+        e['source_refs'], e['source_quote'] = [para], quote
+        e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
-used = {x for e in EV.values() for x in e['source_refs']}
+used = {x for e in EV.values() for x in e['input_full_refs']}
 assert not set(ITEMS) - used, sorted(set(ITEMS) - used)
 
 
@@ -192,16 +219,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-259',
     'tier': 'T1',
-    'rule_status': 'DRAFT_STEP2_PASSED_BY_USER',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step1_passed_by_user',
-                     'note': '第二步依据完整版；第四步一致性检查后改为引用最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27“都按清单改”），来源改为最终 input.json 的段落（F1–F10）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 不作要求来源；第四步用于核对。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -218,7 +245,7 @@ rules = {
         'program_first': '尺寸、位置、颜色和滚动由程序先判；程序不确定时交 Judge，不判 FAIL。',
         'members': '取值相同的要求作用在横带和竖带、或几个视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。',
         'contour': '人像的形状按断口连成的线和深色区域的边缘看，两者只有一样时按那一样看；允许与格子对齐带来的一格左右的误差。',
-        'typical': '带子、交叉和断口的条件看普遍情况；个别一两处画错、整体正确时不判不满足。',
+        'typical': '交叉和断口的条件看普遍情况；个别一两处画错、整体正确时不判不满足（写在各条 note 里，评测时发给 Judge）。',
         'runtime_status': 'Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage.',
     },
     'quality_gate': [
@@ -265,9 +292,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json', 'every input_full item is cited by at least one rule',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is cited by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': len(EV), 'dynamic': 0, 'total': len(EV)},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -280,7 +307,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MIRROR, '').replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MIRROR, '').replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:

@@ -1,6 +1,6 @@
 # case-259 第四步：GT、input、规则三方一致性检查
 
-2026-12-27，duet。用户：“通过，不补，开始第四步”。**本文件只列问题和改法，规则、input 和 GT 都还没改，等用户确认。**
+2026-12-27，duet。用户：“通过，不补，开始第四步”。**用户 2026-12-27 回复“都按清单改”，已按下文第 2、3、4 项修改；input 和 GT 没改。**
 
 对照材料：GT 在 1280×900、1920×1080、500×800 三种视口的截图和测量、四处 4 倍放大图、断口坐标逐个核对；[input.json](../../input.json)；[eval_rules.json](eval_rules.json)（74 条）。未调用 Judge 或任何 API。
 
@@ -90,3 +90,10 @@
 
 1. eval_rules.json：第 3 项 14 条改说法；第 4 项加备注；74 条来源改到 input.json 的段落，5 条写明推断依据；build_rules.py 同步，`check_rules.py` 改按 input.json 校验。
 2. input.json 和 GT 不改。
+
+## 修改结果（2026-12-27）
+
+- eval_rules.json（由 build_rules.py 生成）：第 3 项 14 条按表改了说法；第 4 项两条宽限写进 22 条条件的 `note`；74 条来源改为 input.json 的段落（F1–F10），其中 5 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
+- **评测准备时必须做：** `note` 只有接上 `scripts/case_tools/evaluation_common/` 的公共代码才会发给判分模型；接好后用 `judge_notes.py` 的命令行核对真正发出的文字，`differ_from_rules` 必须为空。
+- 条件数（74）、合并条数（16）和模块上限（1 / 3.5 / 5.5）不变。
+- `check_rules.py` 按 input.json 校验通过。等用户冻结。
