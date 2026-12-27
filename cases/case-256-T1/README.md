@@ -17,11 +17,11 @@
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，开始第二步”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-27 已通过（“通过，上限按建议”） |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-27 已通过（“通过，开始第四步”） |
-| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查的问题和方案（2026-12-27），待用户确认后再改 |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查；用户 2026-12-27 “按方案改”，11 条规则已放宽 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-GT 用户已通过（2026-12-27 原话：“没问题”）。下一步：用户确认第四步的修改方案，再按方案改规则（[case-construction](../../reference/skills/case-construction/SKILL.md)）；冻结由用户做。
+GT 用户已通过（2026-12-27 原话：“没问题”）。下一步：用户冻结 input、GT 和规则，之后按用户指示评测。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
