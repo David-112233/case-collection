@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 149，rules_draft 1，consistency_review 3，frozen 5，reported 19
+阶段分布：gt_ready 159，rules_draft 1，consistency_review 3，frozen 5，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -183,3 +183,13 @@
 | [case-410-T1](case-410-T1/) | T1 | [davidkpiano__gOOJyGz](https://codepen.io/davidkpiano/pen/gOOJyGz) | 三维棱角皮卡 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-411-T1](case-411-T1/) | T1 | [tannerdolby__RwKybqL](https://codepen.io/tannerdolby/pen/RwKybqL) | 等轴敞开的厢式货车 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-412-T3](case-412-T3/) | T3 | [jh3y__MWWowEb](https://codepen.io/jh3y/pen/MWWowEb) | 越野车与大脚车切换 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-413-T3](case-413-T3/) | T3 | [victory-lucky__JjWGWQQ](https://codepen.io/victory-lucky/pen/JjWGWQQ) | 银灰手提收录机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-414-T2](case-414-T2/) | T2 | [tomhazledine__RwxeVw](https://codepen.io/tomhazledine/pen/RwxeVw) | 磁带与展开的内页 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-415-T1](case-415-T1/) | T1 | [jkantner__rbJJPN](https://codepen.io/jkantner/pen/rbJJPN) | 谢尔宾斯基嵌套的不可能三角 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-416-T1](case-416-T1/) | T1 | [thebabydino__bGybXVj](https://codepen.io/thebabydino/pen/bGybXVj) | 倾斜复古立体字 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-417-T3](case-417-T3/) | T3 | [alvaromontoro__vYGgZmK](https://codepen.io/alvaromontoro/pen/vYGgZmK) | 分层立体山景 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-418-T1](case-418-T1/) | T1 | [xdesro__XLNgbw](https://codepen.io/xdesro/pen/XLNgbw) | 斜排瑞士风格海报 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-419-T2](case-419-T2/) | T2 | [bbx__zLybde](https://codepen.io/bbx/pen/zLybde) | BBX 合成器面板 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-420-T3](case-420-T3/) | T3 | [mecarter__KKevor](https://codepen.io/mecarter/pen/KKevor) | JS808 鼓机面板 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-421-T1](case-421-T1/) | T1 | [jonDiaz__vMKogO](https://codepen.io/jonDiaz/pen/vMKogO) | 等轴三维手机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-422-T1](case-422-T1/) | T1 | [ricardoolivaalonso__zYxGrdR](https://codepen.io/ricardoolivaalonso/pen/zYxGrdR) | 等轴电子琴 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第二组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |

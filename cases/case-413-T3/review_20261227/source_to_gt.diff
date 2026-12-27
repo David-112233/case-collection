@@ -1,0 +1,163 @@
+--- source.html
++++ ground_truth.html
+@@ -4,3 +4,2 @@
+ <head>
+-  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+   <meta charset="UTF-8">
+@@ -8,19 +7,5 @@
+ 
+-    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+-
+-    <meta name="apple-mobile-web-app-title" content="CodePen">
+-
+-    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+-
+-    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+-
+-
+-
+-  
+-    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+-
+-
++  
+   <title>Vintage Music Player</title>
+ 
+-    <link rel="canonical" href="https://codepen.io/victory-lucky/pen/JjWGWQQ">
+   
+@@ -63,3 +48,2 @@
+   transform: translate(-50%,-50%);
+-   transition: 0.3s;
+    box-shadow: 2rem 0 5rem #5558, 0 2rem 6rem #5558;
+@@ -190,3 +174,2 @@
+   transform: translateY(-80%);
+-  transition: 0.3s ease;
+   border: 2px solid #aaa;
+@@ -195,15 +178,2 @@
+ }
+-.speaker.pop{
+-    animation: popSpeaker 1s linear infinite;
+-  transition: 0.3s ease;
+-}
+-@keyframes popSpeaker{
+-  0%,50%{
+-    transform: translateY(-80%) scale(1);
+-  }
+-  100%{
+-    transform: translateY(-80%) scale(1.05);
+-  }
+-}
+-
+ .speaker.left{
+@@ -331,3 +301,2 @@
+   cursor: pointer;
+-  transition: 0.2s;
+   -webkit-tap-highlight-color: #fff0;
+@@ -336,3 +305,2 @@
+     box-shadow: 0 0.2rem 0.7rem #4448,0 0 0 0.3rem #ccc;
+-    transition: 0.2s;
+     outline: none;
+@@ -415,6 +383,5 @@
+ 
+-<body translate="no">
++<body>
+   <div class="wrapper">
+    <div class="box">
+-     <audio src="https://raw.githubusercontent.com/Lucky-victory/zplayer/master/songs/angels-like-you.mp3" id="audioElem" hidden></audio>
+      <div class="box-top">
+@@ -424,3 +391,3 @@
+        </div>
+-     </div><!--   box-top -->
++     </div>
+      
+@@ -449,3 +416,3 @@
+    <input type="checkbox"  class="btns" id="nextBtn"/>
+-<!--    <input type="checkbox"  class="btns" id="recBtn"/> -->
++
+       
+@@ -457,74 +424,14 @@
+   
+-    <script id="rendered-js" >
+-const audioElem = document.querySelector("#audioElem");
+-const stopBtn = document.querySelector("#stopBtn");
+-const nextBtn = document.querySelector("#nextBtn");
+-const prevBtn = document.querySelector("#prevBtn");
+-const playPauseBtn = document.querySelector("#playPauseBtn");
+-const speakers = document.querySelectorAll(".speaker");
+-const clickSound = new Audio("https://raw.githubusercontent.com/Lucky-victory/zplayer/master/songs/click-sound.mp3");
+-const songs = ["https://raw.githubusercontent.com/Lucky-victory/zplayer/master/songs/a-better-place-to-live.mp3", "https://raw.githubusercontent.com/Lucky-victory/zplayer/master/songs/sing-me-to-sleep.mp3", "https://raw.githubusercontent.com/Lucky-victory/zplayer/master/songs/angels-like-you.mp3"];
+-let songIndex = 0;
+-function nextSong() {
+-  clickSound.play();
+-  if (nextBtn.checked) {
+-    songIndex++;
+-    songIndex >= songs.length ? songIndex = 0 : "";
+-    audioElem.src = songs[songIndex];
+-    playAudio();
+-
+-    setTimeout(() => {
+-      nextBtn.checked = false;
+-    }, 500);
+-  }
+-
+-}
+-
+-function prevSong() {
+-  clickSound.play();
+-  if (prevBtn.checked) {
+-    songIndex--;
+-    songIndex < 0 ? songIndex = songs.length - 1 : "";
+-    audioElem.src = songs[songIndex];
+-    playAudio();
+-    setTimeout(() => {
+-      prevBtn.checked = false;
+-    }, 500);
+-  }
+-}
+-
+-function stopAudio() {
+-  clickSound.play();
+-  playPauseBtn.checked = false;
+-  audioElem.currentTime = 0;
+-  playAudio();
+-}
+-function playAudio() {
+-  clickSound.play();
+-  let isChecked = playPauseBtn.checked;
+-  if (isChecked && audioElem.paused) {
+-    stopBtn.checked = false;
+-    audioElem.play();
+-    for (let i = 0; i < speakers.length; i++) {if (window.CP.shouldStopExecution(0)) break;
+-      speakers[i].classList.add("pop");
+-    }window.CP.exitedLoop(0);
+-  } else
+-  {
+-
+-    audioElem.pause();
+-    for (let i = 0; i < speakers.length; i++) {if (window.CP.shouldStopExecution(1)) break;
+-      speakers[i].classList.remove("pop");
+-
+-    }window.CP.exitedLoop(1);
+-  }
+-}
+-audioElem.addEventListener("ended", stopAudio);
+-prevBtn.addEventListener("click", prevSong);
+-nextBtn.addEventListener("click", nextSong);
+-stopBtn.addEventListener("click", stopAudio);
+-playPauseBtn.addEventListener("click", playAudio);
+-//# sourceURL=pen.js
++  
++  <script>
++// 播放和停止互相切换；上一首、下一首原来只弹一下，不留状态，这里不处理
++(function () {
++  var play = document.getElementById('playPauseBtn'), stop = document.getElementById('stopBtn');
++  play.addEventListener('change', function () { if (play.checked) stop.checked = false; });
++  stop.addEventListener('change', function () { play.checked = false; });
++  ['prevBtn', 'nextBtn'].forEach(function (id) {
++    document.getElementById(id).addEventListener('click', function (e) { e.preventDefault(); });
++  });
++})();
+   </script>
+-
+-  
+ </body>

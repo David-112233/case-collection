@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <meta charset="UTF-8">
+  
+
+  
+  
+
+  <title>Retro 3D 🍫🦋 no text duplication, no long shadow list</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap");
+html, body {
+  display: grid;
+}
+
+html {
+  min-height: 100%;
+  background: repeating-linear-gradient(-45deg, #0001 0 1.4142135624px, #0000 0 4.2426406871px) #55d8d6;
+}
+
+svg[width="0"][height="0"] {
+  position: fixed;
+}
+
+div {
+  place-self: center;
+  position: relative;
+  width: 5em;
+  transform: skewy(-15deg);
+  color: #00f;
+  -webkit-text-stroke: #f00 clamp(1px, .025em, 4px);
+  font: clamp(3em, min(21vh, 14vw), 25em)/1 barlow condensed, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  isolation: isolate;
+  filter: url(#retro-3d);
+  /* hashed background clipped to text on actual div + 
+   * transparent background around => jaggedness; while 
+   * 2 background layers, but only 1 clipped to text 
+   * doesn't work in Firefox, so the only cross-browser 
+   * solution that tackles the jaggedness problem from 
+   * the CSS, without the letter corner rounding a 
+   * feGaussianBlur + feComponentTransfer solution implies 
+   * remains using this pseudo... ugh! */
+  /* ensure still legible when selected;
+   * went for inversion, since that seems easiest */
+  /* try to go around Chrome wide gamut bug
+   * https://issues.chromium.org/issues/373410239
+   * (wrap it within MQ to avoid jagged edges for  
+   * most users = who are not on a wide gamut display) */
+  /* prevent text disappearing in high contrast mode */
+}
+div::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(currentcolor 33.3%, #000 0) 0/1% 6px;
+  color: #0f0;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  content: "";
+}
+div::selection {
+  background: #00f;
+  color: #000;
+}
+@media (color-gamut: p3) {
+  div {
+    color: color(display-p3 0 0 1);
+    -webkit-text-stroke-color: color(display-p3 1 0 0);
+  }
+  div::after {
+    color: color(display-p3 0 1 0);
+  }
+  div::selection {
+    background: color(display-p3 0 0 1);
+  }
+}
+@media (forced-colors: active) {
+  div {
+    background: initial;
+    color: initial;
+    filter: none;
+  }
+  div::after {
+    display: none;
+  }
+}
+</style>
+
+  </head>
+
+<body>
+  <svg width="0" height="0">
+  <filter id="retro-3d" color-interpolation-filters="sRGB">
+    <!-- extract text-stroke and paint it white-->
+    <feColorMatrix values="0 0 0 0 1 
+		                      0 0 0 0 1 
+													0 0 0 0 1 
+													1 0 0 0 0" result="baseline"></feColorMatrix>
+    <!-- create text-stroke extrusion-->
+    <!-- using the text-stroke as the input for this -->
+    <!-- gives us the inner letter "walls"-->
+    <feConvolveMatrix order="12" divisor="1" kernelMatrix="1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1"></feConvolveMatrix>
+    <!-- paint extrusion grey-->
+    <feColorMatrix values="0 0 0 0 .82 
+		                      0 0 0 0 .815 
+		                      0 0 0 0 .815
+													0 0 0 1 0"></feColorMatrix>
+    <!-- offset it to top left so its bottom base matches-->
+    <!-- original letter face position-->
+    <feOffset dx="-6" dy="-6" result="extrgrey"></feOffset>
+    <!-- extract base text *including* text-stroke-->
+    <!-- and paint it a dirty white-->
+    <feColorMatrix in="SourceGraphic" values="0 0 0 0 .95 
+		                      0 0 0 0 .95 
+		                      0 0 0 0 .95
+													1 0 1 0 0" result="basetext"></feColorMatrix>
+    <!-- extract the stripes and paint them light violet-->
+    <feColorMatrix in="SourceGraphic" values="0 0 0 0 .8 
+									        0 0 0 0 .7
+													0 0 0 0 .9
+													0 1 0 0 0"></feColorMatrix>
+    <!-- restrict stripes to base text-->
+    <feComposite in2="basetext" operator="in"></feComposite>
+    <!-- put them on top of base text-->
+    <feBlend in2="basetext"></feBlend>
+    <!-- put extrusion on top of it all-->
+    <feBlend in="extrgrey" result="extrbase"></feBlend>
+    <!-- move white text-stroke to extrusion top base pos-->
+    <feOffset in="baseline" dx="-12" dy="-12"></feOffset>
+    <!-- put this offset text-stroke on top of -->
+    <!-- extrusion + base text assembly-->
+    <feBlend in2="extrbase" result="extrmain"></feBlend>
+    <!-- create another smaller text-stroke extrusion-->
+    <feConvolveMatrix in="baseline" order="6" divisor="1" kernelMatrix="1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1"></feConvolveMatrix>
+    <!-- paint it purple-->
+    <feColorMatrix values="0 0 0 0 .48 
+		                      0 0 0 0 .4 
+		                      0 0 0 0 .53
+													0 0 0 1 0"></feColorMatrix>
+    <!-- offset it so its top base matches -->
+    <!-- original letter face position-->
+    <feOffset dx="3" dy="3"></feOffset>
+    <!-- put previous text-stroke + grey extrusion + -->
+    <!-- hashed letter face assembly on top of it-->
+    <feBlend in="extrmain" result="solid-3d"></feBlend>
+    <!-- make original extrusion semitransparent black-->
+    <feColorMatrix in="extrgrey" values="0 0 0 0  0 
+									        0 0 0 0  0 
+													0 0 0 0  0 
+													0 0 0 .2 0"></feColorMatrix>
+    <!-- move it such that its top base matches -->
+    <!-- bottom base of purple extrusion-->
+    <feOffset dx="18" dy="18"></feOffset>
+    <!-- put all else on top of it-->
+    <feBlend in="solid-3d"></feBlend>
+  </filter>
+</svg>
+<div>chocolate - and - butterflies</div>
+  
+  
+  
+</body>
+
+</html>

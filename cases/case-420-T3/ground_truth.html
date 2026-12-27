@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <meta charset="UTF-8">
+  
+
+  
+  <title>JS808</title>
+
+  
+  
+  
+  
+<link href='https://fonts.googleapis.com/css?family=Hammersmith+One' rel='stylesheet'>
+<style>
+body {
+  background: #2c1906;
+  font: 14px/21px 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+button:focus {
+  outline: 0;
+}
+
+label {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #b4b4b4;
+  text-shadow: 0 0 1px #111;
+}
+
+#drum-machine {
+  margin: 40px auto;
+  width: 1142px;
+  color: white;
+  padding: 24px 30px 30px;
+  border-left: 30px solid #202020;
+  border-right: 30px solid #202020;
+  overflow: hidden;
+  *zoom: 1;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAlIiBjeT0iMCUiIHI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0YTQ5NTEiLz48c3RvcCBvZmZzZXQ9IjY5JSIgc3RvcC1jb2xvcj0iIzM5MzQzOSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyMjEyMiIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
+  background-size: 100%;
+  background-image: -moz-radial-gradient(top left, ellipse cover, #4a4951 0%, #393439 69%, #222122 100%);
+  background-image: -webkit-radial-gradient(top left, ellipse cover, #4a4951 0%, #393439 69%, #222122 100%);
+  background-image: radial-gradient(ellipse cover at top left, #4a4951 0%, #393439 69%, #222122 100%);
+  -moz-box-shadow: inset 0 0 4px -2px #040404, inset 0 6px 4px -2px #cacaca, 0 10px 100px 10px rgba(0, 0, 0, 0.6);
+  -webkit-box-shadow: inset 0 0 4px -2px #040404, inset 0 6px 4px -2px #cacaca, 0 10px 100px 10px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 4px -2px #040404, inset 0 6px 4px -2px #cacaca, 0 10px 100px 10px rgba(0, 0, 0, 0.6);
+}
+
+#drums {
+  overflow: hidden;
+  *zoom: 1;
+  margin-bottom: 20px;
+}
+
+.tempo-wrapper,
+.drum {
+  float: left;
+  width: 80px;
+  height: 300px;
+  border-right: 2px solid #636363;
+}
+
+.tempo-wrapper {
+  width: 120px;
+}
+.tempo-wrapper .range-knob-wrapper,
+.tempo-wrapper .range-knob-wrapper input[type="range"] {
+  width: 100px;
+  height: 100px;
+}
+.tempo-wrapper .range-knob-wrapper .range-knob {
+  width: 80px;
+  height: 80px;
+  top: 12px;
+  left: 12px;
+}
+.tempo-wrapper .range-knob-wrapper .range-knob:after {
+  height: 21px;
+  left: 34px;
+}
+
+.drum {
+  position: relative;
+}
+.drum h2 {
+  font-size: 15px;
+  font-variant: small-caps;
+  font-weight: normal;
+  text-align: center;
+  background: #fcf6ce;
+  color: #111;
+  margin: 13px 2px 12px;
+  -moz-border-radius: 3px;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  -moz-box-shadow: inset 0 0 5px #fff;
+  -webkit-box-shadow: inset 0 0 5px #fff;
+  box-shadow: inset 0 0 5px #fff;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.drum h2 span {
+  font-size: 12px;
+  font-weight: bold;
+}
+.drum .drum-toggle {
+  position: relative;
+  display: block;
+  background: #111;
+  border: 1px solid #000;
+  width: 10px;
+  height: 25px;
+  margin: 0 auto;
+  -moz-border-radius: 0;
+  -webkit-border-radius: 0;
+  border-radius: 0;
+  -moz-box-shadow: 1px 1px 0 #3c3c3c;
+  -webkit-box-shadow: 1px 1px 0 #3c3c3c;
+  box-shadow: 1px 1px 0 #3c3c3c;
+}
+.drum .drum-toggle:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 12px;
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGklEQVQIW2O0sbH5z4AEGDEEfHx8UFWgCwAAFRsHMbouKDMAAAAASUVORK5CYII=) repeat;
+  -moz-box-shadow: 0 5px 0 0 #2c2c2c;
+  -webkit-box-shadow: 0 5px 0 0 #2c2c2c;
+  box-shadow: 0 5px 0 0 #2c2c2c;
+}
+.drum.use-alt .drum-toggle:after {
+  top: 7px;
+  -moz-box-shadow: 0 3px 0 0 #2c2c2c;
+  -webkit-box-shadow: 0 3px 0 0 #2c2c2c;
+  box-shadow: 0 3px 0 0 #2c2c2c;
+}
+.drum:last-child {
+  border-right: none;
+}
+.drum.active {
+  background: rgba(127, 127, 127, 0.2);
+}
+
+#name {
+  overflow: hidden;
+  *zoom: 1;
+  text-align: right;
+  padding: 12px 0 30px;
+}
+#name h1,
+#name h2 {
+  margin: 0;
+}
+#name h1 {
+  float: right;
+  width: 900px;
+  color: #fb802e;
+  border-bottom: 3px solid #fb802e;
+  font-family: 'Hammersmith One';
+  font-size: 36px;
+  font-weight: normal;
+  line-height: 30px;
+  text-shadow: 1px 1px #191919;
+  -moz-box-shadow: 0 1px #2c2c2c;
+  -webkit-box-shadow: 0 1px #2c2c2c;
+  box-shadow: 0 1px #2c2c2c;
+}
+#name h1 span {
+  font-size: 24px;
+  margin: 0 80px 0 20px;
+}
+#name h2 {
+  clear: both;
+  float: right;
+  margin-top: 4px;
+  margin-right: 80px;
+  color: #acacac;
+}
+
+#play {
+  clear: both;
+  float: left;
+  position: relative;
+  top: -4px;
+  left: -4px;
+  width: 100px;
+  background: #f7f2ed;
+  border: 5px solid #d1bfad;
+  margin-right: 20px;
+  cursor: pointer;
+  -moz-box-shadow: 1px 1px 0 #9f7346, 2px 2px 0 #9f7346, 3px 3px 0 #9f7346, 4px 4px 0 #9f7346;
+  -webkit-box-shadow: 1px 1px 0 #9f7346, 2px 2px 0 #9f7346, 3px 3px 0 #9f7346, 4px 4px 0 #9f7346;
+  box-shadow: 1px 1px 0 #9f7346, 2px 2px 0 #9f7346, 3px 3px 0 #9f7346, 4px 4px 0 #9f7346;
+}
+#play span {
+  display: block;
+  text-transform: uppercase;
+}
+#play span:first-child {
+  border-bottom: 1px solid #666;
+}
+#play.playing {
+  background: white;
+  border: 5px solid #e8d030;
+  -moz-box-shadow: 0 0 10px #f7e56d;
+  -webkit-box-shadow: 0 0 10px #f7e56d;
+  box-shadow: 0 0 10px #f7e56d;
+  top: 0;
+  left: 0;
+}
+
+#sequencer button {
+  display: inline-block;
+  border: none;
+  background: #fe5438;
+  color: black;
+  width: 32px;
+  padding-right: 7px;
+  height: 80px;
+  font-size: 36px;
+  margin-right: 6px;
+  -moz-border-radius: 4px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+  -moz-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #b61a01;
+  -webkit-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #b61a01;
+  box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #b61a01;
+}
+#sequencer button:nth-child(n+5) {
+  background: #fe9633;
+  -moz-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #b15701;
+  -webkit-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #b15701;
+  box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #b15701;
+}
+#sequencer button:nth-child(n+9) {
+  background: #f7e56d;
+  -moz-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #d9be0c;
+  -webkit-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #d9be0c;
+  box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #d9be0c;
+}
+#sequencer button:nth-child(n+13) {
+  background: #f7f2ed;
+  -moz-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #d0b295;
+  -webkit-box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #d0b295;
+  box-shadow: 0 1px 0 3px #202020, inset -5px 0 0 #d0b295;
+}
+#sequencer button.active {
+  color: #feb0c1;
+  text-shadow: 0 0 8px #fd4b71, -1px 1px 0 #fd4b71;
+}
+
+.range-knob-wrapper {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto;
+}
+.range-knob-wrapper input[type="range"] {
+  position: relative;
+  z-index: 2;
+  filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
+  opacity: 0;
+  width: 50px;
+  height: 50px;
+  -moz-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+.range-knob-wrapper .range-knob {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  background: #f7f2ed;
+  border: 4px solid #111;
+  -moz-border-radius: 50%;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  -moz-box-shadow: 0 0 8px #1c1c1c, 0 0 1px 1px #4c4c4c;
+  -webkit-box-shadow: 0 0 8px #1c1c1c, 0 0 1px 1px #4c4c4c;
+  box-shadow: 0 0 8px #1c1c1c, 0 0 1px 1px #4c4c4c;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.range-knob-wrapper .range-knob:after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 4px;
+  height: 8px;
+  top: 0;
+  left: 9px;
+  background: #111;
+}
+.range-knob-wrapper .vol + .range-knob {
+  background: #fe9633;
+}
+
+/* 窄屏等比缩小 */
+@media (max-width: 1179px) {
+  body {
+    zoom: calc(100vw / 1180px);
+  }
+}
+</style>
+
+  </head>
+
+<body>
+    <div id='drum-machine'>
+      <div id='drums'>
+        <div class='tempo-wrapper'>
+          <label for='tempo'>Tempo</label>
+          <div class='range-knob-wrapper'>
+            <input id='tempo' max='200' min='60' type='range' value='120'>
+            <div class='range-knob'></div>
+          </div>
+        </div>
+        <div class='drum' data-count='1' id='BD'>
+          <label for='vol1'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol1' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob11'>Tone</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob11' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob21'>Decay</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob2' id='knob21' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>BassDrum</h2>
+        </div>
+        <div class='drum' data-count='1' id='SD'>
+          <label for='vol2'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol2' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob12'>Tone</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob12' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob22'>Snappy</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob2' id='knob22' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>SnareDrum</h2>
+        </div>
+        <div class='drum' data-count='2' id='LC_LT'>
+          <label for='vol3'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol3' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob13'>Tuning</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob13' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>LowConga</h2>
+          <button class='drum-toggle'></button>
+          <h2>LowTom</h2>
+        </div>
+        <div class='drum' data-count='2' id='MC_MT'>
+          <label for='vol4'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol4' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob14'>Tuning</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob14' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>MidConga</h2>
+          <button class='drum-toggle'></button>
+          <h2>MidTom</h2>
+        </div>
+        <div class='drum' data-count='2' id='HC_HT'>
+          <label for='vol5'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol5' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob15'>Tuning</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob15' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>HiConga</h2>
+          <button class='drum-toggle'></button>
+          <h2>HiTom</h2>
+        </div>
+        <div class='drum' data-count='2' id='CL_RS'>
+          <label for='vol6'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol6' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>CLaves</h2>
+          <button class='drum-toggle'></button>
+          <h2>RimShot</h2>
+        </div>
+        <div class='drum' data-count='2' id='MA_CP'>
+          <label for='vol7'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol7' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>MAracas</h2>
+          <button class='drum-toggle'></button>
+          <h2>ClaP</h2>
+        </div>
+        <div class='drum' data-count='1' id='CB'>
+          <label for='vol8'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol8' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>CowBell</h2>
+        </div>
+        <div class='drum' data-count='1' id='CY'>
+          <label for='vol9'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol9' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob19'>Tone</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob19' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob29'>Decay</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob2' id='knob29' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>CYmbal</h2>
+        </div>
+        <div class='drum' data-count='1' id='OH'>
+          <label for='vol10'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol10' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <label for='knob110'>Decay</label>
+          <div class='range-knob-wrapper'>
+            <input class='knob1' id='knob110' max='4' min='0' type='range' value='2'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>OpenHihat</h2>
+        </div>
+        <div class='drum' data-count='1' id='CH'>
+          <label for='vol11'>Level</label>
+          <div class='range-knob-wrapper'>
+            <input class='vol' id='vol11' max='10' min='0' type='range' value='8'>
+            <div class='range-knob'></div>
+          </div>
+          <h2>Cls'dHihat</h2>
+        </div>
+      </div>
+      <div id='name'>
+        <h1>
+          Rhythm Composer
+          <span>JS808</span>
+        </h1>
+        <h2>Computer Controlled</h2>
+      </div>
+      <button id='play'>
+        <span>Start</span>
+        <span>Stop</span>
+      </button>
+      <div id='sequencer'>
+        <button data-pos='1'>&#9679;</button>
+        <button data-pos='2'>&#9679;</button>
+        <button data-pos='3'>&#9679;</button>
+        <button data-pos='4'>&#9679;</button>
+        <button data-pos='5'>&#9679;</button>
+        <button data-pos='6'>&#9679;</button>
+        <button data-pos='7'>&#9679;</button>
+        <button data-pos='8'>&#9679;</button>
+        <button data-pos='9'>&#9679;</button>
+        <button data-pos='10'>&#9679;</button>
+        <button data-pos='11'>&#9679;</button>
+        <button data-pos='12'>&#9679;</button>
+        <button data-pos='13'>&#9679;</button>
+        <button data-pos='14'>&#9679;</button>
+        <button data-pos='15'>&#9679;</button>
+        <button data-pos='16'>&#9679;</button>
+      </div>
+    </div>
+    <script>
+// 点一列选中这个鼓，再点下面的步进键点亮或熄灭；每个鼓各记各的。没有声音，也不会自己走拍
+(function () {
+  var drums = [].slice.call(document.querySelectorAll('.drum')), steps = [].slice.call(document.querySelectorAll('#sequencer button'));
+  var active = -1, beats = drums.map(function () { return {}; });
+  drums.forEach(function (d, i) {
+    d.addEventListener('click', function (e) {
+      if (e.target.classList.contains('drum-toggle')) d.classList.toggle('use-alt');
+      active = i;
+      drums.forEach(function (x, j) { x.classList.toggle('active', j === i); });
+      steps.forEach(function (s, k) { s.classList.toggle('active', !!beats[i][k]); });
+    });
+  });
+  steps.forEach(function (s, k) {
+    s.addEventListener('click', function () {
+      if (active < 0) return;
+      beats[active][k] = !beats[active][k];
+      s.classList.toggle('active', beats[active][k]);
+    });
+  });
+  document.getElementById('play').addEventListener('click', function () { this.classList.toggle('playing'); });
+  document.querySelectorAll('.range-knob-wrapper').forEach(function (w) {
+    var r = w.querySelector('input'), k = w.querySelector('.range-knob');
+    function turn() { k.style.transform = 'rotate(' + ((r.value - r.min) / (r.max - r.min) * 270 - 135) + 'deg)'; }
+    r.addEventListener('input', turn);
+    turn();
+  });
+})();
+  </script>
+</body>
+</html>

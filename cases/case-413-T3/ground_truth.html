@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <meta charset="UTF-8">
+  
+
+  
+  <title>Vintage Music Player</title>
+
+  
+  
+  
+  
+<style>
+*,*::before,*::after{
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+*:focus{
+  outline: none;
+}
+html{
+  font-size: 9px;
+}
+
+body{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.wrapper{
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+}
+.box{
+  width: 34rem;
+  height: 20rem;
+  background-color: #b8babd;
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+   box-shadow: 2rem 0 5rem #5558, 0 2rem 6rem #5558;
+   z-index: 0;
+}
+
+.box::before{
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 2rem;
+  background:#a3a3ac88;
+  left: 0;
+  bottom: 0;
+    
+}
+.box::after{
+  position: absolute;
+  content: "";
+  height: 90%;
+  width: 1.5rem;
+  background:#a3a3ac88;
+  right: 0;
+  top: 0;
+  z-index: 1;
+}
+.box-handle{
+  position: absolute;
+  width: 90%;
+  height: 2rem;
+  top: -6rem;
+  left: 50%;
+  transform: translate(-50%);
+  background: linear-gradient(to bottom,#c1c1c1 40%,#fff,#c1c1c1);
+  z-index: 2;
+  border: 1px solid #9995;
+}
+.left-pole{
+  position: absolute;
+  width: 1.4rem;
+  height: 6rem;
+  background: linear-gradient(to right,#c1c1c1,#fff,#c1c1c1);
+    z-index: -1;
+left: 7%;
+top: -6rem;
+}
+.right-pole{
+  position: absolute;
+  width: 1.4rem;
+  height: 6rem;
+  background: linear-gradient(to right,#c1c1c1,#fff,#c1c1c1);
+  right: 7%;
+  z-index: -1;
+  top: -6rem;
+}
+.box-top{
+  position: relative;
+  width: 100%;
+  height: 2.5rem;
+  z-index: 11;
+  top: .6rem;
+  
+}
+.box-middle {
+  height: 100%;
+  width: 10rem;
+  position: absolute;
+  left: 50%;
+top: 0;
+transform: translate(-50%);
+/* background-color: #f1cef4; */
+}
+.tuner{
+  width: 70%;
+  height: 2.5rem;
+  background: linear-gradient(90deg,#faebd7 20%,#000 2px,#faebd7 21%,#faebd7 23%,#000 2px,#faebd7 24%,#faebd7 27%,#000 2px,#faebd7 28%,#faebd7 30%,#000 2px,#faebd7 31%,#faebd7 33%,#000 2px,#faebd7 34%,#faebd7 36%,#000 2px,#faebd7 37%,#faebd7 39%,#000 2px,#faebd7 40%,#faebd7 42%,#000 2px,#faebd7 43%,#faebd7 45%,#000 2px,#faebd7 46%,#faebd7 48%,#000 2px,#faebd7 47%,#faebd7 49%,#000 2px,#faebd7 50%,#faebd7 52%,#000 2px,#faebd7 53%,#faebd7 55%,#000 2px,#faebd7 56%,#faebd7 58%,#000 2px,#faebd7 59%,#faebd7 61%,#000 2px,#faebd7 62%,#faebd7 64%,#000 2px,#faebd7 65%,#faebd7 67%,#000 2px,#faebd7 68%,#faebd7 70%,#000 2px,#faebd7 71%,#faebd7 73%,#000 2px,#faebd7 74%,#faebd7 76%,#000 2px,#faebd7 77%,#faebd7 79%,#000 2px,#faebd7 80%,#faebd7 82%,#000 2px,#faebd7 83%);
+  border-radius: .1rem;
+  position: absolute;
+  left: 15%;
+  top: 0;
+  border: 1px solid #888;
+}
+.tuner::before{
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 60%;
+    top: 50%;
+  transform: translateY(-50%);
+  background:#faebd7;
+}
+.tuner::after{
+  position: absolute;
+  content: '';
+  bottom: 0;
+  width: .3rem;
+  background: #f33;
+  height: 70%;
+  left: 40%;
+  transform: translateX(-40%);
+}
+.tuner-line{
+  position: absolute;
+  background: linear-gradient(0deg,#555 50%,#0000 50%,#555 80%);
+  width: 100%;
+  height: .3rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tuner-roller{
+  position: absolute;
+  height: 4.5rem;
+  width: 1.3rem;
+  background-color: #444;
+  left: -1.3rem;
+  top: 25%;
+  border-radius: .5rem 0 0 .5rem  ;
+  overflow: hidden;
+}
+
+.speaker{
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  background: #334;
+  position: absolute;
+  top: 80%;
+  transform: translateY(-80%);
+  border: 2px solid #aaa;
+  box-shadow:inset 0 1.6rem 0.8rem #333,inset 1.6rem 0 0.8rem #222 ,inset 0 -1.6rem 0.8rem #333,inset -1.6rem 0 0.8rem #222,0 0 0 0.25rem #ccc ;
+  z-index: 5;
+}
+.speaker.left{
+  left: 4%;
+}
+.speaker.right{
+  right: 4%;
+}
+.speaker::before{
+  content: "";
+  position: absolute;
+  height:3rem ;
+  width: 3rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: inherit;
+  background: radial-gradient(circle at center, #ddd,#2226);
+}
+.speaker:after{
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(120deg,#fff 10%,#0000 10% , #0000 40%,#fff 40%,#0000 40%,#fff 45%,#0000 45%);
+  background-size: 10px 8px;
+  border-radius: inherit;
+}
+.rect-boxes-container{
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 5;
+  border-top:.2rem solid #ccc;
+  /* padding: 1rem 0; */
+  margin: 1rem 0;
+}
+.rect-box{
+  display: inline-block;
+  margin: 0 auto;
+  margin-top: .5rem;
+  width: 4rem;
+  height: 2rem;
+  background-color: #595959;
+  border: 1.5px solid #aaa;
+}
+.middle-rect-box{
+  width: 6rem;
+}
+
+.cassette-box{
+  width: 10rem;
+  height: 6.5rem;
+  background: #d2d2d2;
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%,-70%);
+  border: 2px solid #333;
+  border-left: 1.5px solid;
+  border-right: 1.5px solid;
+  z-index: 2;
+}
+.cassette-box-inner{
+  position: absolute;
+  width: 75%;
+  height: 3rem;
+  left: 50%;
+  top: 50%;
+    transform: translate(-50%,-50%);
+/*   background:linear-gradient(120deg,#0008 40%, #fff 42%,#0008 44%,#fff 46%,#0008 48%,#fff 50%,#0008 52%,#fff 54%,#0008 56%, #0008 60%); */
+background: #0008;
+  border-top: 2px solid #a52a2a;
+  border-bottom: 2px solid #a52a2a;
+}
+.cassette-box-inner::after{
+  content: "";
+  position: absolute;
+  background-color: #fff3;
+  width: 55%;
+  height: 50%;
+  top: 25%;
+  left: 22%;
+}
+.cassette-box::before,.cassette-box::after{
+  content: "";
+  position: absolute;
+  display: inline-block;
+  background:radial-gradient(circle at center,#000,#d2d2d2,#fff);
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.cassette-box::before{
+  left: 20%;
+}
+.cassette-box::after{
+  right: 20%;
+}
+
+.btns-container{
+  bottom: 5%;
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 10;
+}
+
+.btns{
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance: none;
+  height: 2rem;
+  width: 1.3rem;
+  display: inline-block;
+  position: relative;
+  background-color:#bbb;
+  border: 0;
+  box-shadow: 0 0.8rem 1rem #0005;
+  cursor: pointer;
+  -webkit-tap-highlight-color: #fff0;
+}
+.btns:checked{
+    box-shadow: 0 0.2rem 0.7rem #4448,0 0 0 0.3rem #ccc;
+    outline: none;
+}
+#playPauseBtn::after{
+   content: "";
+  position: absolute;
+  border: .5rem solid #0000;
+  border-left-color: #000;
+  bottom: 10%;
+   left: 100%;
+  transform: translate(-80%)
+}
+#stopBtn{
+  background-color: #f33;
+}
+#stopBtn::after{
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 40%;
+  background-color: #000;
+  bottom: 10%;
+  left: 20%;
+  
+}
+#prevBtn::after{
+  content: "";
+  position: absolute;
+  border: .5rem solid #0000;
+  border-right-color: #000;
+  border-left: .2rem solid #000;
+  bottom: 10%;
+   left: 50%;
+  transform: translate(-50%)
+}
+#nextBtn::after{
+  content: "";
+  position: absolute;
+  border: .5rem solid #0000;
+  border-left-color: #000;
+  border-right: 2px solid #000;
+  bottom: 10%;
+     left: 50%;
+  transform: translate(-50%)
+}
+.btns::before{
+  content: "";
+  position: absolute;
+  width: 100%;
+  background-color: #fff3;
+  height: 50%;
+  top: 0;
+  left: 0;
+  border-bottom: 1px solid #9994;
+  
+}
+.input{
+  /* opacity: 0; */
+}
+
+@media all and (min-width:400px){
+  html{
+    font-size: 10px;
+  }
+}
+@media all and (min-width:800px){
+  html{
+    font-size: 12px;
+  }
+}
+@media all and (min-width:1200px){
+  html{
+    font-size: 14px;
+  }
+}
+</style>
+
+  </head>
+
+<body>
+  <div class="wrapper">
+   <div class="box">
+     <div class="box-top">
+       <div class="tuner">
+         <div class="tuner-inner"></div>
+         <div class="tuner-line"></div>
+       </div>
+     </div>
+     
+     <div class="tuner-roller"></div>
+     <div class="rect-boxes-container">
+       <span class="rect-box"></span>
+       <span class="rect-box"></span>
+       <span class="rect-box middle-rect-box"></span>
+       <span class="rect-box"></span>
+       <span class="rect-box"></span>
+     </div>
+   <div class="box-handle">
+   </div>
+   <div class="box-handle-pole left-pole"></div>
+     <div class="box-handle-pole right-pole"></div>
+     <div class="speaker left"></div>
+     <div class="cassette-box">
+       <div class="cassette-box-inner">
+       </div>
+     </div>
+<div class="box-middle">
+       <div class="btns-container">
+   <input type="checkbox"  class="btns" id="stopBtn"/>
+   <input type="checkbox"  class="btns" id="prevBtn"/>
+   <input type="checkbox"  class="btns" id="playPauseBtn" />
+   <input type="checkbox"  class="btns" id="nextBtn"/>
+
+      
+    </div>
+</div>
+     <div class="speaker right"></div>
+   </div>
+ </div>
+  
+  
+  <script>
+// 播放和停止互相切换；上一首、下一首原来只弹一下，不留状态，这里不处理
+(function () {
+  var play = document.getElementById('playPauseBtn'), stop = document.getElementById('stopBtn');
+  play.addEventListener('change', function () { if (play.checked) stop.checked = false; });
+  stop.addEventListener('change', function () { play.checked = false; });
+  ['prevBtn', 'nextBtn'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) { e.preventDefault(); });
+  });
+})();
+  </script>
+</body>
+
+</html>
