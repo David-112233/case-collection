@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/DanSmaR/pen/jOrNeWK>（作者 DanSmaR，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C054；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：木屋前廊、屋檐与围栏
@@ -20,7 +20,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户冻结 input、GT 和规则。
+用户 2026-12-27 冻结 input、GT 和规则（“仿照case-255继续进行下一步评测。”）。下一步：评测准备和 GT 自检，做到生成模型输出之前停。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -58,4 +58,4 @@ GT 用户原话：“没问题”。[input_full.json](input_full.json) 按“页
 
 ## 第四步：三方一致性检查（2026-12-27）
 
-用户原话：“补上这句，开始第四步”。列出 7 处不一致和改法，见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，用户原话：“按方案修改”，已改完：规则由 167 条变为 164 条，来源改到最终 input.json 的段落，input_full 与 input 同步，GT 和模块上限未动。冻结由用户做。
+用户原话：“补上这句，开始第四步”。列出 7 处不一致和改法，见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，用户原话：“按方案修改”，已改完：规则由 167 条变为 164 条，来源改到最终 input.json 的段落，input_full 与 input 同步，GT 和模块上限未动。冻结见上。

@@ -1,6 +1,6 @@
 # case-257 manual_v1 采分点审核稿
 
-2026-12-27，duet 按案例构建流程（DEC-054）第二步起草，第四步按用户的话修改（“按方案修改”，见 [consistency_review.md](consistency_review.md)），来源是最终 [input.json](../../input.json)。未冻结、未对 GT 自测、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
+2026-12-27，duet 按案例构建流程（DEC-054）第二步起草，第四步按用户的话修改（“按方案修改”，见 [consistency_review.md](consistency_review.md)），来源是最终 [input.json](../../input.json)。起草时未冻结、未对 GT 自测、未调用 Judge 或任何 API。**已冻结（用户 2026-12-27：“仿照case-255继续进行下一步评测。”）**，冻结时没有任何模型输出。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
 
 **13 条 Requirement，164 条 mandatory Evidence**（全部静态，本案没有动画和交互）；判定方式：程序 1、程序→Judge 81、Judge 82。清单里的“来源”是 input.json 的段落（F1–F16），标“推断”的在 `source_basis` 里写明依据。`check_rules.py` 结构检查通过。
 
