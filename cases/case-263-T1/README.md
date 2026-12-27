@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/walickialbert/pen/OJxOOGX>（作者 walickialbert，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C062；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：学校入口、树冠盖柱
@@ -15,11 +15,12 @@
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，两处都修”） |
-| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，待用户审核 |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-27 已通过（“通过，开始第三步”） |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你仿照case-255-258，再开5个新任务分别处理case-259-263”）。下一步：用户审核 [review.md](rules_drafts/manual_v1/review.md) （模块和上限用户已定）；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`）。
+用户 2026-12-27 要求开始构建（原话：“请你仿照case-255-258，再开5个新任务分别处理case-259-263”）。下一步：用户审核 [input.json](input.json) 和 [input_condense.md](input_condense.md)；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -50,3 +51,7 @@
 ## 第二步：规则（2026-12-27）
 
 见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：15 条 Requirement、186 条条件，其中 80 条是合并条件。模块和上限由用户 2026-12-27 定：“模块改成页面背景0.5分，主楼、塔楼和中央小塔、门廊、阴影等7.5分，地面和树2分”。
+
+## 第三步：input.json（2026-12-27）
+
+见 [input_condense.md](input_condense.md)。规则条件没有改动；186 条在 input.json 里的来源见 [final_sources.py](rules_drafts/manual_v1/final_sources.py)。
