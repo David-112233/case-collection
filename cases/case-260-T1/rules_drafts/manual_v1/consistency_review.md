@@ -85,4 +85,4 @@
 - input.json 的 F8 和 input_full.json 的 5.4：“画面正中”已改为“框架正中”。
 - eval_rules.json（由 build_rules.py 生成）：第 3 项 8 条按表改了说法；59 条来源改为 input.json 的段落（F1–F8），其中 9 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
 - 条件数（59）、合并条数（29）和模块上限（1 / 4 / 3 / 2）不变。
-- `check_rules.py` 按 input.json 校验通过。待用户冻结。
+- `check_rules.py` 按 input.json 校验通过。用户 2026-12-27 已冻结（“冻结并做到 GT 自检”）。
