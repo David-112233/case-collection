@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/hernandack/pen/qEEMoxm>（作者 hernandack，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C065；档位：T3（按 GT 判定：GT 没有动画和脚本；点击开关后配料保持显示或隐藏，按难度模型 v2.1 为 T3）。
 - 特色：分层汉堡、切换配料
@@ -14,11 +14,12 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
-| `input_full.json` | 第一步：由 GT 写的完整版需求，待用户审核 |
+| `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，两处都修，开始第二步”） |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，待用户审核 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核 [input_full.json](input_full.json)，并决定 [GT 的两处瑕疵](review_20261227/gt_check_step1.md)改不改；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步（写规则）。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核 [review.md](rules_drafts/manual_v1/review.md) 并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -29,6 +30,8 @@
 | 删除 CodePen 样板：apple-touch-icon、`apple-mobile-web-app-title`、favicon、mask-icon、canonical、`<body translate="no">` 的属性 | 与作品和评分无关 |
 | 删除配料入场的 `filler` 动画及 `@keyframes`，改为终态 `transform: translateX(0)`（保留它是为了不改变各层的遮挡顺序） | 一次性入场动画去掉时长，直接到终态；配料重新打开时也不再播放 |
 | 删除开关滑块 0.3 秒的过渡 | 点击后直接到终态 |
+| 酸黄瓜右端改成与左端对称（多边形两个点：`90% 30%, 80% 40%` → `95% 30%, 90% 40%`） | 来源右端多一个尖缺口，像被撕掉一块。用户 2026-12-27 原话：“通过，两处都修” |
+| 删除番茄酱、芥末酱两段写错的 `clip-path: path(...)` | 浏览器不认，不起作用，删后画面不变。用户同上 |
 | 不足 560px 宽时整个页面内容等比缩小 | 沿用用户 2026-12-27 对 C051–C055 的决定：“窄屏改称等比缩小可以” |
 
 - **静止状态：** 各层配料都已落位（来源入场动画的终态），开关为来源默认值：Patty、Lettuce、Cheese、Tomato、Pickles 打开，Onion、Ketchup、Mustard 关闭。
@@ -42,4 +45,8 @@
 
 [input_full.json](input_full.json) 按“页面整体 → 配料开关 → 卡片 → 汉堡”写默认状态，交互和三种默认不显示的配料（洋葱、番茄酱、芥末酱）写在 `motion_constraints`。大小以约 1280×900 的页面为准，对照 GT 代码与截图量取。
 
-- **GT 核对：** 见 [gt_check_step1.md](review_20261227/gt_check_step1.md)。没有残留的动画、过渡、声音和外链；两处来源瑕疵待用户决定，GT 未改。若修酸黄瓜，4.8.2 和 4.8.3 两句同步改。
+- **GT 核对：** 见 [gt_check_step1.md](review_20261227/gt_check_step1.md)。没有残留的动画、过渡、声音和外链；两处来源瑕疵用户同意后已修，4.8.2 和 4.8.3 两句同步改；4 个视口、6 种状态对比，只有酸黄瓜右端变化。
+
+## 第二步：规则（2026-12-27）
+
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：21 条 Requirement、133 条条件，其中 56 条是合并条件。模块上限是建议值，待用户定。
