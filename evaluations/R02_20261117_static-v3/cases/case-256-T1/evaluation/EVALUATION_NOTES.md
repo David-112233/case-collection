@@ -7,16 +7,24 @@
 ## 准备（preparation/）
 
 - 从 case-254 复制准备脚本，改成本案：视口 1280×900（wide，全部条件）和 768×1024（narrow，只用于占满宽度、宽高比、等比缩放、横向滚动四条）；没有动效，不做连续采证。
-- `case_page_facts.py`、`case_program_proofs.py`：由程序判 7 条（SR-01.C1、C2、C4、C5，SR-02.C2–C4），只看整页截图的边框颜色和页面滚动范围，不用任何选择器；拿不准的交给 Judge。
-- `test_program_proofs.py`：GT 和 9 种变体全部符合预期（`technical_tests_program_proofs.json`），其中一种用内阴影画边框，确认换一种实现也能通过。
+- `case_page_facts.py`、`case_program_proofs.py`：由程序判 7 条（SR-01.C1、C2、C4、C5，SR-02.C2–C4），只看整页截图的边框颜色，以及真实滚轮、键盘能把页面滚多远，不用任何选择器；拿不准的交给 Judge。
+- `test_program_proofs.py`：GT 和 12 种变体全部符合预期（`technical_tests_program_proofs.json`），其中一种用内阴影画边框，确认换一种实现也能通过；三种把字母伸出页面的部分藏起来，确认不会误判。
 - 去冗余：每个视口一张整页图，加两块固定区域的 2 倍放大图（两行字母交界处、K 的顶端）；`light_output_token_multiplier` 为 1.3；79 条分 5 批。
 - `run_paid_evaluation.py`：预算占用改用 `held_reserved_cny`；GT 上限为 0，并禁止发送请求。模型输出每份 Judge 上限 3 元。`GENERATION` 和 `generate_batch.py` 等用户同意生成时再补。
+
+打包后又查出并改好的两处准备问题（case-258 先发现，来自共用的模板；规则、input、GT 都没有改）：
+
+1. 规则的备注（note）原来不会传给 Judge。本案 11 条有备注，例如 SR-10.C1、C2 的“字母没有伸到边框时本条不判”。现在备注原文随条件一起传（`build_case.py` 的 `note_text`）。SR-03.C9、SR-09.C4 的备注写明“没有倾斜只由本条判，不再判角度条”，Judge 是一条一条看的，所以四条角度条件（SR-06.C8、SR-07.C5、SR-08.C5、SR-09.C5）也补上对应的一句，免得字母摆正时同一个错扣两次。
+2. 整页截图会拍到页面藏起来的溢出部分。GT 没有这个问题，但模型如果用 `overflow-x: hidden` 藏住伸出页面的字母，截图会变宽，边框看上去就不贴边，放大图也会偏。现在用真实滚轮和键盘量出人能看到的范围，把截图裁到这个范围再给 Judge（`visible_page.py`、`light_content_zoom.py`）。程序判的 7 条用同一做法；“不能横向滚动”也改为真实滚动，原来用脚本滚动会把藏起来的溢出误判成能滚动。
+
+改完已重跑测试、重新打包（同名覆盖），并重跑 GT 自检。
 
 ## GT 自检（不调接口）
 
 - 运行：`paid_runs/GT`，发布包 `runtime/release_candidate_01.json`，发出的 API 请求 0 次，花费 0 元。
 - 门禁 G1–G5 全部通过。
 - 79 条全部通过：程序判 7 条，Claude 对着截图和像素测量逐条判 72 条，依据见 `agent_judge_gt/gt_self_check.json`。
+- 脚本改好后重跑过一次：截图与第一次逐字节相同，79 条结论不变。
 - **规则没有发现错误，没有修改。** 规则、input、GT 与 `cases/case-256-T1/` 冻结时一致。
 - 流水线自己的 `score_result.json` 显示 PARTIAL，是因为 72 条没有交给接口，不代表没通过；`release_ready_01` 因此不写（发布包只作运行记录）。
 

@@ -46,6 +46,12 @@ cases = {
     "too_tall": (css("figure{aspect-ratio:1/2.2}"), {"SR-01.C2": "FAIL"}),
     "locked": (css("html,body{height:100vh;overflow:hidden}"), {"SR-01.C4": "FAIL", "SR-01.C5": "PASS"}),
     "overflows_x": (css("figure{overflow:visible}"), {"SR-01.C5": "FAIL"}),
+    # hidden overflow: the raw full-page image is wider than the page a person sees; everything must stay as GT
+    "overflow_x_hidden": (css("html{overflow-x:hidden}figure{overflow-x:visible;overflow-y:clip}"), ALL),
+    "overflow_x_clip": (css("html,body{overflow-x:clip}figure{overflow-x:visible;overflow-y:clip}"), ALL),
+    # hidden overflow sideways, and a page that really is longer: only the height and lower edge are open
+    "overflow_x_hidden_longer": (css("html{overflow-x:hidden}figure{overflow:visible}"),
+                                 {"SR-01.C1": "PASS", "SR-01.C2": "JUDGE", "SR-01.C4": "PASS", "SR-01.C5": "PASS"}),
     "narrow_centred": (css("figure{width:60%}"), {"SR-01.C1": "JUDGE", "SR-02.C2": "JUDGE"}),
     "uneven_border": (css(".border{border-left-width:.2em}"), {"SR-02.C3": "FAIL"}),
     "thin_border": (css(".border{border-width:.012em}"), {"SR-02.C4": "FAIL", "SR-02.C3": "PASS"}),
@@ -54,7 +60,7 @@ cases = {
     "inset_shadow_border": (css(".border{border:0;box-shadow:inset 0 0 0 .1em var(--blue)}"), ALL),
 }
 report, ok = {}, True
-with ThreadPoolExecutor(4) as pool:
+with ThreadPoolExecutor(6) as pool:
     results = dict(zip(cases, pool.map(lambda c: probe(c[0]), cases.values())))
 for name, (html, expected) in cases.items():
     decided, facts = results[name]
@@ -70,6 +76,38 @@ regions = build_light_plan.RUNTIME_KEYS["case_content_zoom"]["region_fractions"]
 boxes = [zoom.region_box(Image.new("RGB", (1280, 1810)), r) for r in regions]
 report["zoom_region_boxes_1280"] = boxes
 ok &= boxes == [(486, 688, 1280, 1158), (589, 36, 1280, 434)]
+
+# Judge images: hidden overflow is cut off, an ordinary page is sent unchanged (visible_page.py through the zoom module)
+from playwright.sync_api import sync_playwright
+import swiftshader_launch
+swiftshader_launch.install()
+from scripts.eval_rules_generation.runtime.common import sha
+settings = build_light_plan.RUNTIME_KEYS["case_content_zoom"]
+work = Path(tempfile.mkdtemp(prefix="c256v_"))
+for name in ("gt", "overflow_x_hidden"):
+    (work / (name + ".html")).write_text(cases[name][0], encoding="utf-8")
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel="chromium", headless=True)
+    for name in ("gt", "overflow_x_hidden"):
+        page = browser.new_page(viewport=settings["visible_page_viewports"]["wide"])
+        page.goto((work / (name + ".html")).as_uri())
+        page.wait_for_timeout(500)
+        page.screenshot(path=work / (name + ".png"), full_page=True)
+    browser.close()
+report["visible_page"] = {}
+for name, status in (("gt", "WHOLE_IMAGE_REACHABLE"), ("overflow_x_hidden", "HIDDEN_OVERFLOW_CUT")):
+    raw = Image.open(work / (name + ".png")).size
+    zoom.SUBJECT_HTML = str(work / (name + ".html"))
+    source = {"asset_id": "doc", "kind": "document_context", "path": name + ".png", "sha256": sha(work / (name + ".png"))}
+    request = {"assets": [source], "samples": [{"sample_id": "s", "state_templates": ["wide"], "asset_ids": ["doc"]}]}
+    zoom._ORIGINAL = lambda request, directory, config: request["assets"]
+    zoom.image_sources(request, work, {"case_content_zoom": settings, "light_asset_directory": str(work / "crops")})
+    sample, by_id = request["samples"][0], {a["asset_id"]: a for a in request["assets"]}
+    sizes = [Image.open(zoom.legacy._source_path(by_id[a], work)).size for a in sample["asset_ids"]]
+    good = (sample["visible_page_status"] == status and sizes[0] == (1280, 1810) and len(sizes) == 3
+            and len(by_id) == 3 and (raw == sizes[0]) == (name == "gt"))
+    ok &= good
+    report["visible_page"][name] = {"raw_image": raw, "sent_images": sizes, "status": sample["visible_page_status"], "match": bool(good)}
 report["all_match"] = bool(ok)
 (HERE / "technical_tests_program_proofs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({k: (v.get("got") if isinstance(v, dict) else v) for k, v in report.items()}, ensure_ascii=False, indent=0))

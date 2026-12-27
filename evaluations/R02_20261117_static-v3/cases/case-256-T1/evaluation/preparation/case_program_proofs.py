@@ -4,14 +4,15 @@ Adapted from case-254 (same transform interface, J1 slot replacement and subproc
 case_page_facts.py). decide_row() returns PASS/FAIL only when the measurement is certain; anything else keeps
 the row on its Judge route, and missing evidence never becomes FAIL.
 
-Program rows (7 of 79), all from the full-page screenshot and the scroll range, no selectors:
+Program rows (7 of 79), all from the full-page screenshot (cut to what a person can reach) and the
+scroll range of real wheel/keyboard input, no selectors:
 - SR-01.C1 poster fills the width: the border colour starts at the left, right and top page edge at both
   viewports => PASS; otherwise Judge.
 - SR-01.C2 height about 1.4 times the width: only when the border colour also reaches the page's bottom edge
   (page end = poster end); 1.3-1.5 at both viewports => PASS, below 1.15 or above 1.75 => FAIL, else Judge.
 - SR-01.C4 vertical scrolling at 1280x900: the window scrolls => PASS; it cannot scroll and a mouse wheel
   changes nothing => FAIL; else Judge.
-- SR-01.C5 no horizontal scrolling at both viewports: PASS / FAIL from window.scrollTo.
+- SR-01.C5 no horizontal scrolling at both viewports: PASS / FAIL from real input.
 - SR-02.C2 border touches all four page edges => PASS; otherwise Judge.
 - SR-02.C3 four sides equally thick: largest/smallest <= 1.1 => PASS, >= 1.3 => FAIL, else Judge.
 - SR-02.C4 thickness about 1/13 of the width: every side 0.06-0.095 => PASS; every side below 0.02 or
@@ -23,7 +24,7 @@ from __future__ import annotations
 
 import copy
 
-VERSION = "case256-program-proofs/1.0"
+VERSION = "case256-program-proofs/1.1"
 CASE_ID = "case-256"
 PROGRAM_IDS = {"SR-01.C1", "SR-01.C2", "SR-01.C4", "SR-01.C5", "SR-02.C2", "SR-02.C3", "SR-02.C4"}
 VIEWPORTS = {"wide": {"width": 1280, "height": 900}, "narrow": {"width": 768, "height": 1024}}

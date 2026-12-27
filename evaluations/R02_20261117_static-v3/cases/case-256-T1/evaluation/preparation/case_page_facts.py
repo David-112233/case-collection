@@ -4,8 +4,10 @@ Usage: python -I case_page_facts.py <request.json> <response.json>
 
 Measures only; verdicts are made in case_program_proofs.py. Nothing is located by selectors, class names or
 DOM structure. For each viewport (1280x900, 768x1024), on one full-page screenshot and the live page:
-- scroll: how far window.scrollTo can move the view in x and y, and whether a mouse wheel over the page
-  centre changes the view (catches an inner scroll container);
+- scroll: how far real mouse wheel and keyboard input move the window in x and y (visible_page.py; not
+  window.scrollTo, which also moves a page whose overflow is hidden), and whether a mouse wheel over the
+  page centre changes the view (catches an inner scroll container);
+- the full-page screenshot is cut to the part a person can reach, so hidden overflow does not move the edges;
 - border: the most common colour of the top pixel rows; for each side, 61 scanlines between 20% and 80% of
   that side run inward while the colour stays the same. Reported per side: the share of scanlines that start
   with that colour, and the most common run length (the border thickness where no letter covers it).
@@ -18,20 +20,20 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-VERSION = "case256-page-facts/1.0"
+VERSION = "case256-page-facts/1.1"
 TOLERANCE = 24      # per-channel difference still counted as the border colour
 SCANLINES = 61
 MAX_RUN = 0.3       # scanlines stop after this share of the page width
-SCROLL_JS = """()=>{const d=document.documentElement; window.scrollTo(0,1000000); const y=window.scrollY;
- window.scrollTo(1000000,0); const x=window.scrollX; window.scrollTo(0,0);
+SIZE_JS = """()=>{const d=document.documentElement;
  return {inner:[window.innerWidth,window.innerHeight],client:[d.clientWidth,d.clientHeight],
-         scroll:[d.scrollWidth,d.scrollHeight],max_scroll:[x,y]};}"""
+         scroll:[d.scrollWidth,d.scrollHeight]};}"""
 
 
-def border(png):
+def border(png, viewport, scroll):
     from PIL import Image
+    from visible_page import visible_crop
     with Image.open(io.BytesIO(png)) as image:
-        image = image.convert("RGB")
+        image = visible_crop(image.convert("RGB"), viewport, scroll)
         w, h = image.size
         px = image.load()
         top = Counter(px[x, y] for y in (2, 3) for x in range(0, w, 2))
@@ -72,6 +74,7 @@ def main(request_path, response_path):
     import swiftshader_launch
     swiftshader_launch.install()
     from playwright.sync_api import sync_playwright
+    from visible_page import user_scroll
     request = json.loads(Path(request_path).read_text(encoding="utf-8"))
     url = Path(request["html"]).resolve().as_uri()
     facts = {"version": VERSION, "viewports": {}}
@@ -83,14 +86,15 @@ def main(request_path, response_path):
                 page.goto(url, wait_until="load", timeout=30000)
                 page.evaluate("async()=>{await document.fonts.ready;}")
                 page.wait_for_timeout(1000)
-                scroll = page.evaluate(SCROLL_JS)
-                facts["viewports"][name] = {"viewport": vp, "scroll": scroll,
-                                            "border": border(page.screenshot(full_page=True))}
+                scroll, full = page.evaluate(SIZE_JS), page.screenshot(full_page=True)
                 before = page.screenshot()
+                facts["viewports"][name] = {"viewport": vp, "scroll": scroll}
                 page.mouse.move(vp["width"] / 2, vp["height"] / 2)
                 page.mouse.wheel(0, 600)
                 page.wait_for_timeout(500)
                 facts["viewports"][name]["wheel_changed_share"] = changed(before, page.screenshot())
+                scroll["max_scroll"] = user_scroll(page)
+                facts["viewports"][name]["border"] = border(full, vp, scroll["max_scroll"])
                 page.close()
         finally:
             browser.close()
