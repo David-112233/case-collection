@@ -275,7 +275,10 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-258',
     'tier': 'T1',
-    'rule_status': 'DRAFT_CONSISTENCY_REVIEWED_NOT_FROZEN',
+    'rule_status': 'FROZEN_BY_USER_INSTRUCTION',
+    'freeze': {'status': 'FROZEN_BY_USER_INSTRUCTION', 'date': '2026-12-27', 'by': 'user', 'user_words': '仿照case-255继续进行下一步评测。',
+               'before_outputs': True, 'ground_truth_sha256': hashlib.sha256((CASE / 'ground_truth.html').read_bytes()).hexdigest(),
+               'note': '用户在“要冻结 case-258 吗？”之后按原话要求继续评测，GT、input.json、规则和模块上限随之冻结；冻结时没有任何模型输出。GT 自检发现规则有错时可以改并记录（用户 2026-12-27），生成模型输出之后不再改。'},
     'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
     'input_source': {'path': 'input.json', 'status': 'final_input',
                      'note': '用户 2026-12-27 通过第一步（“通过，开始第二步”）。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。'},
@@ -349,7 +352,7 @@ rules = {
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
                      'checked': ['source quotes are literal substrings of the final input.json paragraphs', 'step-4 consistency review against GT renders (user: 都按清单改)', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['independent review', 'GT self-test', 'Judge run', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')

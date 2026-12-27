@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/amit_sheen/pen/WNEOPQa>（作者 amit_sheen，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C055；档位：T1（按 GT 判定：GT 去掉了全部循环动画，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：套盒传送带、盖壁遮挡
@@ -20,7 +20,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：第四步已改完，等用户冻结 input、GT 和规则；冻结后再按评测流程生成和评分（付费调用须用户授权）。
+四步已全部完成，GT、`input.json` 和规则已冻结（用户 2026-12-27 原话：“仿照case-255继续进行下一步评测。”）。下一步：评测准备、发布包和 GT 自检，做到获取被测模型输出之前停下。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 

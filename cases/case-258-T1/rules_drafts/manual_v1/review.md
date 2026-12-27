@@ -1,6 +1,6 @@
 # case-258 manual_v1 采分点审核稿
 
-2026-12-27，duet 按案例构建流程（DEC-054）起草，条件最初由 [input_full.json](../../input_full.json) 推出，第四步后来源改为最终 [input.json](../../input.json)（表中 F=功能段落，M=动效段落）。用户 2026-12-27 通过规则（“通过，开始第三步”），并同意第四步的修改（“都按清单改”），见 [consistency_review.md](consistency_review.md)。未冻结、未对 GT 自测、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
+2026-12-27，duet 按案例构建流程（DEC-054）起草，条件最初由 [input_full.json](../../input_full.json) 推出，第四步后来源改为最终 [input.json](../../input.json)（表中 F=功能段落，M=动效段落）。用户 2026-12-27 通过规则（“通过，开始第三步”），并同意第四步的修改（“都按清单改”），见 [consistency_review.md](consistency_review.md)。**2026-12-27 已冻结（“仿照case-255继续进行下一步评测。”）**，冻结时没有任何模型输出。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
 
 **11 条 Requirement，95 条 mandatory Evidence**（静态 93、动态 2）；判定方式：程序 8、程序→Judge 59、Judge 28。第二步时是 96 条；第四步按用户同意的建议（“通过，按建议，开始第四步”），把两条侧面宽窄比合成一条趋势、竖棱歪斜去掉角度。input_full 的 44 个条目都有对应条件，`check_rules.py` 结构检查通过。
 
