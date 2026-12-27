@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Stained Glass</title>
+
+    <link rel="canonical" href="https://codepen.io/FlyC/pen/LRjPba">
+  
+  
+  
+  
+<style>
+body{
+  overflow: hidden;
+  padding:0px;
+  margin: 0px;
+  cursor:pointer;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <canvas id="canvas"></canvas>
+  <script src='https://cdn.rawgit.com/ironwallaby/delaunay/master/delaunay.js'></script>
+    <script id="rendered-js" >
+var canvas = document.getElementById("canvas");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+w = canvas.width,
+h = canvas.height;
+
+var ctx = canvas.getContext("2d");
+
+if (w > h) {
+  point_number = h * 2;
+} else {
+  point_number = w * 2;
+}
+main_color = Math.ceil(Math.random() * 255);
+ctx.lineWidth = 3;
+ctx.strokeStyle = 'snow';
+var vertices = new Array(point_number),
+i,x,y;
+
+init();
+
+document.getElementsByTagName('body')[0].onclick = function () {
+  main_color = Math.ceil(Math.random() * 255);
+  init();
+};
+
+function init() {
+  for (i = vertices.length; i--;) {if (window.CP.shouldStopExecution(0)) break;
+    x = Math.random() * w;
+    y = Math.random() * h;
+    vertices[i] = [x, y];
+  }window.CP.exitedLoop(0);
+  vertices.push([0, 0]);
+  vertices.push([w, 0]);
+  vertices.push([w, h]);
+  vertices.push([0, h]);
+
+  var triangles = Delaunay.triangulate(vertices);
+
+  for (i = triangles.length; i;) {if (window.CP.shouldStopExecution(1)) break;
+    ctx.beginPath();
+    --i;
+    ctx.moveTo(vertices[triangles[i]][0], vertices[triangles[i]][1]);
+    --i;
+    ctx.lineTo(vertices[triangles[i]][0], vertices[triangles[i]][1]);
+    --i;
+    ctx.lineTo(vertices[triangles[i]][0], vertices[triangles[i]][1]);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillStyle = create_color();
+    ctx.fill();
+  }window.CP.exitedLoop(1);
+}
+
+function create_color() {
+  this.hue = Math.ceil(Math.random() * 360);
+  this.saturation = Math.random() * 50 + 50 + "%";
+  this.lightness = 60 - Math.random() * 20 + "%";
+
+  return "hsl(" + main_color + "," + this.saturation + "," + this.lightness + ")";
+}
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

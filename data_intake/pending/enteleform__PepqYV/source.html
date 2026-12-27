@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Responsive Piano/Keyboard Layout (vw)</title>
+
+    <link rel="canonical" href="https://codepen.io/enteleform/pen/PepqYV">
+  
+  
+  
+  
+<style>
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  display: flex;
+  margin: auto;
+  justify-content: center;
+  align-items: center;
+  background-color: #111;
+}
+
+.key {
+  float: left;
+  position: relative;
+}
+
+.white {
+  height: 14.4vw;
+  width: 3.8095238095vw;
+  z-index: 1;
+  border-top: 0.12vw solid #AAAAAA;
+  border-bottom: 0.12vw solid #AAAAAA;
+  border-left: 0.12vw solid #AAAAAA;
+  background-color: #CBCBCB;
+}
+
+.black {
+  height: 7.92vw;
+  width: 2.0952380952vw;
+  z-index: 2;
+  border: 0.12vw solid #000000;
+  background-color: #222222;
+}
+
+.a, .b, .d, .e, .g, .black {
+  margin: 0 0 0 -1.1676190476vw;
+}
+
+#keyboard > .note:last-child {
+  border-right: 0.12vw solid #AAAAAA;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div id="keyboard">
+  <div class="key white c" data-note="C3"></div>
+  <div class="key black c_sharp" data-note="C#3"></div>
+  <div class="key white d" data-note="D3"></div>
+  <div class="key black d_sharp" data-note="D#3"></div>
+  <div class="key white e" data-note="E3"></div>
+  <div class="key white f" data-note="F3"></div>
+  <div class="key black f_sharp" data-note="F#3"></div>
+  <div class="key white g" data-note="G3"></div>
+  <div class="key black g_sharp" data-note="G#3"></div>
+  <div class="key white a" data-note="A3"></div>
+  <div class="key black a_sharp" data-note="A#3"></div>
+  <div class="key white b" data-note="B3"></div>
+  <div class="key white c" data-note="C4"></div>
+  <div class="key black c_sharp" data-note="C#4"></div>
+  <div class="key white d" data-note="D4"></div>
+  <div class="key black d_sharp" data-note="D#4"></div>
+  <div class="key white e" data-note="E4"></div>
+  <div class="key white f" data-note="F4"></div>
+  <div class="key black f_sharp" data-note="F#4"></div>
+  <div class="key white g" data-note="G4"></div>
+  <div class="key black g_sharp" data-note="G#4"></div>
+  <div class="key white a" data-note="A4"></div>
+  <div class="key black a_sharp" data-note="A#4"></div>
+  <div class="key white b" data-note="B4"></div>
+  <div class="key white c" data-note="C5"></div>
+  <div class="key black c_sharp" data-note="C#5"></div>
+  <div class="key white d" data-note="D5"></div>
+  <div class="key black d_sharp" data-note="D#5"></div>
+  <div class="key white e" data-note="E5"></div>
+  <div class="key white f" data-note="F5"></div>
+  <div class="key black f_sharp" data-note="F#5"></div>
+  <div class="key white g" data-note="G5"></div>
+  <div class="key black g_sharp" data-note="G#5"></div>
+  <div class="key white a" data-note="A5"></div>
+  <div class="key black a_sharp" data-note="A#5"></div>
+  <div class="key white b" data-note="B5"></div>
+</div>
+  <script src='https://unpkg.com/tone@latest/build/Tone.js'></script>
+<script src='https://unpkg.com/startaudiocontext@latest/StartAudioContext.js'></script>
+    <script id="rendered-js" >
+"use strict";
+// Disable Element Drag, Set MouseState Listeners 
+// (allows drag to affect keyboard @ onmouseover)
+document.documentElement.ondragstart = function () { return (false); };
+var mouse_IsDown = false;
+document.documentElement.addEventListener("mousedown", function () { mouse_IsDown = true; });
+document.documentElement.addEventListener("mouseup", function () { mouse_IsDown = false; });
+// Initialize Tone.js Synthesizer
+StartAudioContext(Tone.context);
+const synth = new Tone.PolySynth({ voice: Tone.Synth }).toMaster();
+// Update Key Colors for Pressed/Released States
+function update_KeyColor(key, keyState) {
+    keyColor = key.matches(".white") ? "white" : "black";
+    if (keyColor == "white" && keyState == "up") {
+        key.style.backgroundColor = "#CBCBCB";
+    }
+    else if (keyColor == "white" && keyState == "down") {
+        key.style.backgroundColor = "#BBBBDD";
+    }
+    else if (keyColor == "black" && keyState == "up") {
+        key.style.backgroundColor = "#222222";
+    }
+    else if (keyColor == "black" && keyState == "down") {
+        key.style.backgroundColor = "#666699";
+    }
+}
+// Key Pressed/Released Callbacks
+function play_Note(key) {
+    synth.triggerAttack([key.dataset.note], undefined, 1);
+    update_KeyColor(key, "down");
+}
+function release_Note(key) {
+    synth.triggerRelease([key.dataset.note], undefined);
+    update_KeyColor(key, "up");
+}
+// Hook Key Callbacks to Mouse/Touch Events
+var keyboard = document.getElementById("keyboard");
+for (let key of keyboard.children) {
+    key.addEventListener("mouseover", function () { if (mouse_IsDown)
+        play_Note(key); });
+    key.addEventListener("mousedown", function () { play_Note(key); });
+    key.addEventListener("touchstart", function () { play_Note(key); });
+    key.addEventListener("mouseleave", function () { release_Note(key); });
+    key.addEventListener("mouseup", function () { release_Note(key); });
+    key.addEventListener("touchend", function () { release_Note(key); });
+}
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

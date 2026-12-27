@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Dashboard widgets grid</title>
+
+    <link rel="canonical" href="https://codepen.io/andreihodorog94/pen/yGPmGE">
+  
+  
+  <link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css'>
+  
+<style>
+body {
+  background: #dedede;
+}
+
+.dashboardGrid {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.dashboardGrid__group {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 66%;
+}
+.dashboardGrid__group > * {
+  flex: 1 1 auto;
+}
+
+.isColumn {
+  flex-basis: 33%;
+}
+
+.isFullRow {
+  flex-basis: 100%;
+}
+
+.dashboardGrid__widget .panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dashboardGrid__widget.collapsedPanel {
+  flex: 0 0 auto;
+}
+
+.widgetOptions span {
+  cursor: pointer;
+}
+
+.dashboardGrid__widget {
+  position: relative;
+}
+.dashboardGrid__widget.isRow .glyphicon-resize-horizontal {
+  position: absolute;
+  left: 50%;
+  top: auto;
+  bottom: -16px;
+}
+.dashboardGrid__widget.isRow:last-child .glyphicon-resize-horizontal {
+  display: none;
+}
+
+@media screen and (max-width: 1200px) {
+  .dashboardGrid {
+    flex-direction: column;
+  }
+
+  .dashboardGrid__group {
+    padding-right: 0;
+  }
+
+  .dashboardGrid__group,
+.isColumn {
+    flex-basis: auto;
+    flex: auto;
+  }
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <script src="//cdn.amcharts.com/lib/4/core.js"></script>
+<script src="//cdn.amcharts.com/lib/4/charts.js"></script>
+<script src="//cdn.amcharts.com/lib/4/themes/animated.js"></script>
+
+<div id="main-sortable" class="dashboardGrid">
+
+  <div id="sortable" class="dashboardGrid__group">
+    <div class="dashboardGrid__widget panel panel-default isRow">
+      <div class="panel-heading">
+        <div class="widgetOptions">
+          <span class="glyphicon glyphicon-move"></span>
+        </div>
+        <span>Outdoor Air Drybulb Temperature [C]</span>
+        <div class="widgetOptions">
+          <span class="glyphicon glyphicon-menu-up"></span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <p>
+        <div style="height: 600px;" id="chartdiv-larger-one"></div>
+        </p>
+      </div>
+      <span class="glyphicon glyphicon-resize-horizontal"></span>
+    </div>
+
+    <div class="dashboardGrid__widget panel panel-default isRow">
+      <div class="panel-heading">
+        <div class="widgetOptions">
+          <span class="glyphicon glyphicon-move"></span>
+        </div>
+        <span>People Occupant Count</span>
+        <div class="widgetOptions">
+          <span class="glyphicon glyphicon-menu-up"></span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <p>
+        <div style="height: 600px;" id="chartdiv-larger-two"></div>
+        </p>
+      </div>
+      <span class="glyphicon glyphicon-resize-horizontal"></span>
+    </div>
+
+    <div class="dashboardGrid__widget panel panel-default isRow">
+      <div class="panel-heading">
+        <div class="widgetOptions">
+          <span class="glyphicon glyphicon-move"></span>
+        </div>
+        <span>Zone Mean Air Temperature [C]</span>
+        <div class="widgetOptions">
+          <span class="glyphicon glyphicon-menu-up"></span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <p>
+        <div style="height: 600px;" id="chartdiv-larger-three"></div>
+        </p>
+      </div>
+      <span class="glyphicon glyphicon-resize-horizontal"></span>
+    </div>
+  </div>
+
+  <div class="dashboardGrid__widget panel panel-primary isColumn">
+    <div class="panel-heading">
+      <div class="widgetOptions">
+        <span class="glyphicon glyphicon-resize-horizontal"></span>
+      </div>
+      <span>Universal Paramters</span>
+    </div>
+    <div class="panel-body">
+      <p><br />AHU supply air Temp. setpoint:
+      <div id="chartdiv-AHU-supply-air-Temp-setpoint"></div>
+      </p>
+      <p><br />AHU supply air flow rate:
+      <div id="chartdiv-AHU-supply-air-flow-rate"></div>
+      </p>
+      <p><br />Zone cooling temp. setpoint:
+      <div id="chartdiv-Zone-cooling-temp-setpoint"></div>
+      </p>
+      <p><br />Fresh air flow rate:
+      <div id="chartdiv-Fresh-air-flow-rate"></div>
+      </p>
+      <p><br />Number of people present:
+      <div id="chartdiv-Number-of-people-present"></div>
+      </p>
+      <p><br />Activity type - CO2 Generation Rate:
+      <div id="chartdiv-Activity-type-CO2-Generation-Rate"></div>
+      </p>
+      <p><br />Activity type - Metabolic rate (W):
+      <div id="chartdiv-Activity-type-Metabolic-rate-W"></div>
+      </p>
+    </div>
+  </div>
+
+  <div class="dashboardGrid__widget panel panel-info isFullRow">
+    <div class="panel-heading">
+      <div class="widgetOptions">
+        <span class="glyphicon glyphicon-resize-horizontal"></span>
+      </div>
+      <span>Building Electric Demand Power [W]</span>
+    </div>
+    <div class="panel-body">
+    </div>
+  </div>
+</div>
+  <script src='https://code.jquery.com/jquery-2.2.4.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js'></script>
+    <script id="rendered-js" >
+$("#main-sortable").sortable({ handle: ".glyphicon-resize-horizontal" });
+$("#main-sortable").disableSelection();
+$("#sortable").sortable({ handle: ".glyphicon-move" });
+$("#sortable").disableSelection();
+
+var processData = function (dataLength, lowerEnd, higherEnd) {
+  var chartData = [];
+  var firstDate = new Date();
+
+  for (var i = 0; i < dataLength; i++) {if (window.CP.shouldStopExecution(0)) break;
+    // we create date objects here. In your data, you can have date strings
+    // and then set format of your dates using chart.dataDateFormat property,
+    // however when possible, use date objects, as this will speed up chart rendering.
+    niceDate = parseInt(
+    moment(firstDate).
+    add((i + 1) * 30, "minutes").
+    format("x"));
+
+
+    chartData.push({
+      date: niceDate,
+      value2: randomIntFromInterval(lowerEnd, higherEnd) });
+
+  }window.CP.exitedLoop(0);
+  return chartData;
+};
+
+var randomIntFromInterval = function (min, max) {
+  // min and max included
+  return Math.floor(Math.random() * (max - min + 1) + min);
+};
+
+//collapsing row panels
+$(".glyphicon-menu-up").click(function () {
+  $(this).
+  toggleClass("glyphicon-menu-up glyphicon-menu-down").
+  closest(".panel").
+  toggleClass("collapsedPanel").
+  find(".panel-body").
+  slideToggle();
+});
+
+var drawChart = function (
+chartdiv,
+random,
+dataLength,
+lowerEnd,
+higherEnd,
+customColor)
+{
+  /**
+   * ---------------------------------------
+   * This demo was created using amCharts 4.
+   *
+   * For more information visit:
+   * https://www.amcharts.com/
+   *
+   * Documentation is available at:
+   * https://www.amcharts.com/docs/v4/
+   * ---------------------------------------
+   */
+
+  // Use themes
+  am4core.useTheme(am4themes_animated);
+
+  // Create chart instance
+  var chart = am4core.create(chartdiv, am4charts.XYChart);
+  chart.paddingRight = 20;
+  if (!random) {
+    chart.data = [
+    {
+      date: new Date(2022, 1, 20),
+      value2: 45 },
+
+    {
+      date: new Date(2022, 1, 21),
+      value2: 90 },
+
+    {
+      date: new Date(2022, 1, 23),
+      value2: 125 },
+
+    {
+      date: new Date(2022, 1, 24),
+      value2: 90 },
+
+    {
+      date: new Date(2022, 1, 27),
+      value2: 87 },
+
+    {
+      date: new Date(2022, 1, 28),
+      value2: 62 }];
+
+
+  } else {
+    chart.data = processData(dataLength, lowerEnd, higherEnd);
+  }
+  // Add data
+
+  // Create axes
+  var dateAxis = chart.xAxes.push(new am4charts.DateAxis());
+  dateAxis.renderer.minGridDistance = 50;
+  dateAxis.renderer.grid.template.location = 0.5;
+  dateAxis.startLocation = 0.5;
+  dateAxis.endLocation = 0.5;
+
+  // Create value axis
+  var valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+
+  // Create series
+  var series2 = chart.series.push(new am4charts.LineSeries());
+  series2.dataFields.valueY = "value2";
+  series2.dataFields.dateX = "date";
+  series2.strokeWidth = 3;
+  series2.tensionX = 0.8;
+  series2.bullets.push(new am4charts.CircleBullet());
+
+  if (customColor) {
+    series2.tooltip.background.fill = am4core.color(customColor);
+    series2.tooltip.fill = am4core.color(customColor);
+    series2.fill = am4core.color(customColor);
+    series2.stroke = am4core.color(customColor);
+  }
+};
+
+drawChart("chartdiv-larger-one", true, 30, 1, 100, "#EC7C26");
+drawChart("chartdiv-larger-two", true, 30, 1, 100, "#6C7156");
+drawChart("chartdiv-larger-three", true, 30, 1, 100, "#343B29");
+drawChart("chartdiv-AHU-supply-air-Temp-setpoint", true, 30, 14, 16, "#7E7B52");
+drawChart("chartdiv-AHU-supply-air-flow-rate", true, 30, 1, 100, "#F5D033");
+drawChart("chartdiv-Zone-cooling-temp-setpoint", true, 30, 1, 100, "#316650");
+drawChart("chartdiv-Fresh-air-flow-rate", true, 30, 1, 100, "#8E402A");
+drawChart("chartdiv-Number-of-people-present", true, 30, 1, 100, "#8D948D");
+drawChart(
+"chartdiv-Activity-type-CO2-Generation-Rate",
+true,
+30,
+1,
+100,
+"#A52019");
+
+drawChart("chartdiv-Activity-type-Metabolic-rate-W", true, 30, 1, 3, "#C93C20");
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

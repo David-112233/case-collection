@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Braun ET66 Calculator</title>
+
+    <link rel="canonical" href="https://codepen.io/ricominten/pen/bWamKo">
+  <meta charset="UTF-8">
+<title>Braun ET66</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+<style>
+@font-face {
+    font-family: 'digital';
+    src: url('https://s3-ap-southeast-2.amazonaws.com/rm-codepen/braun/fonts/digital-7+(mono).ttf');
+}
+@font-face {
+    font-family: 'buttons';
+    src: url('https://s3-ap-southeast-2.amazonaws.com/rm-codepen/braun/fonts/Montserrat-ExtraLight.otf');
+}
+@font-face {
+    font-family: 'buttons-bold';
+    src: url('https://s3-ap-southeast-2.amazonaws.com/rm-codepen/braun/fonts/Montserrat-Light.otf');
+}
+
+html, body {
+	width: 100%;
+	height: 100vh;
+	position: relative;
+	color: #fcfffb;
+	margin: 0;
+}
+
+button {
+	border: none;
+	cursor: pointer;
+	color: #fcfffb;
+	font-family: 'Times New Roman';
+}
+button:focus {
+	outline:0;
+}
+
+
+/* ****************** ****************** ****************** */
+/* ****************** CALCULATOR HOUSING ****************** */
+
+.shell {
+	width: 330px;
+	height: 588px;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	-webkit-transform: translate(-50%, -50%);
+	border-radius: 10px;
+	border-bottom-left-radius: 40px;
+	border-bottom-right-radius: 40px;
+	background-color: #29292b;
+	/*box-shadow: -1px 8px 16px -1px #adadaf, inset 0px -5px 8px 0px rgba(0, 0, 0, 0.5), inset 0px 4px 3px 2px #adadaf;*/
+	/*box-shadow: -1px 8px 16px -1px #adadaf, inset 0px -5px 8px 0px rgba(0, 0, 0, 0.5), inset 0px 3px 14px 2px #adadaf, inset 8px 2px 13px -11px #adadaf;*/
+	box-shadow: inset 0px -5px 8px 0px rgba(0, 0, 0, 0.5);
+	background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAGeElEQVR4Xu3dUU7jYAwE4OSpF4HDwF3gMHAXOAxcZJ9YtVpWbtBXTcSLpfhpqyhJnfzMdGyP/10/Pj5O9/f3f5ZlWd7e3k6Pj4+Xz3d3d6fPz8/L56enp9Pr6+vl87Isp2VZfhx/eXk5PT8//7j26+vrtK7rj2vrd9Vr6/n1cz2/xlCvVfz1WZLnenh4OL2/v19iru+nfq9iqOfX+9RnqTFvv2v995LnnyZvYBakyUJ8h7EmkK+wqufrc4VzpQjRXaWaCm3BX1Qgaqr3rPQrKq73qd9Vzxf1iY5Eg/We5+cdhHRDSLN4Dh/OWmlBCkcKQZRSj1dIVmqqxxOFVq9VzPU+ohdRimiqfpcoutJRvY+uvUXRQ1nNMDkL0m1BKnykBATDJIHaS02JolOyJsUo5VafXe8hSQCVwNZn0ectFQ9CuiGkWTyHD2eVCkrgrGtFO4lSqhQhNSW1liSAlX6lKhO1liSYCaVvk+ihrGaYnAXptiBKoKQuKuQTaFdaEJVJBYkSRU2qZYk66nHRqZTbtgb13cJI2g23fg4GId0Q0iyew4dzpbJUUlYtq8JZ3TSV3/fSjtSR6mAqrYtSEnVX71nvU2NLWgnq0p7vP5TVDJOzIN0WRGpB0BNFVMjLwFDPEeRV0pfqU0evnl/PSahVylOJaj1fSlL1wO3PwSCkG0KaxXP4cFYlbipxSzXV89UxFBVIxem4kjhRR+KPku9LNSudr86jqHXrJRvKaobJWZBuCyLoJRZTKRl10Oo9pTqk1tTRE+VK0SWmi6SulXQ29X70zs/HByHdENIsnsOHc0bIfzd70qFLmvWJ0hCcRZUqocs5nySwiYdqb0KqhDpRkufvGspqhslZkG4LIsOAlIa6coky2WvF1HepUyn6SoZ0lPAmSajOUTKoBPYcwyCkG0KaxXP4cK5qWXJrS2kktamkrqXZwMSAsfecJGFUJ1QUKrqT017POwM7DfE4vyHNFuUqMVSSWKGn5HFvkpWYBNTpk59K6ktJmZz5Mkgks43JHOUtmh2ENERIs5COHQ4pS+VlKTFRkOhCaicxSCQ+qKR2lAwiiR6T4SaNh6v8fon52H+P/Z5+FqTZmnAsWh06JU0qOyuZUplddSEdl89K/i4pRtFI4pCX+lICeKs1MAjphpBm8Rw+nKtalhzpqkepViOXuI7L06XjGqIRDYrWkoGgZHApccUn73ZqWQ3xOL8hzRblamBHyZ0c8lIsOi7qU7IpH5fK3YmnS9SxNwHUhjPqBioR/nG82R/I4cMZymr2J8At/gRtKRbtiiAThShCikWW0b17VckzlswGqrSejELL4LFVeoOQbghpFs/hw1kTa6iUQzLkknQh5afSsIzUmuhorwlBCa92nEi6pUlSPGPRDfE4vyHNFoW+LMFc6kiJT5Ik6hyZHJKBIHUe1Q4QHansr/J+sleY6mMzsNMMHedwhrKaLcpVLUuNeyVNiS1z7/jwLZvl955U2ohGe3kpcUs2VVZ3L4lTo+Uq+w9lNUPHUFbHBRH06nF9TgwAGpZJNmPRtYK8Oom6z97EVn4wxZOMfm9jnh/1ZiiZBem2IEldSGVnqRp1+hJXeeJlSkwLei61FeSET0wOmiVMdnvYOuEHId0Q0iyew4dzVcuSSUDQS7az22uESDproqOk1J8M+6glkewaIfpSR3Vr8BjKaobJWZCGC/J/8xmV3BMDg+gu2eg4UVYawFG9KNnWT6X4ZNRa0wHJII/e5wzsNEPH1LI6LkhiH5X3SZ4rJVl7x6tVC5KZIeni/WaAKBnlvrWxzPf/vn2rJTE/6s1QMgvSbUGkrJJhGe3qIJUi44GoLxnBlt9pbzdTqkxbEarGlahBvdvZ4q8ZOkZldVwQldCTmozMD/JNyZygTp8SKFlMEw+YEjr5shIKkupLdkbd0vX8qDdDySxItwVJKEsdOtWg1BmUGUAKR+cnWxEmWwsmvil5uvSMagGoxrUdRBqEdENIs3gOH87VfllSVuriKTFMHOCqO2kEWwma6kJyrSfDNYkbPxkVTzqP22R5KKsZJmdBui2IkhqpCCVKgnliGRVVqpStxDDp9CXP9RtTR9JJlKqcjmEzdEwtq+OCKPmSikh2LVCNSy76ZKAmsafepIJ1/XN+/78ZPpLa1CyklJ6U4ZTfOyKkYUyHDmlNhnGkTKTQVH7fC+1klwndM6GXpIMp2kkoXXXCW5bUv0a1L8Z3TjhTAAAAAElFTkSuQmCC')
+}
+
+.bezel {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	pointer-events: none;
+}
+
+.bezel__shadow-top {
+	width: calc(100% - 20px);
+	height: 1px;
+	position: absolute;
+	top: 0;
+	margin: 0 10px;
+	box-shadow: 0px 3px 14px 2px #adadaf;
+}
+.bezel__shadow-left {
+	width: 1px;
+	height: calc(100% - 50px);
+	position: absolute;
+	top: 10px;
+	left: 0;
+	box-shadow: 0px 3px 14px 2px #adadaf;
+}
+.bezel__shadow-right {
+	width: 1px;
+	height: calc(100% - 50px);
+	position: absolute;
+	top: 10px;
+	right: -1px;
+	box-shadow: -1px 3px 14px 2px #adadaf;
+}
+.bezel__shadow-top-highlight {
+	width: calc(100% - 14px);
+	height: 1px;
+	position: absolute;
+	top: 0;
+	margin: 0 7px;
+	box-shadow: 0px 3px 14px 2px rgba(255, 255, 255, 0.8);
+}
+.bezel__shadow-left-highlight {
+	width: 1px;
+	height: calc(100% - 44px);
+	position: absolute;
+	top: 7px;
+	left: 0;
+	box-shadow: 0px 3px 14px 2px rgba(255, 255, 255, 0.8);
+}
+
+
+/* ****************** ****************** ****************** */
+/* ****************** ****** LOGO ****** ****************** */
+
+.logo {
+	width: 50px;
+	margin: 40px 0 0 45px;
+}
+
+.logo img {
+	width: 100%;
+	height: auto;
+}
+
+
+/* ****************** ****************** ****************** */
+/* ****************** ***** SCREEN ***** ****************** */
+
+.screen {
+	height: 90px;
+	margin: 21px 36px 0;
+	background-color: #343436;
+	position: relative;
+	border-radius: 2px;
+}
+
+.screen_deboss {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: hidden;
+}
+
+.deboss__left {
+	width: 42px;
+	height: 100%;
+	position: absolute;
+	left: -21px;
+	background: #343436;
+	transform: perspective(10px) rotateY(12deg);
+	box-shadow: inset 31px 4px 2px -9px rgba(255, 255, 255, 0.6), inset -15px 5px 45px -16.8px rgba(255, 255, 255, 0.5), inset -15px 5px 5px -7.8px rgba(255, 255, 255, 0.5);
+}
+.deboss__right {
+	width: 42px;
+	height: 100%;
+	position: absolute;
+	right: -21px;
+	background: #343436;
+	transform: perspective(10px) rotateY(-12deg);
+	box-shadow: inset 14px 3px 10px -9px rgba(255, 255, 255, 0.5), inset -30px 4px 6px -9.8px rgba(255, 255, 255, 0.9);
+}
+.deboss__top {
+	width: 100%;
+	height: 28px;
+	position: absolute;
+	top: -13px;
+	background: #343436;
+	transform: perspective(10px) rotateX(-5deg);
+	box-shadow: inset 0px 17px 2px -2.5px rgba(0, 0, 0, 0.4), inset 0px -8px 11px -4px rgba(0, 0, 0, 0.8), inset 0px -8px 3px -6px rgba(0, 0, 0, 1);
+	border-left: 0.5px solid #232323;
+	border-right: 0.5px solid #232323;
+	box-sizing: border-box;
+}
+.deboss__bottom {
+	width: 100%;
+	height: 50px;
+	position: absolute;
+	bottom: -25px;
+	background: #343436;
+	transform: perspective(10px) rotateX(2.8deg);
+	box-shadow: inset -2px 17px 34px 1px rgba(0, 0, 0, 0.1), inset 3px -29px 29px -7px rgba(0, 0, 0, 0.3), inset 3px -33px 0px -7px rgba(120, 120, 120, 0.2);
+	border-left: 0.5px solid #1c1c1c;
+	border-right: 0.5px solid #1c1c1c;
+	box-sizing: border-box;
+}
+
+.display {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	bottom: 20px;
+	left: 12px;
+	background-color: #8f908b;
+	border-radius: 3px;
+	box-shadow: inset -8px 5px 30px -10px rgba(0, 0, 0, 0.15), inset 7px 1px 8px -7px rgba(0, 0, 0, 0.3), inset -7px 3px 3px -6px rgba(0, 0, 0, 0.8), inset 0px 7px 3px -6px rgba(0, 0, 0, 0.8);
+}
+
+.lcd {
+	position: absolute;
+	top: 10px;
+	right: 18px;
+	bottom: 10px;
+	left: 18px;
+	background-color: #b1b3a6;
+	border-radius: 8px;
+	box-shadow: inset -2px 17px 6px -15px rgba(0, 0, 0, 0.4), inset 7px 1px 8px -7px rgba(0, 0, 0, 0.3), inset -8px 1px 8px -7px rgba(0, 0, 0, 0.4);
+}
+
+.lcd p {
+	font-family: 'digital';
+	font-size: 32px;
+	letter-spacing: 7px;
+	text-align: right;
+	color: #535351;
+}
+
+.lcd .lcd__wrapper {
+	width: 92%;
+	height: 100%;
+	position: relative;
+	margin-left: 8%;
+	overflow: hidden;
+}
+
+.lcd .lcd__wrapper p.lcd__input {
+	float: right;
+	display: none;
+	margin: 4px 5px 0 0;
+}
+
+.lcd p.lcd__accent {
+	position: absolute;
+	margin: 0;
+	top: 0;
+}
+.lcd .lcd__accent:first-child {
+	left: 52px;
+	display: none;
+}
+.lcd .lcd__accent:nth-of-type(2) {
+	left: 115px;
+	display: none;
+}
+
+.lcd p.lcd__period {
+	position: absolute;
+	margin: 4px 0 0 0;
+	right: -4px;
+	top: 0;
+	display: none;
+}
+
+
+/* ****************** ****************** ****************** */
+/* ****************** * ON/OFF BUTTONS * ****************** */
+
+.power {
+	margin: 32px 36px 0;
+}
+
+.power__on, .power__off {
+	display: inline-block;
+	text-align: center;
+	margin-right: 30px;
+}
+
+.btn__on, .btn__off {
+	width: 22px;
+	height: 22px;
+	position: relative;
+	border-radius: 50%;
+	box-shadow: inset 10px 8px 2px -8px rgba(255,255,255,0.65), inset -8px -17px 13px -17px rgba(0, 0, 0, 0.7), 0px 2px 2px 1px rgba(0, 0, 0, 0.2);
+}
+.btn__on:after, .btn__off:after {
+	content: '';
+	width: 22px;
+	height: 11px;
+	position: absolute;
+	top: 11px;
+	left: 0;
+	border-radius: 0 0 22px 22px;
+    -moz-border-radius: 0 0 22px 22px;
+    -webkit-border-radius: 0 0 22px 22px;
+    box-shadow: inset -8px -17px 13px -17px rgba(0, 0, 0, 0.7), 0px 2px 2px 1px rgba(0, 0, 0, 0.2);
+}
+.btn__on {
+	background-color: #425b3e;
+}
+.btn__on:after { /* FF3.6-15 */ /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(175deg, rgba(255,255,255,0) 0%,rgba(66,91,62,1) 12%,rgba(66,91,62,1) 42%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+}
+.btn__off{
+	background-color: #d44534;
+}
+.btn__off:after  { /* FF3.6-15 */ /* Chrome10-25,Safari5.1-6 */
+	background: linear-gradient(175deg, rgba(255,255,255,0) 0%,rgba(212,69,52,1) 12%,rgba(212,69,52,1) 42%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+}
+
+.btn__copy .dot {
+	width: 2px;
+	height: 2px;
+	margin: 4px auto 0;
+	background-color: #ffffff;
+	border-radius: 50%;
+}
+.btn__copy .icon__on {
+	width: 8px;
+	height: 8px;
+	margin: 8px auto 0;
+	background-color: #ffffff;
+	border-radius: 50%;
+}
+.btn__copy .icon__off {
+	width: 8px;
+	height: 8px;
+	margin: 8px auto 0;
+	border-radius: 50%;
+	border: 1px solid #ffffff;
+	box-sizing: border-box;
+}
+
+
+/* ****************** ****************** ****************** */
+/* ****************** ** INPUT BUTTON ** ****************** */
+
+.buttons__input {
+	margin: 30px 34px;
+}
+
+.row {
+	margin-bottom: 16px;
+}
+
+.btn {
+	width: 38px;
+	height: 38px;
+	display: inline-block;
+	position: relative;
+	padding: 1px 0;
+	font-family: 'Times New Roman';
+	font-size: 16px;
+	border-radius: 50%;
+	margin-right: 14px;
+	text-align: center;
+	line-height: 38px;
+	box-shadow: inset 8px 10px 16px -9px rgba(255,255,255,0.9), inset -8px -17px 13px -17px rgba(0, 0, 0, 0.5), 0px 2px 2px 1px rgba(0, 0, 0, 0.2);
+}
+
+.btn:last-child {
+	margin-right: 0;
+}
+
+.btn__mem {
+	background-color: #383f38;
+	font-family: 'buttons';
+	font-size: 18px;
+	padding: 1px 1px 0 0;
+	position: relative;
+}
+.btn__mem .btn__mem--pos {
+	position: absolute;
+	top: -4px;
+	left: 9px;
+	font-weight: bold;
+}
+.btn__mem .btn__mem--neg {
+	position: absolute;
+	bottom: -6px;
+	right: 9px;
+	font-weight: bold;
+}
+.btn__mem.btn__posneg:after {
+	content: '';
+	width: 1px;
+	height: 22px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	background-color: #ffffff;
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btn__func {
+	background-color: #2d1f14;
+}
+.btn__func--clear {
+    width: 38px;
+    height: 19px;
+	position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 14px;
+    text-align: center;
+    line-height: 25px;
+    font-family: 'buttons-bold'
+}
+.btn__func--clear:last-child {
+	top: auto;
+	bottom: 0;
+	line-height: 16px;
+}
+.btn__func--root {
+	background-image: url(https://s3-ap-southeast-2.amazonaws.com/rm-codepen/braun/root.svg);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 19px auto;
+}
+.btn__func--font {
+	font-family: 'buttons';
+}
+.btn__num {
+	background-color: #131315;
+	font-family: 'buttons';
+	box-shadow: inset 10px 11px 2px -7px rgba(255,255,255,0.6), inset -8px -17px 13px -17px rgba(0, 0, 0, 0.7), 0px 2px 2px 1px rgba(0, 0, 0, 0.2);
+}
+.btn__calc {
+	background-color: #dd9944;
+	font-weight: bold;
+	color: #000000;
+}
+
+.btn__func
+span.font--bold {
+	font-weight: bold;
+}
+
+span.font--times {
+	font-family: 'Times New Roman';
+	font-size: 16px;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div class="shell">
+			<div class="bezel">
+				<div class="bezel__shadow-top-highlight"></div>
+				<div class="bezel__shadow-left-highlight"></div>
+				<div class="bezel__shadow-top"></div>
+				<div class="bezel__shadow-left"></div>
+				<div class="bezel__shadow-right"></div>
+				<div class="bezel__shadow-bottom"></div>
+			</div>
+			<div class="logo">
+				<img src="https://s3-ap-southeast-2.amazonaws.com/rm-codepen/braun/logo.png" alt="Braun">
+			</div>
+			<div class="screen">
+				<div class="screen_deboss">
+					<div class="deboss__left"></div>
+					<div class="deboss__right"></div>
+					<div class="deboss__top"></div>
+					<div class="deboss__bottom"></div>
+				</div>
+				<div class="display">
+					<div class="lcd">
+						<div class="lcd__wrapper">
+							<p class="lcd__input">0</p>
+						</div>
+						<div class="accents">
+							<p class="lcd__accent" id="accent--milion">&#39;</p>
+							<p class="lcd__accent" id="accent--thousand">&#39;</p>
+						</div>
+						<p class="lcd__period">.</p>
+					</div>
+				</div>
+			</div>
+			<div class="power">
+				<div class="power__on">
+					<button class="btn__on"></button>
+					<div class="btn__copy">
+						<div class="dot"></div>
+						<div class="icon__on"></div>
+					</div>
+				</div>
+				<div class="power__off">
+					<button class="btn__off"></button>
+					<div class="btn__copy">
+						<div class="dot"></div>
+						<div class="icon__off"></div>
+					</div>
+				</div>
+			</div>
+			<div class="buttons__input">
+				<div class="row">
+					<button class="btn btn__mem" value="M+">M<span class="font--times font--bold">&#43;</span></button>
+					<button class="btn btn__mem" value="M-">M<span class="font--times font--bold">&#8722;</span></button>
+					<button class="btn btn__mem" value="MR">MR</button>
+					<button class="btn btn__mem" value="MC">MC</button>
+					<button class="btn btn__mem btn__posneg" value="+-"><span class="font--times font--bold btn__mem--pos">&#43;</span><span class="font--times font--bold btn__mem--neg">&#8722;</span>&nbsp;</button>
+				</div>
+				<div class="row">
+					<button class="btn btn__func" value="^%">&#916; &#37;</button>
+					<button class="btn btn__num" value="7">7</button>
+					<button class="btn btn__num" value="8">8</button>
+					<button class="btn btn__num" value="9">9</button>
+					<button class="btn btn__func" value="/"><span class="font--bold">&#247;</button>
+				</div>
+				<div class="row">
+					<button class="btn btn__func btn__func--root" value="V">&nbsp;</button>
+					<button class="btn btn__num" value="4">4</button>
+					<button class="btn btn__num" value="5">5</button>
+					<button class="btn btn__num" value="6">6</button>
+					<button class="btn btn__func" value="*"><span class="font--bold">&#215;</span></button>
+				</div>
+				<div class="row">
+					<button class="btn btn__func" value="%">&#37;</button>
+					<button class="btn btn__num" value="1">1</button>
+					<button class="btn btn__num" value="2">2</button>
+					<button class="btn btn__num" value="3">3</button>
+					<button class="btn btn__func" value="-"><span class="font--bold">&#8722;</span></button>
+				</div>
+				<div class="row">
+					<button class="btn btn__func btn__func--font" value="C"><span class="btn__func--clear">CE</span><span class="btn__func--clear">C</span>&nbsp;</button>
+					<button class="btn btn__num" value="0">0</button>
+					<button class="btn btn__func" value="P"><span class="font--bold">&#183;</span></button>
+					<button class="btn btn__calc">&#61;</button>
+					<button class="btn btn__func" value="+"><span class="font--bold">&#43;</span></button>
+				</div>
+			</div>
+		</div>
+  
+    <script id="rendered-js" >
+var inputValue = 0,
+storedValue = 0;
+tempvalue = 0;
+memoryValue = 0;
+var operator;
+
+var domAccentMillion = document.querySelector("#accent--milion"),
+domAaccentThousand = document.querySelector("#accent--thousand"),
+domPeriod = document.querySelector(".lcd__period"),
+domDisplay = document.querySelector(".lcd__input"),
+domOnSwitch = document.querySelector(".btn__on"),
+domOffSwitch = document.querySelector(".btn__off"),
+domNumButton = document.querySelectorAll(".btn__num"),
+domFuncButton = document.querySelectorAll(".btn__func"),
+domMemButton = document.querySelectorAll(".btn__mem"),
+domCalcButton = document.querySelector(".btn__calc");
+
+var memoryFunction = {
+  'MC': function () {memoryValue = 0;return inputValue;},
+  'MR': function () {if (memoryValue !== 0) {return inputValue = memoryValue;};return inputValue;},
+  'M+': function (inputValue) {return memoryValue += inputValue;},
+  'M-': function (inputValue) {return memoryValue -= inputValue;},
+  '+-': function () {return inputValue *= -1;} };
+
+
+// On/Off 
+domOnSwitch.addEventListener('click', function () {
+  domDisplay.style.display = 'block';
+  domPeriod.style.display = 'block';
+  clearVal();
+});
+domOffSwitch.addEventListener('click', function () {
+  domDisplay.style.display = 'none';
+  domPeriod.style.display = 'none';
+  clearVal();
+});
+
+
+// Calculator Functions
+for (i = 0; i < domNumButton.length; i++) {if (window.CP.shouldStopExecution(0)) break;
+  domNumButton[i].addEventListener('click', function (e) {
+    inputValue += this.getAttribute('value');
+    displayResult(inputValue);
+  });
+}window.CP.exitedLoop(0);;
+
+// Calculator Functions
+for (i = 0; i < domFuncButton.length; i++) {if (window.CP.shouldStopExecution(1)) break;
+  domFuncButton[i].addEventListener('click', function (e) {
+    var newOperator = this.getAttribute('value');
+    calculateResult(newOperator);
+  });
+}window.CP.exitedLoop(1);;
+
+// Memory Functions
+for (i = 0; i < domMemButton.length; i++) {if (window.CP.shouldStopExecution(2)) break;
+  domMemButton[i].addEventListener('click', function (e) {
+    var value = this.getAttribute('value');
+    inputValue = memoryFunction[value](parseFloat(inputValue));
+    displayResult(inputValue);
+    //inputValue = 0;
+  });
+}window.CP.exitedLoop(2);;
+
+// Calculate Functions
+domCalcButton.addEventListener('click', function () {
+  calculateResult('=');
+});
+
+
+
+function clearVal() {
+  inputValue = 0;
+  displayResult(inputValue);
+}
+
+function calculateResult(newOperator) {
+  window.newOperator = newOperator;
+  if (newOperator !== 'P' && newOperator !== 'C' && newOperator !== '%' && newOperator !== 'V' && storedValue !== 0) {
+    switch (operator) {
+      case '+':
+        inputValue = parseFloat(storedValue) + parseFloat(inputValue);
+        break;
+      case '-':
+        inputValue = parseFloat(storedValue) - parseFloat(inputValue);
+        break;
+      case '/':
+        inputValue = parseFloat(storedValue) / parseFloat(inputValue);
+        break;
+      case '*':
+        inputValue = parseFloat(storedValue) * parseFloat(inputValue);
+        break;
+      case '^%':
+        inputValue = (inputValue - storedValue) / storedValue * 100;
+        break;
+      default:
+        break;}
+
+    displayResult(inputValue);
+    if (newOperator !== '=') {
+      storedValue = inputValue;
+      inputValue = 0;
+    } else {
+      storedValue = 0;
+    }
+    operator = newOperator;
+  } else if (newOperator !== 'P' && newOperator !== 'C' && newOperator !== '%' && newOperator !== 'V' && storedValue === 0) {
+    storedValue = inputValue;
+    displayResult(inputValue);
+    inputValue = 0;
+    operator = newOperator;
+  } else if (newOperator === 'P' || newOperator === 'C' || newOperator === '%' || newOperator === 'V') {
+    switch (newOperator) {
+      case 'P':
+        inputValue += '.';
+        break;
+      case 'C':
+        if (inputValue != 0) {
+          inputValue = 0;
+          console.log('clear input');
+        } else {
+          storedValue = inputValue = 0;inputValue = 0;
+          console.log('clear storage');
+        };
+        break;
+      case '%':
+        inputValue = parseFloat(storedValue) * (parseFloat(inputValue) / 100);
+        break;
+      case 'V':
+        inputValue = Math.sqrt(parseFloat(inputValue));
+        break;
+      default:
+        break;}
+
+    displayResult(inputValue);
+  }
+}
+
+function displayResult(value) {
+  var displayValue = value;
+
+  // strip leading 0
+  if (displayValue.toString().charAt(0) === '0' && displayValue.toString().charAt(1) !== '.' && displayValue.toString().length >= 2) {
+    displayValue = displayValue.toString().slice(1, displayValue.toString().length);
+  }
+
+  // show accents
+  parseInt(displayValue).toString().length > 3 ? domAaccentThousand.style.display = 'block' : domAaccentThousand.style.display = 'none';
+  parseInt(displayValue).toString().length > 6 ? domAccentMillion.style.display = 'block' : domAccentMillion.style.display = 'none';
+
+  // strip period and place in the correct location
+
+  domDisplay.innerHTML = displayValue;
+}
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

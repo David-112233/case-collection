@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Cozy Christmas 🪵🔥</title>
+
+    <link rel="canonical" href="https://codepen.io/matt-cannon/pen/QwNzZBJ">
+  
+  
+  
+  
+<style>
+:root {
+	--title: "Cozy Christmas";
+	--author: "Matt Cannon";
+	--contact: "mc@mattcannon.design";
+	--description: "A cozy Christmas living room scene with a YouTube fireplace video nestled into a framed cutout. Soft vignettes add warmth, enhancing the realism and holiday mood. Check out Live or Full Page View for a great screensaver!";
+	--keywords: "css mask, cozy fireplace, christmas, youtube embed, autoplay loop, codepenchallenge, winter, vignette";
+	--last-modified: "2025-12-08";
+	--content-language: "en";
+	--generator: "HTML5, CSS3, ES6 JavaScript, a little Christmas magic";
+
+	--video-width: 36%;
+	--video-height: 100%;
+	--video-shift-x: 2.3%;
+	--video-shift-y: -2.5%;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background: #000;
+	overflow: hidden;
+}
+
+.container {
+	position: fixed;
+	inset: 0;
+}
+
+.video-frame {
+	position: absolute;
+	top: calc(50% + var(--video-shift-y));
+	left: calc(50% + var(--video-shift-x));
+	width: var(--video-width);
+	height: var(--video-height);
+	transform: translate(-50%, -50%) rotate(0.9deg) scale(1.02);
+	overflow: hidden;
+	border-radius: 18px;
+	background: #000;
+	z-index: 2;
+	outline: 2px solid red;
+}
+
+.video-frame iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s;
+	transform: scale(1.02);
+}
+
+.theater {
+	position: absolute;
+	inset: 0;
+	background: url("http://mattcannon.games/codepen/cozy/cozy.png") center /
+		cover no-repeat;
+	z-index: 10;
+	pointer-events: none;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div class="container">
+  <div class="video-frame" data-video-id="L_LUpnjgPso" data-start="0" data-earlycut="11"></div>
+  <div class="theater"></div>
+</div>
+  
+    <script id="rendered-js" >
+document.addEventListener("DOMContentLoaded", () => {
+  const frame = document.querySelector(".video-frame");
+  const id = frame.dataset.videoId;
+  if (!id) return;
+
+  const start = Number(frame.dataset.start || 0);
+  const earlyCut = Number(frame.dataset.earlycut || 11);
+
+  const iframe = document.createElement("iframe");
+  iframe.id = "yt-embed";
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+  iframe.allowFullscreen = true;
+  iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&start=${start}`;
+  frame.appendChild(iframe);
+
+  function init() {
+    const player = new YT.Player("yt-embed", {
+      events: {
+        onReady: e => {
+          e.target.mute();
+          e.target.seekTo(start, true);
+          e.target.playVideo();
+          iframe.style.opacity = "1";
+        },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.ENDED) e.target.seekTo(start, true);
+        } } });
+
+
+
+    let loopEnd = null;
+    const tick = setInterval(() => {
+      if (!loopEnd) {
+        const d = player.getDuration ? player.getDuration() : 0;
+        if (d > 0) loopEnd = Math.max(start, d - earlyCut);
+      }
+      if (
+      player.getPlayerState &&
+      player.getPlayerState() === YT.PlayerState.PLAYING)
+      {
+        const t = player.getCurrentTime ? player.getCurrentTime() : 0;
+        if (loopEnd && t >= loopEnd - 0.15) player.seekTo(start, true);
+      }
+    }, 120);
+  }
+
+  if (!(window.YT && window.YT.Player)) {
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = init;
+  } else {
+    init();
+  }
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>3D map CSS3</title>
+
+    <link rel="canonical" href="https://codepen.io/jgx/pen/kGoBLx">
+  
+  
+  
+  
+<style>
+* {
+  margin:0;
+  padding:0;
+}
+html { 
+  height: 100%;
+  background:#e0e0e0;
+}
+body { 
+  height: 100%;
+}
+.map_canvas { 
+  width:400px;
+  height:400px;
+  position:absolute;
+}
+
+.top,.bottom,.middle{
+ overflow:hidden;
+  height:133px;
+  width:400px;
+}
+.middle .map_canvas{
+  margin-top:-133px;
+}
+.bottom .map_canvas{
+  margin-top:-266px;
+}
+
+#container{
+  position:relative;
+  width:400px;
+  height:400px;
+    -webkit-transform-style: preserve-3d;
+  -moz-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+   -webkit-transform: rotateY(35deg) rotateX(-35deg);
+  -moz-transform:rotateY(35deg) rotateX(-35deg);
+  transform: rotateY(35deg) rotateX(-35deg);
+    -webkit-transition:all 1s;
+  -moz-transition:all 1s;
+  transition:all 1s;
+}
+
+.top{
+  -webkit-transform-origin:bottom;
+  -moz-transform-origin:bottom;
+  transform-origin:bottom;
+  -webkit-transform: rotateX(90deg);
+  -moz-transform:rotateX(90deg);
+  transform: rotateX(90deg);
+  -webkit-transition:all 1s;
+  -moz-transition:all 1s;
+  transition:all 1s;
+  border-top:10px solid #ffffff;
+  border-right:10px solid #ffffff;
+  border-left:10px solid #ffffff;
+}
+
+.bottom{
+  -webkit-transform-origin:top;
+  -moz-transform-origin:top;
+  transform-origin:top;
+  -webkit-transform: rotateX(90deg);
+  -moz-transform:rotateX(90deg);
+  transform: rotateX(90deg);
+  -webkit-transition:all 1s;
+  -moz-transition:all 1s;
+  transition:all 1s;
+    border-bottom:10px solid #ffffff;
+  border-right:10px solid #ffffff;
+  border-left:10px solid #ffffff;
+}
+
+.middle{
+  -webkit-transform-origin:top;
+  -moz-transform-origin:top;
+  transform-origin:top;
+  -webkit-transform: rotateX(0deg);
+  -moz-transform:rotateX(0deg);
+  transform: rotateX(0deg);
+  -webkit-transition:all 1s;
+  -moz-transition:all 1s;
+  transition:all 1s;
+  border-right:10px solid #ffffff;
+  border-left:10px solid #ffffff;
+}
+
+#go3D{
+  width:400px;
+  height:400px;
+  position:absolute;
+  left:50%;
+  top:50%;
+  margin-left:-200px;
+  margin-top:-200px;
+}
+
+#go3D:hover .top,#go3D:hover .middle,#go3D:hover .bottom{
+  -webkit-transform: rotateX(0deg);
+  -moz-transform:rotateX(0deg);
+  transform: rotateX(0deg);
+}
+
+#go3D:hover #container{
+  -webkit-transform: rotateY(0deg) rotateX(0deg);
+  -moz-transform:rotateY(0deg) rotateX(0deg);
+  transform: rotateY(0deg) rotateX(0deg);
+}
+
+#go3D::before{
+  content:"HOVER ME →";
+  position:absolute;
+  z-index:1;
+  font:3em Arial,sans-serif;
+  left:-88%;
+  top:40%;
+}
+
+#go3D::after{
+  content:"Left click for zoom in / Right click for zoom out";
+  position:absolute;
+  z-index:1;
+  font:1.5em Arial,sans-serif;
+  left:110%;
+  width:250px;
+  top:40%;
+}
+
+#go3D:hover::before,#go3D:hover::after{
+  visibility:hidden;
+  display:none;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div id="go3D">
+<div id="container">
+  <div class="top">
+    <div class="map_canvas"></div>
+  </div>
+<div class="middle">
+    <div class="map_canvas"></div>
+  </div>
+  <div class="bottom">
+    <div class="map_canvas"></div>
+  </div>
+</div>
+</div>
+  <script src='https://maps.googleapis.com/maps/api/js?key=AIzaSyBVE7BWWYfdZZ17452BwkaUPeBowp1qAUg&sensor=true'></script>
+    <script id="rendered-js" >
+/*Weirdness, the map doesn't appeared in full view*/
+
+function initialize() {
+  var mapOptions = {
+    center: new google.maps.LatLng(45.7640430, 4.8356590),
+    zoom: 10,
+    mapTypeId: google.maps.MapTypeId.ROADMAP };
+
+  var containers = document.getElementsByClassName('map_canvas');
+  var maps = [new google.maps.Map(containers[0], mapOptions),
+  new google.maps.Map(containers[1], mapOptions),
+  new google.maps.Map(containers[2], mapOptions)];
+
+  return maps;
+}
+var myMap = initialize();
+var go3D = document.getElementById("go3D");
+go3D.onmousedown = function (e) {
+  if (e.which == 1 && myMap[0].getZoom() + 1 <= 20) {
+    for (var i in myMap) {
+      myMap[i].setZoom(myMap[i].getZoom() + 1);
+    }
+  } else
+  if (e.which == 3 && myMap[0].getZoom() - 1 > 1) {
+    for (var i in myMap) {
+      myMap[i].setZoom(myMap[i].getZoom() - 1);
+    }
+  }
+  return false;
+};
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

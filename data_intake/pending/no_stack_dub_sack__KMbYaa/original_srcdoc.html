@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Skeuomorphic Javascript Calculator</title>
+
+    <link rel="canonical" href="https://codepen.io/no_stack_dub_sack/pen/KMbYaa">
+  
+  
+  
+  
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <!--BUG: negative > operator > decimal > negative == incorrectly toggles -->
+<div id="container">
+
+<div id="calcWrapper">
+  
+<div id="calculator">
+  <div id="screen">
+    <p id="output"> 0</p>
+    <p id="formula"></p>
+  </div>
+  <div id="powerStripWrapper">
+    <div id= "first" class="powerCell"></div
+    ><div class="powerCell"></div
+    ><div class="powerCell"></div
+    ><div class="powerCell"></div
+    ><div class="powerCell"></div
+    ><div id= "last" class="powerCell"></div>
+    <div class="power button"><p>On/Off</p></div>
+  </div>
+  <div id="button-wrapper">
+  <div class="button-row">
+    <div id="AC" class="button"><p>AC</p></div>
+    <div id="CE" class="button"><p>CE</p></div>
+    <div id="divide" class="button operator"><p>÷</p></div>
+    <div id="multiply" class="button operator"><p>x</p></div>
+  </div>
+  <div class="button-row">
+    <div id="seven" class="button digit"><p>7</p></div>
+    <div id="eight" class="button digit"><p>8</p></div>
+    <div id="nine" class="button digit"><p>9</p></div>
+    <div id="subtract" class="button operator"><p>—</p></div>
+  </div>
+  <div class="button-row">
+    <div id="four" class="button digit"><p>4</p></div>
+    <div id="five" class="button digit"><p>5</p></div>
+    <div id="six" class="button digit"><p>6</p></div>
+    <div id="add" class="button operator"><p>+</p></div>
+  </div>
+  <div class="button-row">
+    <div id="one" class="button digit"><p>1</p></div>
+    <div id="two" class="button digit"><p>2</p></div>
+    <div id="three" class="button digit"><p>3</p></div>
+    <div id="equals" class="button vertical"><p>=</p></div>
+    <div id="zero" class="button digit"><p>0</p></div>
+    <div id="negative" class="button"><p>+/-</p></div>
+    <div id="point" class="button"><p>.</p></div>
+  </div>
+  </div>
+</div>
+  <div id="spin">Click Me!</div>
+
+<div style="text-align: center; font-family: Share Tech Mono, Sans Serif; margin: 15px auto 0 auto; width: 200px;">Coded by 
+  <span style="color: #00264d">Peter Weinberg</span> 
+  <br>Design based on Pen found 
+  <a href="https://codepen.io/swapsha96/pen/YWBpwX" target="_blank" style="text-decoration: none; color: #00264d">here</a>.
+</div>
+</div>
+
+
+
+</div>
+  <script src='https://code.jquery.com/jquery-2.2.4.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/textfit/2.3.1/textFit.min.js'></script>
+    <script id="rendered-js" >
+$(document).ready(function () {
+  var answer, lastClicked;
+  var formula = $('#formula');
+  var output = $('#output');
+  var output_Formula = $('#output, #formula');
+  var endsWithOperator = new RegExp(/(\-)$|(\+)$|(÷)$|(⋅)$/);
+
+  // OPERATOR FUNCTIONS:
+  $('.operator').click(function () {
+    console.log(lastClicked);
+    var formulaStr = formula.text();
+    if (lastClicked == undefined ||
+    formula.html() == '' ||
+    formulaStr.endsWith('.') ||
+    formulaStr.endsWith('(-'))
+    {/*Control*/} else
+    if (endsWithOperator.test(formulaStr)) {
+      formula.html(formulaStr.replace(endsWithOperator, switchOperator($(this))));
+      output.html($(this).text());
+    } else
+    {
+      closeParentheses(formulaStr);
+      if (answer != undefined) {portAnswerAndCloseParentheses();}
+      if ($(this).attr('id') == 'multiply') {appendReplace('⋅', 'x');} else
+      if ($(this).attr('id') == 'subtract') {appendReplace('-', '—');} else
+      {appendReplace($(this).text(), $(this).text());}
+    }
+    lastClicked = 'operations';
+  });
+
+  function portAnswerAndCloseParentheses() {
+    lastClicked == 'negative' ?
+    formula.html('(' + output.text() + ')') :
+    formula.html(output.text());
+    answer = undefined;
+  }
+
+  function switchOperator(e) {
+    if (e.attr('id') == 'multiply') {return '⋅';} else
+    if (e.attr('id') == 'subtract') {return '-';} else
+    {return e.text();}
+  }
+
+  // EQUALS BUTTON:
+  $('#equals').click(function () {
+    console.log(lastClicked);
+    var formulaStr = formula.html();
+    if (formulaStr.endsWith('.') || lastClicked == undefined) {/*Control*/} else
+    {
+      closeParentheses(formulaStr);
+      var expression = formula.html();
+      expression = expression.replace(/÷/g, "/");
+      expression = expression.replace(/⋅/g, "*");
+      answer = Math.round(100 * eval(expression)) / 100;
+      appendReplace('=' + answer, answer);
+      textFit(formula, { minFontSize: 14, maxFontSize: 22 });
+      textFit(output, { maxFontSize: 32 });
+      lastClicked = 'evaluated';
+    }
+  });
+
+  // TOGGLE POSITIVE/NEGATIVE FUNCTIONS:
+  $('#negative').click(function () {
+    var outputToggle = output.text();
+    var formulaToggle = formula.text();
+    var lastOpenParentheses = formulaToggle.lastIndexOf('(-');
+    if (formulaToggle.endsWith(')')) {/*Do Nothing*/} else
+    {
+      switch (lastClicked) {
+        case 'evaluated':
+          toggleSignOfAnswer(outputToggle);
+          break;
+        case 'number':
+          if (outputToggle.includes('-')) {
+            toggleToPositive(formulaToggle, lastOpenParentheses, outputToggle);
+            lastClicked = 'positive';
+          } else {
+            toggleToNegative(formulaToggle, outputToggle);
+            lastClicked = 'negative';
+          }break;
+        case 'negative':
+          toggleToPositive(formulaToggle, lastOpenParentheses, outputToggle);
+          lastClicked = 'positive';
+          break;
+        case 'positive':
+        case 'point':
+          toggleToNegative(formulaToggle, outputToggle);
+          lastClicked = 'negative';
+          break;
+        default:
+          appendReplace('(-', '-');
+          lastClicked = 'negative';}
+
+    }
+  });
+
+  function toggleSignOfAnswer(str) {
+    if (str.includes('-')) {
+      output_Formula.html(str.slice(str.indexOf('-') + 1));
+      textFit(output, { maxFontSize: 32 });
+      lastClicked = 'positive';
+    } else if (str.includes('-') === false) {
+      formula.html('(-' + str);
+      output.html('-' + str);
+      textFit(output, { maxFontSize: 32 });
+      lastClicked = 'negative';
+    }
+  }
+
+  function toggleToPositive(str1, str2, str3) {
+    str1 = str1.substring(0, str2) + str1.substring(str2 + 2);
+    formula.html(str1);
+    output.html(str3.slice(str3.indexOf('-') + 1));
+  }
+
+  function toggleToNegative(str1, str2) {
+    str1 = str1.replace(new RegExp(str2 + '$'), '(-' + str2);
+    formula.html(str1);
+    output.html('-' + str2);
+  }
+
+  // # BUTTONS:
+  $('.digit:not(#zero)').click(function () {
+    console.log(lastClicked);
+    var outputStr = output.text();
+    var formulaStr = formula.text();
+    if (outputStr.length > 14) {initializeCalc();} else {
+      if (lastClicked == 'backOne' && endsWithOperator.test(formulaStr) === false) {// see comment 1
+        if (formulaStr.endsWith(')')) {/*Control*/} else {
+          var sliceAt = lastIndexOfOperator(formulaStr);
+          appendReplace($(this).text(), formulaStr.slice(sliceAt + 1) + $(this).text());
+          lastClicked = 'number';
+        }
+      } else if (lastClicked == 'evaluated' || lastClicked == 'spin') {output_Formula.html($(this).text());lastClicked = 'number';} else
+      if (lastClicked == 'negative' || lastClicked == 'point') {
+        output_Formula.append($(this).text());
+        if (lastClicked == 'point') {lastClicked = 'number';} else
+        if (lastClicked == 'negative') {lastClicked = 'negative';}
+      } else {
+        /(\s0)|x|\+|—|÷/.test(outputStr) ? output.html('') : output.html();
+        output_Formula.append($(this).text());
+        lastClicked = 'number';
+      }
+    }
+  });
+
+  // ZERO:
+  $('#zero').click(function () {
+    if (/(\s0)$|-$|x|\+|—|÷/.test(output.text())) {/*Do Nothing*/} else
+    if (lastClicked == 'evaluated') {
+      initializeCalc();
+    } else {
+      output_Formula.append('0');
+      lastClicked = 'number';
+    }
+  });
+
+  // DECIMAL POINT:
+  $('#point').click(function () {
+    console.log(lastClicked);
+    var formulaStr = $('#formula').html();
+    var outputStr = $('#output').html();
+    var sliceAt = lastIndexOfOperator(formulaStr);
+    var lastEntry = formulaStr.slice(sliceAt + 1);
+    if (formulaStr.endsWith(')') || lastEntry.includes('.')) {lastClicked = 'backOne';} else
+    {
+      if (lastClicked == 'backOne' && /(\d+)$/.test(formulaStr)) {
+        appendReplace($(this).text(), formulaStr.slice(sliceAt + 1) + $(this).text());
+      } else
+      if (lastClicked == 'evaluated') {output_Formula.html(answer + '.');} else
+      if (lastClicked == 'negative' && output.html() == '-') {output_Formula.append('0.');} else
+      if (lastClicked == 'negative' && /(\d+)$/.test(formulaStr)) {output_Formula.append('.');} else
+      if (lastClicked == 'operations' ||
+      lastClicked == 'negative' ||
+      lastClicked == 'backOne')
+      {appendReplace('0.', '0.');} else
+      if (output.html() == ' 0') {output_Formula.html('0.');} else
+      {output_Formula.append('.');}
+      lastClicked = 'point';
+    }
+  });
+
+  // CLEAR CURRENT ENTRY BUTTON:
+  $('#CE').click(function () {
+    console.log(lastClicked);
+    var thisWith = new RegExp(/[⋅+-÷]$|\d+\.?\d*$|(\(-\d+\.?\d*\)?)$|(\(-)$/);
+    var clearStr = formula.html();
+    if (clearStr.includes('=')) {
+      initializeCalc();
+    } else {
+      formula.html(clearStr.replace(thisWith, ''));
+      output.html(' 0');
+    }
+    lastClicked = "backOne";
+  });
+
+  // INIT CALC:
+  function initializeCalc() {
+    output.html(' 0');
+    formula.html('');
+    lastClicked = undefined;
+    answer = undefined;
+  }
+
+  // ALL CLEAR BUTTON:
+  $('#AC').click(function () {initializeCalc();});
+
+  // POWER BUTTON:
+  var power = 'off';
+  $('.power').click(function () {
+    if (power == 'off') {
+      initializeCalc();
+      output_Formula.fadeIn(200, function () {
+        power = 'on';
+      });
+    } else if (power == 'on') {
+      output_Formula.fadeOut(200, function () {
+        initializeCalc();
+        power = 'off';
+      });
+    }
+  });
+
+  // CLOSE PARENTHESES:
+  function closeParentheses(str) {
+    str.lastIndexOf('(') > str.lastIndexOf(')') && formula.append(')');
+  }
+
+  // MAIN APPEND/REPLACE FUNCTION:
+  function appendReplace(str1, str2) {
+    formula.append(str1);
+    output.html(str2);
+  }
+
+  // FIND LAST INDEX OF OPERATOR:
+  function lastIndexOfOperator(str) {
+    var sub = str.lastIndexOf('-');
+    var add = str.lastIndexOf('+');
+    var div = str.lastIndexOf('÷');
+    var mult = str.lastIndexOf('⋅');
+    var arr = [sub, add, div, mult].sort((a, b) => a < b);
+    return arr[0];
+  }
+
+  // SPIN/HELLO EFFECT:
+  var rotated = false;
+  $('#spin').click(function () {
+    var deg = rotated ? 0 : 540;
+    var sayHi = rotated ? helloOut() : helloIn();
+    $('#calculator').css({
+      webkitTransform: 'rotate(' + deg + 'deg)',
+      mozTransform: 'rotate(' + deg + 'deg)',
+      msTransform: 'rotate(' + deg + 'deg)',
+      oTransform: 'rotate(' + deg + 'deg)',
+      transform: 'rotate3d(' + deg + 'deg)' });
+
+    rotated = !rotated;
+    lastClicked = 'spin';
+  });
+
+  function helloIn() {
+    output_Formula.fadeOut(function () {
+      output_Formula.html('0.7734');
+    });
+    setTimeout(function () {
+      output_Formula.fadeIn(function () {});
+    }, 400);
+    power = 'on';
+  }
+
+  function helloOut() {
+    output_Formula.fadeOut(function () {});
+    power = 'off';
+  }
+
+}); // end docuemnt ready
+
+
+
+//Comment 1:
+// allows for user to add to number after using CE button, and number to be displayed correctly in main output.
+// e.g. 5+5+ >> CE: formula bar will read 5+5, output 0, if user then hits 4, output will read 54, formula will read 5+54. Without this function, output would only read 4, while formula would read 5+54. Also prevents digits from working after clear button is pressed if the last number in the formula bar is a negative number with a closed bracket, e.g. 5 + (-5), so that you don't end up with something like "5 + (-5)5" which of course will not evaluate.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// DISCARDED CODE I'D LIKE TO KEEP FOR NOW:
+/*
+  // TOGGLE POSITIVE/NEGATIVE
+  $('#negative').click(function() {
+    var outputToggle = output.html();
+    var formulaToggle = formula.html();
+    console.log(formulaToggle);
+    if (formulaToggle.endsWith(')') || lastClicked == 'backOne' && endsWithOperator.test(formulaToggle) === false && formulaToggle !== "" || formulaToggle.endsWith('.')) { /*Control } 
+    else if (lastClicked == 'backOne' && outputToggle === ' 0') {
+      appendReplace('(-', '-');
+      lastClicked = 'negative';
+    } else if (lastClicked == 'evaluated' && outputToggle.includes('-')) {
+      output_Formula.html(outputToggle.slice(outputToggle.indexOf('-') + 1));
+      textFit(output);
+      lastClicked = 'positive';
+    } else if (lastClicked == 'number' && outputToggle.includes('-') || lastClicked == 'negative' && outputToggle.includes('-')) {
+      var replacer = formulaToggle.lastIndexOf('(-');
+      replacer1(formulaToggle, replacer, outputToggle);
+      lastClicked = 'positive';
+    } else if (lastClicked === 'number' || lastClicked == 'point' || lastClicked == 'positive') {
+      replacer2(formulaToggle, outputToggle);
+      lastClicked = 'negative';
+    } else if (lastClicked == 'evaluated' && outputToggle.includes('-') === false) {
+      formula.html('(-' + outputToggle);
+      output.html('-' + outputToggle);
+      textFit(output);
+      lastClicked = 'negative';
+    } else {
+      appendReplace('(-', '-');
+      lastClicked = 'negative';
+    }
+  })
+*/
+
+/*
+var outputToggle = output.html();
+var formulaToggle = formula.html();
+var replacer = formulaToggle.lastIndexOf('(-');
+if (formulaToggle.endsWith(')')) { /*Control } 
+switch (lastClicked) {
+  case 'backOne':
+    if (endsWithOperator.test(formulaToggle) === false && formulaToggle !== "" || formulaToggle.endsWith('.')) { /*Control }
+    else if (outputToggle === ' 0') {
+    appendReplace('(-', '-');
+    lastClicked = 'negative';
+    }
+    break;
+  case 'evaluated':
+    if (outputToggle.includes('-')) {
+      output_Formula.html(outputToggle.slice(outputToggle.indexOf('-') + 1));
+      textFit(output);
+      lastClicked = 'positive';
+    } else if (outputToggle.includes('-') === false) {
+      formula.html('(-' + outputToggle);
+      output.html('-' + outputToggle);
+      textFit(output);
+      lastClicked = 'negative';
+    }
+    break;
+  case 'number': 
+    if (outputToggle.includes('-')) {
+      replacer1(formulaToggle, replacer, outputToggle);
+      lastClicked = 'positive';
+    } else {
+      replacer2(formulaToggle, outputToggle);
+      lastClicked = 'negative';
+    }
+    break;
+  case 'negative':
+    replacer1(formulaToggle, replacer, outputToggle);
+    lastClicked = 'positive';
+    break;
+  case 'point' || 'positive':
+    replacer2(formulaToggle, outputToggle);
+    lastClicked = 'negative';
+    break;
+  default:
+    appendReplace('(-', '-');
+    lastClicked = 'negative';      
+}
+*/
+
+/*
+  var calcBox = rotated ? $('#calculator').css('box-shadow', '2px 2px 30px 5px black, inset -2px -2px 4px 1px rgba(255, 255, 255, .2)') : $('#calculator').css('box-shadow', '-2px -2px 30px 5px black, inset 2px 2px 4px 1px rgba(255, 255, 255, .2)');
+  */
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

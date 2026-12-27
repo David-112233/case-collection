@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Coffee machine animation - HTML/CSS/JS</title>
+
+    <link rel="canonical" href="https://codepen.io/vanessaFayard/pen/vYMXbJR">
+  
+  
+  
+  
+<style>
+/* ==========  VARIABLES ========== */
+/* ==========  ANIMATE ========== */
+@keyframes fill-espresso {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% 30%;
+  }
+}
+@keyframes fill-long-coffee {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+@keyframes flowing-liquid {
+  0% {
+    height: 0px;
+    top: 0;
+  }
+  80% {
+    height: 200px;
+    top: 0;
+    animation-timing-function: cubic-bezier(1, 1, 1, 1);
+  }
+  100% {
+    height: 0px;
+    top: 200px;
+  }
+}
+@keyframes on-lighting {
+  0% {
+    box-shadow: 0 0 8px #fff, inset 0 0 8px #fff, 0 0 16px #6ddd35, inset 0 0 16px #bcf7a0, 0 0 32px #bcf7a0, inset 0 0 215px #6ddd35;
+  }
+  50% {
+    box-shadow: 0 0 16px #fff, inset 0 0 16px #fff, 0 0 16px #bcf7a0, inset 0 0 16px #bcf7a0, 0 0 32px #bcf7a0, inset 0 0 215px #bcf7a0;
+  }
+  100% {
+    box-shadow: 0 0 8px #fff, inset 0 0 8px #fff, 0 0 16px #6ddd35, inset 0 0 16px #6ddd35, 0 0 32px #6ddd35, inset 0 0 215px #6ddd35;
+  }
+}
+/* ==========  UTILS ========== */
+.d-flex {
+  display: flex;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: 80vw;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ==========  TYPOGRAPHY ========== */
+html {
+  font-size: 62.5%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 4rem;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  font-size: 2rem;
+  margin-top: 10px;
+}
+
+.item__title {
+  margin: 5px 0;
+}
+
+/* ========== PAGE ========== */
+body {
+  background-color: #FFF5EA;
+  background-blend-mode: hard-light;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.main {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 80px;
+}
+
+.menu__responsive {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .main__left, .menu__paper .menu__list {
+    display: none;
+  }
+
+  .menu__responsive {
+    display: block;
+  }
+}
+/* ========== MENU ========== */
+.menu__board {
+  background-color: #2B1007;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  position: relative;
+  margin-bottom: 80px;
+  width: 350px;
+  height: 425px;
+}
+.menu__board .menu__tong {
+  position: absolute;
+  top: -20px;
+  left: calc(50% - 60px);
+}
+.menu__board .menu__tong .menu__tong__element-1, .menu__board .menu__tong .menu__tong__element-2 {
+  background-color: #D1D1D1;
+}
+.menu__board .menu__tong .menu__tong__element-1 {
+  width: 25px;
+  height: 30px;
+  margin: 0 auto;
+}
+.menu__board .menu__tong .menu__tong__element-2 {
+  width: 120px;
+  height: 30px;
+}
+
+.menu__paper {
+  text-align: center;
+  background-color: #FFF5EA;
+  width: 100%;
+  height: 100%;
+}
+
+.menu__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+.menu__list .menu__item {
+  width: 100%;
+}
+.menu__list .menu__item:hover {
+  cursor: pointer;
+}
+
+/* ========== MACHINE ========== */
+.machine {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.machine__top__element-1, .machine__top__element-2, .machine__bottom {
+  background-color: #F5C40A;
+}
+
+.machine__top__element-1 {
+  height: 75px;
+  width: 400px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-bottom: 0px;
+  margin: 0 auto;
+}
+
+.machine__top__element-2 {
+  height: 155px;
+  width: 450px;
+  border-radius: 20px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 20px;
+}
+.machine__top__element-2 .machine__top__circle-1 {
+  background-color: #F5420A;
+  width: 15px;
+  height: 15px;
+  border-radius: 100%;
+}
+.machine__top__element-2 .machine__top__circle-1[data-light=true] {
+  animation: on-lighting 2s ease infinite;
+}
+.machine__top__element-2 .machine__top__circle-2, .machine__top__element-2 .machine__top__circle-3 {
+  background-color: #000000;
+  width: 35px;
+  height: 35px;
+  border-radius: 100%;
+}
+.machine__top__element-2 .machine__top__element-2-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  gap: 15px;
+}
+.machine__top__element-2 .machine__top__rectangle-1 {
+  background-color: #ffffff;
+  border-radius: 60px;
+  height: 45px;
+  width: 120px;
+}
+
+.machine__middle {
+  background-color: #DBDBDB;
+  height: 310px;
+  width: 370px;
+  position: relative;
+}
+
+.machine__middle__distrib {
+  background-color: #D1D1D1;
+  width: 50%;
+  height: 100%;
+  margin: 0 auto;
+}
+.machine__middle__distrib .machine__distrib__top, .machine__middle__distrib .machine__distrib__middle {
+  background-color: #000000;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+.machine__middle__distrib .machine__distrib__top {
+  height: 25px;
+}
+.machine__middle__distrib .machine__distrib__middle {
+  height: 60px;
+  width: 70%;
+  margin: 0 auto;
+}
+.machine__middle__distrib .machine__distrib__pourer {
+  width: 65%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  position: relative;
+}
+.machine__middle__distrib .machine__distrib__pourer-1, .machine__middle__distrib .machine__distrib__pourer-2 {
+  background-color: #000000;
+  width: 25px;
+  height: 15px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  z-index: 6;
+}
+
+.machine__bottom {
+  height: 90px;
+  width: 450px;
+  border-radius: 20px;
+}
+
+/* ==========  CUP ========== */
+.main__cup {
+  width: 160px;
+  height: 170px;
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+  border-bottom: 28px solid #ffffff;
+  background: #ffffff;
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 80px);
+}
+
+.main__cup__border {
+  background-color: rgba(255, 255, 255, 0.3);
+  width: 160px;
+  height: 170px;
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 80px);
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+  border-bottom: 28px solid #ffffff;
+  z-index: 30;
+}
+
+.main__cup__liquid {
+  width: 130px;
+  height: 130px;
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+  border-bottom: 28px solid #ffffff;
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 65px);
+  z-index: 28;
+}
+.main__cup__liquid[data-choice=espresso] {
+  background: linear-gradient(0deg, #2B1007 60%, transparent 40%);
+  animation: fill-espresso 5s ease forwards;
+  animation-delay: 2s;
+  background-size: 250% 250%;
+}
+.main__cup__liquid[data-choice=americano] {
+  background: linear-gradient(0deg, #2B1007 60%, transparent 40%);
+  animation: fill-long-coffee 9s ease forwards;
+  animation-delay: 2s;
+  background-size: 250% 250%;
+}
+.main__cup__liquid[data-choice=latte] {
+  background: linear-gradient(0deg, #AC794A 60%, transparent 40%);
+  animation: fill-long-coffee 9s ease forwards;
+  animation-delay: 2s;
+  background-size: 250% 250%;
+}
+.main__cup__liquid[data-choice=cappuccino] {
+  background: linear-gradient(0deg, #533312 0%, #E7C8A6 35%, #AC794A 60%, transparent 40%);
+  animation: fill-long-coffee 9s ease forwards;
+  animation-delay: 2s;
+  background-size: 250% 250%;
+}
+
+/* ==========  LIQUID ========== */
+.liquid {
+  position: absolute;
+  width: 15px;
+  z-index: 5;
+  margin-left: 5px;
+  margin-top: 13px;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+.liquid[data-flowing=true] {
+  animation: flowing-liquid 6s ease;
+}
+
+.liquid-coffee {
+  background-color: #2B1007;
+}
+
+.liquid-milk {
+  background-color: #FFF5EA;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <body>
+    <section class="main">
+        <div class="main__left">
+            <div class="machine">
+                <div class="machine__top">
+                    <div class="machine__top__element-1"></div>
+                    <div class="machine__top__element-2">
+                        <div id="indicatorLight" data-light="false" class="machine__top__circle-1"></div>
+                        <div class="machine__top__rectangle-1"></div>
+                        <div class="machine__top__element-2-buttons">
+                            <div class="machine__top__circle-2"></div>
+                            <div class="machine__top__circle-3"></div>                            
+                        </div>
+                    </div>
+                </div>
+                <div class="machine__middle">
+                    <div class="machine__middle__distrib">
+                        <div class="machine__distrib__top"></div>
+                        <div class="machine__distrib__middle"></div>
+                        <div class="machine__distrib__pourer">
+                            <div class="machine__distrib__pourer-1">
+                                <div id="liquidCoffee" data-flowing="false" class="liquid-coffee liquid"></div>
+                            </div>
+                            <div class="machine__distrib__pourer-2">
+                                <div id="liquidMilk" data-flowing="false" class="liquid-milk liquid"></div>
+                            </div>                            
+                        </div>
+                    </div>
+                    <div class="machine__middle__cup">
+                        <div class="main__cup__border"></div>
+                        <div id="mainCup" data-choice="empty" class="main__cup__liquid"></div>
+                        <div class="main__cup"></div>
+                    </div>
+                </div>
+                <div class="machine__bottom"></div>
+            </div>
+        </div>
+        <div class="main__right">
+            <div class="menu">
+                <div class="menu__board">
+                    <div class="menu__tong">
+                        <div class="menu__tong__element-1"></div>
+                        <div class="menu__tong__element-2"></div>
+                    </div>
+                    <div class="menu__paper">
+                        <h2>Coffe Menu</h2>
+                        <p class="subtitle">Choice your favorite coffee</p>
+                        <div class="menu__list">
+                            <div data-type="espresso" class="menu__item menu__item-1">
+                                <p class="item__title">Espresso</p>
+                            </div>
+                            <div data-type="americano" class="menu__item menu__item-2">
+                                <p class="item__title">Americano</p>
+                            </div>
+                            <div data-type="latte" class="menu__item menu__item-3">
+                                <p class="item__title">Latte</p>
+                            </div>
+                            <div data-type="cappuccino" class="menu__item menu__item-4">
+                                <p class="item__title">Cappuccino</p>
+                            </div>
+                        </div>
+                        <div class="menu__responsive">
+                            <p>This page is not responsive</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+  
+    <script id="rendered-js" >
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+  const indicatorLight = document.getElementById("indicatorLight");
+  const liquidCoffe = document.getElementById("liquidCoffee");
+  const liquidMilk = document.getElementById("liquidMilk");
+  const mainCup = document.getElementById("mainCup");
+
+  const coffeeChoice = document.querySelectorAll(".menu__item");
+
+  coffeeChoice.forEach(coffeChoice => {
+    coffeChoice.addEventListener('click', () => {
+      const choice = coffeChoice.dataset.type;
+
+      // check if a coffee is served and initialize
+      if (mainCup.dataset.choice === "empty") {
+        indicatorLight.dataset.light = true;
+        liquidCoffe.dataset.flowing = true;
+
+        if (choice === 'latte' || choice === 'cappuccino') {
+          liquidMilk.dataset.flowing = true;
+        }
+
+        mainCup.dataset.choice = choice;
+
+        // check when animation 'fill' end
+        mainCup.addEventListener('animationend', e => {
+          indicatorLight.dataset.light = false;
+        });
+      } else {
+        // reset css and animation
+        indicatorLight.dataset.light = false;
+        liquidCoffe.dataset.flowing = false;
+        liquidMilk.dataset.flowing = false;
+        mainCup.dataset.choice = "empty";
+      }
+    });
+  });
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

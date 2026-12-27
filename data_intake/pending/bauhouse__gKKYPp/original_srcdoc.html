@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Drum Machine</title>
+
+    <link rel="canonical" href="https://codepen.io/bauhouse/pen/gKKYPp">
+  
+  
+  
+  
+<style>
+/*
+====================================
+
+Drum Machine CSS
+
+====================================
+*/
+
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 100%;
+  font-family: Helvetica, sans-serif;
+  vertical-align: baseline;
+}
+
+
+/*
+------------------------------------
+Display
+------------------------------------ */
+
+#display {
+  font-weight: normal;
+  font-size: 1.5em;
+  color: #fff;
+  background: #000;
+  text-align: center;
+  margin: 0;
+  padding: 0 1em;
+  position: absolute;
+  width: 100%;
+  height: 20%;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/*
+------------------------------------
+Buttons
+------------------------------------ */
+
+#panel {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: 100%;
+  height: 80%;
+}
+
+button {
+  font-size: 2em;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drum-pad {
+  float: left;
+  width: 33.333333%;
+  height: 33.333333%;
+  font-size: 1.6em;
+}
+
+
+/*
+------------------------------------
+Color
+------------------------------------ */
+
+button {
+  color: #fff;
+  background: #444;
+  border: 1px solid #000;
+}
+
+button:hover {
+  background: #333;
+}
+
+button.select,
+button:active {
+  background: #222;
+}
+
+button:focus {
+  outline: 0;
+}
+
+.clap {
+  background: DodgerBlue;
+}
+
+.clap:hover {
+  background: #06c;
+}
+
+.clap.select,
+.clap:active {
+  background: #004d99;
+}
+
+.hat {
+  background: DarkOrange;
+}
+
+.hat:hover {
+  background: #cc7000;
+}
+
+.hat.select,
+.hat:active {
+  background: #995400;
+}
+
+.drum {
+  background: Red;
+}
+
+.drum:hover {
+  background: #c00;
+}
+
+.drum.select,
+.drum:active {
+  background: #900;
+}
+
+.cymbal {
+  background: #00b300;
+}
+
+.cymbal:hover {
+  background: #090;
+}
+
+.cymbal.select,
+.cymbal:active {
+  background: #008000;
+}
+
+
+/*
+------------------------------------
+Media Queries
+------------------------------------ */
+
+@media (min-width: 600px) {
+
+  #display {
+    font-size: 3em;
+  }
+
+  .button {
+    font-size: 3em;
+  }
+
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <main id="drum-machine" class="content">
+  <h1 id="display">Drum Machine</h1>
+  <div id="panel" class="buttons">
+     <button id="Q" class="drum-pad hat" value="7">
+       <span class="label">Q</span>
+       <audio id="Heater-1" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-1.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="W" class="drum-pad cymbal" value="8">
+       <span class="label">W</span>
+       <audio id="Heater-2" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-2.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="E" class="drum-pad cymbal" value="9">
+       <span class="label">E</span>
+       <audio id="Shaker" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Give_us_a_light.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="A" class="drum-pad clap" value="4">
+       <span class="label">A</span>
+       <audio id="Clap" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Heater-6.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="S" class="drum-pad snare" value="5">
+       <span class="label">S</span>
+       <audio id="Snare" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Brk_Snr.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="D" class="drum-pad clap" value="6">
+       <span class="label">D</span>
+       <audio id="Open-HH" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Dsc_Oh.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="Z" class="drum-pad drum" value="1">
+       <span class="label">Z</span>
+       <audio id="Kick-n'-Hat" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Kick_n_Hat.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="X" class="drum-pad drum" value="2">
+       <span class="label">X</span>
+       <audio id="Kick" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/RP4_KICK_1.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+     <button id="C" class="drum-pad drum" value="3">
+       <span class="label">C</span>
+       <audio id="Closed-HH" class="clip" src="https://s3.amazonaws.com/freecodecamp/drums/Cev_H2.mp3" type="audio/mpeg" preload="auto" />
+     </button>
+  </div>
+</main>
+  
+    <script id="rendered-js" >
+/*--------------------------------*/
+/* JavaScript Drum Machine        */
+/*--------------------------------*/
+/* by Stephen Bau                 */
+/*--------------------------------*/
+
+var display = document.getElementById("display");
+var pads = document.getElementsByClassName("drum-pad");
+
+var key = null;
+var sound = null;
+
+init();
+
+function init() {
+  for (var i = 0; i < pads.length; i++) {if (window.CP.shouldStopExecution(0)) break;
+    var pad = pads[i];
+    pad.addEventListener("click", function (event) {
+      getInput(this);
+    });
+  }window.CP.exitedLoop(0);
+  keyboard();
+}
+
+function getInput(pad) {
+  key = pad.id;
+  playSound(pad);
+}
+
+function playSound(pad) {
+  sound = pad.querySelector("audio");
+  display.innerText = sound.id;
+  sound.play();
+}
+
+function keyboard() {
+  keyboardEvents("keydown");
+  keyboardEvents("keyup");
+}
+
+function keyboardEvents(keyEvent) {
+  document.addEventListener(keyEvent, function (event) {
+    if (event.defaultPrevented) {
+      return;
+    }
+    var key = event.key || event.keyCode;
+
+    for (var i = 0; i < pads.length; i++) {if (window.CP.shouldStopExecution(1)) break;
+      var pad = pads[i];
+      if (pad.id == key || pad.id == key.toUpperCase() || pad.value == key) {
+        if (keyEvent == "keydown") {
+          pad.classList.add("select");
+          getInput(pad);
+        }
+        if (keyEvent == "keyup") {
+          pad.classList.remove("select");
+        }
+      }
+    }window.CP.exitedLoop(1);
+  });
+}
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

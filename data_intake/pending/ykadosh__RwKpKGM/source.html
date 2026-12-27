@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Isometric Floating Layers (SVG)</title>
+
+    <link rel="canonical" href="https://codepen.io/ykadosh/pen/RwKpKGM">
+  
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+
+  
+  
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap");
+body, html {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: radial-gradient(circle, white, transparent), linear-gradient(45deg, #c9faff, #c9faff);
+}
+
+.layers {
+  width: 400px;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+.layers g {
+  transform: translateX(var(--offset-x)) translateY(var(--offset-y)) translateZ(var(--offset-z));
+  transition: transform 0.2s ease-out;
+  animation: hover 2s infinite;
+}
+.layers g:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+.layers g:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+.layers g:nth-of-type(4) {
+  animation-delay: 0.6s;
+}
+.layers text {
+  font-weight: bold;
+  transform: skew(-68deg, 22deg) translate(calc(49px * var(--size) / 100), calc(7px * var(--size) / 100)) scaleY(0.5);
+  fill: rgba(255, 255, 255, 0.8);
+}
+.layers path:nth-child(2) {
+  fill: rgba(0, 0, 0, 0.3);
+}
+.layers path:nth-child(3) {
+  fill: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes hover {
+  0%, 100% {
+    transform: translateX(var(--offset-x)) translateY(var(--offset-y)) translateZ(var(--offset-z));
+  }
+  50% {
+    transform: translateX(var(--offset-x)) translateY(calc(var(--offset-y) + 3px)) translateZ(var(--offset-z));
+  }
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  
+  
+    <script id="rendered-js" type="module">
+import React from "https://esm.sh/react@19";
+import ReactDOM from "https://esm.sh/react-dom@19/client";
+
+const THICKNESS = 5;
+const FONT_SIZE = 7;
+
+const Glow = ({ color, id }) => /*#__PURE__*/
+React.createElement("filter", { id: id, filterUnits: "userSpaceOnUse", x: "-10", y: "-10", width: "120", height: "120" }, /*#__PURE__*/
+React.createElement("feDropShadow", { dx: "0", dy: "1", stdDeviation: "2", floodColor: color, floodOpacity: "0.2" }), /*#__PURE__*/
+React.createElement("feDropShadow", { dx: "0", dy: "-1", stdDeviation: "2", floodColor: color, floodOpacity: "0.2" }));
+
+
+
+const Gradient = ({ from, to, id }) => /*#__PURE__*/
+React.createElement("linearGradient", { id: id, x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, /*#__PURE__*/
+React.createElement("stop", { offset: "0%", stopColor: from }), /*#__PURE__*/
+React.createElement("stop", { offset: "100%", stopColor: to }));
+
+
+
+const Layer = ({ text, gradient, size, offset = [0, 0, 0] }) => {
+  const w = size,h = 40 * (size / 100),t = THICKNESS;
+  const gid = Math.trunc(Math.random() * 10000 + 10000);
+  const fid = Math.trunc(Math.random() * 10000 + 10000);
+  return /*#__PURE__*/(
+    React.createElement("g", { className: "layer", style: {
+        '--offset-x': `${offset[0]}px`,
+        '--offset-y': `${offset[1]}px`,
+        '--offset-z': `${offset[2]}px`,
+        '--size': `${size}` } }, /*#__PURE__*/
+
+    React.createElement("path", { d: `M0,${h / 2 + t} v${-t} L${w / 2},${0} L${w},${h / 2} v${t} L${w / 2},${h + t} Z`, fill: `url(#${gid})`, filter: `url(#${fid})` }), /*#__PURE__*/
+    React.createElement("path", { d: `M0,${h / 2 + t} v${-t} L${w / 2},${h} v${t} Z` }), /*#__PURE__*/
+    React.createElement("path", { d: `M${w / 2},${h + t} v${-t} L${w},${h / 2}  v${t} Z` }), /*#__PURE__*/
+    React.createElement("text", { x: 0, y: 0, dominantBaseline: "middle", textAnchor: "middle", style: { fontSize: FONT_SIZE * size / 100 } }, text), /*#__PURE__*/
+    React.createElement("defs", null, /*#__PURE__*/
+    React.createElement(Gradient, { id: gid, from: gradient[0], to: gradient[1] }), /*#__PURE__*/
+    React.createElement(Glow, { id: fid, color: gradient[0] }))));
+
+
+
+};
+
+const Layers = ({ children }) => /*#__PURE__*/
+React.createElement("svg", { className: "layers", viewBox: "0 0 100 90", xmlns: "http://www.w3.org/2000/svg" },
+children);
+
+
+
+const App = () => /*#__PURE__*/
+React.createElement(Layers, null, /*#__PURE__*/
+React.createElement(Layer, { text: "Layer 1A", gradient: ['#E42746', '#E42795'], offset: [52, 50, 0], size: 48 }), /*#__PURE__*/
+React.createElement(Layer, { text: "Layer 1B", gradient: ['#E42746', '#E42795'], offset: [0, 50, 0], size: 48 }), /*#__PURE__*/
+React.createElement(Layer, { text: "Layer 1C", gradient: ['#E42746', '#E42795'], offset: [26, 60, 0], size: 48 }), /*#__PURE__*/
+React.createElement(Layer, { text: "Layer 2", gradient: ['#3186ab', '#3153AB'], offset: [0, 20, 0], size: 100 }), /*#__PURE__*/
+React.createElement(Layer, { text: "Layer 3", gradient: ['#11eda1', '#11edda'], size: 100 }));
+
+
+
+const root = ReactDOM.createRoot(document.body);
+root.render( /*#__PURE__*/React.createElement(App, null));
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

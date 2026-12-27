@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Piano (A digital musical instrument)</title>
+
+    <link rel="canonical" href="https://codepen.io/cawoelk/pen/GJpMdE">
+  
+  
+  
+  
+<style>
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700);
+* {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  transition:display 1s;
+}
+
+html {
+  font-size: 4vw;
+}
+
+body {
+  position:absolute;
+  display:block;
+  clear:both;
+  height:calc(90% + 22vw);
+  width: 100.001%;
+  margin:0px auto -500px;
+  padding:0em 0em 0em 0em;
+  background: #999;
+  
+}
+.container{
+  position:relative;
+  box-shadow: 0em 1em 3em 0em #000 inset, 0em 10em 4em 0em rgba(230, 120, 50, 0.4) inset;
+  min-height:100%;
+  
+}
+h1 {
+  position:relative;
+  display:block;
+  clear:both;
+  font-size:calc(200% + 4vh), 6em;
+  text-align: center;
+  font-family: Poiret One;
+  font-variant: small-caps;
+  padding-top: 3vh;
+}
+
+p {
+  font-size:60%;
+  text-align: center;
+  font-family: 'Open Sans', sans serif;
+  font-weight: 300;
+}
+
+ul {
+  width: 23.1em;
+  margin: 0em auto;
+  margin-top: 4vh;
+  /* transition:width 300ms;*/
+}
+
+ul:after {
+  content: '';
+  height: 0;
+  display: block;
+  clear: both;
+}
+
+li {
+  position: relative;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  cursor: pointer;
+  height: 5em;
+  width: 1em;
+  display: block;
+  float: left;
+  box-shadow: 
+    0em 0.2em 0.9em -0.2em #000, 
+    0em -0.2em 0.1em -0.2em rgba(255, 255, 255, 0.5) inset, 
+    0em -0.2em 0.4em -0.2em #000 inset, 
+    .3em -0.2em 0.4em -0.3em rgba(0, 0, 0, 0.7) inset, 
+    -0.3em -0.2em 0.4em -0.3em rgba(0, 0, 0, 0.3) inset;
+  text-align: center;
+  border-radius: 0.2em 0.2em 0.2em 0.2em;
+  overflow: hidden;
+  z-index: 2;
+  transition: box-shadow 200ms;
+}
+/*li:active{
+  margin-top:0.1em;
+}*/
+
+li:after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+
+li:before {
+  content: '';
+  z-index: -69;
+  height: 100%;
+  width: 100%;
+  display: block;
+  position: absolute;
+  box-shadow: 
+    0.1em 0.1em 0.3em rgba(0,0,0,0.7) inset,
+    0.075em 0.05em 0.05em rgba(0,0,0,0.4) inset;
+}
+
+li.white:before {
+  background: 
+    linear-gradient(60deg, 
+      rgba(256, 256, 256, 0.0) 0%, 
+      rgba(256, 256, 256, 0.2) 20%, 
+      rgba(256, 256, 256, 1) 50%, 
+      rgba(256, 256, 256, 0.5) 80%, 
+      rgba(256, 256, 256, 0.0) 100%
+    ), linear-gradient(100deg, 
+      rgba(256, 256, 256, 0.0) 0%, 
+      rgba(256, 256, 256, 0.3) 20%, 
+      rgba(256, 256, 256, 0.5) 50%, 
+      rgba(256, 256, 256, 0.3) 80%, 
+      rgba(256, 256, 256, 0.0) 100%
+    );
+}
+
+li .text {
+  font-family: 'Open Sans', sans serif;
+  font-weight: 600;
+  position: absolute;
+  bottom: 0.5em;
+  height: 1em;
+  width: 100%;
+  z-index: 0;
+}
+
+.text:after {
+  content: ' ';
+  height: 100%;
+  width: 100%;
+  display: block;
+  position: absolute;
+  z-index: 8;
+  clear: both;
+}
+
+.black {
+  width: 0.7em;
+  background-color: rgba(20, 20, 20, 1);
+  height: 3em;
+  margin-left: -0.35em;
+  margin-right: -0.35em;
+  margin-top: -0.1em;
+  position: relative;
+  z-index: 5;
+  box-shadow: 
+    -0.025em 0.075em 0.075em 0em, 
+    -0.05em -0.05em 0.3em -0.05em rgba(0, 0, 0, 0.8) inset, 
+    0.05em -0.1em 0.3em -0.05em rgba(255, 255, 255, 0.8) inset;
+}
+
+.black * {
+  font-size: 0.5em;
+  color: rgba(256, 256, 256, 0.5);
+  text-shadow: 
+    0.0em 0.0em 0.1em #fff, 
+    0.05em 0.05em 0.25em #000, 
+    0.05em 0.05em 0.25em #000;
+  margin-bottom: 0.3em;
+  opacity:0.5;
+}
+
+.white * {
+  font-size: 0.7em;
+  margin-bottom: 0.3em;
+  color: rgba(256, 256, 256, 0.7);
+  text-shadow: 
+    0.0em 0.0em 0.1em #fff, 
+    0.05em 0.05em 0.25em #000, 
+    0.05em 0.05em 0.25em #000;
+  opacity:0.5;
+}
+
+.typed {
+  transition: all 300ms;
+}
+
+li:active,
+.typed {
+  transition: box-shadow 20ms;
+  position: relative;
+  box-shadow: 
+    0em 0em 0.5em rgba(50, 150, 256, 0.9), 
+    0em 0em 1em rgba(30, 96, 220, 0.9) inset, 
+    0em 0em 0.5em rgba(256, 256, 256, 0.9) inset, 
+    0em 0em 0.7em rgba(30, 96, 220, 0.9) inset;
+  z-index: 3;
+}
+
+[data-keycode='46'].text:after {
+  overflow: visible;
+  content: ' ';
+}
+
+/*
+[data-keycode='46']:after,
+[data-keycode='59']:after,
+[data-keycode='112']:after {
+  content: ' ';
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  display: block;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(255, 0, 0, 0.1) 40%, rgba(255, 0, 0, 0.2) 60%, rgba(255, 0, 0, 0.3) 85%, rgba(255, 0, 0, 0.15) 100%);
+  z-index: 2;
+}
+*/
+
+.clearfix:after {
+  content: '';
+  height: 0;
+  display: block;
+  clear: both;
+}
+
+h2.switch-to {
+  display: block;
+  margin: 1em auto -1.4em;
+  padding: 0;
+  text-align: center;
+  font-family: Poiret One;
+  font-weight: 400;
+  font-variant: small-caps;
+  font-size: 0.8em;
+}
+
+#switch-chars {
+  transition: background 600ms;
+  height: 3em;
+  width: 15%;
+  display: block;
+  position: absolute;
+  left: 42.5%;
+  margin: 3em auto;
+  padding: 0;
+  font-family:'Open Sans';
+  font-size: 2vw;
+  background: linear-gradient(135deg, rgba(190, 150, 130, 0.6) 10%, rgba(230, 250, 240, 0.3) 40%, rgba(180, 130, 110, 0.6) 90%);
+  border-radius: 0.5em;
+  border: 1em solid sameColor;
+  overflow: hidden;
+}
+#switch-chars:hover:before {
+  left: 0;
+}
+
+#switch-chars:active {
+  background: linear-gradient(130deg, rgba(230, 250, 240, 0.3) 10%, rgba(190, 150, 130, 0.9) 40%, rgba(230, 250, 240, 0.3) 90%);
+}
+
+#switch-chars:active:before {
+  transition: left 200ms;
+  left: -200%;
+}
+
+#switch-chars:before {
+  transition: left 500ms;
+  content: '';
+  position: absolute;
+  height: 6em;
+  width: 400%;
+  left: -400%;
+  margin-top: -2em;
+  background: linear-gradient(120deg, rgba(230, 250, 240, 0.0) 30%, rgba(256, 256, 256, 0.7) 50%, rgba(230, 250, 240, 0.0) 70%);
+}
+
+#switch-chars:after {
+  content: '';
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  display: block;
+  top: 0;
+  z-index: 2;
+}
+
+.to-keys,
+.to-notes {
+  position: relative;
+  z-index: 1;
+}
+
+.keys,
+.to-notes {
+  display: block;
+}
+
+.notes,
+.to-keys {
+  display: none;
+}
+
+
+
+
+audio{
+  display:none;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <html lang='en'>
+  <head>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Poiret+One' rel='stylesheet' type='text/css'>
+  </head>
+  <body class='clearfix'>
+    <div class='container clearfix'>
+      <header>
+        <h1>Piano</h1>
+        <p class='description'>
+          Click or type to create excellent jams
+        </p>
+        <audio id='D-0'>
+          <source src='http://www.freesound.org/data/previews/117/117720_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-sharp-0'>
+          <source src='http://www.freesound.org/data/previews/117/117719_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='E-1'>
+          <source src='http://www.freesound.org/data/previews/117/117714_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='F-1'>
+          <source src='http://www.freesound.org/data/previews/117/117716_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='F-sharp-1'>
+          <source src='http://www.freesound.org/data/previews/117/117715_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='G-1'>
+          <source src='http://www.freesound.org/data/previews/117/117718_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='G-sharp-1'>
+          <source src='http://www.freesound.org/data/previews/117/117717_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='A-1'>
+          <source src='http://www.freesound.org/data/previews/117/117708_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='A-sharp-1'>
+          <source src='http://www.freesound.org/data/previews/117/117707_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='B-1'>
+          <source src='http://www.freesound.org/data/previews/117/117709_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='C-1'>
+          <source src='http://www.freesound.org/data/previews/117/117711_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='C-sharp-1'>
+          <source src='http://www.freesound.org/data/previews/117/117710_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-1'>
+          <source src='http://www.freesound.org/data/previews/117/117713_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-sharp-1'>
+          <source src='http://www.freesound.org/data/previews/117/117712_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='E-2'>
+          <source src='http://www.freesound.org/data/previews/117/117689_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='F-2'>
+          <source src='http://www.freesound.org/data/previews/117/117691_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='F-sharp-2'>
+          <source src='http://www.freesound.org/data/previews/117/117690_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='G-2'>
+          <source src='http://www.freesound.org/data/previews/117/117693_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='G-sharp-2'>
+          <source src='http://www.freesound.org/data/previews/117/117692_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='A-2'>
+          <source src='http://www.freesound.org/data/previews/117/117683_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='A-sharp-2'>
+          <source src='http://www.freesound.org/data/previews/117/117682_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='B-2'>
+          <source src='http://www.freesound.org/data/previews/117/117684_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='C-2'>
+          <source src='http://www.freesound.org/data/previews/117/117686_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='C-sharp-2'>
+          <source src='http://www.freesound.org/data/previews/117/117685_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-2'>
+          <source src='http://www.freesound.org/data/previews/117/117688_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-sharp-2'>
+          <source src='http://www.freesound.org/data/previews/117/117687_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='E-3'>
+          <source src='http://www.freesound.org/data/previews/117/117701_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='F-3'>
+          <source src='http://www.freesound.org/data/previews/117/117703_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='F-sharp-3'>
+          <source src='http://www.freesound.org/data/previews/117/117702_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='G-3'>
+          <source src='http://www.freesound.org/data/previews/117/117705_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='G-sharp-3'>
+          <source src='http://www.freesound.org/data/previews/117/117704_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='A-3'>
+          <source src='http://www.freesound.org/data/previews/117/117695_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='A-sharp-3'>
+          <source src='http://www.freesound.org/data/previews/117/117694_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='B-3'>
+          <source src='http://www.freesound.org/data/previews/117/117696_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='C-3'>
+          <source src='http://www.freesound.org/data/previews/117/117852_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='C-sharp-3'>
+          <source src='http://www.freesound.org/data/previews/117/117697_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-3'>
+          <source src='http://www.freesound.org/data/previews/117/117700_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='D-sharp-3'>
+          <source src='http://www.freesound.org/data/previews/117/117699_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+        <audio id='E-4'>
+          <source src='http://www.freesound.org/data/previews/117/117706_646701-lq.mp3' type='audio/mpeg'>
+          Sorry, no support for the <code>audio</code> tag
+        </audio>
+      </header>
+      <ul id='note-list'>
+        <li data-keycode='122' id='D-0-player'>
+          <div class='text keys'>z</div>
+          <div class='text notes'>D</div>
+        </li>
+        <li data-keycode='120' id='D-sharp-0-player'>
+          <div class='text keys'>x</div>
+          <div class='text notes'>D#</div>
+        </li>
+        <li data-keycode='99' id='E-1-player'>
+          <div class='text keys'>c</div>
+          <div class='text notes'>E</div>
+        </li>
+        <li data-keycode='118' id='F-1-player'>
+          <div class='text keys'>v</div>
+          <div class='text notes'>F</div>
+        </li>
+        <li data-keycode='98' id='F-sharp-1-player'>
+          <div class='text keys'>b</div>
+          <div class='text notes'>F#</div>
+        </li>
+        <li data-keycode='110' id='G-1-player'>
+          <div class='text keys'>n</div>
+          <div class='text notes'>G</div>
+        </li>
+        <li data-keycode='109' id='G-sharp-1-player'>
+          <div class='text keys'>m</div>
+          <div class='text notes'>G#</div>
+        </li>
+        <li data-keycode='44' id='A-1-player'>
+          <div class='text keys'>,</div>
+          <div class='text notes'>A</div>
+        </li>
+        <li data-keycode='46' id='A-sharp-1-player'>
+          <div class='text keys'>.</div>
+          <div class='text notes'>A#</div>
+        </li>
+        <li data-keycode='97' id='B-1-player'>
+          <div class='text keys'>a</div>
+          <div class='text notes'>B</div>
+        </li>
+        <li data-keycode='115' id='C-1-player'>
+          <div class='text keys'>s</div>
+          <div class='text notes'>C</div>
+        </li>
+        <li data-keycode='100' id='C-sharp-1-player'>
+          <div class='text keys'>d</div>
+          <div class='text notes'>C#</div>
+        </li>
+        <li data-keycode='102' id='D-1-player'>
+          <div class='text keys'>f</div>
+          <div class='text notes'>D</div>
+        </li>
+        <li data-keycode='103' id='D-sharp-1-player'>
+          <div class='text keys'>g</div>
+          <div class='text notes'>D#</div>
+        </li>
+        <li data-keycode='104' id='E-2-player'>
+          <div class='text keys'>h</div>
+          <div class='text notes'>E</div>
+        </li>
+        <li data-keycode='106' id='F-2-player'>
+          <div class='text keys'>j</div>
+          <div class='text notes'>F</div>
+        </li>
+        <li data-keycode='107' id='F-sharp-2-player'>
+          <div class='text keys'>k</div>
+          <div class='text notes'>F#</div>
+        </li>
+        <li data-keycode='108' id='G-2-player'>
+          <div class='text keys'>l</div>
+          <div class='text notes'>G</div>
+        </li>
+        <li data-keycode='59' id='G-sharp-2-player'>
+          <div class='text keys'>;</div>
+          <div class='text notes'>G#</div>
+        </li>
+        <li data-keycode='113' id='A-2-player'>
+          <div class='text keys'>q</div>
+          <div class='text notes'>A</div>
+        </li>
+        <li data-keycode='119' id='A-sharp-2-player'>
+          <div class='text keys'>w</div>
+          <div class='text notes'>A#</div>
+        </li>
+        <li data-keycode='101' id='B-2-player'>
+          <div class='text keys'>e</div>
+          <div class='text notes'>B</div>
+        </li>
+        <li data-keycode='114' id='C-2-player'>
+          <div class='text keys'>r</div>
+          <div class='text notes'>C</div>
+        </li>
+        <li data-keycode='116' id='C-sharp-2-player'>
+          <div class='text keys'>t</div>
+          <div class='text notes'>C#</div>
+        </li>
+        <li data-keycode='121' id='D-2-player'>
+          <div class='text keys'>y</div>
+          <div class='text notes'>D</div>
+        </li>
+        <li data-keycode='117' id='D-sharp-2-player'>
+          <div class='text keys'>u</div>
+          <div class='text notes'>D#</div>
+        </li>
+        <li data-keycode='105' id='E-3-player'>
+          <div class='text keys'>i</div>
+          <div class='text notes'>E</div>
+        </li>
+        <li data-keycode='111' id='F-3-player'>
+          <div class='text keys'>o</div>
+          <div class='text notes'>F</div>
+        </li>
+        <li data-keycode='112' id='F-sharp-3-player'>
+          <div class='text keys'>p</div>
+          <div class='text notes'>F#</div>
+        </li>
+        <li data-keycode='49' id='G-3-player'>
+          <div class='text keys'>1</div>
+          <div class='text notes'>G</div>
+        </li>
+        <li data-keycode='50' id='G-sharp-3-player'>
+          <div class='text keys'>2</div>
+          <div class='text notes'>G#</div>
+        </li>
+        <li data-keycode='51' id='A-3-player'>
+          <div class='text keys'>3</div>
+          <div class='text notes'>A</div>
+        </li>
+        <li data-keycode='52' id='A-sharp-3-player'>
+          <div class='text keys'>4</div>
+          <div class='text notes'>A#</div>
+        </li>
+        <li data-keycode='53' id='B-3-player'>
+          <div class='text keys'>5</div>
+          <div class='text notes'>B</div>
+        </li>
+        <li data-keycode='54' id='C-3-player'>
+          <div class='text keys'>6</div>
+          <div class='text notes'>C</div>
+        </li>
+        <li data-keycode='55' id='C-sharp-3-player'>
+          <div class='text keys'>7</div>
+          <div class='text notes'>C#</div>
+        </li>
+        <li data-keycode='56' id='D-3-player'>
+          <div class='text keys'>8</div>
+          <div class='text notes'>D</div>
+        </li>
+        <li data-keycode='57' id='D-sharp-3-player'>
+          <div class='text keys'>9</div>
+          <div class='text notes'>D#</div>
+        </li>
+        <li data-keycode='48' id='E-4-player'>
+          <div class='text keys'>0</div>
+          <div class='text notes'>E</div>
+        </li>
+      </ul>
+      <h2 class='switch-to'>Switch To&colon;</h2>
+      <button class='clear-fix' id='switch-chars'>
+        <div class='to-keys'>Keyboard Letters</div>
+        <div class='to-notes'>Music Notes</div>
+      </button>
+    </div>
+  </body>
+</html>
+  
+    <script id="rendered-js" >
+WebFontConfig = { google: { families: ['Open+Sans:400,300,600,700:latin'] } };
+(function () {
+  var wf = document.createElement('script');
+  wf.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+  wf.type = 'text/javascript';
+  wf.async = 'true';
+  var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(wf, s);
+})();
+
+var music = {
+  122: { id: 'D-0', note: 'D', sharp: false, octave: 0, keyCodeNum: 122 },
+  120: { id: 'D-sharp-0', note: 'D#', sharp: true, octave: 0, keyCodeNum: 120 },
+  99: { id: 'E-1', note: 'E', sharp: false, octave: 1, keyCodeNum: 99 },
+  118: { id: 'F-1', note: 'F', sharp: false, octave: 1, keyCodeNum: 118 },
+  98: { id: 'F-sharp-1', note: 'F#', sharp: true, octave: 1, keyCodeNum: 98 },
+  110: { id: 'G-1', note: 'G', sharp: false, octave: 1, keyCodeNum: 110 },
+  109: { id: 'G-sharp-1', note: 'G#', sharp: true, octave: 1, keyCodeNum: 109 },
+  44: { id: 'A-1', note: 'A', sharp: false, octave: 1, keyCodeNum: 44 },
+  46: { id: 'A-sharp-1', note: 'A#', sharp: true, octave: 1, keyCodeNum: 46 },
+  97: { id: 'B-1', note: 'B', sharp: false, octave: 1, keyCodeNum: 97 },
+  115: { id: 'C-1', note: 'C', sharp: false, octave: 1, keyCodeNum: 115 },
+  100: { id: 'C-sharp-1', note: 'C#', sharp: true, octave: 1, keyCodeNum: 100 },
+  102: { id: 'D-1', note: 'D', sharp: false, octave: 1, keyCodeNum: 102 },
+  103: { id: 'D-sharp-1', note: 'D#', sharp: true, octave: 1, keyCodeNum: 103 },
+  104: { id: 'E-2', note: 'E', sharp: false, octave: 2, keyCodeNum: 104 },
+  106: { id: 'F-2', note: 'F', sharp: false, octave: 2, keyCodeNum: 106 },
+  107: { id: 'F-sharp-2', note: 'F#', sharp: true, octave: 2, keyCodeNum: 107 },
+  108: { id: 'G-2', note: 'G', sharp: false, octave: 2, keyCodeNum: 108 },
+  59: { id: 'G-sharp-2', note: 'G#', sharp: true, octave: 2, keyCodeNum: 59 },
+  113: { id: 'A-2', note: 'A', sharp: false, octave: 2, keyCodeNum: 113 },
+  119: { id: 'A-sharp-2', note: 'A#', sharp: true, octave: 2, keyCodeNum: 119 },
+  101: { id: 'B-2', note: 'B', sharp: false, octave: 2, keyCodeNum: 101 },
+  114: { id: 'C-2', note: 'C', sharp: false, octave: 2, keyCodeNum: 114 },
+  116: { id: 'C-sharp-2', note: 'C#', sharp: true, octave: 2, keyCodeNum: 116 },
+  121: { id: 'D-2', note: 'D', sharp: false, octave: 2, keyCodeNum: 121 },
+  117: { id: 'D-sharp-2', note: 'D#', sharp: true, octave: 2, keyCodeNum: 117 },
+  105: { id: 'E-3', note: 'E', sharp: false, octave: 3, keyCodeNum: 105 },
+  111: { id: 'F-3', note: 'F', sharp: false, octave: 3, keyCodeNum: 111 },
+  112: { id: 'F-sharp-3', note: 'F#', sharp: true, octave: 3, keyCodeNum: 112 },
+  49: { id: 'G-3', note: 'G', sharp: false, octave: 3, keyCodeNum: 49 },
+  50: { id: 'G-sharp-3', note: 'G#', sharp: true, octave: 3, keyCodeNum: 50 },
+  51: { id: 'A-3', note: 'A', sharp: false, octave: 3, keyCodeNum: 51 },
+  52: { id: 'A-sharp-3', note: 'A#', sharp: true, octave: 3, keyCodeNum: 52 },
+  53: { id: 'B-3', note: 'B', sharp: false, octave: 3, keyCodeNum: 53 },
+  54: { id: 'C-3', note: 'C', sharp: false, octave: 3, keyCodeNum: 54 },
+  55: { id: 'C-sharp-3', note: 'C#', sharp: true, octave: 3, keyCodeNum: 55 },
+  56: { id: 'D-3', note: 'D', sharp: false, octave: 3, keyCodeNum: 56 },
+  57: { id: 'D-sharp-3', note: 'D#', sharp: true, octave: 3, keyCodeNum: 57 },
+  48: { id: 'E-4', note: 'E', sharp: false, octave: 4, keyCodeNum: 48 } };
+
+
+(function () {
+  for (var x in music) {
+    var el = document.getElementById(music[x].id + '-player');
+    el.className = music[x].sharp == true ? 'black' : 'white';
+  }
+})();
+
+document.onkeypress = function (event) {
+  var x = document.getElementById(music[event.keyCode || event.charCode].id);
+  if (music[event.keyCode || event.charCode].sharp)
+  document.getElementById(music[event.keyCode || event.charCode].id + '-player').className = 'black';else
+
+  document.getElementById(music[event.keyCode || event.charCode].id + '-player').className = 'white';
+  var y = document.getElementById(music[event.keyCode || event.charCode].id + '-player');
+  var c = y.getAttribute('class');
+  y.setAttribute('class', c + ' typed');
+  setTimeout(function () {return y.setAttribute('class', c);}, 10);
+  x.volume = 1;
+  x.currentTime = 0;
+  x.play();
+};
+
+document.getElementById('switch-chars').children[0].style.display = 'none';
+
+document.onclick = function (event) {
+  console.log(event.target.getAttributeNode("id").value);
+  if (event.target.getAttributeNode("id").value == 'switch-chars') {
+    var keys = document.getElementsByClassName('keys');
+    var etc = event.target.children;
+    var k = document.getElementsByClassName('keys');
+    var n = document.getElementsByClassName('notes');
+    etc[0].style.display = etc[0].style.display == 'none' ? 'block' : 'none';
+    etc[1].style.display = etc[0].style.display == 'none' ? 'block' : 'none';
+    for (var i = 0; i < k.length; i++) {
+      k[i].style.display = etc[0].style.display == 'none' ? 'block' : 'none';
+      n[i].style.display = etc[1].style.display == 'none' ? 'block' : 'none';
+    }
+    return;
+  }
+  var d = event.target.dataset.keycode;
+  if (!document.getElementById(music[d].id)) return;
+  var x = document.getElementById(music[d].id);
+  x.volume = 1;
+  x.currentTime = 0;
+  x.play();
+};
+
+var musicAuto = {
+  'D0': { id: 'D-0', sharp: false, octave: 0, keyCodeNum: 122 },
+  'D#0': { id: 'D-sharp-0', sharp: true, octave: 0, keyCodeNum: 120 },
+  'E1': { id: 'E-1', sharp: false, octave: 1, keyCodeNum: 99 },
+  'F1': { id: 'F-1', sharp: false, octave: 1, keyCodeNum: 118 },
+  'F#1': { id: 'F-sharp-1', sharp: true, octave: 1, keyCodeNum: 98 },
+  'G1': { id: 'G-1', sharp: false, octave: 1, keyCodeNum: 110 },
+  'G#1': { id: 'G-sharp-1', sharp: true, octave: 1, keyCodeNum: 109 },
+  'A1': { id: 'A-1', sharp: false, octave: 1, keyCodeNum: 44 },
+  'A#1': { id: 'A-sharp-1', sharp: true, octave: 1, keyCodeNum: 46 },
+  'B1': { id: 'B-1', sharp: false, octave: 1, keyCodeNum: 97 },
+  'C1': { id: 'C-1', sharp: false, octave: 1, keyCodeNum: 115 },
+  'C#1': { id: 'C-sharp-1', sharp: true, octave: 1, keyCodeNum: 100 },
+  'D1': { id: 'D-1', sharp: false, octave: 1, keyCodeNum: 102 },
+  'D#1': { id: 'D-sharp-1', sharp: true, octave: 1, keyCodeNum: 103 },
+  'E2': { id: 'E-2', sharp: false, octave: 2, keyCodeNum: 104 },
+  'F2': { id: 'F-2', sharp: false, octave: 2, keyCodeNum: 106 },
+  'F#2': { id: 'F-sharp-2', sharp: true, octave: 2, keyCodeNum: 107 },
+  'G2': { id: 'G-2', sharp: false, octave: 2, keyCodeNum: 108 },
+  'G#2': { id: 'G-sharp-2', sharp: true, octave: 2, keyCodeNum: 59 },
+  'A2': { id: 'A-2', sharp: false, octave: 2, keyCodeNum: 113 },
+  'A#2': { id: 'A-sharp-2', sharp: true, octave: 2, keyCodeNum: 119 },
+  'B2': { id: 'B-2', sharp: false, octave: 2, keyCodeNum: 101 },
+  'C2': { id: 'C-2', sharp: false, octave: 2, keyCodeNum: 114 },
+  'C#2': { id: 'C-sharp-2', sharp: true, octave: 2, keyCodeNum: 116 },
+  'D2': { id: 'D-2', sharp: false, octave: 2, keyCodeNum: 121 },
+  'D#2': { id: 'D-sharp-2', sharp: true, octave: 2, keyCodeNum: 117 },
+  'E3': { id: 'E-3', sharp: false, octave: 3, keyCodeNum: 105 },
+  'F3': { id: 'F-3', sharp: false, octave: 3, keyCodeNum: 111 },
+  'F#3': { id: 'F-sharp-3', sharp: true, octave: 3, keyCodeNum: 112 },
+  'G3': { id: 'G-3', sharp: false, octave: 3, keyCodeNum: 49 },
+  'G#3': { id: 'G-sharp-3', sharp: true, octave: 3, keyCodeNum: 50 },
+  'A3': { id: 'A-3', sharp: false, octave: 3, keyCodeNum: 51 },
+  'A#3': { id: 'A-sharp-3', sharp: true, octave: 3, keyCodeNum: 52 },
+  'B3': { id: 'B-3', sharp: false, octave: 3, keyCodeNum: 53 },
+  'C3': { id: 'C-3', sharp: false, octave: 3, keyCodeNum: 54 },
+  'C#3': { id: 'C-sharp-3', sharp: true, octave: 3, keyCodeNum: 55 },
+  'D3': { id: 'D-3', sharp: false, octave: 3, keyCodeNum: 56 },
+  'D#3': { id: 'D-sharp-3', sharp: true, octave: 3, keyCodeNum: 57 },
+  'E4': { id: 'E-4', sharp: false, octave: 4, keyCodeNum: 48 } };
+
+
+
+function autoMusic(key = 'C', octave = 3, time = 390) {
+  var e = key + octave;
+  console.log(e, musicAuto[e], document.getElementById(musicAuto[e].id));
+  if (!document.getElementById(musicAuto[e].id)) return;
+  var x = document.getElementById(musicAuto[e].id);
+  x.volume = 1;
+  x.currentTime = 0;
+  x.play();
+}
+/*
+setInterval(function(){
+  autoMusic('C',3,300);
+},1500)
+*/
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

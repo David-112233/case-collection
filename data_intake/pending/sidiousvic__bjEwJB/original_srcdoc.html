@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Vinyl Player</title>
+
+    <link rel="canonical" href="https://codepen.io/sidiousvic/pen/bjEwJB">
+  
+  
+  
+  
+<style>
+html,
+body {
+  font-family: Advent Pro, sans-serif;
+  background: radial-gradient(circle at center, red, crimson, tomato);
+  color: whitesmoke;
+  margin: auto;
+  padding: auto;
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  margin: auto;
+  padding: auto;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: row;
+  flex-flow: row nowrap;
+  flex-shrink: 1;
+}
+
+#main-left {
+  display: flex;
+  width: 50%;
+  height: 100%;
+  margin: auto;
+  padding: 20px;
+}
+
+#barcode {
+  margin: auto;
+  font-family: "Libre Barcode 39 Extended", cursive;
+  font-weight: normal;
+  font-size: 20px;
+  margin-left: 17px;
+  margin-bottom: 0px;
+  margin-top: 0px;
+  text-align: left;
+}
+
+#main-right {
+  display: flex;
+  flex-direction: column;
+  justify-items: space-between;
+  width: 50%;
+  height: 100%;
+  margin: auto;
+  padding: auto;
+  padding-right: 30px;
+  z-index: 3;
+}
+
+h1 {
+  display: flex;
+  font-size: 70px;
+  font-family: Iceberg;
+  text-transform: uppercase;
+  font-weight: normal;
+  margin: auto;
+  margin-bottom: 0px;
+  margin-left: 30px;
+}
+
+#desc {
+  display: flex;
+  font-family: Iceberg;
+  font-size: 19.8px;
+  text-transform: uppercase;
+  margin: auto;
+  margin-top: 0px;
+  margin-left: 35.5px;
+}
+
+.player {
+  padding: 0px;
+  margin: auto;
+  font-family: "Dosis", sans-serif;
+  position: relative;
+  width: 50vmax;
+  height: 50vmax;
+  border: 1px solid none;
+  border-radius: 0px;
+}
+
+.record {
+  display: flex;
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  background-color: none;
+  background: linear-gradient(45deg, #333, black, #555, black, #333);
+  border-radius: 100%;
+  -webkit-transform: rotate(0) translateZ(0);
+  transform: rotate(0) translateZ(0);
+}
+.record:before,
+.record:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  background-color: rgba(0, 0, 0, 0);
+  background: repeating-radial-gradient(
+    circle at center,
+    black 3px,
+    transparent 6px
+  );
+  border-radius: 100%;
+}
+
+.record .label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 35%;
+  height: 35%;
+  padding: 1px;
+  background-position:center top;
+  background-color: black;
+  background-image: url('http://i1320.photobucket.com/albums/u529/sidiousvic/recordnemesislabel3_zpscmjw7tdf.png');
+  background-size: cover;
+  text-align: center;
+  border-radius: 100%;
+  z-index: 2;
+}
+.record .label:before,
+.record .label:after {
+  content: "";
+  margin-top: 10px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 100%;
+  z-index: -1;
+}
+
+.record:after {
+  width: 45%;
+  margin: auto;
+  height: 45%;
+  background-color: rgba(0,0,0, 0.4);
+  z-index: 1;
+}
+
+.record .label h2 {
+  display: none;
+  font-family: Creepster;
+  font-size: 27px;
+  font-weight: normal;
+  margin: auto;
+  margin-top: 25px;
+  margin-bottom: 0px;
+}
+
+#label-info-right {
+  display:none;
+  font-family: Advent Pro;
+  margin: auto;
+  margin-top: 10px;
+  margin-bottom: 0px;
+  margin-right: 10px;
+  text-align: right;
+  font-size: 6px;
+  font-weight: bold;
+}
+
+.record .label h3 {
+  display: none;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  font-family: Iceberg;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.record .label p {
+  display: none;
+  font-family: Advent Pro;
+  line-height: 10px;
+  margin: auto;
+  margin-left: 0px;
+  margin-top: 3px;
+  text-align: center;
+  font-size: 6px;
+  font-weight: normal;
+}
+
+.record .label h2,
+.record .label h3 {
+  color: whitesmoke;
+  text-align: center;
+  z-index: 4;
+}
+
+.spindle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 5px;
+  height: 5px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 0 20px 1px;
+  z-index: 3;
+}
+/* .spindle:before {
+  display: flex;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0px;
+  padding: 0px;
+  width: 30px;
+  height: 30px;
+  background-color: black;
+  background: white;
+  border-radius: 0%;
+  z-index: 4;
+} */
+
+.tooltip {
+  font-family: Iceberg;
+  position: absolute;
+  margin-top: 60px;
+  float: right;
+  padding: 8px 10px;
+  width: 150px;
+  color: whitesmoke;
+  background: linear-gradient(to right, red, crimson);
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: 2px;
+  opacity: 0;
+
+  z-index: 4;
+}
+/* .tooltip:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  top: 100%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 12px 0 12px;
+  border-color: crimson transparent transparent transparent;
+} */
+
+.tooltip {
+  -webkit-animation: tooltip 0.4s 0.5s ease-out forwards;
+  animation: tooltip 0.4s 0.5s ease-out forwards;
+}
+
+.is-playing .record {
+  -webkit-animation: spin-on 4s 0.51s linear infinite;
+  animation: spin-on 4s 0.51s linear infinite;
+}
+.is-stopped .record {
+  -webkit-animation: spin-off 1s ease-out forwards;
+  animation: spin-off 1s ease-out forwards;
+}
+
+@-webkit-keyframes tooltip {
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes tooltip {
+  100% {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+@-webkit-keyframes spin-on {
+  to {
+    -webkit-transform: rotate(360deg) translateZ(0);
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+@keyframes spin-on {
+  to {
+    -webkit-transform: rotate(360deg) translateZ(0);
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+@-webkit-keyframes spin-off {
+  to {
+    -webkit-transform: rotate(360deg) translateZ(0);
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+@keyframes spin-off {
+  to {
+    -webkit-transform: rotate(360deg) translateZ(0);
+    transform: rotate(360deg) translateZ(0);
+  }
+}
+
+@media only screen and (orientation: portrait) {
+  main {
+    flex-direction: column;
+  }
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <head>
+  <link href="https://fonts.googleapis.com/css?family=Advent+Pro:400,700|Creepster|Iceberg|Jolly+Lodger|Libre+Barcode+39|Libre+Barcode+39+Extended|Sirin+Stencil" rel="stylesheet">
+
+</head>
+<link href="https://fonts.googleapis.com/css?family=Graveblade-Regular" rel="stylesheet">
+</head>
+
+<body>
+  <main>
+    <div id="main-left">
+      <div class="player">
+        <div class="record">
+          <div class="tooltip">click vinyl to play</div>
+          <div class="label">
+            <h2>NEMESIS</h2>
+            <p id="label-info-right">EXTENDED PLAY &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp VICIOUS STUDIOS™ 2018 <br>All rights reserved. ©
+              <p>
+                <p id="barcode">hh
+                  <p>
+                    <h3>VIC SIDIOUS</h3>
+                    <p>S E C T U M S E M P R A<br> D&nbsp O &nbspO &nbspM&nbsp S&nbsp A &nbspY&nbsp E &nbspR<br>X&nbsp E &nbspN &nbspO &nbspM&nbsp O&nbsp R&nbsp P &nbspH
+                      <BR>WRA I T H I N G R I DER
+                      <p>
+                        <p></p>
+          </div>
+          <div class="spindle"></div>
+        </div>
+      </div>
+    </div>
+    <div id="main-right">
+      <h1>Vinyl Player</h1>
+      <p id="desc">Hook up a SoundCloud playlist and rock on!</p>
+    </div>
+  </main>
+</body>
+  <script src='//cdnjs.cloudflare.com/ajax/libs/jquery/2.2.2/jquery.min.js'></script>
+<script src='//cdnjs.cloudflare.com/ajax/libs/FitText.js/1.2.0/jquery.fittext.js'></script>
+<script src='https://connect.soundcloud.com/sdk/sdk-3.0.0.js'></script>
+    <script id="rendered-js" >
+var vinyl = $('.player');
+var tooltip = $('.tooltip');
+var playBtn = $('.record');
+
+// Get hooked up
+SC.initialize({
+  client_id: 'c92343835f607734d719d94afcb679d7' });
+
+
+// Get SoundCloud playlist
+SC.get('/playlists/565739838').then(function (playlist) {
+
+  // Setup array of tracks
+  var tracks = [];
+  // Loop through playlist for track IDs and add to array
+  playlist.tracks.forEach(function (track) {
+    tracks.push(track.id);
+  });
+
+  // Randomly set a song to play on page load
+  var track_id = tracks[Math.floor(Math.random() * tracks.length)];
+
+  // Stream randomly selected song
+  SC.stream('/tracks/' + track_id).then(function (player) {
+
+    playBtn.on('click', function () {
+      tooltip.remove();
+      // Check classes and update
+      // Play or pause track
+      if (!vinyl.hasClass('is-playing')) {
+        vinyl.
+        removeClass('is-stopped').
+        addClass('is-playing');
+        setTimeout(function () {
+          player.play();
+        }, 500);
+      } else {
+        vinyl.
+        removeClass('is-playing').
+        addClass('is-stopped');
+        player.pause();
+      }
+
+    });
+
+  });
+
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

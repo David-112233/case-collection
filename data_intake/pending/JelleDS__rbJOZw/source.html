@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+  
+
+  <title>CSS Drawing Camera</title>
+
+    <link rel="canonical" href="https://codepen.io/JelleDS/pen/rbJOZw">
+  
+  
+  
+  
+<style>
+body {
+     background: rgb(143, 143, 143);
+}
+
+.container {
+     width: 100%;
+     height: 100vh;
+     padding-top: 20vh;
+}
+
+/*--- metal frame ---*/
+     .camera {
+          background: linear-gradient(to right,rgb(172, 172, 172),rgb(218, 218, 218),rgb(218, 218, 218),rgb(218, 218, 218),rgb(218, 218, 218),rgb(172, 172, 172));
+          width: 600px;
+          height: 400px;
+          margin: 0 auto;
+          border-radius: 15px;
+          position: relative;
+     }
+/*--- colored frame ---*/
+     .camera::before {
+          content: ' ';
+          position: absolute;
+          top: 100px;
+          width: 600px;
+          height: 200px;
+          background: linear-gradient(to right, rgb(1, 61, 65),rgb(2, 80, 86),rgb(2, 80, 86),rgb(2, 80, 86),rgb(2, 80, 86),rgb(1, 61, 65));
+     }
+
+/*--- lens frame ---*/
+          .lens {
+               position: absolute;
+               right: 0;
+               left: 0;
+               top: 0;
+               bottom: 0;
+               margin: auto;
+               width: 275px;
+               height: 275px;
+               border-radius: 50%;
+               background: rgb(206, 206, 206);
+               border: 20px solid rgb(237, 237, 237);
+               box-shadow: 0 0 20px 0px rgba(0, 0, 0, 0.598);
+          }
+/*--- inner lens ---*/
+          .lens::before {
+               content: ' ';
+               position: absolute;
+               right: 0;
+               left: 0;
+               top: 0;
+               bottom: 0;
+               margin: auto;
+               width: 150px;
+               height: 150px;
+               background: rgb(34, 175, 235);
+               border-radius: 50%;
+               border: 40px solid rgb(62, 62, 62);
+          }
+/*--- lens flare ---*/
+          .lens::after {
+               content: ' ';
+               position: absolute;
+               left: 85px;
+               top:85px;
+               width: 40px;
+               height: 40px;
+               background: rgba(155, 225, 255, 0.571);
+               border-radius: 50%;
+          }
+
+/*--- button ---*/
+     .button{
+          position: absolute;
+          top:-18px;
+          left: 30px;
+          width: 80px;
+          height: 18px;
+          background: rgb(2, 80, 86);
+          border-radius: 20px 20px 5px 5px;
+     }
+     .button::before{
+          content: ' ';
+          position: absolute;
+          top:-5px;
+          left: 11px;
+          width: 57px;
+          height: 5px;
+          background: rgb(227, 227, 227);
+          border-radius: 10px 10px 0 0;
+     }
+/*--- flash ---*/
+     .flash{
+          position: absolute;
+          left:0;
+          right:0;
+          top: -60px;
+          margin: auto;
+          width: 150px;
+          height: 60px;
+          background: rgb(2, 80, 86);
+          border-radius: 20px 20px 0 0;
+     }
+          .right-corner{
+               position: absolute;
+               left:105px;
+               right:0;
+               top: 2px;
+               margin: auto;
+               width: 60px;
+               height: 100px;
+               background: rgb(2, 80, 86);
+               border-radius: 20px;
+               transform: rotate(-25deg);
+               z-index: -1;
+          }
+          .left-corner{
+               position: absolute;
+               right:105px;
+               top: 2px;
+               margin: auto;
+               width: 60px;
+               height: 100px;
+               background: rgb(2, 80, 86);
+               border-radius: 20px;
+               transform: rotate(25deg);
+               z-index: -1;
+          }
+     .flash::before{
+          content:' ';
+          position: absolute;
+          left: 0;
+          right: 0;
+          top:0;
+          bottom: 0;
+          margin: auto;
+          width: 120px;
+          height: 30px;
+          background: rgb(206, 206, 206);
+          border-radius: 10px;
+     }
+     .flash::after{
+          content:' ';
+          position: absolute;
+          left: 0;
+          right: 0;
+          top:0;
+          bottom: 0;
+          margin: auto;
+          width: 40px;
+          height: 15px;
+          background: rgb(2, 80, 86);
+          border-radius: 3px;
+     }
+/*--- stars ---*/
+     .star1{
+          margin: 50px 0;
+          position: relative;
+          display: block;
+          color: red;
+          width: 0px;
+          height: 0px;
+          border-right: 100px solid transparent;
+          border-bottom: 70px solid white;
+          border-left: 100px solid transparent;
+          transform: rotate(35deg);
+          z-index: 2;
+     }
+
+     .star1::before {
+          border-bottom: 80px solid white;
+          border-left: 30px solid transparent;
+          border-right: 30px solid transparent;
+          position: absolute;
+          height: 0;
+          width: 0;
+          top: -45px;
+          left: -65px;
+          display: block;
+          content: '';
+          transform: rotate(-35deg);
+     }
+
+     .star1::after {
+          position: absolute;
+          display: block;
+          color: white;
+          top: 3px;
+          left: -105px;
+          width: 0px;
+          height: 0px;
+          border-right: 100px solid transparent;
+          border-bottom: 70px solid white;
+          border-left: 100px solid transparent;
+          transform: rotate(-70deg);
+          content: '';
+     }
+/*--- shadow ---*/
+     .shadow{
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          top:500px;
+          margin: auto;
+          width: 600px;
+          height: 50px;
+          border-radius: 50%;
+          background: rgba(0, 0, 0, 0.318);
+          /* box-shadow: 0 0 40px 10px rgba(0, 0, 0, 0.537); */
+          filter: blur(8px);
+     }
+</style>
+
+  </head>
+
+<body translate="no">
+  <!DOCTYPE html>
+<html>
+<head>
+     <meta charset="utf-8" />
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <title>Camera</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link rel="stylesheet" type="text/css" media="screen" href="style.css" />
+</head>
+<body>
+     <div class="container">
+          <div class="camera">
+               <div class="lens center-absolute"></div>
+               <div class="button"></div>
+               <div class="flash">
+                    <div class="right-corner"></div>
+                    <div class="left-corner"></div>
+                    <!-- <div class="star1"></div> -->
+               </div>
+          </div>
+          <div class="shadow"></div>
+     </div>
+</body>
+</html>
+  
+  
+  
+</body>
+
+</html>

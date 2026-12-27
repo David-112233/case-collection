@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Isometric SVG</title>
+
+    <link rel="canonical" href="https://codepen.io/osublake/pen/JjjdJGz">
+  
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/normalize-5.0.0.min.css">
+
+  
+  
+<style>
+#svg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top-face {
+  fill: #F55A76;
+}
+
+.left-face {
+  fill: #FF3355;
+}
+
+.right-face {
+  fill: #DD0044;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <svg id="svg" viewBox="0 0 1000 1000">  
+  <g id="cubes">
+    <g id="cube">
+      <polygon class="top-face"></polygon>
+      <polygon class="left-face"></polygon>
+      <polygon class="right-face"></polygon>
+    </g>   
+  </g>
+</svg>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js'></script>
+    <script id="rendered-js" >
+console.clear();
+
+// isometric improvements from Thor Sarup (knalle)
+// https://codepen.io/knalle/pen/WNNQYew
+let isoTan = Math.tan(30 * Math.PI / 180);
+let isoCos = 1 / Math.cos(30 * Math.PI / 180);
+
+TweenLite.set("#cubes", {
+  x: 500,
+  y: 500 });
+
+
+let cube = createCube({
+  topFace: document.querySelector("#cube .top-face"),
+  rightFace: document.querySelector("#cube .left-face"),
+  leftFace: document.querySelector("#cube .right-face"),
+  tileWidth: 100,
+  x1: 0,
+  x2: 1,
+  y1: 0,
+  y2: 1,
+  z1: 0,
+  z2: 1 });
+
+
+let tl = new TimelineMax({
+  onUpdate: cube.update,
+  repeat: -1,
+  repeatDelay: 1,
+  yoyo: true });
+
+
+tl.to(cube, 1, { z2: 3 }).
+to(cube, 1, { z1: 2 }).
+to(cube, 1, { x2: 3 }).
+to(cube, 1, { x2: -3 }).
+to(cube, 1, { x2: 1 }).
+to(cube, 1, { y1: "+=2", y2: "+=2" }).
+to(cube, 1, { x2: 2, y1: 0, y2: 2, z1: 0, z2: 2 });
+
+
+function createCube(cube) {
+
+  let tileWidth = cube.tileWidth;
+  let tileHeight = tileWidth * isoTan;
+  let halfWidth = tileWidth * isoTan;
+  let halfHeight = tileHeight * isoTan;
+
+  // Top points
+  let t1 = addPoint(cube.topFace);
+  let t2 = addPoint(cube.topFace);
+  let t3 = addPoint(cube.topFace);
+  let t4 = addPoint(cube.topFace);
+
+  // Left points
+  let l1 = addPoint(cube.leftFace);
+  let l2 = addPoint(cube.leftFace);
+  let l3 = addPoint(cube.leftFace);
+  let l4 = addPoint(cube.leftFace);
+
+  // Right points
+  let r1 = addPoint(cube.rightFace);
+  let r2 = addPoint(cube.rightFace);
+  let r3 = addPoint(cube.rightFace);
+  let r4 = addPoint(cube.rightFace);
+
+  cube.update = update;
+  update();
+
+  function update() {
+
+    // Sort values
+    let x1, x2, y1, y2, z1, z2;
+
+    if (cube.x1 > cube.x2) {
+      x1 = cube.x2;
+      x2 = cube.x1;
+    } else {
+      x1 = cube.x1;
+      x2 = cube.x2;
+    }
+
+    if (cube.y1 > cube.y2) {
+      y1 = cube.y2;
+      y2 = cube.y1;
+    } else {
+      y1 = cube.y1;
+      y2 = cube.y2;
+    }
+
+    if (cube.z1 > cube.z2) {
+      z1 = cube.z2;
+      z2 = cube.z1;
+    } else {
+      z1 = cube.z1;
+      z2 = cube.z2;
+    }
+
+    z1 *= tileHeight * isoCos;
+    z2 *= tileHeight * isoCos;
+
+    // Top points
+    t1.x = (x1 - y1) * halfWidth;
+    t1.y = (x1 + y1) * halfHeight - z2;
+
+    t2.x = (x2 - y1) * halfWidth;
+    t2.y = (x2 + y1) * halfHeight - z2;
+
+    t3.x = (x2 - y2) * halfWidth;
+    t3.y = (x2 + y2) * halfHeight - z2;
+
+    t4.x = (x1 - y2) * halfWidth;
+    t4.y = (x1 + y2) * halfHeight - z2;
+
+    // Left points
+    l1.x = t4.x;
+    l1.y = t4.y;
+
+    l2.x = t3.x;
+    l2.y = t3.y;
+
+    l3.x = t3.x;
+    l3.y = (x2 + y2) * halfHeight - z1;
+
+    l4.x = t4.x;
+    l4.y = (x1 + y2) * halfHeight - z1;
+
+    // Right points
+    r1.x = t3.x;
+    r1.y = t3.y;
+
+    r2.x = t2.x;
+    r2.y = t2.y;
+
+    r3.x = t2.x;
+    r3.y = (x2 + y1) * halfHeight - z1;
+
+    r4.x = t3.x;
+    r4.y = (x2 + y2) * halfHeight - z1;
+  }
+
+  return cube;
+}
+
+function addPoint(element) {
+  let svg = element.ownerSVGElement;
+  return element.points.appendItem(svg.createSVGPoint());
+}
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

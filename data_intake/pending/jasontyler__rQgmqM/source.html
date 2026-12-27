@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>A Winter Scene</title>
+
+    <link rel="canonical" href="https://codepen.io/jasontyler/pen/rQgmqM">
+  
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+
+  
+  
+<style>
+.scene {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background: #0A1A54;
+  z-index: -1;
+}
+
+.snow {
+  margin-top: 50vh;
+  height: 50vh;
+  background: #ffffff;
+}
+
+.tree {
+  position: absolute;
+  top: 44vh;
+  left: 49vw;
+  border-left: 4vw solid transparent;
+  border-right: 4vw solid transparent;
+  border-bottom: 4vw solid #336600;
+}
+.tree:before {
+  content: "";
+  position: absolute;
+  margin-left: -3vw;
+  margin-top: -1.5vw;
+  border-left: 3vw solid transparent;
+  border-right: 3vw solid transparent;
+  border-bottom: 3vw solid #336600;
+}
+.tree:after {
+  content: "";
+  position: absolute;
+  margin-left: -5vw;
+  margin-top: 2vw;
+  border-left: 5vw solid transparent;
+  border-right: 5vw solid transparent;
+  border-bottom: 5vw solid #336600;
+}
+
+.tree--half {
+  transform: scale(0.5);
+  left: 30vw;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div class="scene">
+  <div class="snow"></div>
+  <div class="tree"></div>
+  <div class="tree tree--half"></div>
+</div>
+  
+    <script id="rendered-js" >
+// ///////////////////////////////////////////////////////////
+// Particle
+// ///////////////////////////////////////////////////////////
+var Particle = function (stageConfig, particleConfig) {
+  this.stageConfig = stageConfig;
+  this.particleConfig = particleConfig;
+};
+
+var pProto = Particle.prototype;
+
+pProto.draw = function () {
+  this.stageConfig.context.fillStyle = "#FFFFFF";
+  this.stageConfig.context.beginPath();
+  this.stageConfig.context.arc(this.particleConfig.x, this.particleConfig.y, this.particleConfig.r, 0, Math.PI * 2, false);
+  this.stageConfig.context.fill();
+};
+
+// ///////////////////////////////////////////////////////////
+// ParticlesView
+// ///////////////////////////////////////////////////////////
+var ParticlesView = function () {
+  this.init();
+};
+
+var proto = ParticlesView.prototype;
+
+proto.init = function () {
+  this.
+  setupHandlers().
+  layout().
+  createParticls().
+  render();
+};
+
+proto.setupHandlers = function () {
+  this.renderHandler = this.render.bind(this);
+
+  return this;
+};
+
+proto.layout = function () {
+  var stage = document.createElement('canvas');
+  stage.width = window.innerWidth;
+  stage.height = window.innerHeight;
+  var context = stage.getContext('2d');
+  var centerX = stage.width / 2;
+  var centerY = stage.height / 2;
+
+  this.stageConfig = {
+    stage: stage,
+    context: context,
+    centerX: centerX,
+    centerY: centerY };
+
+
+  document.body.appendChild(this.stageConfig.stage);
+  this.particleStore = [];
+
+  return this;
+};
+
+proto.createParticls = function () {
+  var i = 0;
+  var l = 120;
+  for (; i < l; i++) {
+    this.particleStore.push({
+      x: 0,
+      y: 0,
+      r: Math.random() * 5,
+      angleX: Math.random() * 360,
+      angleY: Math.random() * 360,
+      speedX: Math.random() * 0.01 - 0.1 / 2,
+      speedY: Math.random() * 0.01 - 0.01 / 2,
+      radX: Math.random() * this.stageConfig.centerX,
+      radY: Math.random() * this.stageConfig.centerY });
+
+  }
+
+  return this;
+};
+
+proto.render = function () {
+  this.update();
+  this.draw();
+  window.requestAnimationFrame(this.renderHandler);
+};
+
+proto.update = function () {
+  var i = 0;
+  var l = this.particleStore.length;
+  for (; i < l; i++) {
+    this.particleStore[i].x = this.stageConfig.centerX + Math.cos(this.particleStore[i].angleX) * this.particleStore[i].radX;
+    this.particleStore[i].y = this.stageConfig.centerY + Math.sin(this.particleStore[i].angleY) * this.particleStore[i].radY;
+    this.particleStore[i].angleX += this.particleStore[i].speedX;
+    this.particleStore[i].angleY += this.particleStore[i].speedY;
+  }
+};
+
+proto.draw = function () {
+  this.stageConfig.context.clearRect(0, 0, this.stageConfig.stage.width, this.stageConfig.stage.height);
+  var i = 0;
+  var l = this.particleStore.length;
+  for (; i < l; i++) {
+    var p = new Particle(this.stageConfig, this.particleStore[i]);
+    p.draw();
+  }
+};
+
+new ParticlesView();
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

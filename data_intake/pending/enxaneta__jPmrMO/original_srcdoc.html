@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Guilloché</title>
+
+    <link rel="canonical" href="https://codepen.io/enxaneta/pen/jPmrMO">
+  
+  
+  
+  
+<style>
+body {
+  font-size: 16px;
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: black;
+  color: white;
+}
+
+#num {
+  margin-left: 1em;
+}
+
+p {
+  margin: 10px;
+  line-height: 200%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+canvas {
+  display: inline-block;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <p>points number:<span id="num"></span>
+  <br>
+  <input type="range" id="points" min="3" max="20" value="18">
+</p>
+<canvas id='c'></canvas>
+  
+    <script id="rendered-js" >
+var range = document.getElementById("points");
+var num = document.getElementById("num");
+var c = document.getElementById("c");
+var ctx = c.getContext("2d");
+var cw = c.width = window.innerWidth,
+X = 0;
+var ch = c.height = window.innerHeight,
+Y = 0;
+ctx.strokeStyle = "white";
+//ctx.fillStyle = "rgba(0,0,0,.25)";
+var R = 100;
+var r = 40;
+var numPoints = 15;
+var rad = Math.PI / 180;
+var h = 0;
+var k = 5;
+var p, a, h;
+
+function Draw() {
+  var pointsRy = [];
+  R += k;
+  r += k;
+  if (100 - r / 2.2 > 0) {
+    l = 100 - r / 2.5;
+  } else {
+    l = 0;
+  }
+  ctx.strokeStyle = "hsl(0,0%," + l + "%)";
+  p = numPoints * 2;
+  a = 360 / p;
+  for (var i = 0; i <= p; i++) {if (window.CP.shouldStopExecution(0)) break;
+    pointsRy[i] = {};
+    if (i % 2 == 0) {
+      radio = R;
+    } else {
+      radio = r;
+    }
+    pointsRy[i].radio = radio;
+    pointsRy[i].x = X + radio * Math.cos(a * i * rad);
+    pointsRy[i].y = Y + radio * Math.sin(a * i * rad);
+    //ctx.lineTo(pointsRy[i].x, pointsRy[i].y);
+  }
+
+  //ctx.arc(pointsRy[1].x, pointsRy[1].y,3,0,2*Math.PI)
+  window.CP.exitedLoop(0);ctx.beginPath();
+  ctx.moveTo(pointsRy[1].x, pointsRy[1].y);
+  for (var b = 3; b < pointsRy.length; b += 2) {if (window.CP.shouldStopExecution(1)) break;
+    ctx.quadraticCurveTo(pointsRy[b - 1].x, pointsRy[b - 1].y, pointsRy[b].x, pointsRy[b].y);
+  }window.CP.exitedLoop(1);
+  ctx.quadraticCurveTo(pointsRy[0].x, pointsRy[0].y, pointsRy[1].x, pointsRy[1].y);
+  //ctx.closePath();
+  ctx.stroke();
+
+}
+
+ctx.translate(cw / 2, ch / 2);
+
+function guilloche() {
+  numPoints = range.value;
+  num.innerHTML = range.value;
+  h = 18 * numPoints;
+  ctx.fillStyle = "hsl(" + h + ",100%,30%)";
+  console.log(ctx.fillStyle);
+  ctx.fillRect(-cw, -ch, 2 * cw, 2 * ch);
+
+  R = 100;
+  r = 30;
+  k = 3;
+  for (j = 0; j < 40; j++) {if (window.CP.shouldStopExecution(2)) break;
+    Draw();
+    ctx.rotate(1 * rad);
+  }window.CP.exitedLoop(2);
+
+  R = 100;
+  r = 40;
+  k = 5;
+  for (j = 0; j < 40; j++) {if (window.CP.shouldStopExecution(3)) break;
+    Draw();
+    ctx.rotate(-1 * rad);
+  }window.CP.exitedLoop(3);
+
+  R = 50;
+  r = 1;
+  k = 3;
+  for (j = 0; j < 30; j++) {if (window.CP.shouldStopExecution(4)) break;
+    Draw();
+  }window.CP.exitedLoop(4);
+}
+
+range.addEventListener("input", guilloche, false);
+window.addEventListener("load", guilloche, false);
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

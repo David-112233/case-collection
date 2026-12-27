@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Turntable Vinyl Player with Speaker Deck</title>
+
+    <link rel="canonical" href="https://codepen.io/Nijikokun/pen/wvJVqXg">
+  
+  
+  
+  
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #0C0C0C;
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gram {
+  background: linear-gradient(#FFD644, #BC6F00);
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.dock {
+  background: linear-gradient(#FFDD5B, #E29A1F);
+  width: 200px;
+  height: 480px;
+  border-radius: 3px;
+  padding: 10px;
+}
+
+.vinyl-player {
+  position: relative;
+  background: linear-gradient(#FFDD5B, #E29A1F);
+  width: 540px;
+  height: 480px;
+  border-radius: 3px;
+}
+
+.dock-wrapper,
+.vinyl-wrapper {
+  box-sizing: border-box;
+  padding: 1px;
+  background: radial-gradient(ellipse at 0px 10px, #FDFF94, transparent 50%);
+  border-radius: 4px;
+  box-shadow: 5px 20px 28px rgba(118, 50, 0, 83%);
+}
+
+.dock .speaker {
+  background-image: radial-gradient(#1A191E 16%, transparent 20%), 
+    radial-gradient(circle at 50% 51%, #FDFF93 15%, transparent 26%);
+  background-position: 0 0, 16px 16px;
+  background-size: 16px 16px;
+  height: 180px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.dock .screen-wrapper {
+  border-radius: 3px;
+  padding: 3px;
+  background: linear-gradient(125.98deg, #D59628 -9.64%, #F7CA4A 114.41%);
+  margin-bottom: 16px;
+}
+
+.dock .screen {
+  background: linear-gradient(125.43deg, #1E1D19 -55.07%, #2C2A25 107.09%);
+  box-shadow: inset 0px 2px 2px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  height: 120px;
+  position: relative;
+  border-radius: 3px;
+ }
+
+
+.dock .screen::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(125.43deg, rgba(143, 130, 130, 0.1) -55.07%, rgba(44, 39, 37, 0.2) 107.09%);
+  clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 0% 100%, 0% 100%);
+}
+
+.dock .controls {
+  display: flex;
+  gap: 8px;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.dock .controls .levels h1 {
+  position: relative;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10px;
+  color: #FFFFFF;
+  opacity: 0.5;
+  margin: 0;
+}
+.dock .controls .levels h1::after {
+  content: " ";
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  width: 65%;
+  background: white;
+  opacity: 0.5;
+}
+
+.dock .controls .levels .inputs { 
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-90deg);
+  margin-top: 8px;
+  gap: 2px;
+}
+
+.dock .controls .levels input[type="range"] {
+  -webkit-appearance: none;
+  align-self: center;
+  padding: 8px 3px;
+  height: 24px;
+  width: 100%;
+  border-radius: 30px;
+  background: linear-gradient(10.95deg, #FCD453 -21.43%, #C0841A 104.76%);
+  font-size: 1em;
+  cursor: pointer;
+
+}
+
+.dock .controls .levels input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  position: relative;
+  top: -3px;
+  width: 2em;
+  height: 0.8em;
+  border-radius: 4px;padding: 1px;
+  background:   radial-gradient(at 2.6875em calc(50% - 2.57813em), #f7f8fa, rgba(0, 0, 0, 0) 0.625em),
+    radial-gradient(circle at 8.6875em 50%, #afafaf, #9a9b9f 0.625em, #dddee0 calc(0.625em + 1px), #dddee0 0.75em, rgba(221, 222, 224, 0) calc(0.75em + 1px)),
+    linear-gradient(-90deg, #9ea1a6, #fdfdfe) content-box,
+    linear-gradient(-90deg, #ddd, #E4E4E4) border-box;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: ns-resize;
+}
+
+.dock .controls .levels input[type="range"]::-webkit-slider-thumb::-webkit-slider-thumb:before {
+  position: absolute;
+  top: 50%;
+  right: 0.625em;
+  padding: 0.125em;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 10%, #f7f8fa, #9a9b9f) content-box, linear-gradient(#dddddd, #bbbbbb);
+  content: ' ';
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 90%;
+  cursor: pointer;
+
+  /* Hides the slider so custom styles can be added */
+  background: #1A191E;
+  border-color: transparent;
+  box-shadow: 0px 2px 1px 0px rgba(0,0,0,0.2) inset;
+  border-radius: 30px;
+  margin: 5px;
+  background-repeat: no-repeat;
+  background-size: 50% 100%;
+}
+
+#r1::-webkit-slider-runnable-track {
+  background-image: linear-gradient(to left, #FF4949 1px, #E02115);
+}
+
+#r2::-webkit-slider-runnable-track {
+  background-image: linear-gradient(to left, #2AD870 1px, #00C868);
+}
+
+#r3::-webkit-slider-runnable-track {
+  background-image: linear-gradient(to left, #4971FF 1px, #6349FF);
+}
+
+.dock .controls .panel {
+  flex-basis: 128px;
+  background: rgba(255,255,255, 0.5);
+  border-radius: 3px;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dock .panel h1 {
+  text-align: center;
+  position: relative;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10px;
+  color: #EBAE31;
+  margin: 0 0 3px;
+}
+
+.panel-inner {
+  background: #EBAE31;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.vinyl-player .vinyl-deck-outer {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  left: 43px;
+  bottom: 43px;
+  background: linear-gradient(180deg, #3F3C37 0%, #191813 100%);
+  border-radius: 240px;
+  padding: 6px;
+  box-shadow: 0px 10px 20px #A56300, 0 0 1px black;
+}
+
+.vinyl-player .vinyl-deck {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #3F3C37 0%, #191813 100%);
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 240px;
+  box-shadow: 0px 4px 4px 0px #00000040, 0 0 1px black;
+}
+.vinyl-pin {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: calc(50% - 8px);
+    bottom: calc(50% - 8px);
+  border-radius: 50%;
+  background-image: -webkit-radial-gradient(  50%   0%,  8% 50%, hsla(0,0%,100%,.5) 0%, hsla(0,0%,100%,0) 100%),
+    -webkit-radial-gradient(  50% 100%, 12% 50%, hsla(0,0%,100%,.6) 0%, hsla(0,0%,100%,0) 100%),
+    -webkit-radial-gradient(   0%  50%, 50%  7%, hsla(0,0%,100%,.5) 0%, hsla(0,0%,100%,0) 100%),
+    -webkit-radial-gradient( 100%  50%, 50%  5%, hsla(0,0%,100%,.5) 0%, hsla(0,0%,100%,0) 100%),
+    -webkit-repeating-radial-gradient( 50% 50%, 100% 100%, hsla(0,0%,  0%,0) 0%, hsla(0,0%,  0%,0)   3%, hsla(0,0%,  0%,.1) 3.5%),
+    -webkit-repeating-radial-gradient( 50% 50%, 100% 100%, hsla(0,0%,100%,0) 0%, hsla(0,0%,100%,0)   6%, hsla(0,0%,100%,.1) 7.5%),
+    -webkit-repeating-radial-gradient( 50% 50%, 100% 100%, hsla(0,0%,100%,0) 0%, hsla(0,0%,100%,0) 1.2%, hsla(0,0%,100%,.2) 2.2%),
+    -webkit-radial-gradient( 50% 50%, 200% 50%, hsla(0,0%,90%,1) 5%, hsla(0,0%,85%,1) 30%, hsla(0,0%,60%,1) 100%); 
+  box-shadow: 0px 4px 4px 0px #00000040, 0 0 1px black;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div class="gram">
+  <div class="dock-wrapper">
+    <div class="dock">
+      <div class="speaker"></div>
+      <div class="screen-wrapper"><div class="screen"></div></div>
+      <div class="controls">
+        <div class="levels">
+          <h1>LEVELS</h1>
+          <div class="inputs">
+            <input id="r1" type='range' value='50'/>
+            <input id="r2" type='range' value='50'/>
+            <input id="r3" type='range' value='50'/>
+          </div>
+        </div>
+        <div class="panel">
+          <h1>DOCK CONTROL</h1>
+          <div class="panel-inner">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="vinyl-wrapper">
+    <div class="vinyl-player">
+      <div class="vinyl-deck-outer">
+        <div class="vinyl-deck"></div>
+        <div class="vinyl-pin"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+    <script id="rendered-js" >
+var range_els = document.querySelectorAll('input[type="range"]'),
+n_els = range_els.length,
+style_el = document.createElement('style'),
+track_sel = '::-webkit-slider-runnable-track',
+styles = [];
+
+document.body.appendChild(style_el);
+
+for (var i = 0; i < n_els; i++) {if (window.CP.shouldStopExecution(0)) break;
+  styles.push('');
+
+  range_els[i].addEventListener('input', function () {
+    var base_sel = '#' + this.id,
+    idx = ~~this.id.split('r')[1],
+    str = base_sel + track_sel +
+    '{background-size:' + this.value + '% 100%}';
+
+    styles[idx] = str;
+    style_el.textContent = styles.join('');
+    console.log(styles);
+  }, false);
+}window.CP.exitedLoop(0);
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

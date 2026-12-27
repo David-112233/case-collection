@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title> Visual MIDI Keyboard &amp; Piano with HTML and CSS Grid</title>
+
+    <link rel="canonical" href="https://codepen.io/creativenauts/pen/MWzbxmL">
+  
+  
+  
+  
+<style>
+/* NEW KEYBOARD UI =========
+   ========================= */
+body {
+  background: #2a2f39;
+  height: 100vh;
+  max-height: 100vh;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+}
+
+.page-text {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding: 0 0 20px 0;
+  align-items: center;
+  line-height: 1;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #9badd1;
+  margin: 0 12px 0 0;
+  padding: 0 12px 0 0;
+  border-right: 1px solid #626e85;
+}
+
+p {
+  margin: 0;
+  padding: 2px 0 0 0;
+  color: #91a2c4;
+  font-size: 13px;
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+.page-container {
+  width: 570px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  flex-flow: column nowrap;
+}
+
+.keyboard-container {
+  width: 100%;
+  padding: 0;
+  border-radius: 6px 6px 0 0;
+  margin-bottom: 15px;
+  background-image: linear-gradient(0deg, #2d3442, #3f4658);
+  position: relative;
+  z-index: 6;
+  box-shadow: inset 0px 1px 0 0px #5a6070;
+}
+.keyboard-container:before {
+  content: "";
+  display: flex;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  width: 100%;
+  transform: translateY(14px);
+  background-color: #1f242f;
+  position: absolute;
+  clip-path: polygon(0% 0%, 100% 0%, 98.5% 100%, 1.5% 100%);
+}
+
+div.chord-header {
+  display: flex;
+  padding: 10px 26px 10px;
+  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+div.chord-header h3 {
+  font-size: 12px;
+  font-weight: 400;
+  color: #b9e1ff;
+  text-shadow: 0px 1px 2px #00000047;
+  line-height: 1;
+  margin: 0;
+}
+div.chord-header h3 span:first-of-type {
+  display: flex;
+  padding: 12px 12px;
+  background: #000000;
+  box-shadow: 1px 1px #5a6070;
+  position: relative;
+  overflow: hidden;
+  min-width: 80px;
+  justify-content: center;
+}
+div.chord-header h3 span:first-of-type:before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  right: 0;
+  bottom: 0;
+  margin: 4px;
+  z-index: 0;
+  background: linear-gradient(0deg, #4274b4 -20%, #5490ed -20%, #2a4777 120%);
+  box-shadow: inset 0px 3px 7px -1px #70cbffc4;
+  border: 1px solid #6ab7f1cc;
+}
+div.chord-header h3 span:first-of-type > div {
+  z-index: 1;
+}
+
+.chord-inversion-selector {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-rows: auto;
+  grid-auto-flow: column;
+  margin: 0;
+  grid-gap: 8px;
+  border-radius: 4px;
+}
+.chord-inversion-selector .selector-wrapper {
+  border-radius: 4px;
+  width: 32px;
+  height: 28px;
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  box-shadow: inset 0 1px 0 #141924;
+  box-sizing: border-box;
+  background: #272d3a;
+}
+.chord-inversion-selector .selector-wrapper .selector {
+  background: linear-gradient(0deg, #2e3543, #3e4557);
+  box-shadow: inset 0px 1px 0px 0px #5a6070, inset 0px 0px 0px 1px #343c4b, 2px 4px 4px 2px #00000042;
+  transform: translateY(-2px);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 1, 1);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  box-sizing: border-box;
+  margin: 1px;
+}
+.chord-inversion-selector .selector-wrapper .selector:before {
+  color: #7e838e;
+  font-size: 10px;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+.chord-inversion-selector .selector-wrapper .selector.active {
+  transform: translateY(0px);
+  box-shadow: inset 0px 1px 0px 0px #6ab7f1, inset 0px 0px 0px 1px #6ab7f1, 0 2px 5px 0px #00000075;
+}
+.chord-inversion-selector .selector-wrapper .selector.active:before {
+  color: #6ab7f1;
+}
+.chord-inversion-selector .selector-wrapper:nth-child(1) .selector:before {
+  content: "R";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(2) .selector:before {
+  content: "1";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(3) .selector:before {
+  content: "2";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(4) .selector:before {
+  content: "3";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(5) .selector:before {
+  content: "4";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(6) .selector:before {
+  content: "5";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(7) .selector:before {
+  content: "6";
+}
+.chord-inversion-selector .selector-wrapper:nth-child(8) .selector:before {
+  content: "7";
+}
+
+.keyboard-octave-container {
+  padding: 0px;
+  background: #242935;
+  position: relative;
+  margin: 0 33px;
+}
+.keyboard-octave-container:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0px;
+  background: linear-gradient(180deg, #242935, #202632);
+  content: "";
+  width: 8px;
+  clip-path: polygon(0% 0, 100% 0, 100% 100%, 30% 100%);
+  transform: translateX(-7px);
+}
+.keyboard-octave-container:after {
+  position: absolute;
+  content: "";
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  background: linear-gradient(180deg, #242935, #202632);
+  transform: translateX(7px);
+  clip-path: polygon(0% 0%, 100% 0%, 70% 100%, 0% 100%);
+}
+
+.chord-keyboard {
+  display: flex;
+  width: 100%;
+  height: 140px;
+  position: relative;
+  transform: translateY(4px);
+}
+.chord-keyboard:before {
+  content: "";
+  width: 100%;
+  position: absolute;
+  top: -1px;
+  left: 0px;
+  right: 0px;
+  height: 13px;
+  background: #000;
+  opacity: 0.2;
+  z-index: 4;
+}
+.chord-keyboard .keyboard-octave:last-of-type .white-key-container.B:before {
+  display: none;
+}
+
+.keyboard-octave {
+  display: grid;
+  width: 50%;
+  grid-template-columns: repeat(7, 4.5% 5.3% 4.5%);
+}
+
+.white-key-container {
+  background-image: linear-gradient(0deg, #868994, #bab8ca);
+  position: relative;
+  box-shadow: inset 0 -3px #696b74c9;
+  border-radius: 0 0 3px 3px;
+  margin-right: 1px;
+  margin-left: 1px;
+  filter: drop-shadow(0px 2px 0px rgba(0, 0, 0, 0.2));
+  position: relative;
+  grid-row: 1;
+}
+.white-key-container.C {
+  grid-column: 1/4;
+}
+.white-key-container.D {
+  grid-column: 4/7;
+}
+.white-key-container.E {
+  grid-column: 7/10;
+}
+.white-key-container.F {
+  grid-column: 10/13;
+}
+.white-key-container.G {
+  grid-column: 13/16;
+}
+.white-key-container.A {
+  grid-column: 16/19;
+}
+.white-key-container.B {
+  grid-column: 19/22;
+}
+
+.white-key.key.selected.key-note {
+  background: #b73b69;
+  border-radius: 100px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  color: rgba(255, 255, 255, 0.74);
+  align-items: center;
+  font-size: 12px;
+  box-shadow: 0px 7px 10px -4px #51182f, inset 0px -8px 12px 0px rgba(75, 36, 51, 0.78);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+}
+
+.black-key-container {
+  background: #242529;
+  background-image: linear-gradient(0deg, #ffffff00 0%, #b8b6c821 80%);
+  height: 58%;
+  z-index: 2;
+  border-style: solid;
+  border-width: 0 5px 10px;
+  border-color: #1c1b20;
+  border-bottom-color: #37373e;
+  position: relative;
+  grid-row: 1;
+}
+.black-key-container.C {
+  grid-column: 3/5;
+}
+.black-key-container.D {
+  grid-column: 6/8;
+}
+.black-key-container.F {
+  grid-column: 12/14;
+}
+.black-key-container.G {
+  grid-column: 15/17;
+}
+.black-key-container.A {
+  grid-column: 18/20;
+}
+
+.black-key.key.selected.key-note {
+  background: #b73b69;
+  border-radius: 100px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  color: rgba(255, 255, 255, 0.74);
+  align-items: center;
+  font-size: 12px;
+  box-shadow: 0px 7px 10px -4px #51182f, inset 0px -8px 12px 0px rgba(75, 36, 51, 0.78);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  position: absolute;
+  bottom: 8px;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300&amp;family=VT323&amp;display=swap" rel="stylesheet"/>
+<div class="page-container">
+  <div class="page-text">
+    <h1>Piano / Midi Keyboard</h1>
+    <p>Created with CSS grid</p>
+  </div>
+  <div class="keyboard-container">
+    <div class="chord-header">
+      <h3><span>
+          <div contenteditable="true">CHORD CMaj7</div></span></h3>
+      <div class="chord-inversion-selector">
+        <div class="selector-wrapper">
+          <div class="selector active"></div>
+        </div>
+        <div class="selector-wrapper">
+          <div class="selector inactive"></div>
+        </div>
+        <div class="selector-wrapper">
+          <div class="selector inactive"></div>
+        </div>
+        <div class="selector-wrapper">
+          <div class="selector inactive"></div>
+        </div>
+      </div>
+    </div>
+    <div class="keyboard-octave-container">
+      <div class="chord-keyboard">
+        <div class="keyboard-octave">
+          <div class="white-key-container C">
+            <div class="white-key key C key-note"></div>
+          </div>
+          <div class="black-key-container C">
+            <div class="black-key key C key-note"></div>
+          </div>
+          <div class="white-key-container D">
+            <div class="white-key key D key-note"></div>
+          </div>
+          <div class="black-key-container D">
+            <div class="black-key key D key-note"></div>
+          </div>
+          <div class="white-key-container E">
+            <div class="white-key key E key-note"></div>
+          </div>
+          <div class="white-key-container F">
+            <div class="white-key key F key-note"></div>
+          </div>
+          <div class="black-key-container F">
+            <div class="black-key key F key-note"></div>
+          </div>
+          <div class="white-key-container G">
+            <div class="white-key key G key-note"></div>
+          </div>
+          <div class="black-key-container G">
+            <div class="black-key key G key-note"></div>
+          </div>
+          <div class="white-key-container A">
+            <div class="white-key key A key-note"></div>
+          </div>
+          <div class="black-key-container A">
+            <div class="black-key key A key-note"></div>
+          </div>
+          <div class="white-key-container B">
+            <div class="white-key key B selected key-note">B</div>
+          </div>
+        </div>
+        <div class="keyboard-octave">
+          <div class="white-key-container C">
+            <div class="white-key key C selected key-note">C</div>
+          </div>
+          <div class="black-key-container C">
+            <div class="black-key key C key-note"></div>
+          </div>
+          <div class="white-key-container D">
+            <div class="white-key key D key-note"></div>
+          </div>
+          <div class="black-key-container D">
+            <div class="black-key key D key-note"></div>
+          </div>
+          <div class="white-key-container E">
+            <div class="white-key key E selected key-note">E</div>
+          </div>
+          <div class="white-key-container F">
+            <div class="white-key key F key-note"></div>
+          </div>
+          <div class="black-key-container F">
+            <div class="black-key key F key-note"></div>
+          </div>
+          <div class="white-key-container G">
+            <div class="white-key key G selected key-note">G</div>
+          </div>
+          <div class="black-key-container G">
+            <div class="black-key key G key-note"></div>
+          </div>
+          <div class="white-key-container A">
+            <div class="white-key key A key-note"></div>
+          </div>
+          <div class="black-key-container A">
+            <div class="black-key key A key-note"></div>
+          </div>
+          <div class="white-key-container B">
+            <div class="white-key key B key-note"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+    <script id="rendered-js" >
+// Get all the selector elements
+const selectors = document.querySelectorAll(".selector");
+
+// Attach click event listener to each selector
+selectors.forEach(selector => {
+  selector.addEventListener("click", () => {
+    // Remove "active" class from all selectors
+    selectors.forEach(selector => {
+      selector.classList.remove("active");
+      selector.classList.add("inactive");
+    });
+
+    // Add "active" class to the clicked selector
+    selector.classList.add("active");
+    selector.classList.remove("inactive");
+  });
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

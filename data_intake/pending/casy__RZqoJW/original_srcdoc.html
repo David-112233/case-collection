@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Responsive Weather app.</title>
+
+    <link rel="canonical" href="https://codepen.io/casy/pen/RZqoJW">
+  
+  
+  <link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css'>
+  
+<style>
+@import url(https://fonts.googleapis.com/css?family=Roboto+Slab:700);
+body{
+	background-color: #0B1019;
+}
+#main-center{
+	font-family: 'Roboto Slab', serif;
+	color: #00698C;
+	margin-top: 4em;
+	margin-bottom: 4em;
+}
+#frame {
+	color: white;
+	background-color: #152030;
+	padding: 2.5em;
+	border-radius: 25px;
+	
+}
+#weather{
+	font-size: 3em;
+}
+.night{
+/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#133f72+0,0b344f+20,152030+49,0b344f+80,133f72+100 */
+background: rgb(19,63,114); /* Old browsers */
+background: -moz-linear-gradient(-45deg,  rgba(19,63,114,1) 0%, rgba(11,52,79,1) 20%, rgba(21,32,48,1) 49%, rgba(11,52,79,1) 80%, rgba(19,63,114,1) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(-45deg,  rgba(19,63,114,1) 0%,rgba(11,52,79,1) 20%,rgba(21,32,48,1) 49%,rgba(11,52,79,1) 80%,rgba(19,63,114,1) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(135deg,  rgba(19,63,114,1) 0%,rgba(11,52,79,1) 20%,rgba(21,32,48,1) 49%,rgba(11,52,79,1) 80%,rgba(19,63,114,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#133f72', endColorstr='#133f72',GradientType=1 ); /* IE6-9 fallback on horizontal gradient */
+
+}
+.day {
+	/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#b3dced+0,29b8e5+50,bce0ee+100;Blue+Pipe */
+background: rgb(179,220,237); /* Old browsers */
+background: -moz-linear-gradient(left,  rgba(179,220,237,1) 0%, rgba(41,184,229,1) 50%, rgba(188,224,238,1) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(left,  rgba(179,220,237,1) 0%,rgba(41,184,229,1) 50%,rgba(188,224,238,1) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to right,  rgba(179,220,237,1) 0%,rgba(41,184,229,1) 50%,rgba(188,224,238,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#b3dced', endColorstr='#bce0ee',GradientType=1 ); /* IE6-9 */
+
+}
+#button-area{
+	margin: 1em 0;
+}
+button {
+	position: relative;
+	padding: 0.5em;
+	outline: 0;
+	background-color: #00698C;
+	color: white;
+	border: none;
+	border-bottom: 5px solid #0093C4;
+	border-radius: 25px;
+	-webkit-transition: all .3s ease-in-out;
+    -moz-transition: allw .3s ease-in-out;
+    -o-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
+}
+.active{
+	background-color: #003B4F;
+	top:5px;
+	border:none;
+	transition: all 0.8s ease-out;
+}
+
+a{
+	color: white;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div id="main-center" class="container text-center">
+		<div id="app-header">
+			<h1>Weather App!</h1>
+		</div>
+		<div id="frame">
+			<div id="screen">
+				<h2 id="weather"><span id="cel"></span><span id ="far"></span></h2>
+				<figure class="icons">
+        			<canvas id="icon" width="120" height="120"></canvas>
+        			<figcaption id="conditions"></figcaption>
+        		</figure>
+			</div>
+			<h3 id="currentLocation"><span id="location"></span></h3>
+		</div>
+		<div id="button-area" class="row">	
+			<button id="celButton" class="col-xs-3 col-xs-offset-2 active">°C</button>
+			<button id="farButton" class="col-xs-3 col-xs-offset-2">°F</button>
+		</div>
+		<div class="col-md-6 col-md-offset-3 text-center small"><p>Coded by <a id="footerLink" href="https://www.freecodecamp.com/henryangulo" target="_blank">Henry Angulo.</a></p>
+		<p class="text-center sub">About the project: <a id="footerLink" href="https://www.freecodecamp.com/challenges/show-the-local-weather" target="_blank">requiriments</a>-<a id="footerLink" href="https://codepen.io/FreeCodeCamp/full/bELRjV" target="_blank">model.</a></p></div>
+	</div>
+  <script src='https://code.jquery.com/jquery-2.2.4.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/skycons/1396634940/skycons.js'></script>
+    <script id="rendered-js" >
+$(document).ready(function () {
+  var city, country, latitude, longitude, urlCel, urlFar;
+  $.getJSON(" https://ipapi.co/json", function (location) {
+    city = location.city;
+    country = location.country_name;
+    latitude = location.latitude;
+    longitude = location.longitude;
+    urlCel = "https://cors-anywhere.herokuapp.com/http://api.openweathermap.org/data/2.5/weather?lat=" + latitude + "&lon=" +
+    longitude + "&units=metric&APPID=468c13e532e7023e736ce19428fecf48";
+    urlFar = "https://cors-anywhere.herokuapp.com/http://api.openweathermap.org/data/2.5/weather?lat=" + latitude + "&lon=" +
+    longitude + "&units=imperial&APPID=468c13e532e7023e736ce19428fecf48";
+    $('#location').html(city + ", " + country + ".");
+    $.getJSON(urlCel, function (json) {
+      var iconsDay = new Skycons({ "color": "gold" }),iconsNight = new Skycons({ "color": "DarkSlateBlue" }),
+      iconsCloud = new Skycons({ "color": "DodgerBlue" });
+      var condId = json.weather[0].id,conditions = json.weather[0].description,i;
+      var date = new Date(),hour = date.getHours();
+
+      if (condId == 800) {
+        if (hour < 6 || hour >= 19) {
+          iconsNight.set("icon", "clear-night");
+          iconsNight.play();
+        } else
+        {
+          iconsDay.set("icon", "clear-day");
+          iconsDay.play();
+        }
+      } // clear
+      else if (condId > 800 && condId < 900) {
+          if (condId < 803) {
+            if (hour < 6 || hour >= 19) {
+              iconsNight.set("icon", "partly-cloudy-night");
+              iconsNight.play();
+            } else
+            {
+              iconsDay.set("icon", "partly-cloudy-day");
+              iconsDay.play();
+            }
+          } else
+          {
+            iconsCloud.set("icon", "cloudy");
+            iconsCloud.play();
+          }
+        } //partly or fully cloudy
+        else if (condId > 300 && condId < 400) {
+            iconsCloud.set("icon", "sleet");
+            iconsCloud.play();
+
+          } // drizzle
+          else if (condId > 500 && condId < 600) {
+              iconsCloud.set("icon", "rain");
+              iconsCloud.play();
+            } // rain
+            else if (condId > 600 && condId < 700) {
+                iconsCloud.set("icon", "snow");
+                iconsCloud.play();
+              } //snow
+              else if (condId > 700 && condId < 800) {
+                  iconsCloud.set("icon", "fog");
+                  iconsCloud.play();
+                } //atmosphere
+                else if (condId !== 951) {
+                    iconsCloud.set("icon", "wind");
+                    iconsCloud.play();
+                  } //windy or storm
+      if (hour < 6 || hour >= 19) {
+        conditions += " night";
+        $('#frame').addClass('night');
+      } else
+      {
+        conditions += " day";
+        $('#frame').addClass('day');
+      }
+      conditions = conditions.substr(0, 1).toUpperCase() + conditions.substr(1) + ".";
+      $('#cel').html(json.main.temp + " °C.");
+      $('#conditions').html(conditions);
+    });
+    $.getJSON(urlFar, function (json) {
+      $('#far').html(json.main.temp + " °F.");
+    });
+  }); //Obtiene todos los datos haciendo una sola llamada.
+  $('#far').fadeOut(0); //Esconde la temperatura en Farenheit.
+  function changeUnits(newUnit, oldUnit) {
+    $(newUnit + "Button").addClass('active');
+    $(oldUnit + "Button").removeClass('active');
+    $(oldUnit).fadeOut(250, function () {
+      $(newUnit).fadeIn(250);
+    });
+  }; //Intercambia una unidad por otra cuando se toca un boton.
+  $('#celButton').click(function () {
+    changeUnits("#cel", "#far");
+  }); //Intercambia farenheit por celsius.
+  $('#farButton').click(function () {
+    changeUnits("#far", "#cel");
+  }); //Intercambia celsius por farenheit.
+
+
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Futuristic Car Dashboard</title>
+
+    <link rel="canonical" href="https://codepen.io/Manoj-EU/pen/MYeoZvb">
+  
+  
+  
+  
+<style>
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff0055;
+    --neon-green: #00ff41;
+    --neon-orange: #ff6600;
+    --neon-purple: #bf00ff;
+    --neon-yellow: #ffff00;
+    --glass-bg: rgba(5, 15, 25, 0.85);
+    --border: rgba(0, 243, 255, 0.3);
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    background: linear-gradient(135deg, #000510 0%, #001020 50%, #000510 100%);
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--neon-cyan);
+    overflow-x: hidden;
+}
+
+/* ============================================
+   ANIMATED BACKGROUND
+   ============================================ */
+.bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-grid {
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: -100%;
+    left: -100%;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(500px) rotateX(60deg);
+    animation: gridMove 30s linear infinite;
+}
+
+.bg-radial {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.8) 70%, #000 100%);
+}
+
+.scanline {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    opacity: 0.1;
+    animation: scanline 8s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
+}
+
+@keyframes scanline {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+
+/* ============================================
+   START SCREEN
+   ============================================ */
+.start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.8s ease;
+}
+
+.start-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+.start-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-cyan));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.start-subtitle {
+    font-size: clamp(12px, 2vw, 16px);
+    letter-spacing: 4px;
+    opacity: 0.5;
+    margin-bottom: 60px;
+}
+
+.start-container {
+    position: relative;
+    width: clamp(180px, 30vw, 250px);
+    height: clamp(180px, 30vw, 250px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.start-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.start-ring-1 {
+    width: 100%;
+    height: 100%;
+    border-top-color: var(--neon-cyan);
+    border-bottom-color: var(--neon-pink);
+    animation: spin 4s linear infinite;
+}
+
+.start-ring-2 {
+    width: 85%;
+    height: 85%;
+    border-left-color: var(--neon-purple);
+    border-right-color: var(--neon-green);
+    animation: spinReverse 6s linear infinite;
+}
+
+.start-ring-3 {
+    width: 70%;
+    height: 70%;
+    border: 2px dashed var(--neon-cyan);
+    opacity: 0.4;
+    animation: spin 10s linear infinite;
+}
+
+.start-ring-4 {
+    width: 55%;
+    height: 55%;
+    border-top-color: var(--neon-orange);
+    border-bottom-color: var(--neon-green);
+    animation: spinReverse 3s linear infinite;
+}
+
+.start-btn {
+    width: clamp(100px, 18vw, 140px);
+    height: clamp(100px, 18vw, 140px);
+    background: radial-gradient(circle, #1a1a2e 0%, #0a0a15 100%);
+    border: 3px solid var(--neon-cyan);
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(10px, 2vw, 14px);
+    font-weight: 700;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    box-shadow: 
+        0 0 40px rgba(0, 243, 255, 0.4),
+        0 0 80px rgba(0, 243, 255, 0.2),
+        inset 0 0 40px rgba(0, 243, 255, 0.1);
+}
+
+.start-btn:hover {
+    background: radial-gradient(circle, #2a2a4e 0%, #1a1a25 100%);
+    box-shadow: 
+        0 0 60px rgba(0, 243, 255, 0.6),
+        0 0 120px rgba(0, 243, 255, 0.3),
+        inset 0 0 40px rgba(0, 243, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.start-btn:active {
+    transform: scale(0.98);
+}
+
+.start-btn.active {
+    background: radial-gradient(circle, var(--neon-cyan) 0%, #00a0a8 100%);
+    color: #000;
+    border-color: #fff;
+    box-shadow: 
+        0 0 80px var(--neon-cyan),
+        0 0 150px var(--neon-cyan),
+        inset 0 0 40px rgba(255,255,255,0.3);
+}
+
+.start-btn-icon {
+    font-size: clamp(28px, 5vw, 45px);
+    margin-bottom: 5px;
+}
+
+.start-hint {
+    margin-top: 50px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.3;
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    100% { transform: rotate(-360deg); }
+}
+
+/* ============================================
+   SOUND INDICATOR
+   ============================================ */
+.sound-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sound-indicator:hover {
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.sound-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 15px;
+}
+
+.sound-bar {
+    width: 3px;
+    background: var(--neon-cyan);
+    animation: soundBar 0.5s ease infinite;
+}
+
+.sound-bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+.sound-bar:nth-child(2) { height: 70%; animation-delay: 0.1s; }
+.sound-bar:nth-child(3) { height: 50%; animation-delay: 0.2s; }
+.sound-bar:nth-child(4) { height: 90%; animation-delay: 0.3s; }
+.sound-bar:nth-child(5) { height: 60%; animation-delay: 0.4s; }
+
+@keyframes soundBar {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.5); }
+}
+
+.sound-indicator.muted .sound-bar {
+    animation: none;
+    height: 3px !important;
+    opacity: 0.3;
+}
+
+/* ============================================
+   DASHBOARD WRAPPER
+   ============================================ */
+.dashboard-wrapper {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease 0.3s;
+    pointer-events: none;
+}
+
+.dashboard-wrapper.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+/* ============================================
+   TOP BAR
+   ============================================ */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0 50%);
+    backdrop-filter: blur(10px);
+}
+
+.brand-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(14px, 2.5vw, 20px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 10px var(--neon-cyan));
+}
+
+.top-info {
+    display: flex;
+    gap: clamp(15px, 3vw, 30px);
+    font-size: 11px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-label {
+    font-size: 8px;
+    opacity: 0.5;
+}
+
+.info-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 700;
+}
+
+.shutdown-btn {
+    background: transparent;
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-pink);
+    padding: 5px 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.shutdown-btn:hover {
+    background: var(--neon-pink);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 10px;
+    padding: 10px 0;
+    min-height: 0;
+}
+
+/* ============================================
+   GAUGE PANELS
+   ============================================ */
+.gauge-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.left-panel {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 25px, 15px 0);
+}
+
+.right-panel {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 0, 100% 25px, 100% 100%, 0 100%);
+}
+
+/* ============================================
+   MAIN GAUGE
+   ============================================ */
+.main-gauge {
+    position: relative;
+    width: 100%;
+    max-width: min(200px, 25vh);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.gauge-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.gauge-outer-ring {
+    border: 2px solid var(--border);
+    background: radial-gradient(circle, rgba(0,20,40,0.9) 0%, rgba(0,10,20,0.95) 100%);
+}
+
+.gauge-tick-ring {
+    animation: rotateSlow 120s linear infinite;
+}
+
+.gauge-tick {
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background: var(--neon-cyan);
+    left: 50%;
+    transform-origin: center calc(50% + 42%);
+    opacity: 0.6;
+}
+
+.gauge-tick.major {
+    height: 12px;
+    opacity: 1;
+}
+
+.gauge-scale {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 10%;
+    left: 10%;
+    border-radius: 50%;
+}
+
+.gauge-number {
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(8px, 1.2vw, 11px);
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    transform: translate(-50%, -50%);
+}
+
+.gauge-arc {
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    top: 6%;
+    left: 6%;
+    border-radius: 50%;
+    mask: radial-gradient(transparent 62%, black 63%);
+    -webkit-mask: radial-gradient(transparent 62%, black 63%);
+}
+
+.gauge-arc-bg {
+    background: conic-gradient(
+        from 225deg,
+        rgba(0, 243, 255, 0.15) 0deg,
+        rgba(255, 0, 85, 0.15) 270deg,
+        transparent 270deg
+    );
+}
+
+.speed-arc-bg {
+    background: conic-gradient(
+        from 225deg,
+        rgba(255, 0, 85, 0.15) 0deg,
+        rgba(0, 243, 255, 0.15) 270deg,
+        transparent 270deg
+    );
+}
+
+.gauge-needle {
+    position: absolute;
+    width: 3px;
+    height: 38%;
+    bottom: 50%;
+    left: calc(50% - 1.5px);
+    background: linear-gradient(to top, var(--neon-pink), #fff);
+    transform-origin: bottom center;
+    transform: rotate(-135deg);
+    border-radius: 2px;
+    filter: drop-shadow(0 0 8px var(--neon-pink));
+    transition: transform 0.1s ease-out;
+}
+
+.gauge-center {
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    top: 36%;
+    left: 36%;
+    background: radial-gradient(circle, #1a1a2e 0%, #0a0a15 100%);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+}
+
+.gauge-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(12px, 2vw, 18px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.gauge-unit {
+    font-size: clamp(6px, 0.8vw, 8px);
+    opacity: 0.7;
+}
+
+@keyframes rotateSlow {
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================
+   DIGITAL READOUTS
+   ============================================ */
+.digital-readouts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.digital-box {
+    background: rgba(0, 20, 40, 0.8);
+    border: 1px solid var(--border);
+    padding: 8px;
+    text-align: center;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.digital-label {
+    font-size: 8px;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+.digital-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(12px, 1.8vw, 16px);
+    font-weight: 700;
+}
+
+/* ============================================
+   INDICATOR PANELS
+   ============================================ */
+.indicator-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.indicator {
+    background: rgba(0, 20, 40, 0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 3px;
+    text-align: center;
+    font-size: 7px;
+    opacity: 0.3;
+    transition: all 0.3s;
+}
+
+.indicator.active {
+    opacity: 1;
+    border-color: var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.indicator.warning {
+    opacity: 1;
+    border-color: var(--neon-orange);
+    background: rgba(255, 102, 0, 0.2);
+    color: var(--neon-orange);
+    animation: blink 1s infinite;
+}
+
+.indicator.danger {
+    opacity: 1;
+    border-color: var(--neon-pink);
+    background: rgba(255, 0, 85, 0.2);
+    color: var(--neon-pink);
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.indicator-icon {
+    font-size: 14px;
+    display: block;
+}
+
+/* ============================================
+   MINI GAUGES
+   ============================================ */
+.mini-gauge {
+    background: rgba(0, 20, 40, 0.6);
+    border: 1px solid var(--border);
+    padding: 8px;
+    margin-top: auto;
+}
+
+.mini-gauge-label {
+    font-size: 8px;
+    opacity: 0.5;
+}
+
+.mini-gauge-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 700;
+    margin: 3px 0;
+}
+
+.mini-gauge-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+
+.mini-gauge-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+/* ============================================
+   CENTER PANEL
+   ============================================ */
+.center-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    clip-path: polygon(
+        20px 0, calc(100% - 20px) 0,
+        100% 20px, 100% calc(100% - 20px),
+        calc(100% - 20px) 100%, 20px 100%,
+        0 calc(100% - 20px), 0 20px
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+/* ============================================
+   GEAR SECTION
+   ============================================ */
+.gear-section {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.gear-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 2vw, 15px);
+}
+
+.gear-item {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 700;
+    opacity: 0.2;
+    transition: all 0.3s;
+}
+
+.gear-item.active {
+    opacity: 1;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 20px var(--neon-cyan);
+    transform: scale(1.3);
+}
+
+.drive-mode {
+    margin-top: 10px;
+}
+
+.mode-btn {
+    padding: 4px 12px;
+    margin: 0 3px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: rgba(255,255,255,0.5);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.mode-btn:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.mode-btn.active {
+    background: var(--neon-cyan);
+    color: #000;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* ============================================
+   CENTER DISPLAY
+   ============================================ */
+.center-display {
+    flex: 1;
+    margin: 10px;
+    background: rgba(0, 10, 20, 0.9);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.display-header {
+    padding: 8px 12px;
+    background: rgba(0, 243, 255, 0.1);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.display-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+    min-height: 0;
+}
+
+.display-widget {
+    background: rgba(0, 30, 60, 0.5);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.widget-label {
+    font-size: 8px;
+    opacity: 0.5;
+}
+
+.widget-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 700;
+}
+
+.widget-unit {
+    font-size: 9px;
+    opacity: 0.7;
+}
+
+.widget-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    margin-top: 5px;
+}
+
+.widget-bar-fill {
+    height: 100%;
+    transition: width 0.3s;
+    box-shadow: 0 0 8px currentColor;
+}
+
+/* ============================================
+   G-FORCE WIDGET
+   ============================================ */
+.gforce-widget {
+    grid-column: span 2;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 15px;
+}
+
+.gforce-meter {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    position: relative;
+    background: radial-gradient(circle, rgba(0,20,40,0.8) 0%, rgba(0,10,20,0.9) 100%);
+    flex-shrink: 0;
+}
+
+.gforce-grid::before,
+.gforce-grid::after {
+    content: '';
+    position: absolute;
+    background: rgba(0, 243, 255, 0.3);
+}
+
+.gforce-grid::before {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+}
+
+.gforce-grid::after {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+}
+
+.gforce-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--neon-pink);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px var(--neon-pink);
+    transition: all 0.1s;
+}
+
+.gforce-readings {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.gforce-reading {
+    text-align: center;
+}
+
+.gforce-reading .label {
+    font-size: 8px;
+    opacity: 0.5;
+}
+
+.gforce-reading .value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+}
+
+/* ============================================
+   SYSTEM CONSOLE
+   ============================================ */
+.system-console {
+    margin: 0 10px 10px;
+    background: rgba(0, 10, 20, 0.9);
+    border: 1px solid var(--border);
+    padding: 8px;
+    height: 60px;
+    overflow: hidden;
+    font-family: monospace;
+    font-size: 9px;
+    color: var(--neon-green);
+    line-height: 1.6;
+}
+
+/* ============================================
+   TURN SIGNALS
+   ============================================ */
+.turn-signals {
+    position: absolute;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 50;
+}
+
+.turn-signal {
+    width: 0;
+    height: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    opacity: 0.1;
+}
+
+.turn-left {
+    border-right: 25px solid var(--neon-green);
+}
+
+.turn-right {
+    border-left: 25px solid var(--neon-green);
+}
+
+.turn-signal.active {
+    opacity: 1;
+    animation: blink 0.5s infinite;
+}
+
+/* ============================================
+   BOTTOM BAR
+   ============================================ */
+.bottom-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    padding: 10px 15px;
+    background: var(--glass-bg);
+    border: 1px solid var(--border);
+}
+
+.bottom-stat {
+    text-align: center;
+    padding: 8px;
+    background: rgba(0, 20, 40, 0.5);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.bottom-stat-label {
+    font-size: 8px;
+    opacity: 0.5;
+}
+
+.bottom-stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(11px, 1.5vw, 14px);
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+/* ============================================
+   GLITCH EFFECT
+   ============================================ */
+.glitch {
+    animation: glitchAnim 0.3s infinite;
+}
+
+@keyframes glitchAnim {
+    0% { transform: translate(0); filter: hue-rotate(0deg); }
+    20% { transform: translate(-2px, 2px); filter: hue-rotate(90deg); }
+    40% { transform: translate(-2px, -2px); filter: hue-rotate(180deg); }
+    60% { transform: translate(2px, 2px); filter: hue-rotate(270deg); }
+    80% { transform: translate(2px, -2px); filter: hue-rotate(360deg); }
+    100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .center-panel {
+        grid-column: span 2;
+        order: -1;
+    }
+    
+    .bottom-bar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .center-panel {
+        grid-column: span 1;
+    }
+    
+    .top-info {
+        display: none;
+    }
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Drive HUD - Futuristic Car Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+      <div class="bg-container">
+        <div class="bg-grid"></div>
+        <div class="bg-radial"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <!-- Sound Control -->
+    <div class="sound-indicator" id="soundToggle" title="Toggle Sound">
+        <div class="sound-bars">
+            <div class="sound-bar"></div>
+            <div class="sound-bar"></div>
+            <div class="sound-bar"></div>
+            <div class="sound-bar"></div>
+            <div class="sound-bar"></div>
+        </div>
+        <span id="soundLabel">SOUND ON</span>
+    </div>
+
+    <!-- ============================================
+         START SCREEN
+         ============================================ -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-logo">QUANTUM DRIVE</div>
+        <div class="start-subtitle">NEURAL INTERFACE v4.2.1</div>
+        
+        <div class="start-container">
+            <div class="start-ring start-ring-1"></div>
+            <div class="start-ring start-ring-2"></div>
+            <div class="start-ring start-ring-3"></div>
+            <div class="start-ring start-ring-4"></div>
+            <button class="start-btn" id="startBtn">
+                <span class="start-btn-icon">⏻</span>
+                <span>IGNITE</span>
+            </button>
+        </div>
+
+        <div class="start-hint">PRESS TO INITIALIZE SYSTEM</div>
+    </div>
+
+    <!-- ============================================
+         DASHBOARD
+         ============================================ -->
+    <div class="dashboard-wrapper" id="dashboard">
+        
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="brand-logo">QUANTUM DRIVE</div>
+            <div class="top-info">
+                <div class="info-item">
+                    <span class="info-label">Time</span>
+                    <span class="info-value" id="clock">00:00:00</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date</span>
+                    <span class="info-value" id="date">2025.01.01</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status</span>
+                    <span class="info-value" id="sysStatus" style="color: var(--neon-green)">ONLINE</span>
+                </div>
+            </div>
+            <button class="shutdown-btn" id="shutdownBtn">⏻ SHUTDOWN</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Left Panel - Tachometer -->
+            <div class="gauge-panel left-panel">
+                <div class="main-gauge">
+                    <div class="gauge-ring gauge-outer-ring"></div>
+                    <div class="gauge-ring gauge-tick-ring" id="rpmTicks"></div>
+                    <div class="gauge-ring gauge-scale" id="rpmScale"></div>
+                    <div class="gauge-ring gauge-arc gauge-arc-bg"></div>
+                    <div class="gauge-ring gauge-arc" id="rpmArc"></div>
+                    <div class="gauge-needle" id="rpmNeedle"></div>
+                    <div class="gauge-center">
+                        <span class="gauge-value" id="rpmValue" style="color: var(--neon-cyan)">0</span>
+                        <span class="gauge-unit">RPM×1K</span>
+                    </div>
+                </div>
+
+                <div class="digital-readouts">
+                    <div class="digital-box">
+                        <div class="digital-label">BOOST</div>
+                        <div class="digital-value" id="boostValue" style="color: var(--neon-green)">0.0</div>
+                    </div>
+                    <div class="digital-box">
+                        <div class="digital-label">TORQUE</div>
+                        <div class="digital-value" id="torqueValue" style="color: var(--neon-orange)">0</div>
+                    </div>
+                </div>
+
+                <div class="indicator-panel">
+                    <div class="indicator" id="ind-abs"><span class="indicator-icon">⚡</span>ABS</div>
+                    <div class="indicator" id="ind-tcs"><span class="indicator-icon">◎</span>TCS</div>
+                    <div class="indicator" id="ind-esc"><span class="indicator-icon">↺</span>ESC</div>
+                    <div class="indicator" id="ind-4wd"><span class="indicator-icon">✦</span>AWD</div>
+                    <div class="indicator" id="ind-brake"><span class="indicator-icon">●</span>BRK</div>
+                    <div class="indicator" id="ind-park"><span class="indicator-icon">P</span>PARK</div>
+                    <div class="indicator" id="ind-cruise"><span class="indicator-icon">⊕</span>CRS</div>
+                    <div class="indicator" id="ind-sport"><span class="indicator-icon">S</span>SPRT</div>
+                </div>
+
+                <div class="mini-gauge">
+                    <div class="mini-gauge-label">TURBO PSI</div>
+                    <div class="mini-gauge-value" style="color: var(--neon-purple)" id="turboValue">0</div>
+                    <div class="mini-gauge-bar">
+                        <div class="mini-gauge-fill" id="turboBar" style="width: 0%; background: var(--neon-purple);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel -->
+            <div class="center-panel">
+                <div class="turn-signals">
+                    <div class="turn-signal turn-left" id="turnLeft"></div>
+                    <div class="turn-signal turn-right" id="turnRight"></div>
+                </div>
+
+                <div class="gear-section">
+                    <div class="gear-display">
+                        <span class="gear-item" id="gearP">P</span>
+                        <span class="gear-item" id="gearR">R</span>
+                        <span class="gear-item" id="gearN">N</span>
+                        <span class="gear-item active" id="gearD">D</span>
+                        <span class="gear-item" id="gear1">1</span>
+                        <span class="gear-item" id="gear2">2</span>
+                        <span class="gear-item" id="gear3">3</span>
+                    </div>
+                    <div class="drive-mode">
+                        <button class="mode-btn" id="modeEco">ECO</button>
+                        <button class="mode-btn active" id="modeNormal">NORMAL</button>
+                        <button class="mode-btn" id="modeSport">SPORT</button>
+                        <button class="mode-btn" id="modeTrack">TRACK</button>
+                    </div>
+                </div>
+
+                <div class="center-display">
+                    <div class="display-header">
+                        <span>SYSTEM MONITOR</span>
+                        <span id="displayTime">--:--</span>
+                    </div>
+                    <div class="display-content">
+                        <div class="display-widget">
+                            <div class="widget-label">RANGE</div>
+                            <div class="widget-value" id="rangeValue">342</div>
+                            <div class="widget-unit">MILES</div>
+                        </div>
+                        <div class="display-widget">
+                            <div class="widget-label">AVG MPG</div>
+                            <div class="widget-value" id="avgMpg">28.5</div>
+                            <div class="widget-unit">MPG</div>
+                        </div>
+                        <div class="display-widget">
+                            <div class="widget-label">BATTERY</div>
+                            <div class="widget-value" id="batteryValue">98%</div>
+                            <div class="widget-bar"><div class="widget-bar-fill" id="batteryBar" style="width: 98%; background: var(--neon-cyan);"></div></div>
+                        </div>
+                        <div class="display-widget">
+                            <div class="widget-label">FUEL</div>
+                            <div class="widget-value" id="fuelValue">75%</div>
+                            <div class="widget-bar"><div class="widget-bar-fill" id="fuelBar" style="width: 75%; background: var(--neon-green);"></div></div>
+                        </div>
+                        <div class="display-widget gforce-widget">
+                            <div class="gforce-meter">
+                                <div class="gforce-grid"></div>
+                                <div class="gforce-dot" id="gforceDot"></div>
+                            </div>
+                            <div class="gforce-readings">
+                                <div class="gforce-reading">
+                                    <div class="label">LAT-G</div>
+                                    <div class="value" id="gforceLat">0.00</div>
+                                </div>
+                                <div class="gforce-reading">
+                                    <div class="label">LONG-G</div>
+                                    <div class="value" id="gforceLong">0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="system-console" id="console">
+                    > QUANTUM DRIVE OS v4.2.1<br>
+                    > ALL SYSTEMS NOMINAL<br>
+                    > READY TO DRIVE
+                </div>
+            </div>
+
+            <!-- Right Panel - Speedometer -->
+            <div class="gauge-panel right-panel">
+                <div class="main-gauge">
+                    <div class="gauge-ring gauge-outer-ring"></div>
+                    <div class="gauge-ring gauge-tick-ring" id="speedTicks" style="animation-direction: reverse;"></div>
+                    <div class="gauge-ring gauge-scale" id="speedScale"></div>
+                    <div class="gauge-ring gauge-arc gauge-arc-bg speed-arc-bg"></div>
+                    <div class="gauge-ring gauge-arc" id="speedArc"></div>
+                    <div class="gauge-needle" id="speedNeedle"></div>
+                    <div class="gauge-center">
+                        <span class="gauge-value" id="speedValue" style="color: var(--neon-pink)">0</span>
+                        <span class="gauge-unit">MPH</span>
+                    </div>
+                </div>
+
+                <div class="digital-readouts">
+                    <div class="digital-box">
+                        <div class="digital-label">POWER</div>
+                        <div class="digital-value" id="powerValue" style="color: var(--neon-pink)">0</div>
+                    </div>
+                    <div class="digital-box">
+                        <div class="digital-label">TEMP</div>
+                        <div class="digital-value" id="tempValue" style="color: var(--neon-orange)">72°</div>
+                    </div>
+                </div>
+
+                <div class="indicator-panel">
+                    <div class="indicator" id="ind-engine"><span class="indicator-icon">⚙</span>ENG</div>
+                    <div class="indicator" id="ind-oil"><span class="indicator-icon">💧</span>OIL</div>
+                    <div class="indicator" id="ind-battery"><span class="indicator-icon">🔋</span>BAT</div>
+                    <div class="indicator" id="ind-airbag"><span class="indicator-icon">◯</span>SRS</div>
+                    <div class="indicator" id="ind-door"><span class="indicator-icon">▯</span>DOOR</div>
+                    <div class="indicator" id="ind-belt"><span class="indicator-icon">⊂</span>BELT</div>
+                    <div class="indicator active" id="ind-light"><span class="indicator-icon">☀</span>LGT</div>
+                    <div class="indicator" id="ind-high"><span class="indicator-icon">⚡</span>HIGH</div>
+                </div>
+
+                <div class="mini-gauge">
+                    <div class="mini-gauge-label">ENGINE TEMP</div>
+                    <div class="mini-gauge-value" id="engineTempValue" style="color: var(--neon-orange)">72°C</div>
+                    <div class="mini-gauge-bar">
+                        <div class="mini-gauge-fill" id="engineTempBar" style="width: 45%; background: var(--neon-orange);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-bar">
+            <div class="bottom-stat">
+                <div class="bottom-stat-label">VOLTAGE</div>
+                <div class="bottom-stat-value" id="voltage" style="color: var(--neon-green)">14.2V</div>
+            </div>
+            <div class="bottom-stat">
+                <div class="bottom-stat-label">TRIP</div>
+                <div class="bottom-stat-value" id="tripA">0.0</div>
+            </div>
+            <div class="bottom-stat">
+                <div class="bottom-stat-label">ODOMETER</div>
+                <div class="bottom-stat-value" id="odometer">12,458</div>
+            </div>
+            <div class="bottom-stat">
+                <div class="bottom-stat-label">TIRE PSI</div>
+                <div class="bottom-stat-value" id="tirePressure">OK</div>
+            </div>
+            <div class="bottom-stat">
+                <div class="bottom-stat-label">OIL LIFE</div>
+                <div class="bottom-stat-value" id="oilLife">87%</div>
+            </div>
+            <div class="bottom-stat">
+                <div class="bottom-stat-label">THROTTLE</div>
+                <div class="bottom-stat-value" id="throttle">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/RGBELoader.js'></script>
+    <script id="rendered-js" >
+class EngineSound {
+  constructor() {
+    this.audioContext = null;
+    this.masterGain = null;
+    this.isPlaying = false;
+    this.isMuted = false;
+    this.oscillators = [];
+    this.noiseNode = null;
+    this.lfo = null;
+    this.lfoGain = null;
+    this.currentRpm = 800;
+  }
+
+  init() {
+    if (this.audioContext) return;
+
+    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    this.masterGain = this.audioContext.createGain();
+    this.masterGain.gain.value = 0.3;
+    this.masterGain.connect(this.audioContext.destination);
+  }
+
+  // Create noise buffer for engine texture
+  createNoiseBuffer() {
+    const bufferSize = this.audioContext.sampleRate * 2;
+    const buffer = this.audioContext.createBuffer(1, bufferSize, this.audioContext.sampleRate);
+    const output = buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = Math.random() * 2 - 1;
+    }
+
+    return buffer;
+  }
+
+  // Play ignition/starter sound
+  playIgnition() {
+    if (this.isMuted) return;
+    this.init();
+
+    const now = this.audioContext.currentTime;
+
+    // Starter motor whine
+    const starterOsc = this.audioContext.createOscillator();
+    const starterGain = this.audioContext.createGain();
+    starterOsc.type = 'sawtooth';
+    starterOsc.frequency.setValueAtTime(80, now);
+    starterOsc.frequency.exponentialRampToValueAtTime(200, now + 0.3);
+    starterOsc.frequency.exponentialRampToValueAtTime(150, now + 0.6);
+    starterOsc.frequency.exponentialRampToValueAtTime(300, now + 1.0);
+    starterGain.gain.setValueAtTime(0, now);
+    starterGain.gain.linearRampToValueAtTime(0.15, now + 0.1);
+    starterGain.gain.linearRampToValueAtTime(0.1, now + 0.5);
+    starterGain.gain.linearRampToValueAtTime(0.2, now + 0.8);
+    starterGain.gain.linearRampToValueAtTime(0, now + 1.2);
+    starterOsc.connect(starterGain);
+    starterGain.connect(this.masterGain);
+    starterOsc.start(now);
+    starterOsc.stop(now + 1.5);
+
+    // Click sound
+    const clickOsc = this.audioContext.createOscillator();
+    const clickGain = this.audioContext.createGain();
+    clickOsc.type = 'square';
+    clickOsc.frequency.value = 1000;
+    clickGain.gain.setValueAtTime(0.3, now);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    clickOsc.connect(clickGain);
+    clickGain.connect(this.masterGain);
+    clickOsc.start(now);
+    clickOsc.stop(now + 0.1);
+
+    // Cranking noise
+    const noiseBuffer = this.createNoiseBuffer();
+    const noiseSource = this.audioContext.createBufferSource();
+    const noiseFilter = this.audioContext.createBiquadFilter();
+    const noiseGain = this.audioContext.createGain();
+
+    noiseSource.buffer = noiseBuffer;
+    noiseFilter.type = 'lowpass';
+    noiseFilter.frequency.setValueAtTime(500, now);
+    noiseFilter.frequency.linearRampToValueAtTime(2000, now + 1.0);
+    noiseGain.gain.setValueAtTime(0, now);
+    noiseGain.gain.linearRampToValueAtTime(0.1, now + 0.2);
+    noiseGain.gain.linearRampToValueAtTime(0.05, now + 0.8);
+    noiseGain.gain.linearRampToValueAtTime(0, now + 1.3);
+
+    noiseSource.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(this.masterGain);
+    noiseSource.start(now);
+    noiseSource.stop(now + 1.5);
+
+    // Engine catch/start sound
+    const catchOsc = this.audioContext.createOscillator();
+    const catchOsc2 = this.audioContext.createOscillator();
+    const catchGain = this.audioContext.createGain();
+
+    catchOsc.type = 'sawtooth';
+    catchOsc.frequency.setValueAtTime(60, now + 1.0);
+    catchOsc.frequency.exponentialRampToValueAtTime(120, now + 1.3);
+    catchOsc.frequency.exponentialRampToValueAtTime(80, now + 1.8);
+
+    catchOsc2.type = 'triangle';
+    catchOsc2.frequency.setValueAtTime(30, now + 1.0);
+    catchOsc2.frequency.exponentialRampToValueAtTime(60, now + 1.3);
+    catchOsc2.frequency.exponentialRampToValueAtTime(40, now + 1.8);
+
+    catchGain.gain.setValueAtTime(0, now + 1.0);
+    catchGain.gain.linearRampToValueAtTime(0.25, now + 1.15);
+    catchGain.gain.linearRampToValueAtTime(0.15, now + 1.5);
+    catchGain.gain.linearRampToValueAtTime(0.1, now + 2.0);
+
+    catchOsc.connect(catchGain);
+    catchOsc2.connect(catchGain);
+    catchGain.connect(this.masterGain);
+
+    catchOsc.start(now + 1.0);
+    catchOsc2.start(now + 1.0);
+    catchOsc.stop(now + 2.5);
+    catchOsc2.stop(now + 2.5);
+
+    // Revving burst
+    for (let i = 0; i < 3; i++) {
+      const revOsc = this.audioContext.createOscillator();
+      const revGain = this.audioContext.createGain();
+      const startTime = now + 1.8 + i * 0.15;
+
+      revOsc.type = 'sawtooth';
+      revOsc.frequency.setValueAtTime(80 + i * 20, startTime);
+      revOsc.frequency.exponentialRampToValueAtTime(150 + i * 30, startTime + 0.1);
+      revOsc.frequency.exponentialRampToValueAtTime(60, startTime + 0.3);
+
+      revGain.gain.setValueAtTime(0.08, startTime);
+      revGain.gain.linearRampToValueAtTime(0.12, startTime + 0.1);
+      revGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.4);
+
+      revOsc.connect(revGain);
+      revGain.connect(this.masterGain);
+      revOsc.start(startTime);
+      revOsc.stop(startTime + 0.5);
+    }
+  }
+
+  // Start engine idle sound
+  startIdle() {
+    if (this.isMuted || this.isPlaying) return;
+    this.init();
+    this.isPlaying = true;
+
+    // Base frequency for idle (~800 RPM)
+    const baseFreq = 30;
+
+    // Main engine oscillators
+    // Oscillator 1: Fundamental frequency
+    const osc1 = this.audioContext.createOscillator();
+    const gain1 = this.audioContext.createGain();
+    osc1.type = 'sawtooth';
+    osc1.frequency.value = baseFreq;
+    gain1.gain.value = 0.08;
+    osc1.connect(gain1);
+    gain1.connect(this.masterGain);
+
+    // Oscillator 2: Sub bass
+    const osc2 = this.audioContext.createOscillator();
+    const gain2 = this.audioContext.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.value = baseFreq / 2;
+    gain2.gain.value = 0.12;
+    osc2.connect(gain2);
+    gain2.connect(this.masterGain);
+
+    // Oscillator 3: Harmonic
+    const osc3 = this.audioContext.createOscillator();
+    const gain3 = this.audioContext.createGain();
+    osc3.type = 'sawtooth';
+    osc3.frequency.value = baseFreq * 2;
+    gain3.gain.value = 0.04;
+    osc3.connect(gain3);
+    gain3.connect(this.masterGain);
+
+    // Oscillator 4: Higher harmonic for texture
+    const osc4 = this.audioContext.createOscillator();
+    const gain4 = this.audioContext.createGain();
+    osc4.type = 'square';
+    osc4.frequency.value = baseFreq * 4;
+    gain4.gain.value = 0.02;
+    osc4.connect(gain4);
+    gain4.connect(this.masterGain);
+
+    // Low frequency oscillator for engine "wobble"
+    const lfo = this.audioContext.createOscillator();
+    const lfoGain = this.audioContext.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.5;
+    lfoGain.gain.value = 3;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc1.frequency);
+    lfoGain.connect(osc2.frequency);
+
+    // Noise for engine texture
+    const noiseBuffer = this.createNoiseBuffer();
+    const noiseSource = this.audioContext.createBufferSource();
+    const noiseFilter = this.audioContext.createBiquadFilter();
+    const noiseGain = this.audioContext.createGain();
+
+    noiseSource.buffer = noiseBuffer;
+    noiseSource.loop = true;
+    noiseFilter.type = 'bandpass';
+    noiseFilter.frequency.value = 200;
+    noiseFilter.Q.value = 1;
+    noiseGain.gain.value = 0.02;
+
+    noiseSource.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(this.masterGain);
+
+    // Start all oscillators
+    const now = this.audioContext.currentTime;
+    osc1.start(now);
+    osc2.start(now);
+    osc3.start(now);
+    osc4.start(now);
+    lfo.start(now);
+    noiseSource.start(now);
+
+    // Store references
+    this.oscillators = [
+    { osc: osc1, gain: gain1, baseFreq: baseFreq },
+    { osc: osc2, gain: gain2, baseFreq: baseFreq / 2 },
+    { osc: osc3, gain: gain3, baseFreq: baseFreq * 2 },
+    { osc: osc4, gain: gain4, baseFreq: baseFreq * 4 }];
+
+    this.lfo = lfo;
+    this.lfoGain = lfoGain;
+    this.noiseNode = { source: noiseSource, filter: noiseFilter, gain: noiseGain };
+  }
+
+  // Update engine sound based on RPM
+  updateRpm(rpm) {
+    if (!this.isPlaying || this.isMuted) return;
+
+    this.currentRpm = rpm;
+    const rpmFactor = rpm / 800; // 800 is idle RPM
+
+    this.oscillators.forEach((item, index) => {
+      // Update frequency based on RPM
+      const newFreq = item.baseFreq * rpmFactor;
+      item.osc.frequency.setTargetAtTime(newFreq, this.audioContext.currentTime, 0.1);
+
+      // Adjust volume based on RPM
+      const baseGain = [0.08, 0.12, 0.04, 0.02][index];
+      const rpmGain = baseGain * (0.7 + rpmFactor * 0.5);
+      item.gain.gain.setTargetAtTime(Math.min(rpmGain, 0.25), this.audioContext.currentTime, 0.1);
+    });
+
+    // Update LFO speed based on RPM
+    if (this.lfo) {
+      const lfoFreq = 0.3 + rpmFactor * 0.5;
+      this.lfo.frequency.setTargetAtTime(lfoFreq, this.audioContext.currentTime, 0.1);
+    }
+
+    // Update noise based on RPM
+    if (this.noiseNode) {
+      const noiseFreq = 150 + rpmFactor * 300;
+      const noiseGain = 0.01 + rpmFactor * 0.03;
+      this.noiseNode.filter.frequency.setTargetAtTime(noiseFreq, this.audioContext.currentTime, 0.1);
+      this.noiseNode.gain.gain.setTargetAtTime(noiseGain, this.audioContext.currentTime, 0.1);
+    }
+  }
+
+  // Stop engine sound
+  stop() {
+    if (!this.isPlaying) return;
+
+    const now = this.audioContext.currentTime;
+
+    // Fade out
+    this.oscillators.forEach(item => {
+      item.gain.gain.setTargetAtTime(0, now, 0.3);
+      item.osc.stop(now + 1);
+    });
+
+    if (this.lfo) {
+      this.lfo.stop(now + 1);
+    }
+
+    if (this.noiseNode) {
+      this.noiseNode.gain.gain.setTargetAtTime(0, now, 0.3);
+      this.noiseNode.source.stop(now + 1);
+    }
+
+    // Play shutdown sound
+    this.playShutdown();
+
+    this.isPlaying = false;
+    this.oscillators = [];
+    this.noiseNode = null;
+  }
+
+  // Shutdown sound
+  playShutdown() {
+    if (this.isMuted) return;
+
+    const now = this.audioContext.currentTime;
+
+    // Engine wind down
+    const shutdownOsc = this.audioContext.createOscillator();
+    const shutdownGain = this.audioContext.createGain();
+
+    shutdownOsc.type = 'sawtooth';
+    shutdownOsc.frequency.setValueAtTime(60, now);
+    shutdownOsc.frequency.exponentialRampToValueAtTime(20, now + 1.5);
+
+    shutdownGain.gain.setValueAtTime(0.15, now);
+    shutdownGain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+
+    shutdownOsc.connect(shutdownGain);
+    shutdownGain.connect(this.masterGain);
+    shutdownOsc.start(now);
+    shutdownOsc.stop(now + 2);
+
+    // Click off
+    const clickOsc = this.audioContext.createOscillator();
+    const clickGain = this.audioContext.createGain();
+    clickOsc.type = 'square';
+    clickOsc.frequency.value = 800;
+    clickGain.gain.setValueAtTime(0.2, now + 0.5);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+    clickOsc.connect(clickGain);
+    clickGain.connect(this.masterGain);
+    clickOsc.start(now + 0.5);
+    clickOsc.stop(now + 0.6);
+  }
+
+  // Toggle mute
+  toggleMute() {
+    this.isMuted = !this.isMuted;
+    if (this.masterGain) {
+      this.masterGain.gain.value = this.isMuted ? 0 : 0.3;
+    }
+    return this.isMuted;
+  }}
+
+
+
+// ============================================
+// DASHBOARD APPLICATION
+// ============================================
+class Dashboard {
+  constructor() {
+    // Elements
+    this.startScreen = document.getElementById('startScreen');
+    this.startBtn = document.getElementById('startBtn');
+    this.dashboard = document.getElementById('dashboard');
+    this.shutdownBtn = document.getElementById('shutdownBtn');
+    this.consoleEl = document.getElementById('console');
+    this.soundToggle = document.getElementById('soundToggle');
+    this.soundLabel = document.getElementById('soundLabel');
+
+    // Gauges
+    this.rpmNeedle = document.getElementById('rpmNeedle');
+    this.rpmArc = document.getElementById('rpmArc');
+    this.rpmValue = document.getElementById('rpmValue');
+    this.speedNeedle = document.getElementById('speedNeedle');
+    this.speedArc = document.getElementById('speedArc');
+    this.speedValue = document.getElementById('speedValue');
+
+    // Engine sound
+    this.engineSound = new EngineSound();
+
+    // State
+    this.isRunning = false;
+    this.currentRpm = 0;
+    this.currentSpeed = 0;
+    this.simInterval = null;
+
+    // Initialize
+    this.init();
+  }
+
+  init() {
+    this.generateTicks();
+    this.generateScaleNumbers();
+    this.bindEvents();
+    this.startClock();
+  }
+
+  // Generate tick marks for gauges
+  generateTicks() {
+    const rpmTicks = document.getElementById('rpmTicks');
+    const speedTicks = document.getElementById('speedTicks');
+
+    for (let i = 0; i <= 27; i++) {
+      const tick = document.createElement('div');
+      tick.className = 'gauge-tick' + (i % 3 === 0 ? ' major' : '');
+      tick.style.transform = `rotate(${-135 + i * 10}deg)`;
+      rpmTicks.appendChild(tick.cloneNode());
+      speedTicks.appendChild(tick.cloneNode());
+    }
+  }
+
+  // Generate scale numbers for gauges
+  generateScaleNumbers() {
+    const rpmScale = document.getElementById('rpmScale');
+    const speedScale = document.getElementById('speedScale');
+
+    for (let i = 0; i <= 9; i++) {
+      const angle = -135 + i * 30;
+      const rad = (angle - 90) * Math.PI / 180;
+      const x = 50 + 40 * Math.cos(rad);
+      const y = 50 + 40 * Math.sin(rad);
+
+      const numRpm = document.createElement('div');
+      numRpm.className = 'gauge-number';
+      numRpm.style.left = x + '%';
+      numRpm.style.top = y + '%';
+      numRpm.textContent = i;
+      rpmScale.appendChild(numRpm);
+
+      const numSpeed = document.createElement('div');
+      numSpeed.className = 'gauge-number';
+      numSpeed.style.left = x + '%';
+      numSpeed.style.top = y + '%';
+      numSpeed.textContent = i * 30;
+      speedScale.appendChild(numSpeed);
+    }
+  }
+
+  // Bind event listeners
+  bindEvents() {
+    this.startBtn.addEventListener('click', () => this.startSystem());
+    this.shutdownBtn.addEventListener('click', () => this.shutdownSystem());
+
+    this.soundToggle.addEventListener('click', () => {
+      const muted = this.engineSound.toggleMute();
+      this.soundToggle.classList.toggle('muted', muted);
+      this.soundLabel.textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+    });
+
+    // Mode buttons
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  }
+
+  // Start clock updates
+  startClock() {
+    const updateClock = () => {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString();
+      document.getElementById('displayTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('date').textContent = now.toLocaleDateString('en-CA');
+    };
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+
+  // Console log
+  log(msg) {
+    this.consoleEl.innerHTML += `> ${msg}<br>`;
+    this.consoleEl.scrollTop = this.consoleEl.scrollHeight;
+  }
+
+  // Update gauge display
+  updateGauge(needle, arc, value, displayEl, max, color) {
+    const pct = Math.min(value / max, 1);
+    const deg = -135 + pct * 270;
+    const arcDeg = pct * 270;
+
+    needle.style.transform = `rotate(${deg}deg)`;
+    arc.style.background = `conic-gradient(from 225deg, ${color} ${arcDeg}deg, transparent ${arcDeg}deg)`;
+    displayEl.textContent = Math.round(value);
+  }
+
+  // Set active gear
+  setGear(gear) {
+    ['P', 'R', 'N', 'D', '1', '2', '3'].forEach(g => {
+      const el = document.getElementById('gear' + g);
+      if (el) el.classList.remove('active');
+    });
+    const activeGear = document.getElementById('gear' + gear);
+    if (activeGear) activeGear.classList.add('active');
+  }
+
+  // Start the system
+  startSystem() {
+    this.isRunning = true;
+    this.startBtn.classList.add('active');
+
+    // Play ignition sound
+    this.engineSound.playIgnition();
+
+    // Glitch effect
+    this.startScreen.classList.add('glitch');
+
+    setTimeout(() => {
+      this.startScreen.classList.remove('glitch');
+      this.startScreen.classList.add('hidden');
+      this.dashboard.classList.add('active');
+
+      // Start engine idle sound after ignition completes
+      setTimeout(() => {
+        this.engineSound.startIdle();
+        this.startDrivingSimulation();
+      }, 1500);
+
+    }, 800);
+  }
+
+  // Shutdown the system
+  shutdownSystem() {
+    this.isRunning = false;
+    clearInterval(this.simInterval);
+
+    // Stop engine sound
+    this.engineSound.stop();
+
+    this.dashboard.classList.add('glitch');
+
+    setTimeout(() => {
+      this.dashboard.classList.remove('glitch');
+      this.dashboard.classList.remove('active');
+      this.startScreen.classList.remove('hidden');
+      this.startBtn.classList.remove('active');
+
+      // Reset gauges
+      this.updateGauge(this.rpmNeedle, this.rpmArc, 0, this.rpmValue, 9000, 'var(--neon-cyan)');
+      this.updateGauge(this.speedNeedle, this.speedArc, 0, this.speedValue, 260, 'var(--neon-pink)');
+    }, 500);
+  }
+
+  // Start driving simulation
+  startDrivingSimulation() {
+    let time = 0;
+
+    // Initial sweep
+    let sweepProgress = 0;
+    const sweepInterval = setInterval(() => {
+      sweepProgress += 0.05;
+
+      if (sweepProgress <= 1) {
+        const rpm = sweepProgress * 9000;
+        this.updateGauge(this.rpmNeedle, this.rpmArc, rpm, this.rpmValue, 9000, 'var(--neon-cyan)');
+        this.updateGauge(this.speedNeedle, this.speedArc, sweepProgress * 260, this.speedValue, 260, 'var(--neon-pink)');
+        this.engineSound.updateRpm(rpm);
+      } else if (sweepProgress <= 2) {
+        const down = 2 - sweepProgress;
+        const rpm = down * 9000;
+        this.updateGauge(this.rpmNeedle, this.rpmArc, rpm, this.rpmValue, 9000, 'var(--neon-cyan)');
+        this.updateGauge(this.speedNeedle, this.speedArc, down * 260, this.speedValue, 260, 'var(--neon-pink)');
+        this.engineSound.updateRpm(Math.max(rpm, 800));
+      } else {
+        clearInterval(sweepInterval);
+        this.currentRpm = 800;
+        this.engineSound.updateRpm(800);
+
+        // Start normal simulation
+        this.simInterval = setInterval(() => {
+          if (!this.isRunning) return;
+          time += 0.1;
+
+          const speedWave = Math.sin(time * 0.3) * 40 + 60;
+          const rpmWave = speedWave * 50 + 1000;
+
+          const targetSpeed = Math.max(0, speedWave + (Math.random() - 0.5) * 10);
+          const targetRpm = Math.max(800, rpmWave + (Math.random() - 0.5) * 200);
+
+          this.currentSpeed += (targetSpeed - this.currentSpeed) * 0.1;
+          this.currentRpm += (targetRpm - this.currentRpm) * 0.1;
+
+          this.updateGauge(this.rpmNeedle, this.rpmArc, this.currentRpm, this.rpmValue, 9000, 'var(--neon-cyan)');
+          this.updateGauge(this.speedNeedle, this.speedArc, this.currentSpeed, this.speedValue, 260, 'var(--neon-pink)');
+
+          // Update engine sound with current RPM
+          this.engineSound.updateRpm(this.currentRpm);
+
+          // Update displays
+          this.updateDisplays(time);
+
+        }, 100);
+      }
+    }, 30);
+  }
+
+  // Update all dashboard displays
+  updateDisplays(time) {
+    const boost = Math.max(0, (this.currentRpm - 3000) / 200);
+
+    document.getElementById('boostValue').textContent = boost.toFixed(1);
+    document.getElementById('torqueValue').textContent = Math.round(this.currentRpm * 0.05);
+    document.getElementById('turboValue').textContent = Math.round(boost * 3);
+    document.getElementById('turboBar').style.width = Math.min(boost * 10, 100) + '%';
+    document.getElementById('powerValue').textContent = Math.round(this.currentRpm * 0.08);
+    document.getElementById('throttle').textContent = Math.round((this.currentRpm - 800) / 80) + '%';
+
+    // G-force
+    const lat = (Math.sin(time * 2) * 0.3).toFixed(2);
+    const long = (Math.cos(time * 1.5) * 0.2).toFixed(2);
+    document.getElementById('gforceLat').textContent = lat;
+    document.getElementById('gforceLong').textContent = long;
+    document.getElementById('gforceDot').style.transform = `translate(calc(-50% + ${lat * 20}px), calc(-50% + ${-long * 20}px))`;
+
+    // Gear selection based on speed
+    if (this.currentSpeed < 20) this.setGear('1');else
+    if (this.currentSpeed < 40) this.setGear('2');else
+    if (this.currentSpeed < 60) this.setGear('3');else
+    this.setGear('D');
+  }}
+
+
+
+// ============================================
+// INITIALIZE APPLICATION
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+  new Dashboard();
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

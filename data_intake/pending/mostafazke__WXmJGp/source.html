@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Pure css Camera</title>
+
+    <link rel="canonical" href="https://codepen.io/mostafazke/pen/WXmJGp">
+  
+  
+  
+  
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    transition: all .5s ease-in-out
+}
+body {
+    height: 100vh;
+    background-color: #212a3e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center
+}
+h1 {
+    margin-bottom: 15%;
+    color: #fff
+}
+a#img {
+	color: #ff0;
+	text-decorition: none;
+	font-size: 16px;
+	display: none
+}
+.camera {
+    position: relative;
+    background: #373631;
+    background: -moz-linear-gradient(left, #373631 0%, #d0d1cc 3%, #b5b4b4 5%, #b5b4af 5%, #b5b4af 95%, #b5b4b4 95%, #d0d1cc 97%, #373631 100%);
+    background: -webkit-linear-gradient(left, #605C57 0%, #d0d1cc 3%, #b5b4b4 5%, #b5b4af 5%, #b5b4af 95%, #b5b4b4 95%, #d0d1cc 97%, #373631 100%);
+    background: linear-gradient(to right, #373631 0%, #d0d1cc 3%, #b5b4b4 5%, #b5b4af 5%, #b5b4af 95%, #b5b4b4 95%, #d0d1cc 97%, #373631 100%);
+    filter: progid: DXImageTransform.Microsoft.gradient( startColorstr='#373631', endColorstr='#373631', GradientType=1);
+    width: 500px;
+    height: 250px;
+    border-radius: 10px
+}
+
+.overlay {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    right: 0;
+    bottom: 25px;
+    background: #373631;
+    background: linear-gradient(to right, #141414 0%, #3a3c3b 3%, #292929 5%, #3c3c3c 5%, #3c3c3c 95%, #292929 95%, #3a3c3b 97%, #141414 100%);
+    padding: 0 25px;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    color: rgba(0, 0, 0, 0.46);
+    user-select: none;
+    cursor: default;
+
+}
+
+.lens {
+    position: absolute;
+    height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    background: #010103;
+    background: -moz-radial-gradient( center, ellipse cover, #010103 29%, #524a46 30%, #524a46 30%, #0c2126 37%, #0c2126 38%, #0c2126 38%, #22202d 44%, #22202d 45%, #3a475b 46%, #1a343b 49%, #2e2e2f 54%, #171918 55%, #171918 55%, #212224 63%, #212224 63%, #767877 64%, #37383a 74%);
+    background: -webkit-radial-gradient(center, ellipse cover, #010103 29%, #524a46 30%, #524a46 30%, #0c2126 37%, #0c2126 38%, #0c2126 38%, #22202d 44%, #22202d 45%, #3a475b 46%, #1a343b 49%, #2e2e2f 54%, #171918 55%, #171918 55%, #212224 63%, #212224 63%, #767877 64%, #37383a 74%);
+    background: radial-gradient(ellipse at center, #010103 29%, #524a46 30%, #524a46 30%, #0c2126 37%, #0c2126 38%, #0c2126 38%, #22202d 44%, #22202d 45%, #3a475b 46%, #1a343b 49%, #2e2e2f 54%, #171918 55%, #171918 55%, #212224 63%, #212224 63%, #767877 64%, #37383a 74%);
+    filter: progid: DXImageTransform.Microsoft.gradient( startColorstr='#010103', endColorstr='#37383a', GradientType=1);
+    top: 30%;
+    right: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.lens:before {
+    position: absolute;
+	top: 30px;
+	left: 30px;
+    content: '';
+    width: 60px;
+    height: 60px;
+    background: #3a475b;
+    border-radius: 50%;
+}
+
+.lens:after {
+    content: '';
+    width: 35px;
+    height: 35px;
+    background: #000;
+    border-radius: 50%;
+    z-index: 5;
+}
+.active .lens:after {
+    animation: lens .5s ease-in-out 2s
+}
+.btn {
+    position: absolute;
+    height: 0px;
+    width: 40px;
+    border-top: 5px dotted #D0D1CC;
+    border-bottom: 5px dotted #D0D1CC;
+    line-height: 10px;
+    border-radius: 8px 8px 0 0;
+    background-color: #B5B4AF;
+    transform: translateY(-10px);
+    left: 15%;
+    z-index: 1;
+    cursor: pointer
+}
+.active .btn {
+    z-index: -1;
+    animation: btn 1.5s ease-in-out
+}
+.flash {
+    position: absolute;
+    height: 40px;
+    width: 40px;
+    border-radius: 8px;
+    background-color: #111;
+    top: 10px;
+    right: 55%;
+}
+.active .flash {
+    animation: flash 1.3s ease-in-out 1.7s    
+}
+@keyframes flash {
+    50% {
+        background: #fff
+
+    }
+}
+
+@keyframes btn {
+    50% {
+       transform: translateY(-5px);
+    }
+}
+
+@keyframes lens {
+    40% {
+        transform: scale(.4);
+    }
+    90% {
+        transform: scale(1.2);
+    }
+}
+@media(max-width: 500px) {
+
+    .camera {
+        width: 350px;
+    }
+}
+@media(max-width: 360px) {
+        h1 {
+        font-size: 22px
+    }
+    .camera {
+        width: 300px;
+    }
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div class="container">
+       		<h1>Smile To The Camera :)</h1>
+           <div class="camera">
+              <div class="overlay">============================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================</div>
+               <div class="lens">
+               </div>
+               <a id="btn" class="btn">
+
+               </a>
+               <div class="flash">
+
+                   </div>
+           </div>
+	<a id="img" href="https://images.pexels.com/photos/50582/selfie-monkey-self-portrait-macaca-nigra-50582.jpeg?w=940&h=650&dpr=2&auto=compress&cs=tinysrgb" target="_blank">get your photo</a>
+       </div>
+  
+    <script id="rendered-js" >
+var btn = document.getElementById('btn');
+btn.addEventListener("click", function () {
+  var $this = this;
+  $this.parentElement.classList.add("active");
+
+  setTimeout(function () {
+    document.getElementById("img").style.display = "block";$this.parentElement.classList.remove("active");}, 3200);
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

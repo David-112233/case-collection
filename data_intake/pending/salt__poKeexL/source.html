@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>3D CSS Chess Board</title>
+
+    <link rel="canonical" href="https://codepen.io/salt/pen/poKeexL">
+  
+  
+  
+  
+<style>
+@property --spin {
+  initial-value: 0deg;
+  inherits: true;
+  syntax: '<angle>';
+}
+/* @property syntax not yet supported in safari */
+
+* {
+  transform-style: preserve-3d;
+}
+
+:root {
+  --mouseX: 0;
+  --mouseY: 0;
+  --mouseXDeg: calc(var(--mouseX) * 360deg);
+  --mouseYDeg: calc(var(--mouseY) * 360deg);
+}
+
+body {
+  font-size: 1.5rem;
+  perspective: 200vh;
+  height: 100vh;
+  margin: 0;
+}
+
+pre.chess {
+  --spin: 0;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(8, 3ch);
+  grid-template-rows: repeat(8, 3ch);
+  width: 24ch;
+  animation: 4s linear 0s infinite running spin;
+  transform: rotateX(60deg) rotateZ(var(--spin));
+/*   transition: all 0.2s linear; */
+
+}
+
+body:hover pre.chess {
+  transform: rotateX(60deg) rotateZ(calc(var(--mouseXDeg) - 180deg));
+}
+
+div.black {
+  background-image: repeating-linear-gradient(45deg, black, black 25%, transparent 25%, transparent 75%, black 75%, black 100%), repeating-linear-gradient(45deg, black, black 25%, transparent 25%, transparent 75%, black 75%, black 100%);
+  background-size: 4px 4px, 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+div.white {
+  background-color: transparent;
+}
+
+div.black, div.white {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  place-content: center;
+
+}
+
+div.black > div, div.white > div {
+/*     animation: 4s linear 0s infinite running spin; */
+  place-items: center;
+  place-content: center;
+  transform: rotateX(-90deg)  translate3d(0,-0.5ch,-1ch);
+/*   transition: all 0.5s linear; */
+  transform-origin: bottom;
+}
+
+@keyframes spin {
+  from {
+    --spin: 0deg;
+  }
+  to {
+    --spin: 360deg;
+  }
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <pre class="chess"></pre>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js'></script>
+    <script id="rendered-js" type="module">
+import { Chess } from "https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js";
+
+const chess = new Chess();
+
+// unicode chess pieces
+const uniPieces = {
+  'w': {
+    'k': '♔',
+    'q': '♕',
+    'r': '♖',
+    'b': '♗',
+    'n': '♘',
+    'p': '♙' },
+
+  'b': {
+    'k': '♚',
+    'q': '♛',
+    'r': '♜',
+    'b': '♝',
+    'n': '♞',
+    'p': '♟' } };
+
+
+
+// window.addEventListener('DOMContentLoaded', evt=>init())
+
+const squares = buildBoard();
+const pieces = makePieces();
+setPieces();
+
+function init() {
+  const chess = new Chess();
+  buildBoard();
+}
+
+function buildBoard() {
+  let boardEl = document.querySelector('pre.chess');
+  let squareEls = {};
+  for (let rank = 8; rank >= 1; rank--) {if (window.CP.shouldStopExecution(0)) break;
+    for (let file = 8; file >= 1; file--) {if (window.CP.shouldStopExecution(1)) break;
+      let squareEl = document.createElement('div');
+      let place = `${String.fromCharCode(96 + file)}${rank}`;
+      squareEl.classList.add((rank + file) % 2 ? 'black' : 'white');
+      squareEl.dataset.square = `${String.fromCharCode(96 + file)}${rank}`;
+      boardEl.appendChild(squareEl);
+      squareEls[place] = squareEl;
+    }window.CP.exitedLoop(1);
+  }window.CP.exitedLoop(0);
+  console.log(chess.board());
+
+  return squareEls;
+  // return chess.board().map((line, i)=>
+  //   line.map((square, j)=>
+  //     square ? pieces[square.color][square.type] : (i+j)%2 ? '□' : '■'
+  //   )
+  // )
+
+}
+
+function makePieces() {
+  return chess.board().flat().filter(piece => piece != null).map(piece => {
+    let pieceEl = document.createElement('div');
+    pieceEl.textContent = uniPieces[piece.color][piece.type];
+    pieceEl.setAttribute('draggable', true);
+    return {
+      el: pieceEl,
+      pos: piece.square };
+
+  });
+}
+
+function setPieces() {
+  for (const place in pieces) {
+    let piece = pieces[place];
+    squares[piece.pos].appendChild(piece.el);
+  }
+}
+
+function flipBoard() {
+  return [...document.querySelectorAll('pre.chess div.black, pre.chess div.white')];
+}
+
+// function placeBoard(boardArr) {
+//   let preEl = document.querySelector('pre.chess')
+//   document.body.appendChild(preEl)
+//   preEl.innerHTML = ''
+//   boardArr.forEach(line=>{
+//     line.forEach(square=>{
+//       preEl.innerHTML += square
+//     })
+//     preEl.innerHTML += '\n'
+//   })
+// }
+
+const rootEl = document.querySelector(':root');
+window.addEventListener('mousemove', evt => {
+  rootEl.style.setProperty('--mouseX', evt.clientX / window.innerWidth);
+  rootEl.style.setProperty('--mouseY', evt.clientY / window.innerHeight);
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

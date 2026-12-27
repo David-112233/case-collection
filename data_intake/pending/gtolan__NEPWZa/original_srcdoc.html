@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>css perspective 3d</title>
+
+    <link rel="canonical" href="https://codepen.io/gtolan/pen/NEPWZa">
+  
+  
+  
+  
+<style>
+/* /!\ You need to add vendor prefixes in order to render the CSS properly (or simply use http://leaverou.github.io/prefixfree/) /!\ */ #tridiv {
+  perspective: 29px;
+  position: absolute;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-size: 100%;
+}
+#tridiv.change-perspective{
+  perspective: 279px;
+}
+.face {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 1);
+}
+.scene, .shape, .face, .face-wrapper, .cr {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.scene {
+  width: 80em;
+  height: 80em;
+  top: 50%;
+  left: 50%;
+  margin: -40em 0 0 -40em;
+}
+.shape {
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 50%;
+}
+.face, .face-wrapper {
+  overflow: hidden;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+  /* hidden by default, prevent blinking and other weird rendering glitchs */
+}
+.face {
+  background-size: 100% 100%!important;
+  background-position: center;
+}
+.face-wrapper .face {
+  left: 100%;
+  width: 100%;
+  height: 100%
+}
+.photon-shader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%
+}
+.side {
+  left: 50%;
+}
+.cr, .cr .side {
+  height: 100%;
+}
+[class*="cuboid"] .ft, [class*="cuboid"] .bk {
+  width: 100%;
+  height: 100%;
+}
+[class*="cuboid"] .bk {
+  left: 100%;
+}
+[class*="cuboid"] .rt {
+  transform: rotateY(-90deg) translateX(-50%);
+}
+[class*="cuboid"] .lt {
+  transform: rotateY(90deg) translateX(-50%);
+}
+[class*="cuboid"] .tp {
+  transform: rotateX(90deg) translateY(-50%);
+}
+[class*="cuboid"] .bm {
+  transform: rotateX(-90deg) translateY(-50%);
+}
+[class*="cuboid"] .lt {
+  left: 100%;
+}
+[class*="cuboid"] .bm {
+  top: 100%;
+}
+/* .cub-1 styles */
+.cub-1 {
+  transform:translate3D(0em, 0em, 0em) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  opacity:1;
+  width:25.5em;
+  height:0.625em;
+  margin:-0.3125em 0 0 -12.75em;
+}
+.cub-1 .ft {
+  transform:translateZ(10.5em);
+}
+.cub-1 .bk {
+  transform:translateZ(-10.5em) rotateY(180deg);
+}
+.cub-1 .rt, .cub-1 .lt {
+  width:21em;
+  height:0.625em;
+}
+.cub-1 .tp, .cub-1 .bm {
+  width:25.5em;
+  height:21em;
+}
+.cub-1 .face {
+  background-color:#FFFFFF;
+      background-color: #505050;
+}
+/* .cub-2 styles */
+.cub-2 {
+  transform:translate3D(0em, -5.875em, -10.0625em) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  opacity:1;
+  width:25.5em;
+  height:12.375em;
+  margin:-6.1875em 0 0 -12.75em;
+}
+.cub-2 .ft {
+  transform:translateZ(0.4375em);
+}
+.cub-2 .bk {
+  transform:translateZ(-0.4375em) rotateY(180deg);
+}
+.cub-2 .rt, .cub-2 .lt {
+  width:0.875em;
+  height:12.375em;
+}
+.cub-2 .tp, .cub-2 .bm {
+  width:25.5em;
+  height:0.875em;
+}
+.cub-2 .face {
+  background-color:#FFFFFF;
+  background-color: #5d5757;
+}
+/* .cub-3 styles */
+.cub-3 {
+  transform:translate3D(0em, -5.875em, 10.25em) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  opacity:1;
+  width:25.375em;
+  height:12.25em;
+  margin:-6.125em 0 0 -12.6875em;
+}
+.cub-3 .ft {
+  transform:translateZ(0.3125em);
+}
+.cub-3 .bk {
+  transform:translateZ(-0.3125em) rotateY(180deg);
+}
+.cub-3 .rt, .cub-3 .lt {
+  width:0.625em;
+  height:12.25em;
+}
+.cub-3 .tp, .cub-3 .bm {
+  width:25.375em;
+  height:0.625em;
+}
+.cub-3 .face {
+  background-color:#FFFFFF;
+  background-color: #3e3b3b;
+}
+/* .cub-4 styles */
+.cub-4 {
+  transform:translate3D(-12.25em, -5.9375em, 0.125em) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  opacity:1;
+  width:0.875em;
+  height:12.25em;
+  margin:-6.125em 0 0 -0.4375em;
+}
+.cub-4 .ft {
+  transform:translateZ(10.3125em);
+}
+.cub-4 .bk {
+  transform:translateZ(-10.3125em) rotateY(180deg);
+}
+.cub-4 .rt, .cub-4 .lt {
+  width:20.625em;
+  height:12.25em;
+}
+.cub-4 .tp, .cub-4 .bm {
+  width:0.875em;
+  height:20.625em;
+}
+.cub-4 .face {
+  background-color:#FFFFFF;
+      background-color: #312d2d;
+}
+body{
+  margin:0px;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div id="tridiv">
+  <div class="scene" style="-webkit-transform:rotateX(-20deg) rotateY(-91deg); -moz-transform:rotateX(-20deg) rotateY(-91deg); -ms-transform:rotateX(-20deg) rotateY(-91deg); transform:rotateX(-20deg) rotateY(-91deg); ">
+    <div class="shape cuboid-1 cub-1">
+      <div class="face ft"></div>
+      <div class="face bk"></div>
+      <div class="face rt"></div>
+      <div class="face lt"></div>
+      <div class="face bm"></div>
+      <div class="face tp"></div>
+    </div>
+    <div class="shape cuboid-2 cub-2">
+      <div class="face ft"></div>
+      <div class="face bk"></div>
+      <div class="face rt"></div>
+      <div class="face lt"></div>
+      <div class="face bm"></div>
+      <div class="face tp"></div>
+    </div>
+    <div class="shape cuboid-3 cub-3">
+      <div class="face ft"></div>
+      <div class="face bk"></div>
+      <div class="face rt"></div>
+      <div class="face lt"></div>
+      <div class="face bm"></div>
+      <div class="face tp"></div>
+    </div>
+    <div class="shape cuboid-4 cub-4">
+      <div class="face ft"></div>
+      <div class="face bk"></div>
+      <div class="face rt"></div>
+      <div class="face lt"></div>
+      <div class="face bm"></div>
+      <div class="face tp"></div>
+    </div>
+  </div>
+</div>
+  
+    <script id="rendered-js" >
+var t = document.getElementById('tridiv');
+function togglePers() {
+  t.classList.toggle('change-perspective');
+}
+
+t.addEventListener('click', togglePers, false);
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

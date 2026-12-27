@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Interactive DJ Booth with Vinyl Turntables, Mixer, and Customizable Controls 🎧✨ #CodePenChallenge: A Range of Choices</title>
+
+    <link rel="canonical" href="https://codepen.io/Avoloch/pen/azbvQev">
+  
+  
+  
+  
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #111;
+	color: #fff;
+	font-family: "Arial", sans-serif;
+	overflow: hidden;
+	perspective: 1000px;
+}
+
+.dj-booth {
+	width: 1400px; /* 1200'den 1400'e çıkardık */
+	height: 600px;
+	background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+	border-radius: 20px;
+	padding: 30px;
+	display: flex;
+	gap: 20px;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+	transform: rotateX(10deg);
+}
+
+.turntable {
+	width: 400px;
+	height: 100%;
+	background: #222;
+	border-radius: 15px;
+	padding: 20px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.platter {
+	width: 300px;
+	height: 300px;
+	background: #111;
+	border-radius: 50%;
+	position: relative;
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.vinyl {
+	width: 290px;
+	height: 290px;
+	background: linear-gradient(45deg, #333, #222);
+	border-radius: 50%;
+	position: absolute;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	animation: spin 2s linear infinite;
+}
+
+.vinyl::after {
+	content: "";
+	width: 100px;
+	height: 100px;
+	background: #444;
+	border-radius: 50%;
+	border: 20px solid #333;
+}
+
+.vinyl::before {
+	content: "";
+	position: absolute;
+	width: 280px;
+	height: 280px;
+	border-radius: 50%;
+	background: repeating-radial-gradient(
+		circle at center,
+		#333,
+		#333 1px,
+		#222 1px,
+		#222 4px
+	);
+}
+
+.mixer {
+	width: 360px;
+	height: 100%;
+	background: #333;
+	border-radius: 15px;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.fader-group {
+	display: flex;
+	justify-content: space-around;
+	height: 200px;
+}
+
+.fader {
+	width: 60px;
+	height: 100%;
+	background: #222;
+	border-radius: 10px;
+	position: relative;
+	padding: 10px;
+}
+
+.fader-track {
+	width: 10px;
+	height: 160px;
+	background: #444;
+	border-radius: 5px;
+	margin: 0 auto;
+	position: relative;
+}
+
+.fader-handle {
+	width: 30px;
+	height: 20px;
+	background: #ddd;
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	border-radius: 5px;
+	cursor: pointer;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.display {
+	height: 80px;
+	background: #000;
+	border-radius: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-family: "Digital", monospace;
+	font-size: 1.5rem;
+	color: #0f0;
+	text-shadow: 0 0 5px #0f0;
+}
+
+.led {
+	width: 10px;
+	height: 10px;
+	background: #f00;
+	border-radius: 50%;
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	box-shadow: 0 0 10px #f00;
+	animation: blink 1s infinite;
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
+
+.speed-display {
+	margin-top: 20px;
+	font-size: 0.9rem;
+	color: #0f0;
+}
+
+.controls {
+	margin-top: 20px;
+	display: flex;
+	gap: 10px;
+}
+
+.control-button {
+	padding: 5px 10px;
+	background: #444;
+	border: none;
+	border-radius: 5px;
+	color: #fff;
+	cursor: pointer;
+}
+
+.control-button:hover {
+	background: #555;
+}
+
+.volume-meter {
+	position: absolute;
+	right: 20px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	background: #222;
+	padding: 10px;
+	border-radius: 5px;
+}
+
+.volume-meter-label {
+	text-align: center;
+	margin-top: 5px;
+	font-size: 12px;
+	color: #888;
+}
+
+.led-light {
+	width: 15px;
+	height: 15px;
+	background: #0f0;
+	border-radius: 50%;
+	opacity: 0.1;
+	transition: opacity 0.3s;
+	border: 1px solid #0a0;
+}
+
+.fader-label {
+	position: absolute;
+	bottom: -25px;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 12px;
+	color: #888;
+}
+
+.knob-group {
+	display: flex;
+	justify-content: space-around;
+	padding: 20px;
+}
+
+.knob-container {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.knob {
+	width: 60px;
+	height: 60px;
+	background: linear-gradient(45deg, #666, #444);
+	border-radius: 50%;
+	position: relative;
+	cursor: pointer;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.knob::after {
+	content: "";
+	position: absolute;
+	width: 4px;
+	height: 20px;
+	background: #fff;
+	top: 5px;
+	left: 50%;
+	transform: translateX(-50%);
+	border-radius: 2px;
+}
+
+.knob-label {
+	margin-top: 25px;
+	font-size: 12px;
+	color: #888;
+	white-space: nowrap;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div class="dj-booth">
+	<div class="turntable">
+		<div class="led"></div>
+		<div class="platter">
+			<div class="vinyl" id="leftVinyl"></div>
+		</div>
+		<div class="speed-display">Speed: 1.0x</div>
+	</div>
+
+	<div class="mixer">
+		<div class="display">DJ CODEPEN</div>
+		<div class="volume-meter">
+			<div class="led-light" id="led10"></div>
+			<div class="led-light" id="led9"></div>
+			<div class="led-light" id="led8"></div>
+			<div class="led-light" id="led7"></div>
+			<div class="led-light" id="led6"></div>
+			<div class="led-light" id="led5"></div>
+			<div class="led-light" id="led4"></div>
+			<div class="led-light" id="led3"></div>
+			<div class="led-light" id="led2"></div>
+			<div class="led-light" id="led1"></div>
+			<div class="volume-meter-label">VOLUME</div>
+		</div>
+
+		<div class="fader-group">
+			<div class="fader">
+				<div class="fader-track">
+					<div class="fader-handle" data-control="speedL" style="top: 70px;"></div>
+				</div>
+				<div class="fader-label">SPEED L</div>
+			</div>
+			<div class="fader">
+				<div class="fader-track">
+					<div class="fader-handle" data-control="mix" style="top: 70px;"></div>
+				</div>
+				<div class="fader-label">MIX</div>
+			</div>
+			<div class="fader">
+				<div class="fader-track">
+					<div class="fader-handle" data-control="speedR" style="top: 70px;"></div>
+				</div>
+				<div class="fader-label">SPEED R</div>
+			</div>
+		</div>
+
+		<div class="knob-group">
+			<div class="knob-container">
+				<div class="knob" data-control="volume"></div>
+				<div class="knob-label">VOLUME</div>
+			</div>
+			<div class="knob-container">
+				<div class="knob" data-control="bass"></div>
+				<div class="knob-label">BASS</div>
+			</div>
+			<div class="knob-container">
+				<div class="knob" data-control="treble"></div>
+				<div class="knob-label">TREBLE</div>
+			</div>
+			<div class="knob-container">
+				<div class="knob" data-control="echo"></div>
+				<div class="knob-label">ECHO</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="turntable">
+		<div class="led"></div>
+		<div class="platter">
+			<div class="vinyl" id="rightVinyl"></div>
+		</div>
+		<div class="speed-display">Speed: 1.0x</div>
+	</div>
+</div>
+  <script src='https://orcunsipahi.net/coffee.js'></script>
+    <script id="rendered-js" >
+// Fader controls
+document.querySelectorAll(".fader-handle").forEach(handle => {
+  let isDragging = false;
+  let startY, startTop;
+
+  handle.addEventListener("mousedown", e => {
+    isDragging = true;
+    startY = e.clientY;
+    startTop = parseInt(handle.style.top || "70");
+    document.body.style.cursor = "grabbing";
+  });
+
+  document.addEventListener("mousemove", e => {
+    if (!isDragging) return;
+
+    const deltaY = e.clientY - startY;
+    let newTop = startTop + deltaY;
+    newTop = Math.max(0, Math.min(newTop, 140));
+    handle.style.top = `${newTop}px`;
+
+    const control = handle.dataset.control;
+    if (control === "speedL" || control === "speedR") {
+      const speed = 3 - newTop / 140 * 2;
+      const vinyl = document.getElementById(
+      control === "speedL" ? "leftVinyl" : "rightVinyl");
+
+      vinyl.style.animationDuration = `${3 / speed}s`;
+
+      // Speed display
+      const display = vinyl.closest(".turntable").querySelector(".speed-display");
+      display.textContent = `Speed: ${speed.toFixed(1)}x`;
+    }
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+    document.body.style.cursor = "default";
+  });
+});
+
+// Volume meter control
+const leds = Array.from(document.querySelectorAll(".led-light")).reverse();
+
+function updateVolumeMeter(rotation) {
+  const volume = (rotation + 150) / 300 * 100;
+
+  // Led Brightness
+  leds.forEach((led, index) => {
+    const ledThreshold = (index + 1) * 10;
+    const ledBrightness = Math.min(
+    1,
+    Math.max(0, (volume - (ledThreshold - 10)) / 10));
+
+    led.style.opacity = 0.1 + ledBrightness * 0.9;
+  });
+}
+
+// Knob control
+document.querySelectorAll(".knob").forEach(knob => {
+  let rotation = 0;
+  let isDragging = false;
+  let startAngle;
+
+  knob.addEventListener("mousedown", e => {
+    isDragging = true;
+    const rect = knob.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    startAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+  });
+
+  document.addEventListener("mousemove", e => {
+    if (!isDragging) return;
+    const rect = knob.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const currentAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+    const angleDiff = currentAngle - startAngle;
+
+    rotation += angleDiff * (180 / Math.PI);
+    rotation = Math.min(150, Math.max(-150, rotation));
+
+    // Sadece knob'un içindeki after elementini döndürüyoruz
+    knob.style.transform = `rotate(${rotation}deg)`;
+
+    if (knob.dataset.control === "volume") {
+      updateVolumeMeter(rotation);
+    }
+
+    startAngle = currentAngle;
+  });
+
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+  });
+});
+
+// Turn speed control
+const vinyls = document.querySelectorAll(".vinyl");
+document.querySelectorAll(".control-button").forEach(button => {
+  button.addEventListener("click", e => {
+    const speed = e.target.textContent;
+    const turntable = e.target.closest(".turntable");
+    const speedDisplay = turntable.querySelector(".speed-display");
+    const vinyl = turntable.querySelector(".vinyl");
+
+    speedDisplay.textContent = `${speed} RPM`;
+    vinyl.style.animationDuration = speed === "33" ? "2s" : "1.5s";
+  });
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

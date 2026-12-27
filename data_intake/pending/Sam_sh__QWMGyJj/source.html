@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>SynthWave</title>
+
+    <link rel="canonical" href="https://codepen.io/Sam_sh/pen/QWMGyJj">
+  
+  
+  
+  
+<style>
+@import url(//db.onlinewebfonts.com/c/c86f6e311c62f1ee74affa41d9c3686f?family=Streamster);
+@font-face{
+    font-family: "Streamster";
+    src: url("//db.onlinewebfonts.com/t/c86f6e311c62f1ee74affa41d9c3686f.woff") format("woff"),
+    url("//db.onlinewebfonts.com/t/c86f6e311c62f1ee74affa41d9c3686f.woff2") format("woff2");
+}
+*{
+    margin: auto;
+    padding: 0;
+    cursor: default;
+}
+body{
+    width: 100vw;
+    height: 100vh;
+    background: #09090e;
+    overflow: hidden;
+}
+#neon{
+    width: 50vw;
+    height: 18vw;
+    max-height: 60vh;
+    color: #fff;
+    text-align: center;
+    font-family: streamster;
+    font-size: 10vw;
+    text-shadow:
+    0 0 8px #fff,
+    0 0 24px #fff,
+    0 0 32px #f80022,
+    0 0 40px #f80022;
+    position: absolute;
+    inset: 0;
+    transform: rotate(-8deg);
+    z-index: 100;
+}
+span:nth-child(1){
+    animation: neon 1.7s infinite alternate;
+}
+span:nth-child(2){
+    animation: neon 1.7s infinite alternate-reverse;
+}
+@keyframes neon{
+    0%, 18%, 22%, 26%, 58%, 62%, 100%{
+        text-shadow:
+        0 0 8px #fff,
+        0 0 24px #fff,
+        0 0 32px #f80022,
+        0 0 40px #f80022;
+    }
+    20%, 24%, 60%{        
+        text-shadow: none;
+    }    
+}
+#neon::before{
+    content: "{";
+    position: absolute;
+    inset: 1vw 0 0 6vw;
+    transform: rotate(3deg);
+}
+#grid{
+    width: 180%;
+    height: 100%;
+    background: #8000804d;
+    display: grid;
+    grid-template: repeat(16,1fr) / repeat(40,1fr);
+    position: absolute;
+    inset: 0 0 -23% -40%;
+    transform: perspective(60vh) rotateX(75deg) translateY(-6.25vh);
+    animation: gridz .8s infinite linear;
+}
+@keyframes gridz{
+    100%{
+      transform: perspective(60vh) rotateX(75deg) translateY(6.25vh);
+    }
+}
+#grid div{
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    filter: blur(1px);
+}
+#top{
+    width: 100%;
+    height: 55%;
+    background: linear-gradient(
+        #0D0221 0%,
+        #45125e 40%,
+        #A22561 80%,
+        #FF3864 100%
+    );
+    box-shadow:
+    0 0 100px purple,
+    0 0 200px purple;
+}
+.stars{
+    width: 1px;
+    height: 1px;
+    background: #fff;
+    position: absolute;
+}
+#sun{
+    width: 40vw;
+    max-width: 40vh;
+    height: 40vw;
+    max-height: 40vh;
+    background: linear-gradient(
+        #FF3864 0%,
+        #f80 100%
+    );
+    box-shadow:
+    inset 0 0 20px #800080,
+    0 0 120px #800080,
+    0 35vh 400px #add8e64d;
+    border-radius: 50%;
+    position: absolute;
+    inset: auto 0 55vh 0;
+    overflow: hidden;
+    z-index: 10;
+}
+.sun{
+    height: 0;
+    width: 100%;
+    position: absolute;
+    inset: 5vh 0 auto 0;
+    transform: translateY(6vh);
+    animation: sunset 6s linear infinite;
+}
+@keyframes sunset{
+    0%,5%{
+        background: #45125e;
+        opacity: 0;
+    }
+    10%{
+        opacity: 1;
+    }
+    70%{
+        background: #A22561;
+    }
+    100%{
+        height: 4vh;
+        background: #E03263;
+        transform: translateY(40vh);
+    }
+}
+#mountain::before{
+    content: "";
+    width: 100vw;
+    height: 4px;
+    background: #fff;
+    box-shadow:
+    0 0 8px #fff,
+    0 0 16px #fff,
+    0 0 24px #af62ff,
+    0 0 32px #af62ff;
+    position: absolute;
+    filter: blur(1px);
+    z-index: 20;
+}
+#mountain div{
+    background: linear-gradient(
+        #090910 40%,
+        #450547 100%
+    );
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    position: absolute;
+    z-index: 10;
+}
+#mountain div:nth-child(1){
+    width: 24vw;
+    height: 6vw;
+    max-height: 6vh;
+    inset: auto auto 45% -5%;
+}
+#mountain div:nth-child(2){
+    width: 24vw;
+    height: 8vw;
+    max-height: 8vh;
+    inset: auto auto 45% 5%;
+}
+#mountain div:nth-child(3){
+    width: 30vw;
+    height: 10vw;
+    max-height: 10vh;
+    inset: auto auto 45% 15%;
+}
+#mountain div:nth-child(4){
+    width: 30vw;
+    height: 18vw;
+    max-height: 18vh;
+    inset: auto auto 45% 30%;
+}
+#mountain div:nth-child(5){
+    width: 30vw;
+    height: 26vw;
+    max-height: 26vh;
+    inset: auto 30% 45% auto;
+}
+#mountain div:nth-child(6){
+    width: 30vw;
+    height: 10vw;
+    max-height: 10vh;
+    inset: auto 15% 45% auto;
+    z-index: 9;
+}
+#mountain div:nth-child(7){
+    width: 24vw;
+    height: 8vw;
+    max-height: 8vh;
+    inset: auto 5% 45% auto;
+    z-index: 8;
+}
+#mountain div:nth-child(8){
+    width: 24vw;
+    height: 6vw;
+    max-height: 6vh;
+    inset: auto -5% 45% auto;
+    z-index: 7;
+}
+#fscreen{
+    padding: 8px 12px;
+    background-color: transparent;
+    font-family: consolas;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    font-size: 1.2em;
+    color: #fff;
+    position: fixed;
+    inset: auto 5% 5% auto;
+    cursor: pointer;
+    transition: .2s;
+    z-index: 1001;
+}
+#fscreen:hover{
+    text-shadow:
+    0 0 8px #fff,
+    0 0 16px #fff,
+    0 0 24px #fff;
+}
+@media screen and (max-height:740px){
+    #neon{
+        width: 30vw;
+        height: 10.8vw;
+        font-size: 6vw;
+    }
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div id="neon"><span>Synth</span><span>Wave</span></div>
+<div id="grid">
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+<div id="top">
+  <div id="sun"></div>
+</div>
+<div id="mountain">
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+<button id="fscreen">Full Screen</button>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js'></script>
+    <script id="rendered-js" >
+// Stars Position
+let topp = document.getElementById("top");
+function setStars(numS) {
+  for (let i = 0; i < numS; i++) {if (window.CP.shouldStopExecution(0)) break;
+    let stars = document.createElement("div");
+    stars.setAttribute("class", "stars");
+    stars.style.left = 100 * Math.random() + "%";
+    stars.style.top = 55 * Math.random() + "%";
+    topp.appendChild(stars);
+  }window.CP.exitedLoop(0);
+}
+setStars(250);
+
+// Sun Animation
+let sunset = document.getElementById("sun");
+function synthSun(nmb) {
+  for (let i = 0; i < nmb * 2; i++) {if (window.CP.shouldStopExecution(1)) break;
+    let sunin = document.createElement("div");
+    sunin.setAttribute("class", "sun");
+    sunin.style.animationDelay = -.5 * i++ + "s";
+    sunset.appendChild(sunin);
+  }window.CP.exitedLoop(1);
+}
+synthSun(8);
+
+// Full Screen Function
+// For the "full screen" mode I used Isladjan's code from his incredible "Parallax scroll animation". (https://codepen.io/isladjan/pen/abdyPBw)
+let fullscreen;
+let scrn = document.getElementById("fscreen");
+scrn.addEventListener("click", function () {
+  if (!fullscreen) {
+    fullscreen = true;
+    document.documentElement.requestFullscreen();
+    scrn.style.textDecoration = "line-through 2px red";
+  } else
+  {
+    fullscreen = false;
+    document.exitFullscreen();
+    scrn.style.textDecoration = "none";
+  }
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>3D accordion (simple folding paper effect)</title>
+
+    <link rel="canonical" href="https://codepen.io/paweltar/pen/EyVrmm">
+  <link href='https://fonts.googleapis.com/css?family=IM+Fell+French+Canon' rel='stylesheet' type='text/css'>
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/normalize-5.0.0.min.css">
+
+  
+  
+<style>
+.screen .card .details-2, .screen .card .details-1 {
+  background-color: white;
+  position: relative;
+  height: 70px;
+  z-index: -10;
+  transition: all 0.5s ease-in-out;
+  display: flex;
+}
+
+html {
+  background-color: #202B2E;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "IM Fell French Canon";
+}
+
+body {
+  perspective: 800px;
+}
+
+body * {
+  transform-style: preserve-3d;
+}
+
+p, h1 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.screen {
+  width: 400px;
+  margin: 50px;
+  padding-top: 120px;
+  background: transparent;
+  transform: rotate3d(0, 1, 0, 0deg);
+}
+.screen .card {
+  margin: 0;
+  height: 200px;
+  transition: height 0.5s ease-in-out;
+}
+.screen .card:nth-of-type(1) .front-box {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://upload.wikimedia.org/wikipedia/commons/1/19/Brandt_Departure_from_Wilan%C3%B3w.jpg");
+  background-size: cover;
+}
+.screen .card:nth-of-type(2) .front-box {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Kawase_Z%C3%B4j%C3%B4ji.jpg/398px-Kawase_Z%C3%B4j%C3%B4ji.jpg");
+  background-size: cover;
+}
+.screen .card:nth-of-type(3) .front-box {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Albrecht_D%C3%BCrer_-_The_Large_Piece_of_Turf%2C_1503_-_Google_Art_Project.jpg/467px-Albrecht_D%C3%BCrer_-_The_Large_Piece_of_Turf%2C_1503_-_Google_Art_Project.jpg");
+  background-size: cover;
+}
+.screen .card:nth-of-type(4) .front-box {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://upload.wikimedia.org/wikipedia/commons/e/ed/Bellotto_Bridgettine_Church_and_Arsenal.jpg?1465410364618");
+  background-size: cover;
+}
+.screen .card .front-box {
+  height: 200px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.screen .card .front-box:hover {
+  cursor: pointer;
+}
+.screen .card .front-box:hover h1 {
+  border-bottom: 2px solid #D8303D;
+}
+.screen .card .front-box:hover p {
+  opacity: 1;
+}
+.screen .card .front-box h1 {
+  border-bottom: 2px solid transparent;
+  padding-bottom: 5px;
+  top: 55px;
+  left: 20px;
+  color: white;
+  z-index: 20;
+  transition: all 0.4s ease-in-out;
+}
+.screen .card .front-box p {
+  color: white;
+  font-style: italic;
+  padding-top: 10px;
+  font-weight: 400;
+  opacity: 0;
+  transition: all 0.5s ease-in-out 0.2s;
+}
+.screen .card .front-box .img-wrapper {
+  height: 200px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.screen .card .details-1 {
+  transform: rotate3d(1, 0, 0, -90deg);
+  transform-origin: top;
+  box-shadow: inset 0px -45px 52px 0px rgba(0, 0, 0, 0.75);
+}
+.screen .card .details-1 p {
+  margin: auto;
+}
+.screen .card .details-2 {
+  transform: translate3d(0, -140px, 0px) rotate3d(1, 0, 0, 90deg);
+  transform-origin: bottom;
+  box-shadow: inset 0px 0px 100px 30px rgba(0, 0, 0, 0.75);
+}
+.screen .card .details-2 p {
+  margin: auto;
+}
+
+.unfold {
+  height: 70px;
+  transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0deg) !important;
+  box-shadow: inset 0px -45px 52px -70px rgba(0, 0, 0, 0.75) !important;
+}
+
+.span {
+  height: 340px !important;
+}
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  <div class='screen'>
+  <div class='card'>
+    <div class='front-box'>
+      <h1>Departure from Wilanów</h1>
+      <p>of John III Sobieski and Marysienka</p>
+    </div>
+    <div class='details-1'>
+      <p>Józef Brandt</p>
+    </div>
+    <div class='details-2'>
+      <p>~ 1887 ~</p>
+    </div>
+  </div>
+  <div class='card'>
+    <div class='front-box'>
+      <h1>Shiba Zôjôji</h1>
+      <p>from series "12 views of Tokyo"</p>
+    </div>
+    <div class='details-1'>
+      <p>Hasui Kawase</p>
+    </div>
+    <div class='details-2'>
+      <p>~ 1925 ~</p>
+    </div>
+  </div>
+  <div class='card'>
+    <div class='front-box'>
+      <h1>Das große Rasenstück</h1>
+      <p>study of wild plants</p>
+    </div>
+    <div class='details-1'>
+      <p>Albrecht Dürer</p>
+    </div>
+    <div class='details-2'>
+      <p>~ 1503 ~</p>
+    </div>
+  </div>
+  <div class='card'>
+    <div class='front-box'>
+      <h1>Długa Street</h1>
+      <p>painted by king Stanisław August's court painter</p>
+    </div>
+    <div class='details-1'>
+      <p>Bernardo Bellotto</p>
+    </div>
+    <div class='details-2'>
+      <p>~ 1780 ~</p>
+    </div>
+  </div>
+</div>
+  <script src='https://code.jquery.com/jquery-2.2.4.min.js'></script>
+    <script id="rendered-js" >
+$(document).ready(function () {
+  $('.card').click(function () {
+    $(this).find('.details-1, .details-2').toggleClass('unfold').parents('.card').siblings().children('.details-1, .details-2').removeClass('unfold');
+    $(this).toggleClass('span').siblings('.card').removeClass('span');
+  });
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

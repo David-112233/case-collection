@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+  
+
+  <title>Playing Cards</title>
+
+    <link rel="canonical" href="https://codepen.io/studiochris/pen/BVMWNj">
+  <link href="https://fonts.googleapis.com/css?family=Comfortaa" rel="stylesheet">
+  
+  
+  
+<style>
+@font-face {
+  font-family: 'Card Suits';
+  src: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/32996/CardsuitsRegular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: Comfortaa, "Arial Narrow", Arial, 'Card Suits', sans-serif;
+  background: #eee;
+  padding: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+  position: relative;
+}
+
+h3 {
+  font-size: 2rem;
+  padding-bottom: 2rem;
+  margin-top: 0;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.5in, 1fr));
+  grid-gap: 0.125in;
+  align-items: center;
+  justify-items: center;
+}
+
+.bridge.deck {
+  grid-template-columns: repeat(auto-fill, minmax(2.25in, 1fr));
+}
+
+.card {
+  height: 3.5in;
+  width: 2.5in;
+  border-radius: 0.0625in;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  background: #fff;
+  display: grid;
+  grid-template-columns: 0.375in 1fr 0.375in;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  transition: all 250ms ease-out;
+  will-change: scale3d;
+  transform: translateZ(0);
+  border: 2px solid #fff;
+}
+
+.poker .card {
+  height: 3.5in;
+  width: 2.5in;
+}
+
+.bridge .card {
+  height: 3.5in;
+  width: 2.25in;
+}
+
+.card:hover {
+  transform: scale3d(1.25, 1.25, 1);
+  z-index: 1000;
+  box-shadow: 0 1px 32px rgba(0, 0, 0, 0.1);
+  transition: all 125ms ease-in;
+}
+
+.card:focus {
+  border-color: royalblue;
+  outline: none;
+}
+
+.card.back {
+  background-color: royalblue;
+  border: 0.125in solid #fff;
+  background-position: center center;
+  background-size: 0.5in;
+
+  /* http://www.heropatterns.com/ - Happy Intersection*/
+  background-color: #c5e3ff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='%234169e1' fill-opacity='1'%3E%3Cpath fill-rule='evenodd' d='M29.42 29.41c.36-.36.58-.85.58-1.4V0h-4v26H0v4h28c.55 0 1.05-.22 1.41-.58h.01zm0 29.18c.36.36.58.86.58 1.4V88h-4V62H0v-4h28c.56 0 1.05.22 1.41.58zm29.16 0c-.36.36-.58.85-.58 1.4V88h4V62h26v-4H60c-.55 0-1.05.22-1.41.58h-.01zM62 26V0h-4v28c0 .55.22 1.05.58 1.41.37.37.86.59 1.41.59H88v-4H62zM18 36c0-1.1.9-2 2-2h10a2 2 0 1 1 0 4H20a2 2 0 0 1-2-2zm0 16c0-1.1.9-2 2-2h10a2 2 0 1 1 0 4H20a2 2 0 0 1-2-2zm16-26a2 2 0 0 1 2-2 2 2 0 0 1 2 2v4a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-4zm16 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2v4a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-4zM34 58a2 2 0 0 1 2-2 2 2 0 0 1 2 2v4a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-4zm16 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2v4a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-4zM34 78a2 2 0 0 1 2-2 2 2 0 0 1 2 2v6a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-6zm16 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2v6a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-6zM34 4a2 2 0 0 1 2-2 2 2 0 0 1 2 2v6a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4zm16 0a2 2 0 0 1 2-2 2 2 0 0 1 2 2v6a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4zm-8 82a2 2 0 1 1 4 0v2h-4v-2zm0-68a2 2 0 1 1 4 0v10a2 2 0 1 1-4 0V18zM66 4a2 2 0 1 1 4 0v8a2 2 0 1 1-4 0V4zm0 72a2 2 0 1 1 4 0v8a2 2 0 1 1-4 0v-8zm-48 0a2 2 0 1 1 4 0v8a2 2 0 1 1-4 0v-8zm0-72a2 2 0 1 1 4 0v8a2 2 0 1 1-4 0V4zm24-4h4v2a2 2 0 1 1-4 0V0zm0 60a2 2 0 1 1 4 0v10a2 2 0 1 1-4 0V60zm14-24c0-1.1.9-2 2-2h10a2 2 0 1 1 0 4H58a2 2 0 0 1-2-2zm0 16c0-1.1.9-2 2-2h10a2 2 0 1 1 0 4H58a2 2 0 0 1-2-2zm-28-6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm8 26a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm16 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM36 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm16 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-8-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 68a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm16-34a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm16-12a2 2 0 1 0 0 4 6 6 0 1 1 0 12 2 2 0 1 0 0 4 10 10 0 1 0 0-20zm-64 0a2 2 0 1 1 0 4 6 6 0 1 0 0 12 2 2 0 1 1 0 4 10 10 0 1 1 0-20zm56-12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 48a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-48 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-48a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm24 32a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm0-4a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm36-36a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-4a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM10 44c0-1.1.9-2 2-2h8a2 2 0 1 1 0 4h-8a2 2 0 0 1-2-2zm56 0c0-1.1.9-2 2-2h8a2 2 0 1 1 0 4h-8a2 2 0 0 1-2-2zm8 24c0-1.1.9-2 2-2h8a2 2 0 1 1 0 4h-8a2 2 0 0 1-2-2zM3 68c0-1.1.9-2 2-2h8a2 2 0 1 1 0 4H5a2 2 0 0 1-2-2zm0-48c0-1.1.9-2 2-2h8a2 2 0 1 1 0 4H5a2 2 0 0 1-2-2zm71 0c0-1.1.9-2 2-2h8a2 2 0 1 1 0 4h-8a2 2 0 0 1-2-2zm6 66a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-4a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 86a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-4a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0-68A6 6 0 1 1 8 2a6 6 0 0 1 0 12zm0-4a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm36 36a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.card::before,
+.card::after {
+  font-size: 1.5rem;
+  white-space: pre;
+  text-align: center;
+  justify-content: center;
+  align-content: center;
+  padding: 0.125in 0 0;
+  line-height: 0.25in;
+}
+
+.card::before {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.card::after {
+  grid-row: 2;
+  grid-column: 3;
+  transform: rotatez(180deg);
+}
+
+.card .interior {
+  font-size: 4rem;
+  margin: 0.375in;
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 2;
+  text-align: center;
+  border: 1px solid #ddd;
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  line-height: 1;
+}
+
+.card.back .interior {
+  border: none;
+}
+
+.spades,
+.clubs,
+.joker {
+  color: black;
+}
+
+.hearts,
+.diamonds {
+  color: red;
+}
+
+.symbol::before {
+  padding: 0.0625in 0;
+}
+
+/*
+    SPADES
+*/
+
+.spades .symbol::before {
+  content: "♠\00FE0E";
+}
+
+.ace.spades::before,
+.ace.spades::after {
+  content: "A\00000a♠\00FE0E";
+}
+
+.king.spades::before,
+.king.spades::after {
+  content: "K\00000a♠\00FE0E";
+}
+
+.queen.spades::before,
+.queen.spades::after {
+  content: "Q\00000a♠\00FE0E";
+}
+
+.jack.spades::before,
+.jack.spades::after {
+  content: "J\00000a♠\00FE0E";
+}
+
+.ten.spades::before,
+.ten.spades::after {
+  content: "10\00000a♠\00FE0E";
+}
+
+.nine.spades::before,
+.nine.spades::after {
+  content: "9\00000a♠\00FE0E";
+}
+
+.eight.spades::before,
+.eight.spades::after {
+  content: "8\00000a♠\00FE0E";
+}
+
+.seven.spades::before,
+.seven.spades::after {
+  content: "7\00000a♠\00FE0E";
+}
+
+.six.spades::before,
+.six.spades::after {
+  content: "6\00000a♠\00FE0E";
+}
+
+.five.spades::before,
+.five.spades::after {
+  content: "5\00000a♠\00FE0E";
+}
+
+.four.spades::before,
+.four.spades::after {
+  content: "4\00000a♠\00FE0E";
+}
+
+.three.spades::before,
+.three.spades::after {
+  content: "3\00000a♠\00FE0E";
+}
+
+.two.spades::before,
+.two.spades::after {
+  content: "2\00000a♠\00FE0E";
+}
+
+/*
+    HEARTS
+*/
+
+.hearts .symbol::before {
+  content: "♥\00FE0E";
+}
+
+.ace.hearts::before,
+.ace.hearts::after {
+  content: "A\00000a♥\00FE0E";
+}
+
+.king.hearts::before,
+.king.hearts::after {
+  content: "K\00000a♥\00FE0E";
+}
+
+.queen.hearts::before,
+.queen.hearts::after {
+  content: "Q\00000a♥\00FE0E";
+}
+
+.jack.hearts::before,
+.jack.hearts::after {
+  content: "J\00000a♥\00FE0E";
+}
+
+.ten.hearts::before,
+.ten.hearts::after {
+  content: "10\00000a♥\00FE0E";
+}
+
+.nine.hearts::before,
+.nine.hearts::after {
+  content: "9\00000a♥\00FE0E";
+}
+
+.eight.hearts::before,
+.eight.hearts::after {
+  content: "8\00000a♥\00FE0E";
+}
+
+.seven.hearts::before,
+.seven.hearts::after {
+  content: "7\00000a♥\00FE0E";
+}
+
+.six.hearts::before,
+.six.hearts::after {
+  content: "6\00000a♥\00FE0E";
+}
+
+.five.hearts::before,
+.five.hearts::after {
+  content: "5\00000a♥\00FE0E";
+}
+
+.four.hearts::before,
+.four.hearts::after {
+  content: "4\00000a♥\00FE0E";
+}
+
+.three.hearts::before,
+.three.hearts::after {
+  content: "3\00000a♥\00FE0E";
+}
+
+.two.hearts::before,
+.two.hearts::after {
+  content: "2\00000a♥\00FE0E";
+}
+
+/*
+    CLUBS
+*/
+
+.clubs .symbol::before {
+  content: "♣\00FE0E";
+}
+
+.ace.clubs::before,
+.ace.clubs::after {
+  content: "A\00000a♣\00FE0E";
+}
+
+.king.clubs::before,
+.king.clubs::after {
+  content: "K\00000a♣\00FE0E";
+}
+
+.queen.clubs::before,
+.queen.clubs::after {
+  content: "Q\00000a♣\00FE0E";
+}
+
+.jack.clubs::before,
+.jack.clubs::after {
+  content: "J\00000a♣\00FE0E";
+}
+
+.ten.clubs::before,
+.ten.clubs::after {
+  content: "10\00000a♣\00FE0E";
+}
+
+.nine.clubs::before,
+.nine.clubs::after {
+  content: "9\00000a♣\00FE0E";
+}
+
+.eight.clubs::before,
+.eight.clubs::after {
+  content: "8\00000a♣\00FE0E";
+}
+
+.seven.clubs::before,
+.seven.clubs::after {
+  content: "7\00000a♣\00FE0E";
+}
+
+.six.clubs::before,
+.six.clubs::after {
+  content: "6\00000a♣\00FE0E";
+}
+
+.five.clubs::before,
+.five.clubs::after {
+  content: "5\00000a♣\00FE0E";
+}
+
+.four.clubs::before,
+.four.clubs::after {
+  content: "4\00000a♣\00FE0E";
+}
+
+.three.clubs::before,
+.three.clubs::after {
+  content: "3\00000a♣\00FE0E";
+}
+
+.two.clubs::before,
+.two.clubs::after {
+  content: "2\00000a♣\00FE0E";
+}
+
+/*
+    DIAMONDS
+*/
+
+.diamonds .symbol::before {
+  content: "♦\00FE0E";
+}
+
+.ace.diamonds::before,
+.ace.diamonds::after {
+  content: "A\00000a♦\00FE0E";
+}
+
+.king.diamonds::before,
+.king.diamonds::after {
+  content: "K\00000a♦\00FE0E";
+}
+
+.queen.diamonds::before,
+.queen.diamonds::after {
+  content: "Q\00000a♦\00FE0E";
+}
+
+.jack.diamonds::before,
+.jack.diamonds::after {
+  content: "J\00000a♦\00FE0E";
+}
+
+.ten.diamonds::before,
+.ten.diamonds::after {
+  content: "10\00000a♦\00FE0E";
+}
+
+.nine.diamonds::before,
+.nine.diamonds::after {
+  content: "9\00000a♦\00FE0E";
+}
+
+.eight.diamonds::before,
+.eight.diamonds::after {
+  content: "8\00000a♦\00FE0E";
+}
+
+.seven.diamonds::before,
+.seven.diamonds::after {
+  content: "7\00000a♦\00FE0E";
+}
+
+.six.diamonds::before,
+.six.diamonds::after {
+  content: "6\00000a♦\00FE0E";
+}
+
+.five.diamonds::before,
+.five.diamonds::after {
+  content: "5\00000a♦\00FE0E";
+}
+
+.four.diamonds::before,
+.four.diamonds::after {
+  content: "4\00000a♦\00FE0E";
+}
+
+.three.diamonds::before,
+.three.diamonds::after {
+  content: "3\00000a♦\00FE0E";
+}
+
+.two.diamonds::before,
+.two.diamonds::after {
+  content: "2\00000a♦\00FE0E";
+}
+
+/*
+    JOKER CARD
+*/
+
+.joker::before,
+.joker::after {
+  content: "Joker";
+  line-height: 0.375in;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  writing-mode: vertical-lr;
+}
+
+.joker::before {
+  align-self: start;
+}
+
+.joker::after {
+  align-self: end;
+}
+
+.joker .symbol::before {
+  content: "?";
+}
+
+/*
+    CARD INTERIORS
+*/
+
+.ace .symbol,
+.king .symbol,
+.queen .symbol,
+.jack .symbol,
+.joker .symbol {
+  grid-column: 2;
+}
+
+.ace .symbol {
+  font-size: 8rem;
+}
+
+.king .symbol:nth-child(2),
+.queen .symbol:nth-child(2),
+.jack .symbol:nth-child(2),
+.joker .symbol:nth-child(2) {
+  transform: rotate(180deg);
+}
+
+.king .symbol::after,
+.queen .symbol::after,
+.jack .symbol::after,
+.joker .symbol::after {
+  display: block;
+  font-size: 1rem;
+  grid-column: 1 / span 3;
+  text-transform: uppercase;
+}
+
+.king .symbol::after {
+  content: "King";
+}
+
+.queen .symbol::after {
+  content: "Queen";
+}
+
+.jack .symbol::after {
+  content: "Jack";
+}
+
+.joker .symbol::after {
+  content: "Joker";
+}
+
+.ten .symbol:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.ten .symbol:nth-child(10) {
+  grid-column: 2;
+  grid-row: 3 / span 2;
+}
+
+.ten .symbol:nth-child(2),
+.ten .symbol:nth-child(3) {
+  align-self: start;
+}
+
+.ten .symbol:nth-child(8),
+.ten .symbol:nth-child(9) {
+  align-self: end;
+}
+
+.nine .symbol:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+}
+
+.eight .symbol:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.eight .symbol:nth-child(2),
+.eight .symbol:nth-child(3) {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.eight .symbol:nth-child(4),
+.eight .symbol:nth-child(5) {
+  grid-row: 3 / span 2;
+}
+
+.eight .symbol:nth-child(6),
+.eight .symbol:nth-child(7) {
+  grid-row: 5 / span 2;
+  align-self: end;
+}
+
+.eight .symbol:nth-child(8) {
+  grid-column: 2;
+  grid-row: 4 / span 3;
+}
+
+.eight .symbol:nth-child(n + 6) {
+  transform: rotate(180deg);
+}
+
+.seven .symbol:nth-child(1) {
+  grid-column: 2;
+  grid-row: 2 / span 5;
+  align-self: start;
+}
+
+.seven .symbol:nth-child(2),
+.seven .symbol:nth-child(3) {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+
+.seven .symbol:nth-child(4),
+.seven .symbol:nth-child(5) {
+  grid-row: 3 / span 2;
+}
+
+.seven .symbol:nth-child(6),
+.seven .symbol:nth-child(7) {
+  grid-row: 5 / span 2;
+  align-self: end;
+}
+
+.symbol:nth-child(n + 6) {
+  transform: rotate(180deg);
+}
+
+.six .interior {
+  grid-auto-flow: column;
+}
+
+.six .symbol:nth-child(-n + 3) {
+  grid-column: 1;
+}
+
+.six .symbol:nth-child(n + 4) {
+  grid-column: 3;
+}
+
+.six .symbol:nth-child(1),
+.six .symbol:nth-child(4) {
+  align-self: start;
+}
+
+.six .symbol:nth-child(3),
+.six .symbol:nth-child(6) {
+  align-self: end;
+  transform: rotate(180deg);
+}
+
+.five .symbol:nth-child(1) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.five .symbol:nth-child(2),
+.five .symbol:nth-child(4) {
+  align-self: start;
+}
+
+.five .symbol:nth-child(3),
+.five .symbol:nth-child(5) {
+  grid-row: 3;
+  align-self: end;
+  transform: rotate(180deg);
+}
+
+.five .symbol:nth-child(2),
+.five .symbol:nth-child(3) {
+  grid-column: 1;
+}
+
+.five .symbol:nth-child(4),
+.five .symbol:nth-child(5) {
+  grid-column: 3;
+}
+
+.four .symbol:nth-child(1),
+.four .symbol:nth-child(3) {
+  grid-row: 1;
+  align-self: start;
+}
+
+.four .symbol:nth-child(2),
+.four .symbol:nth-child(4) {
+  grid-row: 2;
+  align-self: end;
+  transform: rotate(180deg);
+}
+
+.four .symbol:nth-child(n + 3) {
+  grid-column: 3;
+}
+
+.two .interior,
+.three .interior {
+  grid-auto-flow: column;
+}
+
+.two .symbol,
+.three .symbol {
+  grid-column: 2;
+}
+
+.two .symbol:first-child,
+.three .symbol:first-child {
+  align-self: start;
+}
+
+.two .symbol:last-child,
+.three .symbol:last-child {
+  transform: rotate(180deg);
+  align-self: end;
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <h3>Playing Cards with CSS Grid</h3>
+
+<div class="poker deck">
+    <div class="ace of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="king of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="queen of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="jack of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="ten of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="nine of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="eight of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="seven of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="six of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="five of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="four of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="three of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="two of spades card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+
+    <div class="ace of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div tabindex="0">
+        </div>
+    </div>
+    <div class="king of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="queen of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="jack of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="ten of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="nine of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="eight of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="seven of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="six of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="five of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="four of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="three of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="two of hearts card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+
+    <div class="ace of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="king of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="queen of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="jack of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="ten of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="nine of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="eight of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="seven of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="six of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="five of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="four of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="three of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="two of clubs card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+
+    <div class="ace of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="king of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="queen of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="jack of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="ten of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="nine of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="eight of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="seven of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="six of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="five of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="four of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="three of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+    <div class="two of diamonds card" tabindex="0">
+        <div class="interior">
+            <div class="symbol"></div>
+            <div class="symbol"></div>
+        </div>
+    </div>
+
+    <div class="joker card" tabindex="0">
+        <div class="interior">
+          <div class="symbol"></div>
+          <div class="symbol"></div>
+      </div>
+    </div>
+    <div class="joker card" tabindex="0">
+        <div class="interior">
+          <div class="symbol"></div>
+          <div class="symbol"></div>
+      </div>
+    </div>
+
+    <div class="card back" tabindex="0">
+        <div class="interior"></div>
+    </div>
+</div>
+  
+  
+  
+</body>
+
+</html>

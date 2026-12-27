@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>CSS 3D CAR 2999</title>
+
+    <link rel="canonical" href="https://codepen.io/youthfultubergirl/pen/XWWxXXy">
+  
+  
+  
+  
+<style>
+body {
+            background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/221620/garage.png);
+            background-size: cover;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+</style>
+
+  <script>
+  window.console = window.console || function(t) {};
+</script>
+
+  
+  
+</head>
+
+<body translate="no">
+  
+  <script src='https://assets.codepen.io/221620/dat.gui.js'></script>
+<script src='https://assets.codepen.io/221620/three.min.js'></script>
+<script src='https://assets.codepen.io/221620/stats.js'></script>
+    <script id="rendered-js" >
+var sampleText = function () {
+  this.xRotation = 0;
+  this.yRotation = 1;
+  this.zRotation = 0;
+  this.zoom = 75;
+  this.reset_rotation = function () {
+    mesh.rotation.x = .35;
+    mesh.rotation.y = 0;
+    mesh.rotation.z = 0;
+  };
+};
+
+window.onload = function () {
+  text = new sampleText();
+  setValue();
+  var gui = new dat.GUI();
+  gui.add(text, 'xRotation', 0, 15).onChange(setValue);
+  gui.add(text, 'yRotation', 0, 15).onChange(setValue);
+  gui.add(text, 'zRotation', 0, 15).onChange(setValue);
+  gui.add(text, 'zoom', 35, 150).onChange(setValue);
+  gui.add(text, 'reset_rotation');
+};
+
+function setValue() {
+  xRotation = text.xRotation;
+  yRotation = text.yRotation;
+  zRotation = text.zRotation;
+  zoom = text.zoom;
+}
+
+var SPEED = 0.01;
+var mesh = "";
+
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+var renderer = new THREE.WebGLRenderer({ alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x000000, 0);
+document.body.appendChild(renderer.domElement);
+
+// (color, intensity)
+var light = new THREE.AmbientLight(0xffffff, 1);
+// (x, y, z)
+scene.add(light);
+
+// Load the object 
+var loader = new THREE.JSONLoader();
+
+loader.load("https://s3-us-west-2.amazonaws.com/s.cdpn.io/221620/camaro.js", function (geometry, materials) {
+  var material = new THREE.MeshBasicMaterial({ color: 0xffffff, map: THREE.ImageUtils.loadTexture('//s3-us-west-2.amazonaws.com/s.cdpn.io/221620/camaro8.png') });
+
+  mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+
+  //Sets Inital xRot 
+  mesh.rotation.x = .35;
+});
+
+// move the camera back
+camera.position.z = 6;
+
+function rotateMesh() {
+  if (!mesh) {
+    return;
+  }
+
+  mesh.rotation.x -= SPEED * xRotation;
+  mesh.rotation.y -= SPEED * yRotation;
+  mesh.rotation.z -= SPEED * zRotation;
+  camera.fov = zoom;
+  camera.updateProjectionMatrix();
+}
+
+function render() {
+  requestAnimationFrame(render);
+  rotateMesh();
+  renderer.render(scene, camera);
+}
+render();
+
+//Stats
+var stats = new Stats();
+stats.showPanel(0); // 0: fps, 1: ms, 2: mb, 3+: custom
+document.body.appendChild(stats.dom);
+
+function animate() {
+  stats.begin();
+  // monitored code goes here
+  stats.end();
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>

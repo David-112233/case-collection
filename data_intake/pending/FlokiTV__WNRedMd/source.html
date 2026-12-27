@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Pure CSS Isometric Fake 3D - Stack Sprite </title>
+
+    <link rel="canonical" href="https://codepen.io/FlokiTV/pen/WNRedMd">
+  
+  
+  
+  
+<style>
+/* 
+Github:  https://gist.github.com/FlokiTV
+Youtube: https://www.youtube.com/c/FlokiTVBR
+Twitch:  https://www.twitch.tv/FlokiTVBR
+Sprites: https://aquanoctis.itch.io/isoslicedungeonassets
+*/
+:root {
+  --char-size: calc(100% * 32);
+  --char: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAAgCAYAAACM/gqmAAADsUlEQVR4Xu3YWVLDMBAFQOf+h4aiwhICrheNDCl5ml9FW49so3fZ/BEgQIAAAQIECBAgQIAAAQKnF7icfoc2SIAAAQIECBAgQIAAAQIECGwCAIeAAAECBAgQIECAAAECBAg0EBAANCiyLRIgQIAAAQIECBAgQIAAAQGAM0CAAAECBAgQIECAAAECBBoICAAaFNkWCRAgQIAAAQIECBAgQICAAMAZIECAAAECBAgQIECAAAECDQQEAA2KbIsECBAgQIAAAQIECBAgQEAA4AwQIECAAAECBAgQIECAAIEGAgKABkW2RQIECBAgQIAAAQIECBAgIABwBggQIECAAAECBAgQIECAQAMBAUCDItsiAQIECBAgQIAAAQIECBAQADgDBAgQIECAAAECBAgQIECggYAAoEGRbZEAAQIECBAgQIAAAQIECAgAnAECBAgQIECAAAECBAgQINBAYDQAeHk32euX2mdJ0/ip3fxzAsk3tc/Nvm1p/NRu/rrAh+2jI4y+W9K45k9C39uP8L99nir+s8+j+a81fasl//Hz7/x9nZ8xveuvPX+ev8q5ue9T/RaNvvP21lqd/4i9n3GMvbr8l7P5fz9Vw/6jHdIHNbXPPgxp/NRu/jmB5Jva52YXACTf1D7jP/oxHn23pLWZPwkJAG4Fbi/N1bPoAuQCJIARQHUP4Ma+PD9/Pfv+fdb8ad6//H8rzX0f0D3y+6N+4wJ+0AW8WJDD/EcfzHTgU3txv5/d0vip3fxzAsk3tc/NLgBIvql9xt8FfExv9N2aRn+GvwuwC7ALsAtw9wtw9/2nb1Nqr34LR795e+uozp/21bX9sAtoEdD8BwUQHoziCdSNAAECBAgQIECAAAECBAisJCAAWKla1kqAAAECBAgQIECAAAECBIoCAoAinG4ECBAgQIAAAQIECBAgQGAlAQHAStWyVgIECBAgQIAAAQIECBAgUBQQABThdCNAgAABAgQIECBAgAABAisJCABWqpa1EiBAgAABAgQIECBAgACBooAAoAinGwECBAgQIECAAAECBAgQWElAALBStayVAAECBAgQIECAAAECBAgUBQQARTjdCBAgQIAAAQIECBAgQIDASgICgJWqZa0ECBAgQIAAAQIECBAgQKAoIAAowulGgAABAgQIECBAgAABAgRWEhAArFQtayVAgAABAgQIECBAgAABAkUBAUARTjcCBAgQIECAAAECBAgQILCSgABgpWpZKwECBAgQIECAAAECBAgQKAq8AkeUvCEYgNn7AAAAAElFTkSuQmCC");
+  --tree-size: calc(100% * 24);
+  --tree: url("data:image/png;base64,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");
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 100vw;
+  height: 100vh;
+  min-width: 500px;
+  min-height: 500px;
+  margin: 0;
+  background: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 5000px;
+}
+#info {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  right: 0;
+  text-align: center;
+  z-index: 999;
+  text-transform: uppercase;
+}
+#base {
+  width: 500px;
+  height: 500px;
+  transform: rotateX(45deg) rotateY(0deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+  animation-duration: 50s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+#base #grid {
+  display: flex;
+  flex-wrap: wrap;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+}
+#base #grid div {
+  border: 1px solid rgba(0,0,0,0.3);
+  width: 50px;
+  height: 50px;
+}
+#base #grid div:hover {
+  box-shadow: inset 10px 10px 5px 0px rgba(0,0,0,0.75);
+}
+.block {
+  position: absolute;
+  z-index: 2;
+  transform-style: preserve-3d;
+  width: 50px;
+  height: 50px;
+}
+.block .slice,
+.block .ss {
+  transform-style: preserve-3d;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+}
+.block .chair {
+  background-image: url("https://i.imgur.com/EJgcGhE.png");
+  background-size: calc(100% * 12);
+}
+.block .barrel {
+  background-image: url("https://i.imgur.com/KAcpT5Y.png");
+  background-size: calc(100% * 8);
+}
+.block .tree {
+  background-image: var(--tree);
+  background-size: var(--tree-size);
+}
+.block .char {
+  background-image: var(--char);
+  background-size: var(--char-size);
+}
+.block .door {
+  background-image: url("https://i.imgur.com/kKsklpL.png");
+  background-size: calc(100% * 16);
+}
+.block .door-wood {
+  background-image: url("https://i.imgur.com/PKc6btL.png");
+  background-size: calc(100% * 16);
+}
+.block .door-metal {
+  background-image: url("https://i.imgur.com/PTl0o9F.png");
+  background-size: calc(100% * 16);
+}
+.block .door-2 {
+  background-image: url("https://i.imgur.com/0nHhSrr.png");
+  background-size: calc(100% * 16);
+}
+.block .chest {
+  background-image: url("https://i.imgur.com/oP8USvJ.png");
+  background-size: calc(100% * 18);
+}
+.block .chest-2 {
+  background-image: url("https://i.imgur.com/uWF8ouZ.png");
+  background-size: calc(100% * 18);
+}
+.block .chest-3 {
+  background-image: url("https://i.imgur.com/zaPYake.png");
+  background-size: calc(100% * 18);
+}
+.block .chest-4 {
+  background-image: url("https://i.imgur.com/5mSG5i2.png");
+  background-size: calc(100% * 18);
+}
+.block .chest-5 {
+  background-image: url("https://i.imgur.com/cVQeuV5.png");
+  background-size: calc(100% * 18);
+}
+.block .chest-6 {
+  background-image: url("https://i.imgur.com/b0IJtzF.png");
+  background-size: calc(100% * 18);
+}
+.block .chest-animate {
+  background-image: url("https://i.imgur.com/oP8USvJ.png");
+  background-size: calc(100% * 18);
+  animation-duration: 0.5s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+  animation-name: chest;
+}
+.block .crate {
+  background-image: url("https://i.imgur.com/pAR7eDy.png");
+  background-size: calc(100% * 8);
+}
+.block .table {
+  background-image: url("https://i.imgur.com/P2w8s3y.png");
+  background-size: calc(100% * 8);
+}
+.block .spike {
+  background-size: calc(100% * 8);
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-name: spike;
+}
+.block .grass {
+  background-image: url("https://i.imgur.com/7GtxcYq.png");
+  background-size: calc(100% * 8);
+}
+.block .leader {
+  background-image: url("https://i.imgur.com/jxFD22y.png");
+  background-size: calc(100% * 16);
+}
+@-moz-keyframes spike {
+  0% {
+    background-image: url("https://i.imgur.com/Uzp3DZj.png");
+  }
+  25% {
+    background-image: url("https://i.imgur.com/ADoIgnR.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+}
+@-webkit-keyframes spike {
+  0% {
+    background-image: url("https://i.imgur.com/Uzp3DZj.png");
+  }
+  25% {
+    background-image: url("https://i.imgur.com/ADoIgnR.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+}
+@-o-keyframes spike {
+  0% {
+    background-image: url("https://i.imgur.com/Uzp3DZj.png");
+  }
+  25% {
+    background-image: url("https://i.imgur.com/ADoIgnR.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+}
+@keyframes spike {
+  0% {
+    background-image: url("https://i.imgur.com/Uzp3DZj.png");
+  }
+  25% {
+    background-image: url("https://i.imgur.com/ADoIgnR.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/fA8P8VM.png");
+  }
+}
+@-moz-keyframes chest {
+  0% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  20% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  30% {
+    background-image: url("https://i.imgur.com/uWF8ouZ.png");
+  }
+  40% {
+    background-image: url("https://i.imgur.com/zaPYake.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  60% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  70% {
+    background-image: url("https://i.imgur.com/cVQeuV5.png");
+  }
+  80% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+}
+@-webkit-keyframes chest {
+  0% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  20% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  30% {
+    background-image: url("https://i.imgur.com/uWF8ouZ.png");
+  }
+  40% {
+    background-image: url("https://i.imgur.com/zaPYake.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  60% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  70% {
+    background-image: url("https://i.imgur.com/cVQeuV5.png");
+  }
+  80% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+}
+@-o-keyframes chest {
+  0% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  20% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  30% {
+    background-image: url("https://i.imgur.com/uWF8ouZ.png");
+  }
+  40% {
+    background-image: url("https://i.imgur.com/zaPYake.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  60% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  70% {
+    background-image: url("https://i.imgur.com/cVQeuV5.png");
+  }
+  80% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+}
+@keyframes chest {
+  0% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  20% {
+    background-image: url("https://i.imgur.com/oP8USvJ.png");
+  }
+  30% {
+    background-image: url("https://i.imgur.com/uWF8ouZ.png");
+  }
+  40% {
+    background-image: url("https://i.imgur.com/zaPYake.png");
+  }
+  50% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  60% {
+    background-image: url("https://i.imgur.com/5mSG5i2.png");
+  }
+  70% {
+    background-image: url("https://i.imgur.com/cVQeuV5.png");
+  }
+  80% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+  100% {
+    background-image: url("https://i.imgur.com/b0IJtzF.png");
+  }
+}
+@-moz-keyframes test {
+  0% {
+    transform: rotateX(45deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(45deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(45deg) rotateZ(720deg);
+  }
+}
+@-webkit-keyframes test {
+  0% {
+    transform: rotateX(45deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(45deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(45deg) rotateZ(720deg);
+  }
+}
+@-o-keyframes test {
+  0% {
+    transform: rotateX(45deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(45deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(45deg) rotateZ(720deg);
+  }
+}
+@keyframes test {
+  0% {
+    transform: rotateX(45deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(45deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(45deg) rotateZ(720deg);
+  }
+}
+</style>
+
+  </head>
+
+<body translate="no">
+  <div id="info"><b>rotate<br/>
+    <input type="range" id="_z" min="1" max="720" value="45" onmousemove="setRotation()" ontouchmove="setRotation()"/>
+    <input type="range" id="_x" min="00" max="90" value="45" onmousemove="setX()" ontouchmove="setX()"/></b></div>
+<div id="base">
+  <div id="grid">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <div id="scene">
+    <div class="block char" style="transform: translate3d(50px, 300px, 0px) rotateZ(0deg)" data-z="2">
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+      <div class="slice char">
+        <div class="ss char"></div>
+      </div>
+    </div>
+    <div class="block chest-animate" style="transform: translate3d(400px, 200px, 0px) rotateZ(0deg)" data-z="4">
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+      <div class="slice chest-animate">
+        <div class="ss chest-animate"></div>
+      </div>
+    </div>
+    <div class="block door" style="transform: translate3d(0px, 75px, 0px) rotateZ(180deg)">
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+      <div class="slice door">
+        <div class="ss door"></div>
+      </div>
+    </div>
+    <div class="block door-wood" style="transform: translate3d(100px, 75px, 0px) rotateZ(180deg)">
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+      <div class="slice door-wood">
+        <div class="ss door-wood"></div>
+      </div>
+    </div>
+    <div class="block door-metal" style="transform: translate3d(200px, 75px, 0px) rotateZ(180deg)">
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+      <div class="slice door-metal">
+        <div class="ss door-metal"></div>
+      </div>
+    </div>
+    <div class="block door-2" style="transform: translate3d(300px, 75px, 0px) rotateZ(180deg)">
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+      <div class="slice door-2">
+        <div class="ss door-2"></div>
+      </div>
+    </div>
+    <div class="block chair" style="transform: translate3d(250px, 250px, 0px) rotateZ(0deg)" data-z="6">
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+    </div>
+    <div class="block chair" style="transform: translate3d(200px, 200px, 0px) rotateZ(90deg)" data-z="6">
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+      <div class="slice chair">
+        <div class="ss chair"></div>
+      </div>
+    </div>
+    <div class="block table" style="transform: translate3d(250px, 200px, 0px) rotateZ(0deg)" data-z="6">
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+      <div class="slice table">
+        <div class="ss table"></div>
+      </div>
+    </div>
+    <div class="block barrel" style="transform: translate3d(0px, 0px, 0px) rotateZ(0deg)" data-z="6">
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+    </div>
+    <div class="block barrel" style="transform: translate3d(0px, 0px, 0px) rotateZ(0deg)" data-z="6">
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+      <div class="slice barrel">
+        <div class="ss barrel"></div>
+      </div>
+    </div>
+    <div class="block tree" style="transform: translate3d(50px, 200px, 0px) rotateZ(0deg)" data-z="8">
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+      <div class="slice tree">
+        <div class="ss tree"></div>
+      </div>
+    </div>
+    <div class="block spike" style="transform: translate3d(400px, 300px, 0px) rotateZ(0deg)">
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+      <div class="slice spike">
+        <div class="ss spike"></div>
+      </div>
+    </div>
+    <div class="block grass" style="transform: translate3d(200px, 300px, 0px) rotateZ(0deg)">
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+      <div class="slice grass">
+        <div class="ss grass"></div>
+      </div>
+    </div>
+    <div class="block leader" style="transform: translate3d(100px, 450px, 0px) rotateZ(0deg)" data-z="6">
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+      <div class="slice leader">
+        <div class="ss leader"></div>
+      </div>
+    </div>
+    <div class="block crate" style="transform: translate3d(450px, 100px, 0px) rotateZ(0deg)" data-z="6">
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+      <div class="slice crate">
+        <div class="ss crate"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+    <script id="rendered-js" >
+let blc = document.querySelectorAll('.block');
+blc.forEach(e => {
+  let elm = e.querySelectorAll('.slice');
+  let Zpx = e.getAttribute('data-z') || 5;
+  elm.forEach((el, ind) => {
+    el.style.backgroundPosition = `calc(-50px * ${ind})`;
+    el.style.transform = `translateZ(${Zpx * ind}px)`;
+    let sub = el.querySelectorAll('.ss');
+    sub.forEach((el, ii) => {
+      el.style.backgroundPosition = `calc(-50px * ${ind})`;
+      el.style.transform = `translateZ(${Zpx / sub.length * ii}px)`;
+    });
+  });
+});
+
+const _base = document.querySelector('#base');
+const _Z = document.querySelector('#_z');
+const _X = document.querySelector('#_x');
+const setRotation = () => {
+  _base.setAttribute("style", getTransform(_X.value, 0, _Z.value));
+};
+const setX = () => {
+  _base.setAttribute("style", getTransform(_X.value, 0, _Z.value));
+};
+const getTransform = (x, y, z) => {
+  return `transform:rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
+};
+// keyboardJS.bind('left', (e) => {
+//   let val = parseInt(_Z.value) - 1
+//   if(val >= 0){
+//       _Z.value = val
+//       if( val = 0 )
+//         _Z.value = 720
+//   }
+//   setRotation(_Z.value)
+// });
+// keyboardJS.bind('right', (e) => {
+//   let val = parseInt(_Z.value) + 1
+//   if(val >= 0)
+//       _Z.value = val
+//   setRotation(_Z.value)
+// });
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>
