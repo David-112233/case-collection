@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 36，rules_draft 3，input_draft 1，reported 19
+阶段分布：gt_ready 39，rules_draft 3，input_draft 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -65,3 +65,6 @@
 | [case-292-T1](case-292-T1/) | T1 | [bteare__GbRJwo](https://codepen.io/bteare/pen/GbRJwo) | 三盆多肉／盆缘遮挡 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-293-T1](case-293-T1/) | T1 | [danielwarren__ejObVq](https://codepen.io/danielwarren/pen/ejObVq) | 地铁车厢／栏杆遮挡／门窗套框 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-294-T1](case-294-T1/) | T1 | [jonyablonski__GorZxO](https://codepen.io/jonyablonski/pen/GorZxO) | 黑白折带／直角海报 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-295-T3](case-295-T3/) | T3 | [alexa-barcena__raVbpLV](https://codepen.io/alexa-barcena/pen/raVbpLV) | 数据卡爆炸图／部件拆层 | gt_ready | duet | 2026-12-27 | pending | 第七轮 C116–C125，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-296-T1](case-296-T1/) | T1 | [ivorjetski__poQpveN](https://codepen.io/ivorjetski/pen/poQpveN) | 第一视角迷宫／墙体纵深 | gt_ready | duet | 2026-12-27 | pending | 第七轮 C116–C125，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-297-T1](case-297-T1/) | T1 | [jerzygorski__brmgpK](https://codepen.io/jerzygorski/pen/brmgpK) | 团队插画／前后叠层 | gt_ready | duet | 2026-12-27 | pending | 第七轮 C116–C125，duet 按用户授权筛选入库；GT 已做好，待用户查看 |

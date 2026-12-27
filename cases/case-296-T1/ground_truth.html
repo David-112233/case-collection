@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+  
+  <title>A Pure CSS 3D Maze!</title>
+
+  
+  
+  
+  
+<style>
+:root {
+  --white: #e6e0e0;
+  --floor: #D73A4D;
+}
+
+html {
+  font-size: clamp(6px, 1vh, 22px);
+  background: #1a0606;
+}
+
+@media (orientation: portrait) {
+  html {
+    font-size: 0.8vh;
+  }
+}
+
+body {
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0);
+  font-size: 2rem;
+  height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body > div {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+body > div:before {
+  content: "";
+  top: 0;
+  left: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 480px) {
+  body > div:before {
+    background: radial-gradient(rgba(255, 255, 255, 0), rgba(26, 6, 6, 0.7));
+    box-shadow: inset 0 1rem 3rem #1a0606, inset 0 -1rem 3rem #1a0606, inset 0 0 5rem #1a0606;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+body content *,
+body content *:before,
+body content *:after {
+  box-sizing: border-box;
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+content,
+room {
+  width: 100rem;
+  height: 100rem;
+}
+
+content {
+  margin: auto;
+  position: absolute;
+  perspective: 100rem;
+  display: block;
+  inset: 0;
+  left: -100rem;
+  right: -100rem;
+}
+
+@media (max-width: 480px) {
+  content {
+    transform: scale(0.8);
+  }
+}
+
+w,
+x,
+y,
+z {
+  width: 100%;
+  height: 100%;
+}
+
+w {
+  transform-origin: 50rem -50rem 0;
+  transform: translate3d(0, 100rem, 0);
+}
+
+y {
+  transform-origin: -50rem 0;
+}
+
+x {
+  transform-origin: 50rem 0 50rem;
+}
+
+z {
+  transform-origin: 0 0;
+}
+
+w:before,
+w:after {
+  transform: translate3d(-500vw, -600vh, -1000rem) scale(10);
+  content: "";
+  width: 0.3rem;
+  height: 0.3rem;
+  background: #fff;
+  box-shadow: 82vw 10vh 0.1rem #fff , 54vw 32vh 0.1rem #fff , 43vw 29vh 0.1rem #fff , 95vw 55vh 0.1rem #fff , 37vw 70vh 0.1rem #fff , 1vw 22vh 0.1rem #fff , 75vw 25vh 0.1rem #e88f9a , 52vw 60vh 0.1rem #fff , 40vw 85vh 0.1rem #fff , 40vw 78vh 0.1rem #e88f9a , 14vw 84vh 0.1rem #e88f9a , 32vw 24vh 0.1rem #fff , 59vw 33vh 0.1rem #fff , 47vw 79vh 0.1rem #e88f9a , 8vw 70vh 0.1rem #fff , 28vw 10vh 0.1rem #fff , 82vw 37vh 0.1rem #fff , 77vw 82vh 0.1rem #fff , 46vw 22vh 0.1rem #e88f9a , 94vw 13vh 0.1rem #fff , 91vw 26vh 0.1rem #fff , 32vw 55vh 0.1rem #e88f9a , 53vw 43vh 0.1rem #e88f9a , 6vw 11vh 0.1rem #fff , 29vw 13vh 0.1rem #e88f9a , 21vw 87vh 0.1rem #e88f9a , 54vw 88vh 0.1rem #e88f9a , 4vw 23vh 0.1rem #fff , 59vw 35vh 0.1rem #e88f9a , 87vw 43vh 0.1rem #e88f9a , 4vw 2vh 0.1rem #e88f9a , 28vw 13vh 0.1rem #e88f9a , 14vw 51vh 0.1rem #fff , 76vw 28vh 0.1rem #e88f9a , 12vw 76vh 0.1rem #e88f9a , 16vw 22vh 0.1rem #e88f9a , 47vw 89vh 0.1rem #e88f9a , 34vw 37vh 0.1rem #fff , 69vw 88vh 0.1rem #e88f9a , 100vw 28vh 0.1rem #fff , 92vw 11vh 0.1rem #e88f9a , 51vw 9vh 0.1rem #e88f9a , 93vw 28vh 0.1rem #fff , 49vw 81vh 0.1rem #e88f9a , 28vw 71vh 0.1rem #fff , 68vw 87vh 0.1rem #fff , 32vw 82vh 0.1rem #e88f9a , 47vw 14vh 0.1rem #fff , 89vw 38vh 0.1rem #e88f9a , 60vw 17vh 0.1rem #e88f9a;
+  right: 0;
+  margin: auto;
+}
+
+room {
+  transform: translate3d(0, 0, 0) rotateX(90deg);
+  transform-origin: 0 0 0;
+  color: rgba(255, 255, 255, 0);
+  font-size: 30rem;
+  background: var(--floor);
+}
+
+room:before,
+room:after {
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transform-origin: 0 0 0;
+}
+
+room:before {
+  transform: translate3d(0, 0, 100rem) rotateY(90deg);
+}
+
+room:after {
+  transform: translate3d(100rem, 0, 0) rotateY(-90deg);
+}
+
+z.level1 room.r6:before,
+z.level1 room.r5:before,
+z.level1 room.r12:before,
+z.level1 room.r26:before,
+z.level1 room.r33:before {
+  filter: brightness(0.5);
+}
+
+z.level1 room.r21:after,
+z.level1 room.r18:after {
+  filter: brightness(0.75);
+}
+
+z.level1 room.r21:before,
+z.level1 room.r4:before {
+  filter: brightness(0.75);
+}
+
+z.level1 room.r4 {
+  transform: translate3d(-100rem, 0, -400rem) rotateX(90deg);
+}
+
+z.level1 room.r4:after {
+  transform: translate3d(0, 0, 0) rotateY(-90deg) rotateX(-90deg);
+}
+
+z.level1 room.r5 {
+  transform: translate3d(0, 0, -400rem) rotateX(90deg);
+}
+
+z.level1 room.r5:after {
+  transform: translate3d(0, 0, 0) rotateY(-90deg) rotateX(-90deg);
+}
+
+z.level1 room.r6 {
+  transform: translate3d(100rem, 0, -300rem) rotateX(90deg) rotateZ(-90deg);
+}
+
+z.level1 room.r11 {
+  transform: translate3d(-100rem, 0, -300rem) rotateX(90deg);
+}
+
+z.level1 room.r11:before,
+z.level1 room.r11:after {
+  display: none;
+}
+
+z.level1 room.r12 {
+  transform: translate3d(0, 0, -300rem) rotateX(90deg);
+}
+
+z.level1 room.r13 {
+  transform: translate3d(100rem, 0, -300rem) rotateX(90deg);
+}
+
+z.level1 room.r13:before,
+z.level1 room.r13:after {
+  display: none;
+}
+
+z.level1 room.r18 {
+  transform: translate3d(0, 0, -100rem) rotateX(90deg) rotateZ(-180deg);
+}
+
+z.level1 room.r18:after {
+  transform: translate3d(0, 100rem, 0) rotateY(-90deg) rotateX(-90deg);
+}
+
+z.level1 room.r18:before {
+  transform: translate3d(100rem, 0, 100rem) rotateY(90deg) rotateX(-90deg);
+}
+
+z.level1 room.r19 {
+  transform: translate3d(0, 0, -200rem) rotateX(90deg);
+}
+
+z.level1 room.r19:before {
+  display: none;
+}
+
+z.level1 room.r20 {
+  transform: translate3d(100rem, 0, -200rem) rotateX(90deg);
+}
+
+z.level1 room.r20:before,
+z.level1 room.r20:after {
+  display: none;
+}
+
+z.level1 room.r21 {
+  transform: translate3d(200rem, 0, -200rem) rotateX(90deg);
+}
+
+z.level1 room.r21:after {
+  transform: translate3d(-100rem, 100rem, 0) rotateY(-90deg) rotateX(-90deg);
+}
+
+z.level1 room.r21:before {
+  transform: translate3d(100rem, 0, 100rem) rotateY(90deg);
+}
+
+z.level1 room.r25 {
+  transform: translate3d(-100rem, 0, -100rem) rotateX(90deg);
+}
+
+z.level1 room.r25:before,
+z.level1 room.r25:after {
+  display: none;
+}
+
+z.level1 room.r26 {
+  transform: translate3d(0, 0, -100rem) rotateX(90deg);
+}
+
+z.level1 room.r27 {
+  transform: translate3d(100rem, 0, -100rem) rotateX(90deg);
+}
+
+z.level1 room.r27:before,
+z.level1 room.r27:after {
+  display: none;
+}
+
+z.level2 room {
+  transform: translate3d(0, 100rem, 0) rotateX(90deg);
+}
+
+z.level2 room.r6:before,
+z.level2 room.r5:before,
+z.level2 room.r12:before,
+z.level2 room.r26:before,
+z.level2 room.r11:before,
+z.level2 room.r25:before,
+z.level2 room.r27:before {
+  filter: brightness(0.5);
+}
+
+z.level2 room.r4:after,
+z.level2 room.r27:after {
+  filter: brightness(0.75);
+}
+
+z.level2 room.r4 {
+  transform: translate3d(0, 100rem, -400rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r4:after {
+  transform: translate3d(0, 100rem, 0) rotateY(-90deg) rotateX(-90deg);
+}
+
+z.level2 room.r5 {
+  transform: translate3d(0, 100rem, -300rem) rotateX(90deg) rotateZ(-90deg);
+}
+
+z.level2 room.r6 {
+  transform: translate3d(100rem, 100rem, -300rem) rotateX(90deg) rotateZ(-90deg);
+}
+
+z.level2 room.r11 {
+  transform: translate3d(0, 100rem, -300rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r11:after {
+  transform: translate3d(0, 0, 0) rotateY(-90deg) rotateX(-90deg);
+}
+
+z.level2 room.r12 {
+  transform: translate3d(100rem, 100rem, -300rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r12:after {
+  display: none;
+}
+
+z.level2 room.r18 {
+  transform: translate3d(-100rem, 100rem, -100rem) rotateX(90deg) rotateZ(-90deg);
+}
+
+z.level2 room.r18:after {
+  transform: translate3d(0, 100rem, 100rem) rotateY(90deg) rotateX(90deg);
+}
+
+z.level2 room.r19 {
+  transform: translate3d(100rem, 100rem, -200rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r19:before {
+  display: none;
+}
+
+z.level2 room.r20 {
+  transform: translate3d(200rem, 100rem, -200rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r25 {
+  transform: translate3d(0, 100rem, -100rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r26 {
+  transform: translate3d(100rem, 100rem, -100rem) rotateX(90deg) rotateZ(90deg);
+}
+
+z.level2 room.r26:after {
+  display: none;
+}
+
+z.level2 room.r27 {
+  transform: translate3d(200rem, 100rem, -100rem) rotateX(90deg) rotateZ(90deg);
+}
+
+.lift {
+  background: none;
+}
+
+.lift *,
+.lift *:before,
+.lift *:after {
+  transform-origin: 0 0 0;
+}
+
+.lift lift,
+.lift floor {
+  width: 100%;
+  height: 100%;
+}
+
+.lift lift {
+  transform: translate3d(0, 0, 0);
+}
+
+.lift lift:before {
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transform-origin: 0 0 0;
+  transform: translate3d(0, 0, 100rem) rotateY(90deg) rotateX(90deg);
+  filter: brightness(0.75);
+}
+
+.lift.lower lift {
+  transform: translate3d(0, 0, -100rem);
+}
+
+.lift label {
+  background: #8e1d2b;
+  height: 5rem;
+  width: 5rem;
+  transform: translate3d(47.5rem, 1.25rem, 25rem) rotateX(90deg);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lift label:before,
+.lift label:after {
+  height: 5rem;
+  width: 5rem;
+  transform: translate3d(0, 0, 0.25rem);
+  border-radius: 50%;
+  background: #b92537;
+}
+
+.lift label:after {
+  transform: translate3d(0, 0, 0.5rem);
+}
+
+.lift floor {
+  background: var(--floor);
+}
+
+.lift floor:before,
+.lift floor:after {
+  width: 10rem;
+  transform: translate3d(45rem, 0.5rem, 0) rotateX(90deg);
+  background: #4B4640;
+  height: 33rem;
+  border-radius: 0 0 5rem 5rem;
+}
+
+.lift floor:before {
+  transform: translate3d(45rem, 0.1rem, 0) rotateX(90deg);
+  background: #1a0606;
+}
+
+.lift floor:nth-of-type(1) {
+  border-radius: 1rem;
+  background: #2f2c29;
+}
+
+.lift floor:nth-of-type(2) {
+  transform: translate3d(0, 0, 100rem);
+}
+
+.lift floor:nth-of-type(2):before,
+.lift floor:nth-of-type(2):after {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  body .lift label {
+    box-shadow: inset 0 0 1rem #1a0606;
+  }
+  body .lift label:hover,
+  body .lift label:focus {
+    box-shadow: inset 0 0 3rem #1a0606;
+  }
+  body floor:nth-of-type(1) {
+    box-shadow: inset 0 0 0 2rem #4B4640, inset -1rem -1rem 0 3rem #b92537, inset 1rem 1rem 0 3rem #e06473;
+    background: repeating-linear-gradient(to right, #4B4640, #4B4640 1rem, rgba(255, 255, 255, 0) 1rem, rgba(255, 255, 255, 0) 2.6rem);
+  }
+}
+
+@-webkit-keyframes stars {
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0vmin, 0vmin, 1000rem) scale(5);
+    opacity: 0;
+  }
+}
+
+darkness {
+  width: 700rem;
+  height: 300rem;
+  transform: translate3d(-400rem, -160rem, 201rem);
+  pointer-events: none;
+}
+
+darkness u {
+  width: 700rem;
+  height: 300rem;
+  background: rgba(47, 11, 11, 0.075);
+  transform: translate3d(0, 0, -100rem) rotateX(-5deg);
+}
+
+darkness u:before {
+  width: 700rem;
+  height: 300rem;
+  background: rgba(47, 11, 11, 0.075);
+  transform: translate3d(0, 0, -30rem);
+}
+
+darkness u:nth-of-type(2) {
+  transform: translate3d(0, 0, -200rem) rotateX(-5deg);
+}
+
+darkness u:nth-of-type(3) {
+  transform: translate3d(0, 0, -300rem) rotateX(-5deg);
+}
+
+darkness u:nth-of-type(4) {
+  transform: translate3d(0, 0, -400rem) rotateX(-5deg);
+}
+
+darkness u:nth-of-type(5) {
+  transform: translate3d(0, 0, -500rem) rotateX(-5deg);
+}
+
+darkness u:nth-of-type(6) {
+  transform: translate3d(0, 0, -600rem) rotateX(-5deg);
+}
+
+darkness:nth-of-type(2) {
+  transform: translate3d(-45rem, -100rem, -100rem) rotateY(90deg);
+}
+
+@supports (-webkit-touch-callout: none) {
+  wall,
+  content,
+  room {
+    width: 10rem;
+    height: 10rem;
+  }
+  content {
+    perspective: 100rem;
+    transform: scale(0.8);
+  }
+  w {
+    transform-origin: 5rem -5rem 0;
+    transform: translate3d(0, 10rem, 100rem);
+  }
+  y {
+    transform-origin: -5rem 0;
+  }
+  x {
+    transform-origin: 5rem 0 -5rem;
+  }
+  room {
+    font-size: 3rem;
+  }
+  room:before {
+    transform: translate3d(0, 0, 10rem) rotateY(90deg) scaleY(1.009);
+  }
+  room:after {
+    transform: translate3d(10rem, 0, 0) rotateY(-90deg) scaleY(1.009);
+  }
+  z.level1 room.r4 {
+    transform: translate3d(-10rem, 0, -40rem) rotateX(90deg);
+  }
+  z.level1 room.r4:after {
+    transform: translate3d(0, 0, 0) rotateY(-90deg) rotateX(-90deg);
+  }
+  z.level1 room.r5 {
+    transform: translate3d(0, 0, -40rem) rotateX(90deg);
+  }
+  z.level1 room.r5:after {
+    transform: translate3d(0, 0, 0) rotateY(-90deg) rotateX(-90deg);
+  }
+  z.level1 room.r6 {
+    transform: translate3d(10rem, 0, -30rem) rotateX(90deg) rotateZ(-90deg);
+  }
+  z.level1 room.r11 {
+    transform: translate3d(-10rem, 0, -30rem) rotateX(90deg);
+  }
+  z.level1 room.r12 {
+    transform: translate3d(0, 0, -30rem) rotateX(90deg);
+  }
+  z.level1 room.r13 {
+    transform: translate3d(10rem, 0, -30rem) rotateX(90deg);
+  }
+  z.level1 room.r18 {
+    transform: translate3d(0, 0, -10rem) rotateX(90deg) rotateZ(-180deg);
+  }
+  z.level1 room.r18:after {
+    transform: translate3d(0, 10rem, 0) rotateY(-90deg) rotateX(-90deg);
+  }
+  z.level1 room.r18:before {
+    transform: translate3d(10rem, 0, 10rem) rotateY(90deg) rotateX(-90deg);
+  }
+  z.level1 room.r19 {
+    transform: translate3d(0, 0, -20rem) rotateX(90deg);
+  }
+  z.level1 room.r20 {
+    transform: translate3d(10rem, 0, -20rem) rotateX(90deg);
+  }
+  z.level1 room.r21 {
+    transform: translate3d(20rem, 0, -20rem) rotateX(90deg);
+  }
+  z.level1 room.r21:after {
+    transform: translate3d(-10rem, 10rem, 0) rotateY(-90deg) rotateX(-90deg);
+  }
+  z.level1 room.r21:before {
+    transform: translate3d(10rem, 0, 10rem) rotateY(90deg);
+  }
+  z.level1 room.r25 {
+    transform: translate3d(-10rem, 0, -10rem) rotateX(90deg);
+  }
+  z.level1 room.r26 {
+    transform: translate3d(0, 0, -10rem) rotateX(90deg);
+  }
+  z.level1 room.r27 {
+    transform: translate3d(10rem, 0, -10rem) rotateX(90deg);
+  }
+  z.level2 room {
+    transform: translate3d(0, 10rem, 0) rotateX(90deg);
+  }
+  z.level2 room.r4 {
+    transform: translate3d(0, 10rem, -40rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r4:after {
+    transform: translate3d(0, 10rem, 0) rotateY(-90deg) rotateX(-90deg);
+  }
+  z.level2 room.r5 {
+    transform: translate3d(0, 10rem, -30rem) rotateX(90deg) rotateZ(-90deg);
+  }
+  z.level2 room.r6 {
+    transform: translate3d(10rem, 10rem, -30rem) rotateX(90deg) rotateZ(-90deg);
+  }
+  z.level2 room.r11 {
+    transform: translate3d(0, 10rem, -30rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r11:after {
+    transform: translate3d(0, 0, 0) rotateY(-90deg) rotateX(-90deg);
+  }
+  z.level2 room.r12 {
+    transform: translate3d(10rem, 10rem, -30rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r18 {
+    transform: translate3d(-10rem, 10rem, -10rem) rotateX(90deg) rotateZ(-90deg);
+  }
+  z.level2 room.r18:after {
+    transform: translate3d(0, 10rem, 10rem) rotateY(90deg) rotateX(90deg);
+  }
+  z.level2 room.r19 {
+    transform: translate3d(10rem, 10rem, -20rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r20 {
+    transform: translate3d(20rem, 10rem, -20rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r25 {
+    transform: translate3d(0, 10rem, -10rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r26 {
+    transform: translate3d(10rem, 10rem, -10rem) rotateX(90deg) rotateZ(90deg);
+  }
+  z.level2 room.r27 {
+    transform: translate3d(20rem, 10rem, -10rem) rotateX(90deg) rotateZ(90deg);
+  }
+  .lift lift:before {
+    transform: translate3d(0, 0, 10rem) rotateY(90deg) rotateX(90deg);
+  }
+  .lift.lower lift {
+    transform: translate3d(0, 0, -10rem);
+  }
+  .lift label {
+    height: 0.5rem;
+    width: 0.5rem;
+    transform: translate3d(4.725rem, 0.125rem, 2.5rem) rotateX(90deg);
+  }
+  .lift label:before,
+  .lift label:after {
+    height: 0.5rem;
+    width: 0.5rem;
+    transform: translate3d(0, 0, 0.025rem);
+  }
+  .lift label:after {
+    transform: translate3d(0, 0, 0.05rem);
+  }
+  .lift floor:before,
+  .lift floor:after {
+    width: 1rem;
+    transform: translate3d(4.5rem, 0.05rem, 0) rotateX(90deg);
+    height: 3.3rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+  .lift floor:before {
+    transform: translate3d(4.5rem, 0.01rem, 0) rotateX(90deg);
+  }
+  .lift floor:nth-of-type(1) {
+    border-radius: 0.1rem;
+  }
+  .lift floor:nth-of-type(2) {
+    transform: translate3d(0, 0, 10rem);
+  }
+  @media (min-width: 480px) {
+    body .lift label {
+      box-shadow: inset 0 0 0.1rem #1a0606;
+    }
+    body .lift label:hover,
+    body .lift label:focus {
+      box-shadow: inset 0 0 0.3rem #1a0606;
+    }
+    body floor:nth-of-type(1) {
+      box-shadow: inset 0 0 0 0.2rem #4B4640, inset -0.1rem -0.1rem 0 0.3rem #b92537, inset 0.1rem 0.1rem 0 0.3rem #e06473;
+      background: #676057;
+    }
+  }
+  darkness {
+    width: 70rem;
+    height: 30rem;
+    transform: translate3d(-40rem, -16rem, 20.1rem);
+  }
+  darkness u {
+    width: 70rem;
+    height: 30rem;
+    transform: translate3d(0, 0, -10rem) rotateX(-5deg);
+  }
+  darkness u:before {
+    width: 70rem;
+    height: 30rem;
+    transform: translate3d(0, 0, -3rem);
+  }
+  darkness u:nth-of-type(2) {
+    transform: translate3d(0, 0, -20rem) rotateX(-5deg);
+  }
+  darkness u:nth-of-type(3) {
+    transform: translate3d(0, 0, -30rem) rotateX(-5deg);
+  }
+  darkness u:nth-of-type(4) {
+    transform: translate3d(0, 0, -40rem) rotateX(-5deg);
+  }
+  darkness u:nth-of-type(5) {
+    transform: translate3d(0, 0, -50rem) rotateX(-5deg);
+  }
+  darkness u:nth-of-type(6) {
+    transform: translate3d(0, 0, -60rem) rotateX(-5deg);
+  }
+  darkness:nth-of-type(2) {
+    transform: translate3d(-4.5rem, -10rem, -10rem) rotateY(90deg);
+  }
+}
+</style>
+
+  </head>
+
+<body>
+<div>
+  <content>
+    <w>
+      <x>
+        <y>
+          <z class="level1">
+            <darkness>
+              <u></u><u></u><u></u><u></u><u></u>
+            </darkness>
+            <darkness>
+              <u></u><u></u><u></u><u></u><u></u><u></u>
+            </darkness>
+            <room class="lift upper r4">
+              <lift><label></label><floor></floor><floor></floor></lift>
+            </room>
+            <room class="r5"></room>
+            <room class="r6"></room>
+            <room class="r11"></room>
+            <room class="r12"></room>
+            <room class="lift lower r13">
+              <lift><label></label><floor></floor><floor></floor></lift>
+            </room>
+            <room class="lift lower r18">
+              <lift><label></label><floor></floor><floor></floor></lift>
+            </room>
+            <room class="r19"></room>
+            <room class="r20"></room>
+            <room class="r21"></room>
+            <room class="r25"></room>
+            <room class="r26"></room>
+            <room class="lift upper r27">
+              <lift><label></label><floor></floor><floor></floor></lift>
+            </room>
+            <room class="r33"></room>
+          </z>
+          <z class="level2">
+            <room class="lift r4"></room>
+            <room class="r5"></room>
+            <room class="r6"></room>
+            <room class="r11"></room>
+            <room class="r12"></room>
+            <room class="lift r18"></room>
+            <room class="r19"></room>
+            <room class="r20"></room>
+            <room class="r25"></room>
+            <room class="r26"></room>
+            <room class="lift r27"></room>
+          </z>
+        </y>
+      </x>
+    </w>
+  </content>
+</div>
+</body>
+
+</html>
