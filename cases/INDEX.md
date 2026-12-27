@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 139，rules_draft 1，consistency_review 3，frozen 5，reported 19
+阶段分布：gt_ready 149，rules_draft 1，consistency_review 3，frozen 5，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -173,3 +173,13 @@
 | [case-400-T2](case-400-T2/) | T2 | [SusCasasola__mLREVP](https://codepen.io/SusCasasola/pen/mLREVP) | 404 页面／不可能阶梯环 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-401-T1](case-401-T1/) | T1 | [ivorjetski__xMJoYO](https://codepen.io/ivorjetski/pen/xMJoYO) | 柠檬水杯／玻璃折射 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-402-T1](case-402-T1/) | T1 | [teplostanski__geometric_walls](https://geometric-walls.teplostanski.me/) | 几何墙面画框／光影切面 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-403-T1](case-403-T1/) | T1 | [alchemist107__LYGdzjL](https://codepen.io/alchemist107/pen/LYGdzjL) | 等轴高楼城市地块 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-404-T1](case-404-T1/) | T1 | [caseymorrisus__rVGWRo](https://codepen.io/caseymorrisus/pen/rVGWRo) | 像素方块砌成的 CODEPEN 立体字 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-405-T1](case-405-T1/) | T1 | [andreas_pihl__zWypJr](https://codepen.io/andreas_pihl/pen/zWypJr) | 等轴米色老式电脑 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-406-T3](case-406-T3/) | T3 | [sgiannangeli__PoqGwKg](https://codepen.io/sgiannangeli/pen/PoqGwKg) | 1984 年 Macintosh 黑白桌面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-407-T1](case-407-T1/) | T1 | [DalonsoAG__oGzQyo](https://codepen.io/DalonsoAG/pen/oGzQyo) | 老式 IBM 台式机与绿色荧光屏 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-408-T1](case-408-T1/) | T1 | [ivorjetski__oNVwbzL](https://codepen.io/ivorjetski/pen/oNVwbzL) | 一点透视的卧室 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-409-T1](case-409-T1/) | T1 | [aaronchuo__JjxRrr](https://codepen.io/aaronchuo/pen/JjxRrr) | 俯视的一碗拉面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-410-T1](case-410-T1/) | T1 | [davidkpiano__gOOJyGz](https://codepen.io/davidkpiano/pen/gOOJyGz) | 三维棱角皮卡 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-411-T1](case-411-T1/) | T1 | [tannerdolby__RwKybqL](https://codepen.io/tannerdolby/pen/RwKybqL) | 等轴敞开的厢式货车 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-412-T3](case-412-T3/) | T3 | [jh3y__MWWowEb](https://codepen.io/jh3y/pen/MWWowEb) | 越野车与大脚车切换 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
