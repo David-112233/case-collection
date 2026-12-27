@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 179，full_draft 10，frozen 9，reported 19
+阶段分布：gt_ready 179，full_draft 9，rules_draft 1，frozen 9，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | frozen | duet | 2026-12-27 | pending | 用户“冻结，做到自检停”：评测准备、发布包和 GT 自检完成，94 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | frozen | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：冻结，做到 GT 自检停。GT、input.json、规则（186 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
 | [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 有三处问题待用户定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
-| [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 有 3 处建议修改待用户决定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
+| [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | rules_draft | duet | 2026-12-27 | pending | GT 三处已改；第二步规则 91 条，待用户审核并定模块上限 / 用户通过 full_draft：通过，三处都改，开始第二步 |
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 两处来源瑕疵待用户决定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 两处来源瑕疵待用户决定（用户尚未单独确认 GT） / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，GT 5 处瑕疵和完整版都待用户审核（用户尚未单独确认 GT）；开始依据，用户 2026-12-27 原话：请你新开10个对话，继续按顺序进行案例构建。四步走 |
