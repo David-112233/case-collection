@@ -56,12 +56,15 @@
 
 - **轮次：** 只有 `evaluations/R02_20261117_static-v3/` 这一轮，所有案例都在其中评测；云端没有其他轮次或批次的材料，不要新建轮次（不要运行 `make_round.py`）。你只写 `cases/<案例>/` 下属于自己案例的目录和 `generation/<案例>_…/`；`round.json`、`ROUND.md`、`config/`、轮次级提示词是只读快照，由 Claude 同步时更新，不要改。
 - **冻结全部由用户做**：规则冻结、语义冻结、执行冻结。台账阶段到 `frozen`（需用户指示）之前，不做生成与评测；看到输出后不得改规则条件、不得调模块上限、不得为调分改任何冻结文件。
-- **顺序：** 复制相近样板的 `preparation/` 与 `runtime/` 并改写 → 程序判定的单测通过 → 生成三个模型输出（`generated`）→ GT 自检全 PASS → 对每个模型评分（`evaluated`）→ 写 `评测报告.md`、`round_final_score.json`（`reported`）。每步由 `registry.py set-stage` 记录，`generated` 及之后不能越过 `frozen`。
+- **顺序（用户 2026-12-27 改定，先自检后生成）：** 复制相近样板的 `preparation/` 与 `runtime/` 并改写 → 程序判定的单测通过 → GT 自检全 PASS → 生成三个模型输出（`generated`）→ 对每个模型评分（`evaluated`）→ 写 `评测报告.md`、`round_final_score.json`（`reported`）。每步由 `registry.py set-stage` 记录，`generated` 及之后不能越过 `frozen`。
+- **GT 自检由你逐条判，不调接口（用户 2026-12-27）：** 用同一套采证拿到 GT 的截图和程序事实，程序判定的条件看程序结果，其余条件由你对着截图和 GT 逐条判，结论和依据写进案例的 `evaluation/`。有条件不通过时先分清是规则、采证还是 GT 的问题。
+- **自检发现规则有错可以改（用户 2026-12-27）：** 只限生成模型输出之前。改完重跑 `check_rules.py` 和受影响的自检，把改了哪条、为什么改写进 `EVALUATION_NOTES.md` 并告诉用户，然后继续，不必重走冻结审核。生成之后仍然不改规则。
+- **发布包只是运行记录：** 它用来记下本次评测用的规则、采证计划和脚本。规则或评测脚本改了就重新打一个包继续，不必为包的版本号停下。
 - **API：** 四个配置文件 `scripts/.env`（Judge）、`.env.qwen`、`.env.deepseek_v4_pro_0813`、`.env.kimi_k3`（三个被测模型）**由用户决定提交在这个私有仓库里，用户每周轮换密钥并作废旧密钥**。你只读取它们来调用接口，**不打印、不复制到别的文件、不写进日志、报告、提交说明或运行记录，不新建其他密钥文件**；**绝不把仓库改成公开**，也不要邀请任何人。轮换后用户会更新这四个文件，你 `git pull` 即可，不要自己改它们。付费调用前必须先通过 `python scripts/check_api_config.py` 和预算预检；`git config core.hooksPath .githooks` 会在提交前拒绝带密钥的内容。模板与说明见 `scripts/config_templates/README.md`。
-- **预算与授权（用户 2026-12-07 授权，沿用主仓库 R02 的口径）：** 允许调用 Kimi-K3、Qwen3.8-max、DeepSeek-V4-Pro-0813 生成，允许把规则、截图、证据发送到 Judge 接口。额度沿用本地 R02：单案例 20 元，GT 与各模型的单对象上限按样板里 `run_paid_evaluation.py` 的常量（常量未变）；**Judge 已关闭思考模式**（`enable_thinking` 默认 False，不要打开），每次调用比以前便宜；请求前预留、记录 usage，出现未知计费时保留占用并停止。**超过上限或需要更改额度，停下问用户。**
+- **预算与授权（用户 2026-12-07 授权，沿用主仓库 R02 的口径）：** 允许调用 Kimi-K3、Qwen3.8-max、DeepSeek-V4-Pro-0813 生成，允许把规则、截图、证据发送到 Judge 接口。额度沿用本地 R02：单案例 20 元，各模型的单对象上限按样板里 `run_paid_evaluation.py` 的常量（常量未变）；**Judge 已关闭思考模式**（`enable_thinking` 默认 False，不要打开），每次调用比以前便宜；请求前预留、记录 usage，出现未知计费时保留占用并停止。**超过上限或需要更改额度，停下问用户。**
 - **云端环境：** 与本地不同（系统、浏览器版本、字体），用户已说明不要求一致，评分有出入由用户在本地复核。如实把云端实际环境记进 `environment_check.json`，不要伪造成与本地相同。
 - **共享代码不改：** `scripts/eval_rules_generation/`、`scripts/model_output_generation/`、`scripts/evaluation_rounds/` 与主仓库逐字节一致，发布包会记录它们的指纹。发现缺陷时记进 `EVALUATION_NOTES.md` 并告诉用户。你可以新增案例自己的 `evaluation/preparation/` 脚本。测试说明见 [scripts/CLOUD_TESTS.md](scripts/CLOUD_TESTS.md)。
-- **判定必须走 Judge 接口和发布包流程。** 不得由你自己逐条判定来代替 Judge（同一批次各模型必须用同一种 Judge，否则分数不可比）。接口或发布包走不通时停下报告用户，不要换做法出分。
+- **模型输出的判定必须走 Judge 接口和发布包流程**（GT 自检除外，见上）。不得由你自己逐条判定来代替 Judge（同一批次各模型必须用同一种 Judge，否则分数不可比）。接口或发布包走不通时停下报告用户，不要换做法出分。
 - **不要：** 人工修补模型 HTML 后当原始输出；在冻结后改 input、GT、规则；把 GT 的外观当成新要求；失败的生成尝试要保留，不要删；GT 被 Judge 误判时先查提示词，无误则记为 Judge 问题，不反复重跑。
 
 **duet 不做：** 写冻结记录（`FREEZE_v*.json`、发布包的冻结动作）、宣布 accepted、改 `reference/`、改 `user_review`、改他人案例目录、超出预算的付费调用。
