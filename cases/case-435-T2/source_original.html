@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  <script src="https://cpwebassets.codepen.io/assets/packs/js/runtime-6274c1387ed39646764c.js"></script>
+  <meta charset="UTF-8">
+  
+
+    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+
+    <meta name="apple-mobile-web-app-title" content="CodePen">
+
+    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+
+    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+
+
+
+  
+    <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-f07739098a39bd4e74ddd974652dac904146f33fdc1ecab356e8c809a05faccb.js"></script>
+
+
+  <title>Another circular menu (SO) 2024 update</title>
+
+    <link rel="canonical" href="https://codepen.io/thebabydino/pen/nKzaPQ">
+  
+  
+  
+  
+<style>
+@property --hov {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+@property --sel {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body, div, button {
+  display: grid;
+}
+
+:not(body)::before, span {
+  filter: contrast(var(--hl, 1)) url(#shadows);
+}
+
+::before {
+  grid-area: 1/1;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  background: #dfcbb0;
+  font: clamp(.75em, 5vmin, 2em)/1.25 sans-serif;
+}
+body::before {
+  filter: url(#noise);
+  content: "";
+}
+
+svg[aria-hidden=true] {
+  position: fixed;
+}
+
+button, div {
+  transition: 0.35s ease-out;
+}
+
+button {
+  --hov: 0;
+  --sel: 0;
+  --hl: min(1, var(--hov) + var(--sel));
+  --perc: calc(var(--sel)*100%);
+  aspect-ratio: 1;
+  border: none;
+  padding: 0.5em;
+  font: inherit;
+  transition-property: --hov, --sel;
+  cursor: pointer;
+}
+button::before {
+  grid-row-end: span 2;
+  align-self: center;
+  transform-origin: 50% 0;
+  scale: calc(1 - var(--sel)*.333);
+  background: linear-gradient(#cb3915, #fbaa42) text;
+  font-size: 2.25em;
+  color: #0000;
+  content: attr(data-ico)/"";
+}
+button span {
+  grid-area: 2/1;
+  transform-origin: 50% 100%;
+  scale: var(--sel);
+  opacity: var(--sel);
+  color: #e3722c;
+  font: 900 0.75em sans-serif;
+  text-transform: uppercase;
+}
+button:is([aria-pressed="true"]) {
+  --sel: 1 ;
+}
+button:is(:hover, :focus) {
+  --hov: 1 ;
+}
+button:focus {
+  outline: none;
+}
+
+.wheel {
+  /* base angle for a slice */
+  --ba: 0.5turn/var(--n);
+  /* inner wheel limit radius */
+  --rl: 0.4*100%/cos(.5*var(--ba));
+  /* not grid because tabbing to buttons */
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  background: radial-gradient(farthest-side at 50% 100%, #f5936f calc(.5*var(--rl)), #dedede 0 calc(var(--rl) + -1em), #0000 calc(var(--rl) + -1em + 1px));
+  filter: drop-shadow(0 2px 5px #0006);
+}
+.wheel::before {
+  box-sizing: border-box;
+  place-self: end center;
+  z-index: 1;
+  padding: calc(.25*var(--rl));
+  padding-bottom: 0;
+  width: calc(var(--rl));
+  aspect-ratio: 2;
+  border-radius: 50%/100% 100% 0 0;
+  background: radial-gradient(farthest-side at 50% 100%, #0000 calc(68% + -1px), #e3722c 68%, #fbaa42) content-box;
+  content: "";
+}
+
+.arc {
+  --dx: 50%*tan(.5*var(--ba));
+  --list: #e3722c 50%, #0000 calc(50% + 1.5px);
+  grid-area: 1/1;
+  place-content: start center;
+  margin-bottom: -50%;
+  border: solid 1px color-mix(in srgb, #0000 var(--perc), color-mix(in hsl, #68665e 68%, #dedede));
+  width: 16em;
+  border-radius: 50%;
+  rotate: calc((var(--i) + .5)*var(--ba) - 				 .5*0.5turn);
+  box-shadow: inset 0 0 0 0.25em color-mix(in srgb, #e3722c var(--perc), color-mix(in hsl, #68665e, #dedede 68%));
+  /* lateral selection highlights */
+  background-image: linear-gradient(calc(90deg - .5*var(--ba)), var(--list)), linear-gradient(calc(.5*var(--ba) - 90deg), var(--list));
+  background-clip: padding-box;
+  clip-path: polygon(calc(50% - var(--dx)) 0, calc(50% + var(--dx)) 0, 50% 50%);
+  mask: radial-gradient(closest-side, #0000 calc(var(--rl)), red calc(var(--rl) + 1px));
+  /* when anchor positioning is cross-browser *
+  &[style='--i: 1'] { anchor-name: --a1 } /**/
+}
+
+.multi-ico::before {
+  --ico-x: -1.5ch;
+  letter-spacing: var(--ico-x);
+  text-indent: var(--ico-x);
+}
+@supports (mask: -moz-element(#a)) {
+  .multi-ico::before {
+    --ico-x: -.5ch ;
+  }
+}
+
+[id*=bar] {
+  --y: calc(100% - 1em);
+  grid-auto-flow: column;
+  place-content: center;
+  overflow: hidden;
+  border: solid 1em #0000;
+  border-radius: 1.25em;
+  transform-origin: 50% 100%;
+  scale: var(--exp, 0);
+  background: conic-gradient(#68665e 0 0) 50% 100%/50% 50% no-repeat border-box;
+  transition-property: scale;
+  clip-path: polygon(0 0, 100% 0, 100% var(--y), calc(50% + 1.5em) var(--y), 50% 100%, calc(50% - 1.5em) var(--y), 0 var(--y));
+  filter: drop-shadow(0 -1px 1px #68665e);
+  /* remove these for anchor positioning */
+  grid-area: 1/1;
+  place-self: start center;
+  translate: 0 calc(-100% - 1em);
+  /**/
+  /* when anchor positioning is cross-browser *
+  position: absolute; /**/
+}
+[id*=bar] button {
+  width: 3.5lh;
+  /* ugh, Firefox */
+  box-shadow: inset 0 -0.25em #68665e;
+}
+
+[aria-expanded=true] + [id*=bar] {
+  --exp: 1 ;
+}
+
+/* when anchor positioning is cross-browser *
+[id='bar-1'] { 
+	position-anchor: --a1;
+	position-area: top center;
+	margin-bottom: 1em
+}/**/
+</style>
+
+  </head>
+
+<body translate="no">
+  <svg width="0" height="0" aria-hidden="true">
+  <filter id="shadows" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="2"></feGaussianBlur>
+    <feOffset dy="2"></feOffset>
+    <feComposite in="SourceGraphic" operator="out"></feComposite>
+    <feBlend in="SourceGraphic" mode="multiply"></feBlend>
+    <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#fff"></feDropShadow>
+  </filter>
+  <filter id="noise">
+    <feTurbulence type="fractalNoise" baseFrequency="3.71"></feTurbulence>
+    <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    <feComponentTransfer>
+      <feFuncA type="linear" slope=".8"></feFuncA>
+    </feComponentTransfer>
+  </filter>
+</svg>
+<div class="wheel" role="toolbar" style="--n: 3">
+  <button class="arc" style="--i: 0" data-ico="🎧" aria-pressed="false"><span>music</span></button>
+  <button class="arc" style="--i: 1" data-ico="⛅" aria-pressed="true" aria-controls="bar-1" aria-expanded="true"><span>weather</span></button>
+  <div id="bar-1" role="toolbar">
+    <button data-ico="☂️"><span>review</span></button>
+    <button data-ico="🌧️"><span>info</span></button>
+    <button data-ico="⚙️"><span>settings</span></button>
+  </div>
+  <button class="arc multi-ico" style="--i: 2" data-ico="🌲⛰️" aria-pressed="false"><span>nature</span></button>
+</div>
+  
+    <script id="rendered-js" >
+const A = ['aria-pressed', 'aria-expanded'];
+
+function toggleAttr(_elem, attr) {
+  if (_elem && _elem.hasAttribute(attr))
+  _elem.setAttribute(attr, !JSON.parse(_elem.getAttribute(attr)));
+}
+
+addEventListener('click', e => {
+  let _t = e.target;
+
+  if (_t.classList.contains('arc')) {
+    let _p = _t.parentNode.querySelector(`[${a[0]}=true]`);
+    A.forEach(c => [_p, _t].forEach(k => toggleAttr(k, c)));
+  }
+});
+
+addEventListener('keyup', e => {
+  switch (e.key) {
+    case "Escape":
+      let _e = document.querySelector('[aria-expanded=true]');
+
+      if (_e) {
+        let _b = document.getElementById(_e.getAttribute('aria-controls'));
+      }
+      break;}
+
+});
+//# sourceURL=pen.js
+  </script>
+
+  
+</body>
+
+</html>
