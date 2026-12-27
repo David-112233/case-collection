@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/jkantner/pen/vXBPLV>（作者 jkantner，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C059；档位：T3（按 GT 判定：GT 没有动画和脚本；点击楼梯后视角保持在另一侧，再点恢复，按难度模型 v2.1 为 T3）。
 - 特色：闭环楼梯、红球与缺口
@@ -21,9 +21,9 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-四步构建已完成。下一步：用户决定是否冻结；冻结后按 [AGENTS.md](../../AGENTS.md) 4.5 做评测，用户指示后才开始。
+四步已全部完成，GT、`input.json` 和规则已冻结。下一步：评测准备、发布包和 GT 自检，做到获取被测模型输出之前停下。
 
-用户 2026-12-27 原话：“按清单改”。
+用户 2026-12-27 原话：“冻结，并开始评测，做到 GT 自检停”。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
