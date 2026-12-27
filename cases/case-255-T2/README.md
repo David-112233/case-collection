@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/jhsu/pen/DjPdNG>（作者 jhsu，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C051；档位：T2（按 GT 判定：折叠固定在半开状态后没有动画和脚本；只剩按钮悬停变色，只改自身、移开即还原，按难度模型 v2.1 为 T2）。
 - 特色：折叠信息流、连续纸褶
@@ -14,12 +14,13 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `input_full.json` | 第一步：由 GT 写的完整版需求（2026-12-27 用户通过） |
-| `rules_drafts/manual_v1/` | 第二步：规则草稿和审核稿 `review.md`（2026-12-27，待用户审核） |
+| `rules_drafts/manual_v1/` | 第二步：规则草稿和审核稿 `review.md`（2026-12-27 用户通过并定上限） |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照（2026-12-27，待用户审核） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核规则并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
+下一步：用户审核 `input.json`，并定 7 条过细的条件要不要删；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查），每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -55,4 +56,8 @@
 
 ## 第二步：规则（2026-12-27，duet）
 
-见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)。模块上限是建议值，待用户定。
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)。模块上限由用户 2026-12-27 定（“通过，上限按建议，开始第三步”）：页面 1、设置栏 1.5、平铺部分 2、折叠区 5.5。
+
+## 第三步：`input.json`（2026-12-27，duet）
+
+见 [input_condense.md](input_condense.md)。

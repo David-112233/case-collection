@@ -389,7 +389,7 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-255',
     'tier': 'T2',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
+    'rule_status': 'DRAFT_STEP2_APPROVED_NOT_FROZEN',
     'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
     'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
                      'note': '用户 2026-12-27 通过第一步（“通过，按建议改并开始第二步”）。第四步后来源改为最终 input.json。'},
@@ -434,7 +434,7 @@ rules = {
         'consequences': NOT_SEPARATE,
     },
     'score_modules': {
-        'status': '建议值，待用户定。设置栏与信息流按 input_full 1.2 的组成部分划分，页面整体与背景单列；信息流又按 input_full 第 4、5 节分为平铺部分和折叠区，是否单列折叠区也由用户定。',
+        'status': '用户 2026-12-27 定（“通过，上限按建议，开始第三步”），在任何模型输出生成前设定。设置栏与信息流按 input_full 1.2 的组成部分划分，页面整体与背景单列；信息流又按 input_full 第 4、5 节分为平铺部分和折叠区。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -472,7 +472,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
