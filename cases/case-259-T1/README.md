@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 已冻结 GT、`input.json` 和规则（“冻结并做到 GT 自检”）。下一步：评测准备和 GT 自检（顺序见 [AGENTS.md](../../AGENTS.md) 4.5），停在生成模型输出之前。
+用户 2026-12-27 已冻结 GT、`input.json` 和规则（“冻结并做到 GT 自检”）。评测准备、发布包和 GT 自检已跑完（不调接口），记录见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-259-T1/evaluation/EVALUATION_NOTES.md)：74 条里 73 条通过；SR-06.C6 和 input.json 第 9 段把断口处断开的是哪根带子写反了，等用户同意后改。没有生成模型输出。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 

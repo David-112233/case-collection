@@ -1,0 +1,91 @@
+"""Where each condition comes from in the final input.json: (paragraph, literal quote, inference basis or None).
+Step 3 cross-check; build_rules.py will use it in step 4. Self-check: python final_sources.py"""
+S = {
+ 'SR-01.C1': ('F1', '蓝紫色背景', None),
+ 'SR-01.C2': ('F1', '均匀的蓝紫色背景', None),
+ 'SR-01.C3': ('F1', '整个页面铺满一张编织面', '页面上只描述了编织面和藏在里面的人像；从宽判，只判明显多出的标题、说明文字、按钮或另外的图案'),
+ 'SR-01.C4': ('F1', '一直延伸到页面四边以外，四周不留空', None),
+ 'SR-01.C5': ('F1', '不出现滚动条', None),
+ 'SR-01.C6': ('F2', '跟着页面较短的一边等比缩放', None),
+ 'SR-01.C7': ('F2', '人像始终在页面正中', None),
+ 'SR-02.C1': ('F1', '浅色的带子横竖交织', None),
+ 'SR-02.C2': ('F3', '横竖都是等间距排列', None),
+ 'SR-02.C3': ('F3', '围出来的空格接近正方形', None),
+ 'SR-02.C4': ('F2', '较短的一边上正好排三十根带子', None),
+ 'SR-02.C5': ('F3', '所有带子一样粗', None),
+ 'SR-02.C6': ('F3', '边长大约是带宽的两倍', '空格边长是带宽的两倍，带宽就是间距的三分之一'),
+ 'SR-02.C7': ('F3', '带子不是笔直的，而是跟着交叉点轻轻起伏', None),
+ 'SR-02.C8': ('F3', '幅度很小', None),
+ 'SR-02.C9': ('F3', '每经过两个交叉点起伏一次', None),
+ 'SR-02.C10': ('F3', '起伏一致，彼此平行', None),
+ 'SR-02.C11': ('F4', '带一点粉的浅色', None),
+ 'SR-02.C12': ('F4', '往两边慢慢变深', None),
+ 'SR-02.C13': ('F4', '压在别的带子上面的地方最亮，接近白色', None),
+ 'SR-02.C14': ('F4', '快要钻到下面去的地方最深，是浅粉紫色', None),
+ 'SR-02.C15': ('F4', '两条边都有细细的黑色描边', None),
+ 'SR-02.C16': ('F4', '细细的黑色描边', None),
+ 'SR-03.C1': ('F5', '每根带子一上一下，交替地压过和钻过另一个方向的带子', None),
+ 'SR-03.C2': ('F5', '相邻两根的上下正好相反', None),
+ 'SR-03.C3': ('F5', '上面的带子把下面的完全挡住', '上面的带子在前面，它自己的两条描边就不会被截断'),
+ 'SR-03.C4': ('F5', '上面的带子把下面的完全挡住', None),
+ 'SR-03.C5': ('F5', '交替地压过和钻过另一个方向的带子', '从下面钻过去的带子，会从另一侧接着露出来'),
+ 'SR-03.C6': ('F5', '带子之间没有投影', None),
+ 'SR-04.C1': ('F6', '一个人头和肩的侧面剪影', None),
+ 'SR-04.C2': ('F6', '脸朝右', None),
+ 'SR-04.C3': ('F6', '没有画出来的轮廓线，只靠两样东西显出来', None),
+ 'SR-04.C4': ('F7', '头部大致左右居中', None),
+ 'SR-04.C5': ('F7', '头顶在页面高度的十二分之一左右', None),
+ 'SR-04.C6': ('F7', '下巴在十分之七左右', None),
+ 'SR-04.C7': ('F7', '头大约有页面宽度的五分之二宽', None),
+ 'SR-04.C8': ('F7', '肩膀一直伸到页面底边被切断', None),
+ 'SR-04.C9': ('F7', '在底边处大约有半个页面宽', None),
+ 'SR-04.C10': ('F7', '整体偏左', None),
+ 'SR-04.C11': ('F7', '肩膀下面还会露出编织面', None),
+ 'SR-04.C12': ('F7', '人像的下端不封口', None),
+ 'SR-04.C13': ('F8', '沿着织纹的格子走，由横、竖和 45 度斜的短折线组成', None),
+ 'SR-05.C1': ('F8', '头顶比较平，往两边斜下去', None),
+ 'SR-05.C2': ('F8', '在头部一半高的地方最突出', None),
+ 'SR-05.C3': ('F8', '往下收进一点再竖直向下', None),
+ 'SR-05.C4': ('F8', '到后颈明显凹进去', None),
+ 'SR-05.C5': ('F8', '两处小小的尖凸，分别在从头顶往下大约三分之一', None),
+ 'SR-05.C6': ('F8', '五分之三的地方', None),
+ 'SR-05.C7': ('F8', '再往下慢慢收到下巴', None),
+ 'SR-05.C8': ('F8', '下巴下面也凹进去，形成脖子', None),
+ 'SR-05.C9': ('F8', '最细的地方大约是头宽的一半', None),
+ 'SR-05.C10': ('F8', '从后颈往左下方长长地斜下去，比后脑伸出去很多', None),
+ 'SR-05.C11': ('F8', '右边的胸前往右下方斜，大致只到脸的正下方', None),
+ 'SR-05.C12': ('F8', '快到页面底边的时候都接近竖直', None),
+ 'SR-06.C1': ('F6', '沿着轮廓的一圈织纹断口', None),
+ 'SR-06.C2': ('F9', '断口都开在带子的交叉点上', None),
+ 'SR-06.C3': ('F9', '沿着轮廓一个挨一个', None),
+ 'SR-06.C4': ('F9', '轮廓以外和以内的地方都照常编织', None),
+ 'SR-06.C5': ('F9', '每个断口只断一根带子', None),
+ 'SR-06.C6': ('F9', '本来从下面钻过去的那根断开，上面那根照常连续通过', None),
+ 'SR-06.C7': ('F9', '两个断头都是圆头', None),
+ 'SR-06.C8': ('F9', '黑色描边沿着圆头包过去', None),
+ 'SR-06.C9': ('F9', '和中间那根带子之间留出', None),
+ 'SR-06.C10': ('F9', '大约半个带宽的空隙', None),
+ 'SR-06.C11': ('F9', '沿着轮廓一个挨一个', '三个断口排成一条直线时，按一上一下的织法，中间那根连续的带子在两旁都要断开，就剩下一段两头都是圆头的小短条'),
+ 'SR-06.C12': ('F9', '不像正常的交叉点那样亮到接近白色，只是比较平的浅粉白色', None),
+ 'SR-07.C1': ('F10', '只比外面暗一点，但能看出来', None),
+ 'SR-07.C2': ('F10', '人形的影子', None),
+ 'SR-07.C3': ('F10', '同一种蓝紫色', None),
+ 'SR-07.C4': ('F10', '只比外面暗一点', None),
+ 'SR-07.C5': ('F10', '影子里面深浅均匀', None),
+ 'SR-07.C6': ('F10', '边缘柔和', None),
+ 'SR-07.C7': ('F10', '大约在一个格子的宽度里过渡到外面的颜色', None),
+ 'SR-07.C8': ('F10', '前面的带子不跟着变暗', None),
+}
+
+if __name__ == '__main__':
+    import json
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    final = json.loads((here.parents[1] / 'input.json').read_text(encoding='utf-8'))
+    para = {f'F{b.split(". ", 1)[0]}': b for b in final['functional_requirements'].split('\n\n')}
+    rules = json.loads((here / 'eval_rules.json').read_text(encoding='utf-8'))
+    ids = [f"{r['id']}.{e['id']}" for r in rules['static_requirements'] for e in r['mandatory_evidence']]
+    assert ids == list(S), set(ids) ^ set(S)
+    bad = [k for k, (p, q, _) in S.items() if q not in para[p]]
+    assert not bad, bad
+    print(len(S), 'conditions; literal', sum(b is None for *_, b in S.values()), 'inferred', sum(b is not None for *_, b in S.values()))
