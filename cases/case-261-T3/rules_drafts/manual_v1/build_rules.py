@@ -1,7 +1,8 @@
 """Build eval_rules.json and the listing part of review.md for case-261 (step 2 of case-construction).
-Every condition cites input_full.json: source_refs are its item numbers, source_quote is a literal piece of the first item.
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-261-T3/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -29,7 +30,7 @@ NOT_SEPARATE = {
     'M2.5 “移开后同样消失”': '与默认视角下移开后消失是同一要求，由 DR-01.C3 合判一次',
     'M3.2 “左右两边等宽，整体水平居中，宽度约为默认状态的 1.3 倍”': '方柱大小不变、转了 90 度、两侧各六级之后随之确定（DR-04.C2、DR-02.C2、DR-05.C1）',
     'M3.3.2 左角、前角与右角竖棱的高度比': '同一座楼梯换个方向看，由默认视角的高度比例（SR-05.C2、C6）带来',
-    'M3.3.3 哪一侧能看到台阶之间的竖直面、M3.3.4 “右边还能看到一小段内壁”': '由旋转后的视角带来；颜色在 DR-05.C10、C11 里一起判',
+    'M3.3.3 哪一侧能看到台阶之间的竖直面、M3.3.4 “右边还能看到一小段内壁”': '由旋转后的视角带来；颜色在 DR-05.C10 里一起判',
     'M3.4.2 传送带的倾斜方向和“两条长边互相平行”': '由两端相接的位置（DR-06.C2）和与台阶面同宽（DR-06.C5）带来',
 }
 
@@ -77,7 +78,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -128,7 +129,7 @@ ev('3.4.1', '左前侧和右前侧两面外墙', '方柱是实心的，两面外
 ev('3.4.2', '两面墙都是平整的', '每面外墙的方柱表面都在同一平面上，拼成平整的墙；有方柱凸出或凹进不满足。' + HAIR, J, 'zoom', members=[LF, RF])
 
 req('SR-05', '台阶的高低与首尾相接', 'stairs.climb', 'relation')
-ev('3.2.1', '每一级都比前一级高一点', '从画面最上方的后角开始，沿左后侧到左角、沿左前侧到前角、沿右前侧到右角，再沿右后侧往回走，台阶一级比一级高；各级等高、有升有降或方向相反不满足。', PJ, 'zoom', key='climb')
+ev('3.2.1', '每一级都比前一级高一点', '从画面最上方的后角开始，沿左后侧到左角、沿左前侧到前角、沿右前侧到右角，再沿右后侧往回走，台阶一级比一级高；各级等高、有升有降或方向相反不满足。按立体的高度判，不按画面上的上下位置判。', PJ, 'zoom', key='climb')
 ev('3.2.2', '相邻两级的高差都相同', '相邻两级的高差都相同；忽大忽小不满足。右后侧末级与后角之间由 C5 判。', PJ, 'zoom')
 ev('3.2.2', '约为台阶面边长的六分之一', '相邻两级的高差很小，约为台阶面边长的六分之一；超过三分之一，或小到看不出来不满足。', PJ, 'zoom')
 ev('3.2.3', '右后侧的最后一级与后角的台阶在画面上正好相接', '右后侧的最后一级与后角的台阶在画面上紧挨着，整圈看不到缺口；两者之间露出背景、空隙或别的连接物不满足。', J, 'zoom', key='closed')
@@ -138,10 +139,10 @@ ev('3.4.3', '左角的竖棱约为右角竖棱的七成', '外墙左角的竖棱
 req('SR-06', '台阶面与墙面的颜色', 'stairs.faces', 'element')
 ev('3.3.1', '均匀的白色', '所有台阶面都是均匀的白色；灰色、其他颜色或带渐变不满足。', PJ)
 ev('3.3.1', '没有描边', '台阶面没有描边；边缘有看得见的线框不满足。' + HAIR, J, 'zoom')
-ev('3.3.2', '相邻的白色台阶面直接相连，连成一条边缘呈锯齿状的白色带', '左后侧和左前侧相邻的白色台阶面直接相连，之间看不到竖直面；台阶之间夹着灰色的竖直面不满足。' + HAIR, J, 'zoom', members=['左后侧', LF])
-ev('3.3.3', '台阶之间能看到一条窄的竖直面', '右前侧和右后侧的台阶之间各能看到一条窄的竖直面；白色台阶面直接连成一片不满足。', J, 'zoom', members=[RF, '右后侧'])
-ev('3.4.4+3.3.3+3.5.2', '左前侧为中灰色', '朝左前方的面都是中灰色，比朝右前方的面亮；换成别的颜色、接近白色，或与朝右前方的面分不出深浅不满足。', PJ, 'zoom', members=['左前侧外墙', '右前侧台阶之间的窄面', '空洞里右后侧方柱的一面'])
-ev('3.4.4+3.3.3+3.5.2', '右前侧为深灰色', '朝右前方的面都是深灰色，比黑色背景明显亮；换成别的颜色，或接近黑色、与背景分不清不满足。', PJ, 'zoom', members=['右前侧外墙', '右后侧台阶之间的窄面', '空洞里左后侧的内壁'])
+ev('3.3.2', '相邻的白色台阶面直接相连，连成一条边缘呈锯齿状的白色带', '左后侧和左前侧相邻的白色台阶面直接相连，之间看不到竖直面；台阶之间夹着灰色的竖直面不满足。因为台阶升高的方向相反造成的，由 SR-05.C1 判，不在本条重复扣分。' + HAIR, J, 'zoom', members=['左后侧', LF])
+ev('3.3.3', '台阶之间能看到一条窄的竖直面', '右前侧和右后侧的台阶之间各能看到一条窄的竖直面；白色台阶面直接连成一片不满足。因为台阶升高的方向相反造成的，由 SR-05.C1 判，不在本条重复扣分。', J, 'zoom', members=[RF, '右后侧'])
+ev('3.4.4+3.3.3+3.5.2', '左前侧为中灰色', '朝左前方的面都是中灰色；接近白色、深灰、接近黑色或有别的色彩不满足。只判这个朝向的面，不和朝右前方的面比。', PJ, 'zoom', members=['左前侧外墙', '右前侧台阶之间的窄面', '空洞里右后侧方柱的一面'])
+ev('3.4.4+3.3.3+3.5.2', '右前侧为深灰色', '朝右前方的面都是深灰色；浅灰、中灰、与黑色背景分不清或有别的色彩不满足。只判这个朝向的面，不和朝左前方的面比。', PJ, 'zoom', members=['右前侧外墙', '右后侧台阶之间的窄面', '空洞里左后侧的内壁'])
 ev('3.4.4+3.5.2', '每面墙都是均匀的纯色，没有渐变', '外墙和内壁每一面都是均匀的纯色；有渐变、阴影或纹理不满足。' + HAIR, PJ, 'zoom', members=['左前侧外墙', '右前侧外墙', '左后侧内壁', '右后侧内壁'])
 
 req('SR-07', '楼梯中间的空洞', 'stairs.hollow', 'region')
@@ -192,7 +193,7 @@ ev('M3.2', '最前面的竖棱仍在页面的水平正中，底端位置不变',
 
 req('DR-05', '另一侧视角：楼梯、缺口与红球', 'view_b.stairs', 'element', 'dynamic')
 ev('M3.3.1+M3.1', '左前侧六级，右前侧六级', '切换后仍是同一座楼梯：左前侧、右前侧的级数，与默认视角里左后侧、左前侧的级数分别一致；级数变了，或换成另一座楼梯不满足。默认视角级数本身的错误由 SR-04 判。', PJ, 'bz', members=[LF, RF])
-ev('M3.3.2', '最低的一级在左角', '最低的一级在左角，沿左前侧、右前侧、右后侧逐级升高到最后一级；各级等高、有升有降或方向相反不满足。', PJ, 'bz')
+ev('M3.3.2', '最低的一级在左角', '最低的一级在左角，沿左前侧、右前侧、右后侧逐级升高到最后一级；各级等高、有升有降或方向相反不满足。按立体的高度判，不按画面上的上下位置判。默认视角里已经判过的高低错误，不在本条重复扣分。', PJ, 'bz')
 ev('M3.3.1', '最后一级从右后侧的末端向左前方拐出，紧挨着它前面的一级', '最高的一级从右后侧的末端向左前方拐出，紧挨着它前面的一级；没有拐出、接着往后直走，或与前一级脱开不满足。', J, 'bz')
 ev('M3.3.5', '左后侧没有方柱，最低一级和最高一级并不相连', '左后侧没有方柱，能看到最低一级和最高一级之间的缺口，楼梯没有闭合；左后侧也围着台阶、看不到缺口不满足。', J, 'bz', key='gap')
 ev('M3.3.4', '都从台阶面向下延伸', '最高的一级是实心的方柱，能看到朝左前方和朝右前方的两面，都从台阶面向下延伸；只是一块悬空的薄板不满足。', J, 'bz', members=['朝左前方的面', '朝右前方的面'])
@@ -200,20 +201,19 @@ ev('M3.3.4', '下部被右前侧的台阶挡住', '右前侧的台阶在前，�
 ev('M3.5', '能看到黑色背景', '传送带下方、各级台阶之间是空的，能看到黑色背景；被底板、墙面或别的颜色填满不满足。', PJ, 'bz')
 ev('M3.6', '仍停在同一级台阶上', '红球还在原来那一级台阶的中央（右前侧，从前角数起第四级）；留在屏幕原处、换到别的一级、悬空或陷进台阶不满足。默认视角就停错台阶的，只看它是否仍在同一级。', J, 'bz')
 ev('M3.6', '挡住所在台阶面的后半部分，后面主要是最高一级的深灰色面', '红球画在它身后的东西前面，挡住所在台阶面的后半部分和最高一级深灰色面的一部分；被它们盖住不满足。', J, 'bz')
-ev('M3.1+M3.3.3+M3.3.4', '朝左前方的面仍为中灰色', '切换后，朝左前方的面仍是较亮的中灰色；颜色跟着楼梯一起转、变成深灰色不满足。', PJ, 'bz', members=['左前侧外墙', '右前侧台阶之间的窄面', '最高一级朝左前方的面'])
-ev('M3.1+M3.3.3+M3.3.4', '朝右前方的面仍为深灰色', '切换后，朝右前方的面仍是较暗的深灰色；颜色跟着楼梯一起转、变成中灰色不满足。', PJ, 'bz', members=['右前侧外墙', '右后侧台阶之间的窄面', '最高一级朝右前方的面'])
+ev('M3.1+M3.3.3+M3.3.4', '朝左前方的面仍为中灰色，朝右前方的面仍为深灰色', '切换后，两种灰不跟着楼梯转：朝左前方的面仍是两种灰里较亮的，朝右前方的面仍是较暗的；两种灰对调了不满足。灰色本身准不准由 SR-06 判，不在本条重复扣分。', PJ, 'bz', members=['朝左前方的面', '朝右前方的面'])
 
 req('DR-06', '另一侧视角：传送带', 'belt', 'element', 'dynamic')
 ev('M3.4.1', '一条，架在缺口上，连接最高一级和最低一级', '缺口上架着一条带子，连接最高一级和最低一级；没有、不止一条，或用台阶代替不满足。', PJ, 'bz', key='belt')
-ev('M3.4.1', '上端接在最高一级台阶面的左下边，下端接在最低一级台阶面的右上边', '传送带的上端紧接最高一级台阶面的左下边，下端紧接最低一级台阶面的右上边；与台阶脱开、伸过台阶面，或接在别的地方不满足。', J, 'bz', members=['上端', '下端'])
-ev('M3.4.1', '默认视角下看不到它', '默认视角下看不到传送带。确认根本没有传送带的，不在本条重复扣分。', J, 'zoom')
+ev('M3.4.1', '上端接在最高一级台阶面的左下边，下端接在最低一级台阶面的右上边', '传送带的上端紧接最高一级台阶面的左下边，下端紧接最低一级台阶面的右上边；与台阶脱开、伸过台阶面，或接在别的地方不满足。下端被前面的台阶挡住一角不影响本条。', J, 'bz', members=['上端', '下端'])
+ev('M3.4.1', '默认视角下看不到它', '默认视角下看不到传送带。确认根本没有传送带的，或已因默认视角露出缺口判 SR-05.C4 不满足的，不在本条重复扣分。', J, 'zoom')
 ev('M3.4.2', '平直的长条', '传送带是平直的长条；弯曲、下垂或呈阶梯状不满足。', J, 'bz')
 ev('M3.4.2', '与台阶面同宽', '传送带与台阶面同宽，两端的边与所接的台阶面边一样长；明显更窄或更宽不满足。', PJ, 'bz')
 ev('M3.4.2', '没有厚度', '传送带没有厚度，看不到侧边；是一块厚板或长方体不满足。', J, 'bz')
 ev('M3.4.3', '深灰色，亮度介于中灰色墙面和深灰色墙面之间', '传送带是深灰色，比中灰色墙面暗、比深灰色墙面略亮；有别的色彩、接近白色或接近黑色不满足。只是与其中一面墙颜色相近的不因此判不满足。', PJ, 'bz')
 ev('M3.4.4', '三条中灰色细横线', '传送带上有三条横贯的细横线；没有横线或数量不同不满足。', PJ, 'bz', key='lines')
 ev('M3.4.4', '等距排列', '横线沿传送带等距排列；挤在一端或疏密不均不满足。', PJ, 'bz')
-ev('M3.4.4', '比传送带亮', '横线是中灰色，比传送带亮；比传送带暗，或有别的色彩不满足。横线两侧的暗影由 C12 判。', PJ, 'bz')
+ev('M3.4.4', '比传送带亮', '横线是中灰色；接近白色、接近黑色或有别的色彩不满足。只判横线自己的颜色，不和传送带比。横线两侧的暗影由 C12 判。', PJ, 'bz')
 ev('M3.4.4', '与传送带两端的边平行', '横线与传送带两端的边平行，在画面上从左上斜向右下；与传送带的长边垂直成直角，或沿长边方向不满足。', J, 'bz')
 ev('M3.4.4', '每条横线两侧各有一道很窄的暗影，由黑灰色渐变到传送带的颜色', '每条横线两侧各有一道窄的暗影，由深到浅过渡到传送带的颜色；没有暗影，或是硬边的黑线不满足。', J, 'bz', members=['三条横线的两侧', '传送带下端与最低一级相接处'])
 
@@ -224,6 +224,24 @@ assert not missing, missing
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for r in R:
+    for e in r['mandatory_evidence']:
+        paras, quote, basis = FS[f"{r['id']}.{e['id']}"]
+        paras, parts = paras.split('+'), quote.split('；；')
+        assert all(any(q in PARA[x] for x in paras) for q in parts), (r['id'], e['id'])
+        e['source_refs'] = paras
+        e['source_quote'] = '；'.join(parts)
+        e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+        e['source_basis'] = '推断：' + basis if basis else '明确写出'
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
 
 
 def ids(rid, *skip):
@@ -267,16 +285,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-261',
     'tier': 'T3',
-    'rule_status': 'DRAFT_STEP2_APPROVED_NOT_FROZEN',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，开始第二步”）。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_CONSISTENCY_REVIEWED_NOT_FROZEN',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input_after_consistency_review',
+                     'note': '用户 2026-12-27 通过第一步（“通过，开始第二步”）。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-27：“按清单改”）后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': '每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 只用于第四步核对和评测前的自检，不作要求来源。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -327,7 +345,7 @@ rules = {
         'direct_duplicates': '同一事实只扣一次；门禁与 Evidence 不重复。',
         'shared': {
             '默认视角的错误带到另一侧': '级数、方柱大小、颜色等在默认视角里已经错的，只在默认视角的条件里扣；另一侧的条件只看切换前后是否一致。',
-            '面的颜色': '默认视角由 SR-06.C5、C6 按朝向合判外墙、窄面和内壁；另一侧由 DR-05.C10、C11 判颜色有没有跟着楼梯转。',
+            '面的颜色': '默认视角由 SR-06.C5、C6 按朝向合判外墙、窄面和内壁；另一侧由 DR-05.C10 判两种灰有没有跟着楼梯转。',
             '楼梯闭合与缺口': '默认视角看上去闭合由 SR-05.C4、C5 判；另一侧露出缺口由 DR-05.C4 判。两者是不同状态下的不同要求。',
             '传送带缺失': '只由 DR-06.C1 和依赖规则处理；DR-06.C3（默认视角看不到）不再重复扣分。',
             '箭头不出现': '由 DR-01.C2 和依赖规则处理；移开后消失、立即出现不再重复扣分。',
@@ -340,7 +358,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+                     'checked': ['source quotes are literal substrings of the final input.json paragraphs', 'step-4 consistency review against GT renders (user: 按清单改)', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -353,9 +371,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in sorted((r for r in R if r['id'] in m['requirements']), key=lambda r: m['requirements'].index(r['id'])):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input 段落 | 来源 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {('推断：' if e['source_basis'] != '明确写出' else '') + e['source_quote'] + ('（' + e['source_basis'][3:] + '）' if e['source_basis'] != '明确写出' else '')} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:

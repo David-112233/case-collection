@@ -1,13 +1,11 @@
-"""Where every condition of eval_rules.json comes from in the condensed input.json (step 3 check, used by step 4).
+"""Where every condition of eval_rules.json comes from in the condensed input.json (used by build_rules.py).
 FS[evidence id] = (paragraph, literal quote, basis). Paragraphs: F1-F8 functional_requirements, M1-M6 motion_constraints.
 Quote parts joined by '；；' each occur literally in one of the paragraphs (several paragraphs are joined by '+').
-basis is None when the fact is written out, otherwise the inference. LOOSER: input.json now says it more loosely than the
-condition; relax the condition in step 4 if the user agrees.
+basis is None when the fact is written out, otherwise the inference.
 Check: python cases/case-261-T3/rules_drafts/manual_v1/final_sources.py"""
 import json
 from pathlib import Path
 
-LOOSER = []  # SR-02.C2 relaxed in step 4 (user 2026-12-27: 通过，按建议，开始第四步)
 FS = {}
 
 
@@ -41,11 +39,11 @@ add('DR-02', [(1, 'M1', '点击楼梯或红球，画面立即换成从另一侧�
               (4, 'M1', '鼠标移开后停在这个视角'), (5, 'M1', '再点一次，立即回到最初的画面')])
 add('DR-03', [(1, 'M6', '画面一直是静止的，红球不会滚动，传送带也不会走动')])
 add('DR-04', [(1, 'M2', '俯视的角度'), (2, 'M2', '楼梯和红球的大小'), (3, 'M2', '背景以及台阶面和红球的颜色都不变'), (4, 'M2', '最前面的竖棱也还在原来的位置')])
-add('DR-05', [(1, 'M1+F5', '整座楼梯带着红球逆时针转了 90 度；；左前侧和左后侧各有六级', '还是同一座楼梯，原来的左后侧转到左前侧，原来的左前侧转到右前侧，各六级'),
+add('DR-05', [(1, 'M1', '整座楼梯带着红球逆时针转了 90 度', '还是同一座楼梯，功能第 5 段写明左前侧和左后侧各六级；原来的左后侧转到左前侧，原来的左前侧转到右前侧，各六级'),
               (2, 'M4', '最低的一级在左角，沿着左前侧、右前侧、右后侧一路升高'), (3, 'M4', '从右后侧的末端朝左前方拐出来，紧挨着它前面的一级'), (4, 'M4', '左后侧没有台阶，露出一个缺口'),
               (5, 'M4', '一根实心的方柱，能看到朝左前方和朝右前方的两面'), (6, 'M4', '下部被右前侧的台阶挡住'), (7, 'M4', '楼梯中间是空的，能看到黑色背景'), (8, 'M4', '红球还停在原来那级台阶的正中间'),
               (9, 'M4+M2', '红球还停在原来那级台阶的正中间；；俯视的角度', '球立在台阶正中，从斜上方看，必然挡住台阶面的后半部分和它后面最高一级的一部分'),
-              (10, 'M4', '朝左前方的面仍然是中灰色'), (11, 'M4', '朝右前方的面仍然是深灰色')])
+              (10, 'M4', '两种灰色不跟着楼梯转，朝左前方的面仍然是中灰色，朝右前方的面仍然是深灰色')])
 add('DR-06', [(1, 'M5', '缺口上架着一条传送带'), (2, 'M5', '上端接着最高一级台阶面的左下边，下端接着最低一级台阶面的右上边'), (3, 'M5', '在默认视角下看不到这条传送带'), (4, 'M5', '一条平直的带子'), (5, 'M5', '和台阶面一样宽'),
               (6, 'M5', '没有厚度'), (7, 'M5', '颜色是深灰色，比深灰色的墙面稍亮，比中灰色的墙面暗'), (8, 'M5', '三条中灰色的细线'), (9, 'M5', '等距横着'), (10, 'M5', '中灰色的细线；；比中灰色的墙面暗'),
               (11, 'M5', '和带子两端的边平行'), (12, 'M5', '每条线的两侧都有一道窄窄的暗影，由深到浅融进带子的颜色，带子下端和台阶相接的地方也有一道')])
@@ -62,5 +60,5 @@ if __name__ == '__main__':
     rules = json.loads((case / 'rules_drafts/manual_v1/eval_rules.json').read_text(encoding='utf-8'))
     EV = {f"{r['id']}.{e['id']}": e for r in rules['static_requirements'] + rules['dynamic_requirements'] for e in r['mandatory_evidence']}
     bad = [k for k, (p, q, b) in FS.items() if not all(any(x in PARA[y] for y in p.split('+')) for x in q.split('；；'))]
-    print('conditions', len(EV), 'with source', len(FS), 'inferred', [k for k, v in FS.items() if v[2]], 'looser', LOOSER)
+    print('conditions', len(EV), 'with source', len(FS), 'inferred', [k for k, v in FS.items() if v[2]])
     print('quote not found:', bad, '| no source:', [k for k in EV if k not in FS], '| extra:', [k for k in FS if k not in EV])

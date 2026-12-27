@@ -16,14 +16,14 @@
 | `input_full.json` | 第一步：由 GT 写的完整版需求（2026-12-27 用户通过） |
 | `rules_drafts/manual_v1/` | 第二步：规则草稿和审核稿 `review.md`（2026-12-27 用户通过并定上限） |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照（2026-12-27 用户通过） |
-| `rules_drafts/manual_v1/consistency_review.md` | 第四步：一致性检查的问题清单（2026-12-27，待用户确认） |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：一致性检查的问题清单（2026-12-27 用户确认，已修改） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户确认第四步的 [问题清单](rules_drafts/manual_v1/consistency_review.md)，确认后修改；冻结由用户决定。
+四步构建已完成。下一步：用户决定是否冻结；冻结后按 [AGENTS.md](../../AGENTS.md) 4.5 做评测，用户指示后才开始。
 
-用户 2026-12-27 原话：“通过，按建议，开始第四步”。
+用户 2026-12-27 原话：“按清单改”。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -56,7 +56,7 @@
 
 ## 第二步：规则（2026-12-27，duet）
 
-见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：14 条 Requirement、93 条条件。模块由用户 2026-12-27 定：背景 0.5、视角与切换（两种视角）2、楼梯（两种视角）、箭头和红球 7.5。
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：14 条 Requirement、92 条条件（第四步后）。模块由用户 2026-12-27 定：背景 0.5、视角与切换（两种视角）2、楼梯（两种视角）、箭头和红球 7.5。
 
 ## 第三步：`input.json`（2026-12-27，duet）
 
@@ -64,4 +64,4 @@
 
 ## 第四步：一致性检查（2026-12-27，duet）
 
-见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。GT 和 input 不用改；规则有 11 条建议改说法，待用户确认。已同意的 SR-02.C2 放宽已改。
+见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。GT 和 input 不用改；规则 11 条已按清单改（93 → 92 条），来源换成最终 input.json。
