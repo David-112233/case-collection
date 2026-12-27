@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 64，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 69，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -93,3 +93,8 @@
 | [case-320-T1](case-320-T1/) | T1 | [designerniraj__EJaVPa](https://codepen.io/designerniraj/pen/EJaVPa) | 等轴平台／半透明光柱 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-321-T2](case-321-T2/) | T2 | [jh3y__JjEegBK](https://codepen.io/jh3y/pen/JjEegBK) | 打印机机壳／嵌槽与托盘 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-322-T1](case-322-T1/) | T1 | [mbechara__RwXXoZr](https://codepen.io/mbechara/pen/RwXXoZr) | 机器人前臂／遮挡胸板 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-323-T1](case-323-T1/) | T1 | [ryanindustries8__oEpEaZ](https://codepen.io/ryanindustries8/pen/oEpEaZ) | 剧院壁灯／叠层透光 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-324-T3](case-324-T3/) | T3 | [GeorgePark__MqVoYP](https://codepen.io/GeorgePark/pen/MqVoYP) | 纸片小镇／滑块转向 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-325-T2](case-325-T2/) | T2 | [alexanderisora__QEZBaE](https://codepen.io/alexanderisora/pen/QEZBaE) | 输送带／机壳遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-326-T1](case-326-T1/) | T1 | [thelittleblacksmith__jVLdEz](https://codepen.io/thelittleblacksmith/pen/jVLdEz) | 夜间列车／拱桥压边 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-327-T1](case-327-T1/) | T1 | [viktorkovalenko__OJxVRLB](https://codepen.io/viktorkovalenko/pen/OJxVRLB) | 笔记本铰链／拖转视角 | gt_ready | duet | 2026-12-27 | pending | 第十二轮 C166–C175，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
