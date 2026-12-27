@@ -1,6 +1,6 @@
 # case-261 manual_v1 采分点审核稿
 
-2026-12-27，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-27 通过第一步：“通过，开始第二步”）。未冻结、未对 GT 自检、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
+2026-12-27，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-27 通过第一步：“通过，开始第二步”）。用户 2026-12-27 通过规则：“通过，开始第三步”。未冻结、未对 GT 自检、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
 
 **14 条 Requirement，93 条 mandatory Evidence**（默认画面 45、需要悬停或点击 48）；判定方式：程序 14、程序→Judge 50、Judge 29。input_full 的 51 个条目都有对应条件，`check_rules.py` 结构检查通过。
 

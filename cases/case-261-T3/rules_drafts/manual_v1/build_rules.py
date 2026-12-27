@@ -267,7 +267,7 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-261',
     'tier': 'T3',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
+    'rule_status': 'DRAFT_STEP2_APPROVED_NOT_FROZEN',
     'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
     'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
                      'note': '用户 2026-12-27 通过第一步（“通过，开始第二步”）。第四步后来源改为最终 input.json。'},
