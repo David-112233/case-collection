@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/jhsu/pen/DjPdNG>（作者 jhsu，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C051；档位：T2（按 GT 判定：折叠固定在半开状态后没有动画和脚本；只剩按钮悬停变色，只改自身、移开即还原，按难度模型 v2.1 为 T2）。
 - 特色：折叠信息流、连续纸褶
@@ -20,7 +20,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-四步已全部完成：第四步的问题清单 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) 已按用户“可以，全部按清单改”修改。下一步：用户冻结 GT、`input.json` 和规则（流程见 [case-construction](../../reference/skills/case-construction/SKILL.md)）。
+四步已全部完成：第四步的问题清单 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) 已按用户“可以，全部按清单改”修改。用户 2026-12-27 已冻结 GT、`input.json` 和规则（“可以冻结，然后按照自动化评测流程，下一步的流程复述一下”）。下一步：等用户说开始，再做生成和评测（流程见 [case-construction](../../reference/skills/case-construction/SKILL.md)）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 

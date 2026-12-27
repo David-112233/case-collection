@@ -1,8 +1,10 @@
 # case-255 manual_v1 采分点审核稿
 
-2026-12-27，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-27 通过第一步：“通过，按建议改并开始第二步”）。未冻结、未对 GT 自测、未调用 Judge 或任何 API。
+2026-12-27，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-27 通过第一步：“通过，按建议改并开始第二步”）。起草时未冻结、未对 GT 自测、未调用 Judge 或任何 API。
 
-**第四步（用户 2026-12-27：“可以，全部按清单改”）已按 [consistency_review.md](consistency_review.md) 修改**：5 条去掉 input 没有的界限，不滚动的采证方式和折线浅线的判法写明，用词统一成 input 的说法，每条条件的来源改为最终 [input.json](../../input.json) 的段落（F1–F14、M1–M3），9 条标为推断。条件数、合并和模块上限不变。等用户冻结。
+**第四步（用户 2026-12-27：“可以，全部按清单改”）已按 [consistency_review.md](consistency_review.md) 修改**：5 条去掉 input 没有的界限，不滚动的采证方式和折线浅线的判法写明，用词统一成 input 的说法，每条条件的来源改为最终 [input.json](../../input.json) 的段落（F1–F14、M1–M3），9 条标为推断。条件数、合并和模块上限不变。
+
+**已冻结（用户 2026-12-27：“可以冻结，然后按照自动化评测流程，下一步的流程复述一下”）**，冻结时没有任何模型输出，之后 GT、input、规则和模块上限都不再改。
 
 规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
 

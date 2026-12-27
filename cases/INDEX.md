@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 115，consistency_review 4，reported 19
+阶段分布：gt_ready 115，consistency_review 3，frozen 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@
 | [case-252-T1](case-252-T1/) | T1 | [thebabydino__pBmMaJ](https://codepen.io/thebabydino/pen/pBmMaJ) | 斜切编号条、圆标压层 | reported | duet | 2026-12-22 | pending | 用户 2026-12-22 09:50Z 原话：确认。二次复核后得分 kimi 8.75、qwen 2.8、deepseek 0.8（GT 10.0）；GT 自测 Judge 在 1 元内判 23 条、其余由 Claude 判，release_ready_01 未写 |
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | reported | duet | 2026-12-22 | pending | 最终 kimi 4.0、qwen 3.25、deepseek 0（51 处复核改判由用户 09:50Z 确认） |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | reported | duet | 2026-12-22 | pending | 用户 11:13Z“确认分数”：kimi 1.25、qwen 6.0、deepseek 0（流水线 10.0/5.2/1.9） |
-| [case-255-T2](case-255-T2/) | T2 | [jhsu__DjPdNG](https://codepen.io/jhsu/pen/DjPdNG) | 折叠信息流、连续纸褶 | consistency_review | duet | 2026-12-27 | pending | 第四步已按清单改完（用户 2026-12-27 原话：可以，全部按清单改）；202 条，来源已换到 input.json；待用户冻结 |
+| [case-255-T2](case-255-T2/) | T2 | [jhsu__DjPdNG](https://codepen.io/jhsu/pen/DjPdNG) | 折叠信息流、连续纸褶 | frozen | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：可以冻结。GT、input.json、规则（202 条）和模块上限已冻结；生成与评测等用户说开始 |
 | [case-256-T1](case-256-T1/) | T1 | [Bathansneard__RwPjjKL](https://codepen.io/Bathansneard/pen/RwPjjKL) | OKAY厚字、字形盖压 | consistency_review | duet | 2026-12-27 | pending | 第四步已按用户“按方案改”修改（11 条规则放宽），待用户冻结 |
 | [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | consistency_review | duet | 2026-12-27 | pending | 第四步 7 处已改完，规则 164 条，待用户冻结 / 用户通过 input_draft：按方案修改 |
 | [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | consistency_review | duet | 2026-12-27 | pending | 第四步 10 处已改（用户原话：都按清单改），规则 95 条，待用户冻结 / 用户通过 input_draft：通过，按建议，开始第四步 |

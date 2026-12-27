@@ -404,7 +404,10 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-255',
     'tier': 'T2',
-    'rule_status': 'READY_FOR_USER_FREEZE',
+    'rule_status': 'FROZEN_BY_USER_INSTRUCTION',
+    'freeze': {'status': 'FROZEN_BY_USER_INSTRUCTION', 'date': '2026-12-27', 'by': 'user', 'user_words': '可以冻结，然后按照自动化评测流程，下一步的流程复述一下',
+               'before_outputs': True, 'ground_truth_sha256': hashlib.sha256((CASE / 'ground_truth.html').read_bytes()).hexdigest(),
+               'note': '用户 2026-12-27 确认冻结 GT、input.json、规则和模块上限；冻结时还没有任何模型输出，之后不再改。生成和评测待用户另行指示开始。'},
     'input_sha256': hashlib.sha256((CASE / 'input.json').read_bytes()).hexdigest(),
     'input_source': {'path': 'input.json', 'status': 'final_input_after_consistency_review',
                      'note': '条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-27：“可以，全部按清单改”）后，来源改为最终 input.json 的段落，source_basis 写明明确写出或推断依据。'},
@@ -478,7 +481,7 @@ rules = {
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
                      'checked': ['source quotes are literal substrings of final input.json paragraphs', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['independent review', 'GT self-test', 'Judge run', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
