@@ -1,0 +1,128 @@
+--- source.html
++++ ground_truth.html
+@@ -8,12 +8,2 @@
+ 
+-    <link rel="apple-touch-icon" type="image/png" href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+-
+-    <meta name="apple-mobile-web-app-title" content="CodePen">
+-
+-    <link rel="icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/favicon-aec34940fbc1a6e787974dcd360f2c6b63348d4b1f4e06c77743096d55480f33.ico" />
+-
+-    <link rel="mask-icon" type="image/x-icon" href="https://cpwebassets.codepen.io/assets/favicon/logo-pin-b4b4269c16397ad2f0f7a01bcdf513a1994f4c94b8af2f191c09eb0d601762b1.svg" color="#111" />
+-
+-
+-
+   
+@@ -23,3 +13,2 @@
+ 
+-    <link rel="canonical" href="https://codepen.io/MackFitz/pen/eYjGXjz">
+   
+@@ -61,3 +50,3 @@
+ .cube {
+-  animation: spin 6s linear infinite; /* applies an infinite animation loop of the cube slowly spinning around */
++/* applies an infinite animation loop of the cube slowly spinning around */
+ }
+@@ -92,79 +81,4 @@
+ 
+-@keyframes spin { /* the cube makes a full 360 degree turn */
+-  0% {
+-    transform: rotateX(var(--xCline)) rotateY(60deg); /* though it starts from 60deg rather than a 0... */
+-  }
+-  100% {
+-    transform: rotateX(var(--xCline)) rotateY(calc(60deg + 1turn)); /* ...it still makes a full turn, so it ends at 420deg */
+-  }
+-}
+-
+-
+-/* OPTIONAL READING
+-
+-This section details the appearance and the functioning of the play/pause toggler. It is not a part of the cube - but still a fun thing to learn if you're up for it.
+-
+-*/
+-
+ input {
+   display: none; /* hides the input, we'll have a label for it instead that is nicer than a tick-box */
+-}
+-
+-.playBtn { /* that's the label */
+-  position: absolute;
+-  width: 40em;
+-  aspect-ratio: 1;
+-  z-index: 1; /* places the label on a layer above the cube - as otherwise it'd be inside the 3D solid, and you wouldn't be able to interact with it */
+-  display: grid; /* this label will have nested content, and we want it centered */
+-  place-self: center; /* since its parent's display: grid, this object can center itself; very useful! - and flex can't do that */
+-  place-items: center; /* the object's own display is grid - because it doesn't automatically inherit display from its parent, and we want to center its children, too. */
+-  transition: all .5s ease-in-out; /* when you interact with the button - hover, check/uncheck the input - it will change appearance. This makes it switch between each look smoothly rather than instantly */
+-}
+-
+-.playBtn::before, .playBtn::after { /* these are a kind of containers within a container; they aren't declared in the HTML by you - but will show up in the page inspector */
+-  content: ''; /* text or special characters go here - but we don't need any, we just want containers */
+-  position: absolute;
+-  inset: 0 0 50% 0; /* this creates a container that covers the upper half of the space available*/
+-  border-style: solid;
+-  border-color: #fff #fff0 #fff0 #fff; /* the top and the left border are white, the right and the bottom are transparent (white but with opacity of 0) */
+-  border-width: 3em 0 0 3em; /* the top and the left border are 3em wide, the right and the bottom are 0px */
+-  transform-origin: 0% 100%; /* this places the pivot of the container in its bottom left corner */
+-  transform: skewY(25deg); /* creates a downward rhomboid */
+-  transition: inherit; /* borrows transition properties from its parent container */
+-}
+-
+-.playBtn::before {
+-  --dir: 1; /* a custom variable for the direction of transforms; translations applied to the container will be multiplied by this variable; here it changes nothing... */
+-}
+-
+-.playBtn::after {
+-  --dir: -1; /* ...but here it makes the translation take on a negative value, and thus go in the other direction */
+-  scale: 1 -1; /* the scale on the horizontal axis (the first number) stays the same, but on the vertical (the latter) it is negative, so the object is flipped upside down*/
+-}
+-
+-.playBtn:hover { /* when you mouse over the label... */
+-  scale: 1.25; /* ...it gets a little bit larger */
+-}
+-
+-.playBtn:hover::before,
+-.playBtn:hover::after  {
+-  filter: drop-shadow(0 0 3em lime); /* ...and it starts glowing brighter */
+-}
+-
+-#play:not(:checked) ~ .scene .cube { /* if the PLAY button hasn't been pressed */
+-  animation-play-state: paused; /* ...the animation is paued */
+-}
+-
+-#play:checked ~ .playBtn { /* when you hit the PLAY button */
+-  rotate: -90deg; /* ...it turns to its side */
+-}
+-
+-#play:checked ~ .playBtn::before,
+-#play:checked ~ .playBtn::after  {
+-  transform: none;
+-  inset: 35% 0;
+-  border-color: #fff;
+-  border-width: 3em;
+-  translate: 0 calc(-80%*var(--dir)); /* ...and turns into a pause button */
+-  transform-origin: 50% 50%;
+ }
+@@ -186,3 +100,2 @@
+   box-shadow: inset 0 0 0 0 #fff; /* similar to border, and since it's inset, it expands inwards rather than outwards; though right now it's invisible */
+-  transition: box-shadow .6s, scale .3s ease-in-out;
+ }
+@@ -243,2 +156,7 @@
+ }
++
++/* 立方体固定在动画起点 */
++.cube {
++  transform: rotateX(var(--xCline)) rotateY(60deg);
++}
+ </style>
+@@ -247,3 +165,3 @@
+ 
+-<body translate="no">
++<body>
+   <input type="radio" name="perspective" id="threeD" checked>
+@@ -253,5 +171,3 @@
+ <div class="wrapper">
+-  <input type="checkbox" name="play" id="play">
+-
+-  <label for="play" class="playBtn"></label>
++
+   <div class="scene">

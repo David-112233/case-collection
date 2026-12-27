@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 103，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 108，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -132,3 +132,8 @@
 | [case-359-T1](case-359-T1/) | T1 | [pyxofy__abMVewa](https://codepen.io/pyxofy/pen/abMVewa) | 航天飞机／储箱遮挡／双层烟幕 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-360-T1](case-360-T1/) | T1 | [Arthega__vYvggxj](https://codepen.io/Arthega/pen/vYvggxj) | 旋转金属戒环／内壁高光／独立环孔 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-361-T3](case-361-T3/) | T3 | [josetxu__xxmyPJo](https://codepen.io/josetxu/pen/xxmyPJo) | 科幻舱门／交错门缝／走廊纵深 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-362-T1](case-362-T1/) | T1 | [peterwestendorp__DbwoyV](https://codepen.io/peterwestendorp/pen/DbwoyV) | 发光隧道／离散环段／径向纵深 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-363-T1](case-363-T1/) | T1 | [DanGasson__ZMWmNJ](https://codepen.io/DanGasson/pen/ZMWmNJ) | 复古双镜头／同轴镜桶／侧边齿轮 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-364-T1](case-364-T1/) | T1 | [Jordan__nQgYjv](https://codepen.io/Jordan/pen/nQgYjv) | 等轴断墙／墙体开口／内外间距 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-365-T3](case-365-T3/) | T3 | [MackFitz__MWdjWrd](https://codepen.io/MackFitz/pen/MWdjWrd) | 棋盘格／圆锥立方体／形态切换 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-366-T3](case-366-T3/) | T3 | [MackFitz__eYjGXjz](https://codepen.io/MackFitz/pen/eYjGXjz) | 线框立方体／透视等轴平行投影 | gt_ready | duet | 2026-12-27 | pending | 第十九轮 C236–C245，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
