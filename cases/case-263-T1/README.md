@@ -19,7 +19,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你仿照case-255-258，再开5个新任务分别处理case-259-263”）。下一步：用户审核 [review.md](rules_drafts/manual_v1/review.md) 并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`）。
+用户 2026-12-27 要求开始构建（原话：“请你仿照case-255-258，再开5个新任务分别处理case-259-263”）。下一步：用户审核 [review.md](rules_drafts/manual_v1/review.md) （模块和上限用户已定）；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -49,4 +49,4 @@
 
 ## 第二步：规则（2026-12-27）
 
-见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：14 条 Requirement、191 条条件，其中 82 条是合并条件。模块上限是建议值，待用户定。
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：15 条 Requirement、186 条条件，其中 80 条是合并条件。模块和上限由用户 2026-12-27 定：“模块改成页面背景0.5分，主楼、塔楼和中央小塔、门廊、阴影等7.5分，地面和树2分”。

@@ -33,7 +33,7 @@
 | [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | frozen | duet | 2026-12-27 | pending | GT、input.json、规则（59 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 与删句对照已写，待用户审核 / 用户通过 rules_draft：通过，开始第三步 |
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
-| [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 191 条已写，待用户审核并定模块上限；GT 两处来源瑕疵已修 / 用户通过 full_draft：通过，两处都修 |
+| [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 186 条，模块按用户的三个模块改好（用户原话：模块改成页面背景0.5分，主楼、塔楼和中央小塔、门廊、阴影等7.5分，地面和树2分），待用户通过第二步 |
 | [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
