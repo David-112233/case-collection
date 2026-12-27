@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/amit_sheen/pen/WNEOPQa>（作者 amit_sheen，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C055；档位：T1（按 GT 判定：GT 去掉了全部循环动画，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：套盒传送带、盖壁遮挡
@@ -14,11 +14,12 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
-| `input_full.json` | 第一步：完整版需求 |
+| `input_full.json` | 第一步：由 GT 写的完整版需求（2026-12-27 用户通过） |
+| `rules_drafts/manual_v1/` | 第二步：规则草稿和审核稿 `review.md`（2026-12-27，待用户审核） |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-GT 用户已看过（用户原话：没问题）。下一步：用户审核第一步的 [input_full.json](input_full.json)，通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步，每步做完停下等用户。
+下一步：用户审核规则并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -43,3 +44,9 @@ GT 用户已看过（用户原话：没问题）。下一步：用户审核第�
 
 - **左右的写法：** 盒子没有正反面，所以这里的左右都指页面方向，文件里已写明。
 - **未写入：** 浏览器拼接相交的立体面时，画面上会出现少量一两像素大的暗点（1280×900 约 24 个像素），不是设计内容。
+
+用户 2026-12-27 原话：“通过，开始第二步”。
+
+## 第二步：规则（2026-12-27，duet）
+
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：11 条 Requirement、96 条条件。模块上限是建议值，待用户定。

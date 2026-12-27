@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 27，full_draft 3，input_draft 1，reported 19
+阶段分布：gt_ready 27，full_draft 2，rules_draft 1，input_draft 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@
 | [case-255-T2](case-255-T2/) | T2 | [jhsu__DjPdNG](https://codepen.io/jhsu/pen/DjPdNG) | 折叠信息流、连续纸褶 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 已写，待用户审核；7 条过细条件待用户定要不要删 / 用户通过 rules_draft：通过，上限按建议，开始第三步 |
 | [case-256-T1](case-256-T1/) | T1 | [Bathansneard__RwPjjKL](https://codepen.io/Bathansneard/pen/RwPjjKL) | OKAY厚字、字形盖压 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核 / 用户通过 gt_ready：没问题，然后新开4个任务开始进行案例构建流程（就是上回评测那17个案例使用的流程，四步）……第一步完成后找我审核后开始第二步 |
 | [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | full_draft | duet | 2026-12-27 | pending | 第一步完成，待用户审核 input_full.json / 用户通过 gt_ready：没问题，然后新开4个任务开始进行案例构建流程 |
-| [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | full_draft | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：没问题，然后新开4个任务开始进行案例构建流程。第一步 input_full.json 已写，待用户审核 |
+| [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | rules_draft | duet | 2026-12-27 | pending | 第二步规则已写（11 条 Requirement、96 条条件），待用户审核并定模块上限 / 用户通过 full_draft：通过，开始第二步 |
 | [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
