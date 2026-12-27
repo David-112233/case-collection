@@ -2,19 +2,19 @@
   "schema_version": "semantic-eval-rules/3.0",
   "case_id": "case-255",
   "tier": "T2",
-  "rule_status": "DRAFT_STEP2_APPROVED_NOT_FROZEN",
-  "input_sha256": "abebbd415be61547eaba481d8fe63560384b40026a7b2723ddf372524fec9ebb",
+  "rule_status": "READY_FOR_USER_FREEZE",
+  "input_sha256": "8e36bc5355cd6a9cbd78205c6f126ebd8972e93f77110530cc70c1f3af99a721",
   "input_source": {
-    "path": "input_full.json",
-    "status": "step_2_full_version",
-    "note": "用户 2026-12-27 通过第一步（“通过，按建议改并开始第二步”）。第四步后来源改为最终 input.json。"
+    "path": "input.json",
+    "status": "final_input_after_consistency_review",
+    "note": "条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-27：“可以，全部按清单改”）后，来源改为最终 input.json 的段落，source_basis 写明明确写出或推断依据。"
   },
   "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
   "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
   "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
   "source_policy": {
     "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
-    "gt": "ground_truth.html 只用于第四步自测，不作要求来源。",
+    "gt": "ground_truth.html 只用于一致性检查和自测，不作要求来源。",
     "model_outputs": "尚无本案模型输出。"
   },
   "render_baseline": {
@@ -47,11 +47,11 @@
     "resources": "头像可以外链；加载失败先区分是地址无效（模型问题）还是评测环境网络问题（UNRESOLVED）。"
   },
   "measure_policy": {
-    "left_right": "左右一律按页面方向。折面从上到下编号为第一到第四；谷线是向里凹的折线，脊线是向外凸的折线。",
+    "left_right": "左右一律按页面方向。折叠区的四段纸从上到下编号为第一到第四；凹进去的折线在第一、二段之间和第三、四段之间，凸在外面的折线在第二、三段之间。",
     "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；条件里只用大致说法排除明显不符。",
     "program_first": "文字、尺寸、位置、颜色、滚动和画面对比由程序先判；程序不确定时交 Judge，不判 FAIL。",
-    "text": "文字逐字核对，忽略多余空白；同一段文字被拆成多份放在不同折面上时，按画面上看到的内容判，不按 DOM 里的份数判。",
-    "members": "同一要求作用在多个滑杆、评论、输入框、折面或视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "text": "文字逐字核对，忽略多余空白；同一段文字被拆成多份放在不同段上时，按画面上看到的内容判，不按 DOM 里的份数判。",
+    "members": "同一要求作用在多个滑杆、评论、输入框、纸段或视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
     "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
   },
   "quality_gate": [
@@ -100,9 +100,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1"
+            "F1"
           ],
-          "source_quote": "均匀的浅灰色",
+          "source_quote": "均匀的浅灰色背景",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "整页背景为均匀的浅灰色；白色、深色、其他色系或明显渐变不满足。",
@@ -115,7 +115,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -125,10 +129,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2",
-            "2.1"
+            "F1"
           ],
-          "source_quote": "没有其他内容",
+          "source_quote": "左右分成两栏：左边是设置栏，右边是一段社交信息流",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "页面上没有明显多出来的内容，如额外的标题、说明、导航或第三栏。控件和卡片上的小装饰不影响本条。",
@@ -141,7 +144,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.2",
+            "2.1"
+          ],
+          "source_basis": "推断：页面分成哪几栏、每栏有什么已逐一列出，没有别的标题、导航或第三栏；只判明显多余的内容"
         },
         {
           "id": "C3",
@@ -151,9 +159,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F1"
           ],
-          "source_quote": "页面左侧的设置栏和页面右侧的信息流",
+          "source_quote": "左边是设置栏，右边是一段社交信息流",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "设置栏在页面左侧，信息流在页面右侧；左右对调或上下排列不满足。",
@@ -166,7 +174,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -176,10 +188,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2",
-            "1.3"
+            "F1"
           ],
-          "source_quote": "中间用一条竖直的分隔线隔开",
+          "source_quote": "中间隔着一条从页面顶端到底端的灰色细线",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "设置栏和信息流之间有一条竖直的分隔线。",
@@ -192,7 +203,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.2",
+            "1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -202,9 +218,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F1"
           ],
-          "source_quote": "从页面顶端贯穿到底端",
+          "source_quote": "从页面顶端到底端",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "分隔线从页面顶端一直到底端；只有一段不满足。",
@@ -217,7 +233,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -227,7 +247,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3"
+            "F1"
           ],
           "source_quote": "灰色细线",
           "target": "page",
@@ -242,7 +262,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -252,7 +276,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
           "source_quote": "设置栏贴着页面左边缘",
           "target": "page",
@@ -267,7 +291,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -277,9 +305,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "约占页面宽度的四分之一",
+          "source_quote": "大约占四分之一宽",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "设置栏宽度（页面左边缘到分隔线）约为页面宽度的四分之一。",
@@ -292,7 +320,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -302,9 +334,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "约为设置栏的 1.5 倍",
+          "source_quote": "信息流的宽度大约是设置栏的 1.5 倍",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "信息流卡片的宽度约为设置栏的 1.5 倍；与设置栏差不多宽或撑满右侧区域不满足。",
@@ -317,7 +349,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -327,9 +363,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "在分隔线右侧的区域内水平居中",
+          "source_quote": "在右边这块区域里左右居中",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "信息流在分隔线右侧的区域内水平居中。",
@@ -342,7 +378,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -352,9 +392,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F1"
           ],
-          "source_quote": "页面更宽时，两者大小不变",
+          "source_quote": "页面再宽，两栏也不变大",
           "target": "page",
           "applies_when": "宽屏 1280×900 与 1920×1080 两个视口的默认状态，对比尺寸。",
           "check": "1920×1080 下设置栏和信息流的宽度与 1280×900 下相同，多出的宽度成为信息流两侧的空白。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -373,7 +413,11 @@
           "members": [
             "设置栏",
             "信息流"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -383,9 +427,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.5"
+            "F1"
           ],
-          "source_quote": "两者保持左右并排",
+          "source_quote": "两栏仍然左右并排",
           "target": "page",
           "applies_when": "窄屏 500×800 默认状态，与宽屏 1280×900对比。",
           "check": "窄屏下设置栏和信息流仍然左右并排；改成上下排列、隐藏一栏或互相遮挡不满足。",
@@ -399,7 +443,11 @@
           "sample_viewports": [
             "wide",
             "narrow"
-          ]
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -409,9 +457,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.5"
+            "F1"
           ],
-          "source_quote": "一起等比缩小",
+          "source_quote": "整体等比缩小",
           "target": "page",
           "applies_when": "窄屏 500×800 默认状态，与宽屏 1280×900对比。",
           "check": "窄屏下设置栏和信息流一起等比缩小，内容的比例和换行与宽屏一致；尺寸不变被裁、只压窄宽度不满足。",
@@ -425,7 +473,11 @@
           "sample_viewports": [
             "wide",
             "narrow"
-          ]
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -435,11 +487,11 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F1"
           ],
-          "source_quote": "不出现滚动条",
+          "source_quote": "不能滚动",
           "target": "page",
-          "applies_when": "宽屏 1280×900、1920×1080、矮屏 1280×640 与窄屏 500×800 四个视口的默认状态，并尝试滚动。",
+          "applies_when": "宽屏 1280×900、1920×1080、矮屏 1280×640 与窄屏 500×800 四个视口的默认状态，并用真实的鼠标滚轮和键盘 End 键尝试滚动（不用脚本滚动）。",
           "check": "四个视口下页面都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "computed_or_geometry",
           "decider": "program",
@@ -460,7 +512,11 @@
             "1920×1080",
             "1280×640",
             "500×800"
-          ]
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -470,9 +526,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F1"
           ],
-          "source_quote": "信息流底部超出的部分被切掉",
+          "source_quote": "信息流大小照旧，底下多出来的部分直接切掉",
           "target": "page",
           "applies_when": "矮屏 1280×640 默认状态，与宽屏 1280×900对比。",
           "check": "矮屏下信息流大小和排布不变，超出页面底边的部分被切掉；为塞进一屏而缩小或压缩内容不满足。",
@@ -486,7 +542,11 @@
           "sample_viewports": [
             "wide",
             "short"
-          ]
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -496,9 +556,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.7"
+            "F1"
           ],
-          "source_quote": "全部文字为无衬线字体",
+          "source_quote": "所有文字都用无衬线字体",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "设置栏和信息流的文字都是无衬线字体。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -516,7 +576,11 @@
           "members": [
             "设置栏文字",
             "信息流文字"
-          ]
+          ],
+          "input_full_refs": [
+            "1.7"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -538,9 +602,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.1"
+            "F2"
           ],
-          "source_quote": "从上到下依次为大标题、“Open”按钮、小标题、三组滑杆、一个复选框、一行提示文字",
+          "source_quote": "大标题“Paperfold CSS”、“Open”按钮、小标题“Settings”、三组滑杆、一个复选框、一行提示文字",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "设置栏从上到下依次为大标题、“Open”按钮、小标题、三组滑杆、复选框、提示文字；顺序不同不满足。缺少某一项由该项自己的条件判。",
@@ -553,7 +617,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -563,9 +631,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.1"
+            "F2"
           ],
-          "source_quote": "全部左对齐",
+          "source_quote": "从上到下左对齐排着",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "设置栏的各部分左边缘大致对齐；居中排列不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -587,7 +655,11 @@
             "滑杆",
             "复选框文字",
             "提示文字"
-          ]
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -597,7 +669,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
           "source_quote": "“Paperfold CSS”",
           "target": "settings",
@@ -612,7 +684,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -622,7 +698,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
           "source_quote": "“Settings”",
           "target": "settings",
@@ -637,7 +713,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -647,10 +727,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2",
-            "2.3"
+            "F2"
           ],
-          "source_quote": "黑色",
+          "source_quote": "两个都是黑色粗体",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "大标题和小标题都是黑色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -668,7 +747,12 @@
           "members": [
             "大标题",
             "小标题"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2",
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -678,10 +762,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2",
-            "2.3"
+            "F2"
           ],
-          "source_quote": "粗体",
+          "source_quote": "两个都是黑色粗体",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "大标题和小标题都是粗体。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -699,7 +782,12 @@
           "members": [
             "大标题",
             "小标题"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2",
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -709,9 +797,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "是全页最大的文字",
+          "source_quote": "大标题是全页最大的字",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "大标题的字号是全页最大的。",
@@ -724,7 +812,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -734,9 +826,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "字号约为大标题的一半",
+          "source_quote": "小标题大约是它的一半大",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "小标题的字号约为大标题的一半；与大标题差不多大不满足。",
@@ -749,7 +841,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -759,7 +855,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
           "source_quote": "“Hint: drag to see the effect in 3D space”",
           "target": "settings",
@@ -774,7 +870,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -784,9 +884,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "浅灰色",
+          "source_quote": "比滑杆标签更浅的灰色",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "提示文字为浅灰色，比滑杆标签更浅。",
@@ -799,7 +899,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -809,12 +913,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "小字",
+          "source_quote": "一行小字",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "提示文字是小字，不大于滑杆标签；与标题一样大不满足。",
+          "check": "提示文字是小字，明显比两个标题小；和标题差不多大不满足。",
           "kind": "computed_or_geometry",
           "decider": "program",
           "viewport": "wide",
@@ -824,7 +928,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -834,9 +942,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "一行",
+          "source_quote": "一行小字",
           "target": "settings",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "提示文字排成一行，没有换行。",
@@ -849,7 +957,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -871,7 +983,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.5"
+            "F2"
           ],
           "source_quote": "“Show Helpers”",
           "target": "settings.checkbox",
@@ -886,7 +998,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -896,9 +1012,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.5"
+            "F2"
           ],
-          "source_quote": "右边紧跟一个小的方形复选框",
+          "source_quote": "复选框是个小方框，前面写着灰色的“Show Helpers”",
           "target": "settings.checkbox",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Show Helpers”右边紧跟一个小的方形复选框；没有复选框、放在文字左边或做成滑动开关不满足。",
@@ -911,7 +1027,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -921,9 +1041,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.5"
+            "F2"
           ],
-          "source_quote": "默认未勾选",
+          "source_quote": "默认不勾选",
           "target": "settings.checkbox",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "复选框默认未勾选。",
@@ -936,7 +1056,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.5"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -958,11 +1082,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.3",
-            "2.6.1",
-            "2.1"
+            "F2"
           ],
-          "source_quote": "白色小字“Open”",
+          "source_quote": "大标题“Paperfold CSS”、“Open”按钮",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "大标题下方有一个按钮，文字逐字为“Open”；没有按钮、文字不同不满足。",
@@ -975,7 +1097,13 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.3",
+            "2.6.1",
+            "2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -985,7 +1113,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.1"
+            "F3"
           ],
           "source_quote": "宽度略小于设置栏的三分之一",
           "target": "settings.open",
@@ -1000,7 +1128,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1010,9 +1142,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.1"
+            "F3"
           ],
-          "source_quote": "高约为宽的五分之二",
+          "source_quote": "高大约是宽的五分之二",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "按钮高度约为宽度的五分之二；扁长条或接近正方形不满足。",
@@ -1025,7 +1157,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1035,9 +1171,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.2"
+            "F3"
           ],
-          "source_quote": "四角为很小的圆角",
+          "source_quote": "圆角很小",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "按钮四角为很小的圆角；直角、大圆角或胶囊形不满足。",
@@ -1050,7 +1186,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1060,7 +1200,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.3"
+            "F3"
           ],
           "source_quote": "均匀的紫红色",
           "target": "settings.open",
@@ -1075,7 +1215,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1085,9 +1229,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.3"
+            "F3"
           ],
-          "source_quote": "四周有细的深紫红色边框",
+          "source_quote": "边框是更深的紫红色细线",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "按钮四周有一圈比底色更深的细边框。",
@@ -1100,7 +1244,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -1110,9 +1258,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.3"
+            "F3"
           ],
-          "source_quote": "白色小字",
+          "source_quote": "白色的字",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "按钮文字为白色。",
@@ -1125,7 +1273,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -1135,9 +1287,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.3"
+            "F3"
           ],
-          "source_quote": "在按钮中居中",
+          "source_quote": "字居中",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "按钮文字在按钮中水平、竖直居中。",
@@ -1150,7 +1302,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -1160,9 +1316,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.6.4"
+            "F3"
           ],
-          "source_quote": "柔和的浅灰色阴影",
+          "source_quote": "四周有一圈柔和的浅灰色阴影",
           "target": "settings.open",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "按钮下方和四周有一圈柔和的浅灰色阴影，像微微凸起；没有阴影或阴影浓黑不满足。",
@@ -1175,7 +1331,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.6.4"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1197,10 +1357,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1",
-            "2.1"
+            "F4"
           ],
-          "source_quote": "每组上面一行是文字标签，标签右边紧跟当前数值；下面是滑杆",
+          "source_quote": "每组上面一行是灰色的标签，后面紧跟着当前数值；下面一行是滑杆",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "小标题下方有三组滑杆，每组上面一行是标签和数值，下面是滑杆；数量不对或标签与滑杆同一行不满足。",
@@ -1213,7 +1372,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1",
+            "2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1223,9 +1387,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "上下等距排列",
+          "source_quote": "三组滑杆上下间距相同",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "三组滑杆上下排列，间距相同。",
@@ -1238,7 +1402,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1248,9 +1416,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "“Time”",
+          "source_quote": "“Time”，",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "从上往下第一组的标签逐字为“Time”。",
@@ -1263,7 +1431,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1273,9 +1445,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "“Height Limit”",
+          "source_quote": "“Height Limit”，",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "从上往下第二组的标签逐字为“Height Limit”。",
@@ -1288,7 +1460,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1298,9 +1474,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "“3D Perspective”",
+          "source_quote": "“3D Perspective”，",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "从上往下第三组的标签逐字为“3D Perspective”。",
@@ -1313,7 +1489,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1323,7 +1503,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
           "source_quote": "“60”",
           "target": "settings.sliders",
@@ -1338,7 +1518,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -1348,7 +1532,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
           "source_quote": "“200”",
           "target": "settings.sliders",
@@ -1363,7 +1547,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -1373,7 +1561,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
           "source_quote": "“1000”",
           "target": "settings.sliders",
@@ -1388,7 +1576,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -1398,9 +1590,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "标签右边紧跟当前数值",
+          "source_quote": "后面紧跟着当前数值",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "每个数值紧跟在自己标签的右边；放到最右端或滑杆旁边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1419,7 +1611,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -1429,10 +1625,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1",
-            "2.5"
+            "F4",
+            "F2"
           ],
-          "source_quote": "标签为灰色",
+          "source_quote": "灰色的标签；灰色的“Show Helpers”",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "三个滑杆标签和“Show Helpers”都是灰色；黑色或彩色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1452,7 +1648,12 @@
             "Height Limit",
             "3D Perspective",
             "Show Helpers"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1",
+            "2.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -1462,9 +1663,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "数值为更小",
+          "source_quote": "数值比标签小一点",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "数值的字号比标签小。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1483,7 +1684,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -1493,9 +1698,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.1"
+            "F4"
           ],
-          "source_quote": "更浅的灰色",
+          "source_quote": "颜色也浅一点",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "数值为比标签更浅的灰色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1514,7 +1719,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -1524,9 +1733,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.2"
+            "F4"
           ],
-          "source_quote": "几乎占满设置栏的宽度",
+          "source_quote": "滑槽几乎占满设置栏的宽度",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "三条滑槽一样大，长度几乎占满设置栏的宽度；明显更短不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1545,7 +1754,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -1555,9 +1768,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.2"
+            "F4"
           ],
-          "source_quote": "高约为宽的八分之一",
+          "source_quote": "高大约是宽的八分之一",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "滑槽是有明显高度的横条，高约为宽的八分之一；细线状的滑轨不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1576,7 +1789,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -1586,9 +1803,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.2"
+            "F4"
           ],
-          "source_quote": "四角为小圆角",
+          "source_quote": "小圆角",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "滑槽四角为小圆角；直角或两端半圆的胶囊形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1607,7 +1824,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -1617,9 +1838,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.2"
+            "F4"
           ],
-          "source_quote": "灰色细边框",
+          "source_quote": "灰色细边框，里面",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "滑槽有灰色细边框。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1638,7 +1859,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -1648,9 +1873,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.2"
+            "F4"
           ],
-          "source_quote": "内部从上到下由略深的浅灰过渡到浅灰",
+          "source_quote": "从上到下由略深的灰色过渡到浅灰色",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "滑槽内部是灰色渐变，上端比下端略深；反向、纯色或填充彩色进度不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1669,7 +1894,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -1679,9 +1908,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.2"
+            "F4"
           ],
-          "source_quote": "上沿内侧有阴影，像凹进页面的槽",
+          "source_quote": "上沿有一点内阴影，像一道凹进去的槽",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "滑槽上沿内侧有阴影，看起来凹进页面。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1700,7 +1929,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C19",
@@ -1710,9 +1943,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.3"
+            "F4"
           ],
-          "source_quote": "接近正方形，高度比滑槽略矮",
+          "source_quote": "浅灰色的方块，比滑槽矮一点",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "每条滑槽里有一个接近正方形的滑块，高度比滑槽略矮；圆形、细条或高出滑槽不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1731,7 +1964,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C20",
@@ -1741,12 +1978,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.3"
+            "F4"
           ],
-          "source_quote": "浅灰色",
+          "source_quote": "滑块是浅灰色",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "滑块为浅灰色，与页面背景接近；彩色、深色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "滑块为浅灰色；彩色、深色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1762,7 +1999,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C21",
@@ -1772,9 +2013,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.3"
+            "F4"
           ],
-          "source_quote": "有灰色细边框",
+          "source_quote": "灰色细边框，下沿",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "滑块有灰色细边框。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1793,7 +2034,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C22",
@@ -1803,9 +2048,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.3"
+            "F4"
           ],
-          "source_quote": "下沿有很细的阴影，像凸起的方块",
+          "source_quote": "下沿有一点阴影，像凸起来的按钮",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "滑块下沿有很细的阴影，看起来凸起。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1824,7 +2069,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C23",
@@ -1834,9 +2083,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.4"
+            "F4"
           ],
-          "source_quote": "“Time”在滑槽约五分之三处",
+          "source_quote": "“Time”停在大约五分之三处",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Time”的滑块中心在滑槽从左起约五分之三处。",
@@ -1849,7 +2098,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C24",
@@ -1859,9 +2112,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.4"
+            "F4"
           ],
-          "source_quote": "“Height Limit”在正中略偏左",
+          "source_quote": "“Height Limit”停在正中偏左一点",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Height Limit”的滑块中心在滑槽正中略偏左。",
@@ -1874,7 +2127,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C25",
@@ -1884,9 +2141,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.7.4"
+            "F4"
           ],
-          "source_quote": "“3D Perspective”在约五分之一处",
+          "source_quote": "“3D Perspective”停在大约五分之一处",
           "target": "settings.sliders",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“3D Perspective”的滑块中心在滑槽从左起约五分之一处。",
@@ -1899,7 +2156,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.7.4"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1921,10 +2182,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2",
-            "3.1"
+            "F5"
           ],
-          "source_quote": "“Buddycloud”",
+          "source_quote": "标题“Buddycloud”",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "卡片上方有标题，逐字为“Buddycloud”；缺失、错字或改写不满足。",
@@ -1937,7 +2197,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2",
+            "3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1947,9 +2212,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F5"
           ],
-          "source_quote": "在卡片上方水平居中",
+          "source_quote": "在卡片上方居中",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "标题相对卡片水平居中。",
@@ -1962,7 +2227,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1972,9 +2241,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F5"
           ],
-          "source_quote": "灰色",
+          "source_quote": "灰色粗体",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "标题为灰色，明显比大标题浅；黑色或彩色不满足。",
@@ -1987,7 +2256,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1997,7 +2270,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F5"
           ],
           "source_quote": "粗体",
           "target": "feed",
@@ -2012,7 +2285,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -2022,9 +2299,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F5"
           ],
-          "source_quote": "字号约为大标题的五分之三",
+          "source_quote": "大约是大标题的五分之三大",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "标题字号约为大标题的五分之三；与大标题一样大或和正文一样小不满足。",
@@ -2037,7 +2314,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -2047,10 +2328,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2",
-            "3.1"
+            "F5"
           ],
-          "source_quote": "白色",
+          "source_quote": "一张竖长的白色卡片",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "信息流的内容放在一张竖长的白色卡片上；没有卡片底色、与页面背景混在一起不满足。",
@@ -2063,7 +2343,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2",
+            "3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -2073,9 +2358,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "四周有浅灰色细边框",
+          "source_quote": "浅灰色细边框",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "卡片四周有浅灰色细边框。",
@@ -2088,7 +2373,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -2098,9 +2387,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "四角为小圆角",
+          "source_quote": "小圆角",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "卡片四角为小圆角；直角或大圆角不满足。",
@@ -2113,7 +2402,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -2123,10 +2416,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.1",
-            "1.4"
+            "F1"
           ],
-          "source_quote": "上沿约在页面高度的十分之一处",
+          "source_quote": "卡片上沿大约在页面高度的十分之一处",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "卡片上沿约在页面高度的十分之一处；紧贴页面顶边或在页面里竖直居中不满足。",
@@ -2139,7 +2431,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.1",
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -2149,12 +2446,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.1"
+            "F5"
           ],
-          "source_quote": "高约为宽的 1.25 倍",
+          "source_quote": "高大约是宽的 1.25 倍",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "卡片高约为宽的 1.25 倍；接近正方形或细长到宽的 2 倍左右不满足。",
+          "check": "卡片高约为宽的 1.25 倍；接近正方形，或明显又细又长不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -2164,7 +2461,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -2174,9 +2475,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "两条帖子，上下相接，中间用一条贯穿卡片宽度的浅灰色细线隔开",
+          "source_quote": "卡片里上下排着两条帖子",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "一张卡片里有上下相接的两条帖子；拆成两张分开的卡片或只有一条不满足。",
@@ -2189,7 +2490,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -2199,9 +2504,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.3"
+            "F5"
           ],
-          "source_quote": "中间用一条贯穿卡片宽度的浅灰色细线隔开",
+          "source_quote": "中间用一条横贯卡片的浅灰色细线隔开",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "两条帖子之间有一条贯穿卡片宽度的浅灰色细线；没有线或线只有一段不满足。",
@@ -2214,7 +2519,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -2224,9 +2533,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.4"
+            "F5"
           ],
-          "source_quote": "从上到下依次为：主帖、折叠区、折叠条、两条评论、评论输入框",
+          "source_quote": "主帖、一块折起来的评论区、一条折叠条、两条平铺的评论、一个评论输入框",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第一条帖子从上到下依次为主帖、折叠区、折叠条、两条评论、输入框；顺序不同不满足。缺少某一项由该项自己的条件判。",
@@ -2239,7 +2548,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -2249,9 +2562,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.5"
+            "F5"
           ],
-          "source_quote": "从上到下依次为：主帖、评论输入框",
+          "source_quote": "第二条帖子只有主帖和评论输入框",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第二条帖子只有主帖和下方的输入框，没有评论和折叠区。",
@@ -2264,7 +2577,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -2274,9 +2591,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3"
+            "F7"
           ],
-          "source_quote": "折叠条下方的两条评论，从上到下",
+          "source_quote": "折叠条下面第一条评论：Gero；折叠条下面第二条评论：Betty",
           "target": "feed",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠条下方先是“Gero”的评论，再是“Betty”的评论；对调不满足。",
@@ -2289,7 +2606,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -2311,9 +2632,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
-          "source_quote": "左边是头像",
+          "source_quote": "左边是头像，右边第一行",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "每条内容左边是头像，名字、地点和正文在头像右边。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2333,7 +2654,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2343,9 +2668,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
-          "source_quote": "第一行为黑色粗体的名字",
+          "source_quote": "右边第一行是黑色粗体的名字",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "名字在头像右边的第一行；放到头像下方或正文之后不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2365,7 +2690,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2375,7 +2704,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
           "source_quote": "黑色粗体的名字",
           "target": "feed.entries",
@@ -2397,7 +2726,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -2407,7 +2740,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
           "source_quote": "粗体的名字",
           "target": "feed.entries",
@@ -2429,7 +2762,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -2439,9 +2776,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
-          "source_quote": "名字后面紧跟浅灰色、更小的地点",
+          "source_quote": "后面紧跟着浅灰色、小一点的地点",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "地点与名字同一行，紧跟在名字后面。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2461,7 +2798,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -2471,9 +2812,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
-          "source_quote": "浅灰色、更小的地点",
+          "source_quote": "浅灰色、小一点的地点",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "地点为浅灰色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2493,7 +2834,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -2503,9 +2848,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
-          "source_quote": "更小的地点",
+          "source_quote": "小一点的地点",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "地点的字号比名字小。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2525,7 +2870,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -2535,9 +2884,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
-          "source_quote": "同一行的最右端是浅灰色的时间",
+          "source_quote": "这一行的最右端是浅灰色的时间",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "时间与名字同一行，在最右端；放在名字旁边或正文下方不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2557,7 +2906,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -2567,7 +2920,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
           "source_quote": "浅灰色的时间",
           "target": "feed.entries",
@@ -2589,7 +2942,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -2599,7 +2956,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
           "source_quote": "下面是黑色的正文",
           "target": "feed.entries",
@@ -2621,7 +2978,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -2631,7 +2992,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F6"
           ],
           "source_quote": "黑色的正文",
           "target": "feed.entries",
@@ -2653,7 +3014,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -2663,9 +3028,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.2"
+            "F6"
           ],
-          "source_quote": "名字和正文左边缘全部对齐",
+          "source_quote": "所有名字和正文的左边对齐",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "主帖和评论的名字、正文左边缘在同一条竖线上；评论的文字整体缩进不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2685,7 +3050,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -2695,9 +3064,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.2"
+            "F6"
           ],
-          "source_quote": "时间的右边缘也全部对齐",
+          "source_quote": "所有时间的右边对齐",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "各条时间的右边缘在同一条竖线上。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2717,7 +3086,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -2727,9 +3100,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.3"
+            "F6"
           ],
-          "source_quote": "正方形，四角为很小的圆角",
+          "source_quote": "头像是带很小圆角的正方形",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "头像为正方形；圆形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2749,7 +3122,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -2759,9 +3136,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.3"
+            "F6"
           ],
-          "source_quote": "四角为很小的圆角",
+          "source_quote": "头像是带很小圆角的正方形",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "头像四角为很小的圆角；直角或大圆角不满足。圆形头像已由上一条判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2781,7 +3158,11 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -2791,9 +3172,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.3"
+            "F6"
           ],
-          "source_quote": "主帖的头像边长约为卡片宽度的十分之一",
+          "source_quote": "主帖的头像大约有卡片宽度的十分之一",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "主帖头像的边长约为卡片宽度的十分之一。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2811,7 +3192,11 @@
           "members": [
             "第一条主帖",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -2821,12 +3206,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.3"
+            "F6"
           ],
-          "source_quote": "约为主帖头像的五分之四",
+          "source_quote": "大约是主帖头像的五分之四",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "评论头像略小，约为主帖头像的五分之四；一样大或不到一半不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "评论头像略小，约为主帖头像的五分之四；一样大，或小很多不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -2841,7 +3226,11 @@
           "members": [
             "Gero",
             "Betty"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -2851,9 +3240,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.3"
+            "F6"
           ],
-          "source_quote": "左边缘比主帖头像向右缩进一点",
+          "source_quote": "往右缩进一点",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "评论头像的左边缘比主帖头像靠右一点。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2871,7 +3260,11 @@
           "members": [
             "Gero",
             "Betty"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C19",
@@ -2881,9 +3274,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.4"
+            "F6"
           ],
-          "source_quote": "相邻评论之间没有分隔线",
+          "source_quote": "评论之间没有分隔线",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Gero”和“Betty”两条评论之间没有分隔线。",
@@ -2896,7 +3289,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C20",
@@ -2906,10 +3303,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.7",
-            "4.1.3"
+            "F6"
           ],
-          "source_quote": "每人一张人物照片",
+          "source_quote": "头像每人用一张人物照片，内容不限",
           "target": "feed.entries",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "头像是真实的人物照片，内容不限；字母、图标、色块、卡通插画或加载不出来的图片不满足。因评测环境网络失败的记 UNRESOLVED。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2929,7 +3325,12 @@
             "Gero 的评论",
             "Betty 的评论",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.7",
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C21",
@@ -2939,9 +3340,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.7"
+            "F6"
           ],
-          "source_quote": "用同一张照片",
+          "source_quote": "“Vera”出现了三次，用同一张",
           "target": "avatars.vera",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "三处“Vera”（两条主帖和折叠区最下面一条）用同一张照片。",
@@ -2954,7 +3355,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.7"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -2976,10 +3381,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2",
-            "4.4"
+            "F7"
           ],
-          "source_quote": "名字“Vera”",
+          "source_quote": "第一条主帖：Vera；第二条主帖：Vera",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "两条主帖的名字逐字为“Vera”；缺失、错字或改写不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2997,7 +3401,12 @@
           "members": [
             "第一条主帖",
             "第二条主帖"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2",
+            "4.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -3007,9 +3416,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.1"
+            "F7"
           ],
-          "source_quote": "名字“Gero”",
+          "source_quote": "Gero",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠条下方第一条评论的名字逐字为“Gero”；缺失、错字或改写不满足。",
@@ -3022,7 +3431,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -3032,9 +3445,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2"
+            "F7"
           ],
-          "source_quote": "名字“Betty”",
+          "source_quote": "Betty",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠条下方第二条评论的名字逐字为“Betty”；缺失、错字或改写不满足。",
@@ -3047,7 +3460,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -3057,9 +3474,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F7"
           ],
-          "source_quote": "地点“from Campus Library”",
+          "source_quote": "from Campus Library",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第一条主帖的地点逐字为“from Campus Library”；缺失、错字或改写不满足。",
@@ -3072,7 +3489,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -3082,9 +3503,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.1"
+            "F7"
           ],
-          "source_quote": "地点“from Regensburg”",
+          "source_quote": "from Regensburg",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Gero”评论的地点逐字为“from Regensburg”；缺失、错字或改写不满足。",
@@ -3097,7 +3518,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -3107,9 +3532,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2"
+            "F7"
           ],
-          "source_quote": "地点“from Deggendorf”",
+          "source_quote": "from Deggendorf",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Betty”评论的地点逐字为“from Deggendorf”；缺失、错字或改写不满足。",
@@ -3122,7 +3547,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -3132,9 +3561,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.4"
+            "F7"
           ],
-          "source_quote": "地点“from Home”",
+          "source_quote": "from Home",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第二条主帖的地点逐字为“from Home”；缺失、错字或改写不满足。",
@@ -3147,7 +3576,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -3157,11 +3590,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2",
-            "4.3.1",
-            "4.3.2"
+            "F7"
           ],
-          "source_quote": "时间“3 days”",
+          "source_quote": "3 days",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第一条主帖和两条评论的时间逐字为“3 days”；缺失、错字或改写不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3180,7 +3611,13 @@
             "第一条主帖",
             "Gero 的评论",
             "Betty 的评论"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2",
+            "4.3.1",
+            "4.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -3190,9 +3627,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.4"
+            "F7"
           ],
-          "source_quote": "时间“5 days”",
+          "source_quote": "5 days",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第二条主帖的时间逐字为“5 days”；缺失、错字或改写不满足。",
@@ -3205,7 +3642,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -3215,9 +3656,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2"
+            "F7"
           ],
-          "source_quote": "正文“Pretend. You pretend the feelings are there, for the world, for the people around you.”",
+          "source_quote": "“Pretend. ",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第一条主帖的正文逐字为“Pretend. You pretend the feelings are there, for the world, for the people around you.”；缺失、错字或改写不满足。",
@@ -3230,7 +3671,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -3240,9 +3685,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.1"
+            "F7"
           ],
-          "source_quote": "正文“I feel like a jigsaw puzzle missing a piece. And I'm not even sure what the picture should be.”",
+          "source_quote": "“I feel like a jigsaw puzzle",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Gero”评论的正文逐字为“I feel like a jigsaw puzzle missing a piece. And I'm not even sure what the picture should be.”；缺失、错字或改写不满足。",
@@ -3255,7 +3700,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -3265,9 +3714,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2"
+            "F7"
           ],
-          "source_quote": "正文“I'm going to tell you something that I've never told anyone before.”",
+          "source_quote": "“I'm going to tell you",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "“Betty”评论的正文逐字为“I'm going to tell you something that I've never told anyone before.”；缺失、错字或改写不满足。",
@@ -3280,7 +3729,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -3290,9 +3743,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.4"
+            "F7"
           ],
-          "source_quote": "正文“Night time - sympathize - I've been working on white lies. So I'll tell the truth - I'll give it up to you. And when the day come, it will have all been fun. We'll talk about it soon.”",
+          "source_quote": "“Night time - sympathize",
           "target": "feed.texts",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "第二条主帖的正文逐字为“Night time - sympathize - I've been working on white lies. So I'll tell the truth - I'll give it up to you. And when the day come, it will have all been fun. We'll talk about it soon.”；缺失、错字或改写不满足。",
@@ -3305,7 +3758,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -3327,9 +3784,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.1"
+            "F5"
           ],
-          "source_quote": "分别在两条帖子的最下方",
+          "source_quote": "两条平铺的评论、一个评论输入框；第二条帖子只有主帖和评论输入框",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "两条帖子的最下方各有一个输入框。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3347,7 +3804,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -3357,9 +3818,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.1"
+            "F8"
           ],
-          "source_quote": "左边缘与正文对齐",
+          "source_quote": "左边和正文对齐",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "输入框左边缘与正文左边缘对齐。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3377,7 +3838,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -3387,9 +3852,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.1"
+            "F8"
           ],
-          "source_quote": "右边缘与时间对齐",
+          "source_quote": "右边和时间对齐",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "输入框右边缘与时间的右边缘对齐。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3407,7 +3872,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -3417,9 +3886,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.1"
+            "F8"
           ],
-          "source_quote": "左侧没有头像",
+          "source_quote": "前面不放头像",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "输入框左侧没有头像。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3437,7 +3906,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -3447,9 +3920,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
-          "source_quote": "单行高的横向长方形",
+          "source_quote": "单行高",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "输入框是单行高的横向长方形；多行高的文本区不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3467,7 +3940,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -3477,7 +3954,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
           "source_quote": "直角",
           "target": "feed.inputs",
@@ -3497,7 +3974,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -3507,9 +3988,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
-          "source_quote": "白色底",
+          "source_quote": "白底",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "输入框为白色底。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3527,7 +4008,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -3537,7 +4022,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
           "source_quote": "浅灰色细边框",
           "target": "feed.inputs",
@@ -3557,7 +4042,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -3567,7 +4056,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
           "source_quote": "“post a comment...”",
           "target": "feed.inputs",
@@ -3587,7 +4076,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -3597,9 +4090,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
-          "source_quote": "框内左侧是灰色占位文字",
+          "source_quote": "框里靠左",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "占位文字在框内左侧；居中不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3617,7 +4110,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -3627,9 +4124,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.5.2"
+            "F8"
           ],
-          "source_quote": "灰色占位文字",
+          "source_quote": "灰色的占位文字",
           "target": "feed.inputs",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "占位文字为灰色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -3647,7 +4144,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "4.5.2"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -3669,9 +4170,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.1"
+            "F5"
           ],
-          "source_quote": "在折叠区和“Gero”的评论之间",
+          "source_quote": "一条折叠条、两条平铺的评论",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区和“Gero”的评论之间有一条横向的折叠条。",
@@ -3684,7 +4185,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -3694,9 +4199,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.1"
+            "F9"
           ],
-          "source_quote": "与卡片同宽",
+          "source_quote": "折叠条和卡片一样宽",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠条与卡片同宽。",
@@ -3709,7 +4214,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -3719,9 +4228,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.1"
+            "F9"
           ],
-          "source_quote": "高度约为卡片宽度的二十分之一",
+          "source_quote": "高度大约是卡片宽度的二十分之一",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠条是一条窄条，高度约为卡片宽度的二十分之一。",
@@ -3734,7 +4243,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -3744,9 +4257,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.2"
+            "F9"
           ],
-          "source_quote": "四条等高的横向窄条上下叠成",
+          "source_quote": "四条一样高的窄条叠在一起",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "折叠条由四条等高的横向窄条上下叠成；没有分层或条数不同不满足。",
@@ -3759,7 +4272,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -3769,9 +4286,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.2"
+            "F9"
           ],
-          "source_quote": "窄条之间是灰色细线",
+          "source_quote": "条与条之间是灰色细线",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "窄条之间用灰色细线分开。",
@@ -3784,7 +4301,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -3794,7 +4315,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.2"
+            "F9"
           ],
           "source_quote": "每条从上到下由白色过渡到很浅的灰色",
           "target": "feed.more",
@@ -3809,7 +4330,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -3819,7 +4344,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
           "source_quote": "折叠条正中有一块白色小标签",
           "target": "feed.more",
@@ -3834,7 +4359,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -3844,9 +4373,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
-          "source_quote": "宽约为卡片的五分之一",
+          "source_quote": "宽度大约是卡片的五分之一",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "标签宽约为卡片的五分之一。",
@@ -3859,7 +4388,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -3869,9 +4402,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
-          "source_quote": "上方两角为很小的圆角",
+          "source_quote": "上面两个角是很小的圆角",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "标签上方两角为很小的圆角。",
@@ -3884,7 +4417,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -3894,9 +4431,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
-          "source_quote": "下端与折叠条下沿齐平",
+          "source_quote": "下边和折叠条的下沿齐平",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "标签下端与折叠条下沿齐平；悬在条中间或伸到条外不满足。",
@@ -3909,7 +4446,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -3919,7 +4460,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
           "source_quote": "“See 5 More Posts”",
           "target": "feed.more",
@@ -3934,7 +4475,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -3944,7 +4489,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
           "source_quote": "灰色小字",
           "target": "feed.more",
@@ -3959,7 +4504,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -3969,9 +4518,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.6.3"
+            "F9"
           ],
-          "source_quote": "小字",
+          "source_quote": "比正文小",
           "target": "feed.more",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "标签文字的字号比正文小。",
@@ -3984,7 +4533,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.6.3"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -4006,10 +4559,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.1",
-            "3.3.4"
+            "F10"
           ],
-          "source_quote": "五条评论写在一张与卡片同宽的纸上，这张纸像手风琴一样前后折叠",
+          "source_quote": "一张和卡片一样宽的纸，上面印着五条评论；像手风琴一样折成上下四段",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "主帖和折叠条之间是一张前后折叠的立体纸面，五条评论写在上面；平铺的列表、只加横线或只加渐变而没有折起来的形状不满足。",
@@ -4022,7 +4574,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.1.1",
+            "3.3.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -4032,9 +4589,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.1"
+            "F10"
           ],
-          "source_quote": "展开的高度约为完全摊平时的五分之三",
+          "source_quote": "高度大约只有摊平时的五分之三",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠停在半开状态：折叠区的高度约为五条评论摊平时的五分之三；几乎摊平或几乎合拢不满足。",
@@ -4048,7 +4605,11 @@
           "sample_viewports": [
             "wide"
           ],
-          "note": "摊平高度由程序按同样文字在平铺评论里的行高估算。"
+          "note": "摊平高度由程序按同样文字在平铺评论里的行高估算。",
+          "input_full_refs": [
+            "5.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -4058,12 +4619,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.2"
+            "F10"
           ],
-          "source_quote": "四个，从上到下依次相连",
+          "source_quote": "折成上下四段",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "折叠区由四个横向长条折面从上到下组成；数量不同不满足。",
+          "check": "折叠区由上下四段横向的长条折面组成；数量不同不满足。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -4073,7 +4634,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -4083,12 +4648,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.2"
+            "F10"
           ],
-          "source_quote": "摊平时高度相同",
+          "source_quote": "四段纸摊平时一样高",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "四个折面摊平后的高度相同；画面上的高矮差别只来自透视。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "四段纸摊平后的高度相同；画面上的高矮差别只来自透视。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4101,8 +4666,12 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "四个折面"
-          ]
+            "四段"
+          ],
+          "input_full_refs": [
+            "5.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -4112,12 +4681,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.3"
+            "F10"
           ],
-          "source_quote": "第一、三折面从上到下向页面里面倾斜",
+          "source_quote": "第一、三段从上往下朝页面里面退",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第一、三折面从上到下向页面里面退；方向相反或不倾斜不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第一、三段从上到下向页面里面退；方向相反或不倾斜不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -4130,9 +4699,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第一折面",
-            "第三折面"
-          ]
+            "第一段",
+            "第三段"
+          ],
+          "input_full_refs": [
+            "5.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -4142,12 +4715,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.3"
+            "F10"
           ],
-          "source_quote": "第二、四折面从上到下向外面倾斜",
+          "source_quote": "第二、四段再从里面折回来",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第二、四折面从上到下向外面伸出；方向相反或不倾斜不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第二、四段从上到下向外面伸出；方向相反或不倾斜不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -4160,9 +4733,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第二折面",
-            "第四折面"
-          ]
+            "第二段",
+            "第四段"
+          ],
+          "input_full_refs": [
+            "5.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -4172,13 +4749,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.1.4",
-            "5.1.2"
+            "F10"
           ],
-          "source_quote": "折叠区的上沿与主帖底边相接，下沿与折叠条相接",
+          "source_quote": "一段接一段，上面接着主帖，下面接着折叠条，中间没有缝隙",
           "target": "fold",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "折叠区与主帖、折叠条之间以及相邻折面之间都紧密相接；有露出背景的缝隙、互相脱开或盖住别的内容不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "折叠区与主帖、折叠条之间以及相邻两段之间都紧密相接；有露出背景的缝隙、互相脱开或盖住别的内容不满足。放大后折线处一个像素宽的浅线是边缘抗锯齿，不算缝隙。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -4194,7 +4770,12 @@
             "上沿与主帖",
             "三条折线",
             "下沿与折叠条"
-          ]
+          ],
+          "input_full_refs": [
+            "5.1.4",
+            "5.1.2"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -4216,13 +4797,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.1",
-            "5.1.4"
+            "F10"
           ],
-          "source_quote": "折叠区的上沿、脊线和下沿与卡片同宽",
+          "source_quote": "一张和卡片一样宽的纸；第二、三段之间的折线凸在外面，和卡片在同一个平面上",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "折叠区的上沿、脊线和下沿都与卡片同宽；明显宽出或窄于卡片不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "折叠区的上沿、凸在外面的折线和下沿都与卡片同宽；明显宽出或窄于卡片不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4236,9 +4816,14 @@
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "上沿",
-            "脊线",
+            "凸在外面的折线",
             "下沿"
-          ]
+          ],
+          "input_full_refs": [
+            "5.2.1",
+            "5.1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -4248,12 +4833,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.1"
+            "F11"
           ],
-          "source_quote": "两条谷线离观者更远，所以更短",
+          "source_quote": "两条凹进去的折线看上去比卡片窄，两侧的轮廓在那里往里收，露出页面背景",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "两条谷线都比脊线短，左右两侧轮廓在谷线处向内凹、露出页面背景；四条边等长、两侧是直边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "两条凹进去的折线都比凸在外面的折线短，左右两侧轮廓在凹进去的折线处向内凹、露出页面背景；四条边等长、两侧是直边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4266,9 +4851,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "上面的谷线",
-            "下面的谷线"
-          ]
+            "上面那条凹进去的折线",
+            "下面那条凹进去的折线"
+          ],
+          "input_full_refs": [
+            "5.2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -4278,12 +4867,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.2"
+            "F11"
           ],
-          "source_quote": "谷线右端向内收得比左端多，约为左端的 2 倍",
+          "source_quote": "右端收得更多，大约是左端的 2 倍",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "谷线右端向内收的距离明显大于左端，约为 2 倍；左右对称或左端收得更多不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "凹进去的折线右端向内收的距离明显大于左端，约为 2 倍；左右对称或左端收得更多不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4296,9 +4885,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "上面的谷线",
-            "下面的谷线"
-          ]
+            "上面那条凹进去的折线",
+            "下面那条凹进去的折线"
+          ],
+          "input_full_refs": [
+            "5.2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -4308,12 +4901,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.2"
+            "F11"
           ],
-          "source_quote": "右端收进约为卡片宽度的十四分之一",
+          "source_quote": "收进去的距离大约是卡片宽度的十四分之一",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "谷线右端向内收进约为卡片宽度的十四分之一；几乎看不出或收进很深不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "凹进去的折线右端向内收进约为卡片宽度的十四分之一；几乎看不出或收进很深不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4326,9 +4919,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "上面的谷线",
-            "下面的谷线"
-          ]
+            "上面那条凹进去的折线",
+            "下面那条凹进去的折线"
+          ],
+          "input_full_refs": [
+            "5.2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -4338,12 +4935,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.3"
+            "F11"
           ],
-          "source_quote": "第一折面约为第二折面的 1.7 倍",
+          "source_quote": "第一段看上去大约是第二段的 1.7 倍高",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第一折面在画面上明显比第二折面高，约为 1.7 倍；一样高或更矮不满足。",
+          "check": "第一段在画面上明显比第二段高，约为 1.7 倍；一样高或更矮不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4353,7 +4950,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -4363,12 +4964,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.3"
+            "F11"
           ],
-          "source_quote": "第三折面约为第四折面的 1.4 倍",
+          "source_quote": "第三段大约是第四段的 1.4 倍高",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第三折面在画面上比第四折面高，约为 1.4 倍；一样高或更矮不满足。",
+          "check": "第三段在画面上比第四段高，约为 1.4 倍；一样高或更矮不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4378,7 +4979,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -4388,9 +4993,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.2.4"
+            "F11"
           ],
-          "source_quote": "左右两侧的斜边沿轮廓有浅灰色细线",
+          "source_quote": "卡片两侧的浅灰色细边框沿着折面的斜边接着画下去",
           "target": "fold.perspective",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "折面左右两侧的斜边沿轮廓有浅灰色细线。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4408,7 +5013,11 @@
           "members": [
             "左侧",
             "右侧"
-          ]
+          ],
+          "input_full_refs": [
+            "5.2.4"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -4430,13 +5039,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.3.1",
-            "5.3.3"
+            "F12"
           ],
-          "source_quote": "大部分为均匀的浅灰色，明显比白色卡片暗",
+          "source_quote": "第一、三段大部分是均匀的浅灰色，明显比白色卡片暗",
           "target": "fold.shading",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第一、三折面的大部分是均匀的浅灰色，明显比白色卡片暗；仍是白色、深灰或彩色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第一、三段的大部分是均匀的浅灰色，明显比白色卡片暗；仍是白色、深灰或彩色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4449,9 +5057,14 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第一折面",
-            "第三折面"
-          ]
+            "第一段",
+            "第三段"
+          ],
+          "input_full_refs": [
+            "5.3.1",
+            "5.3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -4461,12 +5074,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.3.1"
+            "F12"
           ],
-          "source_quote": "从下部约三分之一处开始变暗，在谷线处最暗，为中灰色",
+          "source_quote": "到最下面三分之一左右开始变暗，在凹进去的折线处变成中灰色",
           "target": "fold.shading",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第一、三折面从下部约三分之一处开始变暗，到谷线处最暗，为中灰色；没有变暗、整面均匀渐变或上端最暗不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第一、三段从下部约三分之一处开始变暗，到凹进去的折线处最暗，为中灰色；没有变暗、整面均匀渐变或上端最暗不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4479,9 +5092,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第一折面",
-            "第三折面"
-          ]
+            "第一段",
+            "第三段"
+          ],
+          "input_full_refs": [
+            "5.3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -4491,13 +5108,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.3.2",
-            "5.3.3"
+            "F12"
           ],
-          "source_quote": "在谷线处为中灰色",
+          "source_quote": "第二、四段从折线处的中灰色开始",
           "target": "fold.shading",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第二、四折面的上端（谷线处）为中灰色，与谷线上方的明暗接得上；上端就是白色或浅色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第二、四段的上端（凹进去的折线处）为中灰色，与凹进去的折线上方的明暗接得上；上端就是白色或浅色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4510,9 +5126,14 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第二折面",
-            "第四折面"
-          ]
+            "第二段",
+            "第四段"
+          ],
+          "input_full_refs": [
+            "5.3.2",
+            "5.3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -4522,13 +5143,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.3.2",
-            "5.3.3"
+            "F12"
           ],
-          "source_quote": "向下很快变亮，到下沿接近白色",
+          "source_quote": "往下很快变亮，到下沿接近白色",
           "target": "fold.shading",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第二、四折面向下很快变亮，到下沿接近白色；到下沿仍是灰色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第二、四段向下很快变亮，到下沿接近白色；到下沿仍是灰色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4541,9 +5161,14 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第二折面",
-            "第四折面"
-          ]
+            "第二段",
+            "第四段"
+          ],
+          "input_full_refs": [
+            "5.3.2",
+            "5.3.3"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -4565,9 +5190,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1"
+            "F13"
           ],
-          "source_quote": "从上到下依次为",
+          "source_quote": "从上到下依次是；- Mona；- Verena；- Sebastian；- Tom；- Vera",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "五条评论从上到下依次为 Mona、Verena、Sebastian、Tom、Vera；顺序不同、多出或重复不满足。",
@@ -4580,7 +5205,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -4590,10 +5219,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.1"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "每条评论的排列与平铺的评论相同：头像在左，名字和地点一行、时间在同一行最右端，正文在下面。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4614,7 +5242,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.1"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C3",
@@ -4624,10 +5257,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.1"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "名字与平铺的评论一样是黑色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4648,7 +5280,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.1"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C4",
@@ -4658,10 +5295,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.1"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "名字与平铺的评论一样是粗体。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4682,7 +5318,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.1"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C5",
@@ -4692,10 +5333,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.1"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "地点和时间与平铺的评论一样是浅灰色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4713,7 +5353,12 @@
           "members": [
             "五处地点",
             "五处时间"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.1"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C6",
@@ -4723,10 +5368,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.1"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "地点与平铺的评论一样，字号比名字小（按摊平后的字号判）。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4747,7 +5391,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.1"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C7",
@@ -4757,10 +5406,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.1"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "正文与平铺的评论一样是黑色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4781,7 +5429,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.1"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C8",
@@ -4791,10 +5444,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.7"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "每条评论的头像都是人物照片，内容不限；字母、图标、色块或加载不出来的图片不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4815,7 +5467,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.7"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C9",
@@ -4825,10 +5482,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1",
-            "4.1.3"
+            "F13"
           ],
-          "source_quote": "五条评论的排列、字体、颜色和头像与 4.1、4.7 相同",
+          "source_quote": "和平铺的评论样式一样",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "头像与平铺的评论一样是带很小圆角的正方形（按摊平后的形状判）；圆形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -4849,7 +5505,12 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1",
+            "4.1.3"
+          ],
+          "source_basis": "推断：样式一样，就是第 6 段写的排列、颜色、粗细、字号和头像"
         },
         {
           "id": "C10",
@@ -4859,12 +5520,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.1"
+            "F13"
           ],
-          "source_quote": "没有白色底，直接印在折面上",
+          "source_quote": "没有白底，直接印在灰色的折面上",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "评论没有自己的白色底块，折面的灰色和明暗能从文字之间看到。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "评论没有自己的白色底块，纸面的灰色和明暗能从文字之间看到。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -4882,7 +5543,11 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -4892,9 +5557,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.2"
+            "F13"
           ],
-          "source_quote": "名字“Mona”",
+          "source_quote": "- Mona",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区第一条评论的名字逐字为“Mona”；缺失、错字或改写不满足。",
@@ -4907,7 +5572,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -4917,9 +5586,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.3"
+            "F13"
           ],
-          "source_quote": "名字“Verena”",
+          "source_quote": "- Verena",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区第二条评论的名字逐字为“Verena”；缺失、错字或改写不满足。",
@@ -4932,7 +5601,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -4942,9 +5615,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.4"
+            "F13"
           ],
-          "source_quote": "名字“Sebastian”",
+          "source_quote": "- Sebastian",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区第三条评论的名字逐字为“Sebastian”；缺失、错字或改写不满足。",
@@ -4957,7 +5630,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -4967,9 +5644,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.5"
+            "F13"
           ],
-          "source_quote": "名字“Tom”",
+          "source_quote": "- Tom",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区第四条评论的名字逐字为“Tom”；缺失、错字或改写不满足。",
@@ -4982,7 +5659,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C15",
@@ -4992,9 +5673,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.6"
+            "F13"
           ],
-          "source_quote": "名字“Vera”",
+          "source_quote": "- Vera",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区第五条评论的名字逐字为“Vera”；缺失、错字或改写不满足。",
@@ -5007,7 +5688,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C16",
@@ -5017,9 +5702,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.2"
+            "F13"
           ],
-          "source_quote": "地点“from Cafe Extra”",
+          "source_quote": "from Cafe Extra",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Mona”评论的地点逐字为“from Cafe Extra”；缺失、错字或改写不满足。",
@@ -5032,7 +5717,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C17",
@@ -5042,9 +5731,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.3"
+            "F13"
           ],
-          "source_quote": "地点“from Home”",
+          "source_quote": "from Home",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Verena”评论的地点逐字为“from Home”；缺失、错字或改写不满足。",
@@ -5057,7 +5746,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C18",
@@ -5067,9 +5760,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.4"
+            "F13"
           ],
-          "source_quote": "地点“from Passau”",
+          "source_quote": "from Passau",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Sebastian”评论的地点逐字为“from Passau”；缺失、错字或改写不满足。",
@@ -5082,7 +5775,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C19",
@@ -5092,9 +5789,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.5"
+            "F13"
           ],
-          "source_quote": "地点“from Island”",
+          "source_quote": "from Island",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Tom”评论的地点逐字为“from Island”；缺失、错字或改写不满足。",
@@ -5107,7 +5804,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C20",
@@ -5117,9 +5818,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.6"
+            "F13"
           ],
-          "source_quote": "地点“from Munich”",
+          "source_quote": "from Munich",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Vera”评论的地点逐字为“from Munich”；缺失、错字或改写不满足。",
@@ -5132,7 +5833,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C21",
@@ -5142,13 +5847,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.2",
-            "5.4.3",
-            "5.4.4",
-            "5.4.5",
-            "5.4.6"
+            "F13"
           ],
-          "source_quote": "时间“3 days”",
+          "source_quote": "3 days",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区五条评论的时间逐字为“3 days”；缺失、错字或改写不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5169,7 +5870,15 @@
             "Sebastian",
             "Tom",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.2",
+            "5.4.3",
+            "5.4.4",
+            "5.4.5",
+            "5.4.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C22",
@@ -5179,10 +5888,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.2",
-            "5.4.5"
+            "F13"
           ],
-          "source_quote": "正文“Who knows? Maybe one day they will be. I like seafood.”",
+          "source_quote": "“Who knows?",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Mona”和“Tom”评论的正文逐字为“Who knows? Maybe one day they will be. I like seafood.”；缺失、错字或改写不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5200,7 +5908,12 @@
           "members": [
             "Mona",
             "Tom"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.2",
+            "5.4.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C23",
@@ -5210,10 +5923,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.3",
-            "5.4.6"
+            "F13"
           ],
-          "source_quote": "正文“Finding a needle in a haystack isn't hard when every straw is computerized. I'm really more an apartment person.”",
+          "source_quote": "“Finding a needle",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Verena”和“Vera”评论的正文逐字为“Finding a needle in a haystack isn't hard when every straw is computerized. I'm really more an apartment person.”；缺失、错字或改写不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5231,7 +5943,12 @@
           "members": [
             "Verena",
             "Vera"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.3",
+            "5.4.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C24",
@@ -5241,9 +5958,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.4.4"
+            "F13"
           ],
-          "source_quote": "正文“I feel like a jigsaw puzzle missing a piece. And I'm not even sure what the picture should be.”",
+          "source_quote": "“I feel like a jigsaw puzzle",
           "target": "fold.comments",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "折叠区“Sebastian”评论的正文逐字为“I feel like a jigsaw puzzle missing a piece. And I'm not even sure what the picture should be.”；缺失、错字或改写不满足。",
@@ -5256,7 +5973,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.4.4"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -5278,12 +5999,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.5.1"
+            "F14"
           ],
-          "source_quote": "随折面一起被上下压扁",
+          "source_quote": "文字和头像是印在纸上的，跟着折面一起被压扁、一起倾斜",
           "target": "fold.content_warp",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "文字和头像贴在折面上，随折面一起被上下压扁；保持正面平放、浮在折面前面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "文字和头像贴在折面上，随折面一起被上下压扁；保持正面平放、浮在纸面前面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -5296,8 +6017,12 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "四个折面上的文字和头像"
-          ]
+            "四段上的文字和头像"
+          ],
+          "input_full_refs": [
+            "5.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -5307,12 +6032,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.5.1"
+            "F14"
           ],
-          "source_quote": "在第一、三折面上越往下越向中间收",
+          "source_quote": "在第一、三段上越往下越向中间收",
           "target": "fold.content_warp",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第一、三折面上的文字和头像随透视倾斜，越往下越向中间收。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第一、三段上的文字和头像随透视倾斜，越往下越向中间收。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -5325,9 +6050,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第一折面",
-            "第三折面"
-          ]
+            "第一段",
+            "第三段"
+          ],
+          "input_full_refs": [
+            "5.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -5337,12 +6066,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.5.1"
+            "F14"
           ],
-          "source_quote": "在第二、四折面上越往下越向两边展开",
+          "source_quote": "在第二、四段上越往下越向两边散开",
           "target": "fold.content_warp",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "第二、四折面上的文字和头像随透视倾斜，越往下越向两边展开。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "第二、四段上的文字和头像随透视倾斜，越往下越向两边展开。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -5355,9 +6084,13 @@
           ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
-            "第二折面",
-            "第四折面"
-          ]
+            "第二段",
+            "第四段"
+          ],
+          "input_full_refs": [
+            "5.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -5367,12 +6100,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.5.2"
+            "F14"
           ],
-          "source_quote": "第一折面上是“Mona”的整条评论和“Verena”的名字一行",
+          "source_quote": "五条评论从上到下连续地铺过四段纸，并不是一段正好放一条",
           "target": "fold.content_warp",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "评论内容从上到下依次分布在四个折面上，每个折面上都有内容，每个折面不是正好装一条评论；全部挤在一两个折面上不满足。",
+          "check": "评论内容从上到下依次分布在四段上，每一段上都有内容，并不是一段正好装一条评论；全部挤在一两段上不满足。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -5383,7 +6116,11 @@
           "sample_viewports": [
             "wide"
           ],
-          "note": "哪一行落在哪个折面取决于字体的行高，差一行不判不满足。"
+          "note": "哪一行落在哪一段取决于字体的行高，差一行不判不满足。",
+          "input_full_refs": [
+            "5.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -5393,12 +6130,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.5.3"
+            "F14"
           ],
-          "source_quote": "有的头像和文字正好跨在折线上",
+          "source_quote": "有的头像和文字会落在折线上，这时就在折线处跟着拐弯",
           "target": "fold.content_warp",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
-          "check": "落在折线上的头像在折线处转折，上下两部分分属两个折面；头像都刚好避开折线、或跨过折线却不转折不满足。",
+          "check": "落在折线上的头像和文字在折线处跟着转折，上下两部分分属两段；跨过折线却不转折不满足。没有头像落在折线上时只看文字。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -5408,7 +6145,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "5.5.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -5418,9 +6159,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "5.5.3"
+            "F14"
           ],
-          "source_quote": "合起来仍是完整的内容，没有被切掉的部分，也没有重复的部分",
+          "source_quote": "上下仍然接得上，不能被切掉，也不能重复",
           "target": "fold.content_warp",
           "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
           "check": "跨过折线的文字和头像上下接得上，没有被切掉的部分，也没有重复露出的部分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5437,7 +6178,11 @@
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "三条折线处的内容"
-          ]
+          ],
+          "input_full_refs": [
+            "5.5.3"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     }
@@ -5461,9 +6206,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
-          "source_quote": "没有自动播放或循环的动画",
+          "source_quote": "画面一直是静止的",
           "target": "page",
           "applies_when": "宽屏 1280×900；页面加载后指针停在空白处，间隔 2 秒连续截图。",
           "check": "页面加载后间隔 2 秒的截图相同，没有自动播放或循环的动画。",
@@ -5476,7 +6221,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -5486,9 +6235,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
-          "source_quote": "拖动页面不会旋转画面",
+          "source_quote": "在页面上拖动也不会让画面转动",
           "target": "page",
           "applies_when": "宽屏 1280×900；在信息流右侧的空白处按住鼠标拖动约 300 像素，按住时与松开后各采证，与默认状态对比。",
           "check": "拖动页面时和松开后画面都不变，折叠区不旋转、不移动。拖动造成的文字选中高亮不算。",
@@ -5501,7 +6250,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -5523,9 +6276,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.1"
+            "M1"
           ],
-          "source_quote": "底色由均匀的紫红色变为上亮下暗的紫红色渐变，上端比默认更亮",
+          "source_quote": "按钮变成上亮下暗的紫红色渐变，上端比平时更亮",
           "target": "settings",
           "applies_when": "宽屏 1280×900；指针移到“Open”按钮上采证，再移到页面空白处采证，与默认状态对比。",
           "check": "悬停“Open”按钮时，底色变为上亮下暗的紫红色渐变，上端比默认更亮；没有变化或整体变暗不满足。",
@@ -5538,7 +6291,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -5548,9 +6305,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.1"
+            "M1"
           ],
-          "source_quote": "移开后还原",
+          "source_quote": "松开鼠标并移开后恢复原样",
           "target": "settings",
           "applies_when": "宽屏 1280×900；指针移到“Open”按钮上采证，再移到页面空白处采证，与默认状态对比。",
           "check": "指针移开后按钮还原。按字面判：悬停时本就没有变化的，不在本条重复扣分。",
@@ -5563,7 +6320,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -5573,9 +6334,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
-          "source_quote": "按钮略微下移",
+          "source_quote": "按钮往下沉一点",
           "target": "settings",
           "applies_when": "宽屏 1280×900；在“Open”按钮上按住鼠标约 0.3 秒时采证，松开并移到空白处后再采证，与默认状态对比。",
           "check": "按住“Open”时按钮略微下移；不动或移动很大不满足。",
@@ -5588,7 +6349,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -5598,9 +6363,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
-          "source_quote": "底色变为上深下浅的紫红色渐变，上端为深紫色",
+          "source_quote": "变成上深下浅的渐变，上端是深紫色",
           "target": "settings",
           "applies_when": "宽屏 1280×900；在“Open”按钮上按住鼠标约 0.3 秒时采证，松开并移到空白处后再采证，与默认状态对比。",
           "check": "按住时底色变为上深下浅的紫红色渐变，上端为深紫色。",
@@ -5613,7 +6378,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -5623,7 +6392,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
           "source_quote": "四周的阴影消失",
           "target": "settings",
@@ -5638,7 +6407,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -5648,9 +6421,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
-          "source_quote": "松开后还原",
+          "source_quote": "松开鼠标并移开后恢复原样",
           "target": "settings",
           "applies_when": "宽屏 1280×900；在“Open”按钮上按住鼠标约 0.3 秒时采证，松开并移到空白处后再采证，与默认状态对比。",
           "check": "松开并移开后按钮还原。按字面判：按住时本就没有变化的，不在本条重复扣分。",
@@ -5663,7 +6436,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -5673,10 +6450,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3",
-            "M3.1"
+            "M1"
           ],
-          "source_quote": "折叠区不展开也不收起",
+          "source_quote": "按钮上的字和折起来的评论区都不会变",
           "target": "settings",
           "applies_when": "宽屏 1280×900；点击“Open”按钮，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
           "check": "点击“Open”后折叠区保持原样，不展开也不收起。",
@@ -5689,7 +6465,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3",
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -5699,9 +6480,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.3"
+            "M1"
           ],
-          "source_quote": "按钮文字不变",
+          "source_quote": "按钮上的字和折起来的评论区都不会变",
           "target": "settings",
           "applies_when": "宽屏 1280×900；点击“Open”按钮，指针移到空白处，等待 1.5 秒后采证，与默认状态对比。",
           "check": "点击后按钮文字仍为“Open”。",
@@ -5714,7 +6495,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -5724,9 +6509,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.1"
+            "M2"
           ],
-          "source_quote": "滑块可以左右拖动，松开后停在新位置",
+          "source_quote": "三个滑块可以左右拖动，松手后停在新的位置",
           "target": "settings",
           "applies_when": "宽屏 1280×900；依次把三个滑块各拖动约四分之一滑槽的距离、点击复选框两次，每步之后指针移到空白处采证，与操作前对比。",
           "check": "每个滑块都能沿滑槽左右拖动，松开后停在新位置。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5745,7 +6530,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -5755,7 +6544,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.1"
+            "M2"
           ],
           "source_quote": "复选框可以勾选和取消",
           "target": "settings",
@@ -5770,7 +6559,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -5780,9 +6573,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.2"
+            "M2"
           ],
-          "source_quote": "不改变滑杆标签旁的数值",
+          "source_quote": "滑杆旁边的数值和信息流都不变",
           "target": "settings",
           "applies_when": "宽屏 1280×900；依次把三个滑块各拖动约四分之一滑槽的距离、点击复选框两次，每步之后指针移到空白处采证，与操作前对比。",
           "check": "拖动滑块后，标签旁的数值仍为原来的 60、200、1000。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5801,7 +6594,11 @@
             "Time",
             "Height Limit",
             "3D Perspective"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -5811,10 +6608,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.2",
-            "M3.1"
+            "M2"
           ],
-          "source_quote": "也不改变信息流的画面",
+          "source_quote": "滑杆旁边的数值和信息流都不变",
           "target": "settings",
           "applies_when": "宽屏 1280×900；依次把三个滑块各拖动约四分之一滑槽的距离、点击复选框两次，每步之后指针移到空白处采证，与操作前对比。",
           "check": "拖动滑块、勾选复选框后，信息流的画面不变，折叠区一直停在原来的状态。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5832,7 +6628,12 @@
           "members": [
             "拖动三个滑块",
             "勾选复选框"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.2",
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -5854,9 +6655,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.1"
+            "M2"
           ],
-          "source_quote": "两个输入框可以输入文字",
+          "source_quote": "两个输入框可以打字，打字后占位文字消失",
           "target": "feed",
           "applies_when": "宽屏 1280×900；分别点击两个输入框并输入 hello，采证。",
           "check": "两个输入框都能输入文字，输入后占位文字消失。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -5874,7 +6675,11 @@
           "members": [
             "第一条帖子的输入框",
             "第二条帖子的输入框"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -5884,7 +6689,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
           "source_quote": "点击“See 5 More Posts”没有反应",
           "target": "feed",
@@ -5899,7 +6704,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     }
@@ -7200,7 +8009,7 @@
     "independent_review": false,
     "date": "2026-12-27",
     "checked": [
-      "source quotes are literal substrings of input_full.json items",
+      "source quotes are literal substrings of final input.json paragraphs",
       "every input_full item is referenced by at least one condition",
       "module and dependency IDs resolve",
       "check_rules.py structural check"

@@ -14,13 +14,13 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `input_full.json` | 第一步：由 GT 写的完整版需求（2026-12-27 用户通过） |
-| `rules_drafts/manual_v1/` | 第二步：规则草稿和审核稿 `review.md`（2026-12-27 用户通过并定上限） |
+| `rules_drafts/manual_v1/` | 第二步：规则和审核稿 `review.md`（202 条；2026-12-27 用户通过并定上限，第四步已修改） |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照（2026-12-27 用户通过） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户确认第四步的问题清单和改法 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，确认后修改；冻结由用户做（流程见 [case-construction](../../reference/skills/case-construction/SKILL.md)），每步做完停下等用户。
+四步已全部完成：第四步的问题清单 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) 已按用户“可以，全部按清单改”修改。下一步：用户冻结 GT、`input.json` 和规则（流程见 [case-construction](../../reference/skills/case-construction/SKILL.md)）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
