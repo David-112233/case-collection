@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 91，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 97，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -120,3 +120,9 @@
 | [case-347-T2](case-347-T2/) | T2 | [nishigaba__PJaQNg](https://codepen.io/nishigaba/pen/PJaQNg) | 等轴积木／悬停单块升起 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-348-T3](case-348-T3/) | T3 | [JapperCat__ZEMVbMJ](https://codepen.io/JapperCat/pen/ZEMVbMJ) | 纸箱翻盖／角度滑杆／内壁显露 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-349-T1](case-349-T1/) | T1 | [alvaromontoro__vEKXxEX](https://codepen.io/alvaromontoro/pen/vEKXxEX) | 方块彭罗斯三角／端点叠遮／等轴错觉 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-350-T1](case-350-T1/) | T1 | [nwoye-ezekiel__ZEdBwvV](https://codepen.io/nwoye-ezekiel/pen/ZEdBwvV) | 浮岛城塔／屋顶遮挡／台阶门洞 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-351-T3](case-351-T3/) | T3 | [pehaa__ExjzwKy](https://codepen.io/pehaa/pen/ExjzwKy) | 森林解构／灌木遮熊／部件散开 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-352-T1](case-352-T1/) | T1 | [camsel__OJjjOOe](https://codepen.io/camsel/pen/OJjjOOe) | 等轴铁路河道／树草遮挡／移动浮木 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-353-T1](case-353-T1/) | T1 | [celiarozalenm__GmVWbv](https://codepen.io/celiarozalenm/pen/GmVWbv) | 二维星空／行星与前后环带 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-354-T1](case-354-T1/) | T1 | [josetxu__VwXVGog](https://codepen.io/josetxu/pen/VwXVGog) | 平面编织／红米色条／交替遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-355-T1](case-355-T1/) | T1 | [noahblon__mRvOzq](https://codepen.io/noahblon/pen/mRvOzq) | 分层霸王龙头／截面深腔／指针转向 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
