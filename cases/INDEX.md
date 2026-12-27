@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 50，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 58，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -79,3 +79,11 @@
 | [case-306-T1](case-306-T1/) | T1 | [UMi101618__BarNVNY](https://codepen.io/UMi101618/pen/BarNVNY) | 剪纸鱼池／内凹色阶 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-307-T2](case-307-T2/) | T2 | [codekote__XOexgV](https://codepen.io/codekote/pen/XOexgV) | 落日卡片／山脊遮日 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-308-T1](case-308-T1/) | T1 | [josetxu__PoaQMgO](https://codepen.io/josetxu/pen/PoaQMgO) | 不可能瀑布／交错水槽 | gt_ready | duet | 2026-12-27 | pending | 第九轮 C136–C145，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-309-T3](case-309-T3/) | T3 | [MackFitz__bGZxQjw](https://codepen.io/MackFitz/pen/bGZxQjw) | 扭转曲面／三角拼片 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-310-T1](case-310-T1/) | T1 | [YusukeNakaya__NyrqmZ](https://codepen.io/YusukeNakaya/pen/NyrqmZ) | 半透明链节／双圈螺旋 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-311-T1](case-311-T1/) | T1 | [grantjenkins__PoQvPNR](https://codepen.io/grantjenkins/pen/PoQvPNR) | 风车叶轮／遮挡塔身 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-312-T3](case-312-T3/) | T3 | [itsnorbat__GpqqZG](https://codepen.io/itsnorbat/pen/GpqqZG) | 三向厚带编织／三角镂空 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-313-T1](case-313-T1/) | T1 | [iwebstudent18__LKmJmL](https://codepen.io/iwebstudent18/pen/LKmJmL) | 双柱门廊／发光祭台 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-314-T1](case-314-T1/) | T1 | [josetxu__MWRgLjM](https://codepen.io/josetxu/pen/MWRgLjM) | 唱盘／拾音臂叠压 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-315-T1](case-315-T1/) | T1 | [josetxu__OJQpKRK](https://codepen.io/josetxu/pen/OJQpKRK) | 木条穿插／榫口厚度 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-316-T1](case-316-T1/) | T1 | [konstantindenerz__xxyZJpO](https://codepen.io/konstantindenerz/pen/xxyZJpO) | 等轴厚片／球形切口 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
