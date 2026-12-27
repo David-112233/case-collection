@@ -19,7 +19,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核规则并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
+模块上限已由用户定（见 review.md）。下一步：用户审核规则；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
 
 用户 2026-12-27 原话：“通过，开始第二步”。
 
@@ -54,4 +54,4 @@
 
 ## 第二步：规则（2026-12-27，duet）
 
-见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：13 条 Requirement、93 条条件。模块上限是建议值，待用户定。
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：14 条 Requirement、93 条条件。模块由用户 2026-12-27 定：背景 0.5、视角与切换（两种视角）2、楼梯（两种视角）、箭头和红球 7.5。
