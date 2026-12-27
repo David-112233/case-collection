@@ -1,6 +1,6 @@
-"""GT check for case-408-T1 (2026-12-27): screenshots plus measurements.json.
+"""GT check for case-435-T3 (2026-12-27): screenshots plus measurements.json.
 
-    python cases/case-408-T1/review_20261227/shot_gt.py [outdir]
+    python cases/case-435-T3/review_20261227/shot_gt.py [outdir]
 
 Needs Playwright chromium. Software-rendering flags keep 3D layers correct without a GPU.
 """

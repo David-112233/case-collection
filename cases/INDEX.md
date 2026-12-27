@@ -178,7 +178,7 @@
 | [case-405-T1](case-405-T1/) | T1 | [andreas_pihl__zWypJr](https://codepen.io/andreas_pihl/pen/zWypJr) | 等轴米色老式电脑 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-406-T3](case-406-T3/) | T3 | [sgiannangeli__PoqGwKg](https://codepen.io/sgiannangeli/pen/PoqGwKg) | 1984 年 Macintosh 黑白桌面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-407-T1](case-407-T1/) | T1 | [DalonsoAG__oGzQyo](https://codepen.io/DalonsoAG/pen/oGzQyo) | 老式 IBM 台式机与绿色荧光屏 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-408-T1](case-408-T1/) | T1 | [ivorjetski__oNVwbzL](https://codepen.io/ivorjetski/pen/oNVwbzL) | 一点透视的卧室 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-408-T3](case-408-T3/) | T3 | [ivorjetski__oNVwbzL](https://codepen.io/ivorjetski/pen/oNVwbzL) | 一点透视的卧室 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T1 改为 T3（按 GT 重新判定） |
 | [case-409-T1](case-409-T1/) | T1 | [aaronchuo__JjxRrr](https://codepen.io/aaronchuo/pen/JjxRrr) | 俯视的一碗拉面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-410-T1](case-410-T1/) | T1 | [davidkpiano__gOOJyGz](https://codepen.io/davidkpiano/pen/gOOJyGz) | 三维棱角皮卡 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-411-T1](case-411-T1/) | T1 | [tannerdolby__RwKybqL](https://codepen.io/tannerdolby/pen/RwKybqL) | 等轴敞开的厢式货车 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第一组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
@@ -205,7 +205,7 @@
 | [case-432-T1](case-432-T1/) | T1 | [Alireza29675__YVMBOg](https://codepen.io/Alireza29675/pen/YVMBOg) | 阳光斜照的俯视卧室 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第三组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-433-T3](case-433-T3/) | T3 | [lenasta92579651__RwVLJVQ](https://codepen.io/lenasta92579651/pen/RwVLJVQ) | 夜间书桌与台灯开关 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-434-T1](case-434-T1/) | T1 | [thebabydino__dMEKYO](https://codepen.io/thebabydino/pen/dMEKYO) | 带倒影的三维彩色柱 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-435-T2](case-435-T2/) | T2 | [thebabydino__nKzaPQ](https://codepen.io/thebabydino/pen/nKzaPQ) | 半圆转盘菜单 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-435-T3](case-435-T3/) | T3 | [thebabydino__nKzaPQ](https://codepen.io/thebabydino/pen/nKzaPQ) | 半圆转盘菜单 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 档位由 T2 改为 T3（按 GT 重新判定） |
 | [case-436-T3](case-436-T3/) | T3 | [tadaima__QGbBZp](https://codepen.io/tadaima/pen/QGbBZp) | 双圆环进度图与切换按钮 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-437-T1](case-437-T1/) | T1 | [merefield__KEPpxy](https://codepen.io/merefield/pen/KEPpxy) | 五枚悬空的三维硬币 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-438-T2](case-438-T2/) | T2 | [MikUrrey__gOxqzdE](https://codepen.io/MikUrrey/pen/gOxqzdE) | 黑色立体声收录机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第四组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
