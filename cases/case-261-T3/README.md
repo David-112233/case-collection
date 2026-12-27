@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-四步已全部完成，GT、`input.json` 和规则已冻结。下一步：评测准备、发布包和 GT 自检，做到获取被测模型输出之前停下。
+四步已全部完成，GT、`input.json` 和规则已冻结。评测准备、发布包和 GT 自检已完成：92 条全过，规则没有改动，没有调用接口，见 [评测记录](../../evaluations/R02_20261117_static-v3/cases/case-261-T3/evaluation/EVALUATION_NOTES.md)。下一步：等用户说有额度，再生成三个模型的输出。
 
 用户 2026-12-27 原话：“冻结，并开始评测，做到 GT 自检停”。
 

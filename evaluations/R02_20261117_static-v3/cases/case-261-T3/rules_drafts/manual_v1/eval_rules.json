@@ -1,0 +1,3894 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-261",
+  "tier": "T3",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-27",
+    "by": "user",
+    "user_words": "冻结，并开始评测，做到 GT 自检停",
+    "before_outputs": true,
+    "ground_truth_sha256": "e62bdab4d701f05bc82d09c5cbde5179c1867716d213429ac13c45d7593cc26f",
+    "note": "用户 2026-12-27 确认冻结 GT、input.json、规则和模块上限；冻结时没有任何模型输出。GT 自检发现规则有错时可以改并记录（用户 2026-12-27），生成模型输出之后不再改。"
+  },
+  "input_sha256": "e2ade48d9a4ed691f3ea06c9cf2cdcaeced160bc7635c2c3e10ae63a94c73ba4",
+  "input_source": {
+    "path": "input.json",
+    "status": "final_input_after_consistency_review",
+    "note": "用户 2026-12-27 通过第一步（“通过，开始第二步”）。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-27：“按清单改”）后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 只用于第四步核对和评测前的自检，不作要求来源。",
+    "model_outputs": "尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "xwide": {
+        "width": 1920,
+        "height": 1080
+      },
+      "narrow": {
+        "width": 375,
+        "height": 667
+      },
+      "note": "1920×1080 只用于大小不变、居中和不滚动；375×667 只用于等比缩小、居中和不滚动（input 说不足 480 才缩小，所以不用 500×800）；其余在 1280×900 核对。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "楼梯约占页面宽度的四分之一，台阶、红球、传送带横纹和箭头给 Judge 附 3 倍放大截图。",
+    "resources": "不需要外部资源。环境或采证失败记 UNRESOLVED。",
+    "known_artifacts": "相邻方柱的共面外墙之间可能有极细的拼接线，球的边缘可能有轻微锯齿（都是浏览器渲染立体面造成的），不作要求，也不因此判不满足；相关条件的正文里已写明。"
+  },
+  "measure_policy": {
+    "left_right": "楼梯没有正反面，左右、前后一律按画面方向：离观看者近的为前，远的为后。切换视角后重新按画面方向说。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；条件里只用大致说法排除明显不符。",
+    "program_first": "尺寸、位置、角度、颜色、滚动和画面对比由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "three_d": "用立体变换、画布或图形绘制都可以，只看画面；两个视角分别画成两张图也可以。",
+    "pointer": "悬停和点击只在楼梯外墙和红球上操作，不在楼梯周围的黑色空白处操作；空白处是否响应不作要求。",
+    "members": "同一要求作用在楼梯的多侧、多个面、两个视角或多个视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "背景与页面",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "整个页面是纯黑的",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "整页背景是均匀的纯黑色；其他颜色、渐变或纹理不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "上面只有一座立体的环形楼梯，楼梯上停着一个红球",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "页面上没有明显多余的内容，如标题、说明文字、按钮、地面或另外的物体。楼梯自身的小装饰不影响本条；默认状态下多出的箭头由 DR-01 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "推断：页面上只有这些，没有标题、文字、按钮和地面；只判明显多余的内容"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "不出现滚动条",
+          "target": "page",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 三个视口的默认状态，并用真实的鼠标滚轮和键盘（End、方向键）试着滚动，不用脚本滚动。",
+          "check": "三个视口下都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "relation",
+      "description": "视角",
+      "target": "scene.view",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "从斜上方",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "视线从斜上方俯视楼梯：台阶面和外墙都能看到；正俯视（看不到外墙）或平视（看不到台阶面）不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "朝左上和朝右上斜得一样多，所以每级台阶面看上去都是一个扁菱形，宽大约是高的 2 倍",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "水平的棱边在画面上朝左上和朝右上斜得差不多，台阶面是宽约为高 2 倍的扁菱形；菱形接近正方形、扁成一条线，或一侧棱边接近水平不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3",
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "没有近大远小",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "没有近大远小：平行的棱边在画面上保持平行，远处的方柱不变小；有明显透视收缩不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "竖直的棱边在画面上还是竖直的",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "方柱的竖棱在画面上都是竖直的；歪斜或向一点汇聚不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "红球",
+      "target": "ball",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "楼梯上停着一个红球",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "楼梯上有一个红球；没有球或不止一个不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "停在楼梯左前侧，从左角数起第四级台阶",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "红球停在左前侧，从左角那一级数起的第四级；停在别的一侧或别的一级不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "台阶的正中间",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "红球稳稳落在台阶面上，底部在台阶面的中央附近；悬空、陷进台阶或压在台阶面边缘不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3",
+            "F2"
+          ],
+          "source_quote": "球的直径和台阶的边长一样；扁菱形",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "红球直径约为台阶面在画面上宽度的七成；超过台阶面的宽度或不到四成不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "推断：台阶面斜着看，左右两个尖角的距离是正方形的对角线，约为边长的 1.4 倍，球的直径就约为它的七成"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "球的直径",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "红球的轮廓是正圆；椭圆或明显的多边形不满足。边缘轻微的锯齿不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "推断：球从任何方向看都是正圆，画面又没有近大远小"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "均匀的红色",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "球是红色；橙色、粉色或接近黑色的暗红不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "没有高光和明暗变化",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "球面是均匀的一种红色；有高光、渐变或明暗面不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "台阶上也没有它的影子",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "红球在台阶上没有投影；台阶面上有看得见的阴影不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3",
+            "F2"
+          ],
+          "source_quote": "台阶的正中间；从斜上方",
+          "target": "ball",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "红球画在它身后的东西前面，挡住所在台阶面的后半部分和后面的一段内壁；被台阶或内壁盖住一部分不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ball"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "推断：球立在台阶正中，从斜上方看，必然挡住台阶面的后半部分和更远处的内壁"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "楼梯的组成与外形",
+      "target": "stairs",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "紧挨着围成长方形的一圈，中间空着，每根方柱的顶面就是一级台阶",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "页面上有一座由方柱紧挨着围成一圈的立体楼梯，每根方柱的顶面是一级台阶；没有楼梯、只是一段直楼梯，或方柱之间留有空隙不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "左前侧和左后侧各有六级",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "左前侧和左后侧各有六级台阶，角上的方柱两侧都计入；级数不同不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.3",
+            "3.1.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧",
+            "左后侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "右前侧和右后侧各有三级",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "右前侧和右后侧各有三级台阶，角上的方柱两侧都计入；级数不同不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右前侧",
+            "右后侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "一样粗的方柱",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "各级台阶面的大小和形状相同；有的明显更大、更长或形状不同不满足。被别的台阶或红球挡住的按露出部分推断。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1",
+            "3.1.1"
+          ],
+          "source_basis": "推断：方柱一样粗，又没有近大远小，顶面就一样大"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "底部都在同一个平面上",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "每面外墙的下边缘是一条直线，看得出方柱底部在同一水平面上；下边缘呈阶梯状或高低不齐不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.2",
+            "3.1.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧",
+            "右前侧"
+          ],
+          "source_basis": "推断：底部在同一平面，外墙的下边缘就是一条直线"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "看上去高和宽差不多",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "整座楼梯在画面上的高度与宽度接近；高度不到宽度的六成，或超过宽度的 1.4 倍不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "一根根一样粗的方柱",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "方柱是实心的，两面外墙从台阶面一直向下延伸到底，在最前面的竖棱处相接；只有悬空的台阶板、没有外墙不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧",
+            "右前侧"
+          ],
+          "source_basis": "推断：方柱是实心的，底部在同一平面上，外墙从台阶面一直到底"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "外墙平平整整",
+          "target": "stairs",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "每面外墙的方柱表面都在同一平面上，拼成平整的墙；有方柱凸出或凹进不满足。相邻面之间一两像素以内的极细拼接线不影响本条。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧",
+            "右前侧"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "relation",
+      "description": "台阶的高低与首尾相接",
+      "target": "stairs.climb",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "从后角开始，经过左角、前角、右角，再往后绕回来，一级比一级高",
+          "target": "stairs.climb",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "从画面最上方的后角开始，沿左后侧到左角、沿左前侧到前角、沿右前侧到右角，再沿右后侧往回走，台阶一级比一级高；各级等高、有升有降或方向相反不满足。按立体的高度判，不按画面上的上下位置判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.climb"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "每级高出的都一样",
+          "target": "stairs.climb",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "相邻两级的高差都相同；忽大忽小不满足。右后侧末级与后角之间由 C5 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.climb"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "大约是台阶边长的六分之一",
+          "target": "stairs.climb",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "相邻两级的高差很小，约为台阶面边长的六分之一；超过三分之一，或小到看不出来不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.climb"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "它正好和后角的台阶接上；看不出缺口",
+          "target": "stairs.climb",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "右后侧的最后一级与后角的台阶在画面上紧挨着，整圈看不到缺口；两者之间露出背景、空隙或别的连接物不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.climb"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "后角看上去又比它高出同样的一小级",
+          "target": "stairs.climb",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "在相接处，后角的台阶看上去只比右后侧最后一级高一小级，与其他相邻台阶一样，整圈像是可以一直往上走；相接处出现一大截落差，或后角的台阶看上去更低不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.climb"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "左角的竖棱大约是右角的七成",
+          "target": "stairs.climb",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "外墙左角的竖棱约为右角竖棱的七成；两边差不多高，或左角不到右角的一半不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.climb"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "台阶面与墙面的颜色",
+      "target": "stairs.faces",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "台阶面都是均匀的白色",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "所有台阶面都是均匀的白色；灰色、其他颜色或带渐变不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "没有描边",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "台阶面没有描边；边缘有看得见的线框不满足。相邻面之间一两像素以内的极细拼接线不影响本条。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "白色的台阶面一级接一级，连成一条边缘像锯齿的白带",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "左后侧和左前侧相邻的白色台阶面直接相连，之间看不到竖直面；台阶之间夹着灰色的竖直面不满足。因为台阶升高的方向相反造成的，由 SR-05.C1 判，不在本条重复扣分。相邻面之间一两像素以内的极细拼接线不影响本条。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左后侧",
+            "左前侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "右前侧和右后侧的台阶之间，能看到一条窄窄的灰色竖直面",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "右前侧和右后侧的台阶之间各能看到一条窄的竖直面；白色台阶面直接连成一片不满足。因为台阶升高的方向相反造成的，由 SR-05.C1 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右前侧",
+            "右后侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "朝左前方的都是中灰色；外墙、内壁和台阶之间的窄面都这样",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "朝左前方的面都是中灰色；接近白色、深灰、接近黑色或有别的色彩不满足。只判这个朝向的面，不和朝右前方的面比。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.4",
+            "3.3.3",
+            "3.5.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧外墙",
+            "右前侧台阶之间的窄面",
+            "空洞里右后侧方柱的一面"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "朝右前方的都是深灰色；外墙、内壁和台阶之间的窄面都这样",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "朝右前方的面都是深灰色；浅灰、中灰、与黑色背景分不清或有别的色彩不满足。只判这个朝向的面，不和朝左前方的面比。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.4",
+            "3.3.3",
+            "3.5.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右前侧外墙",
+            "右后侧台阶之间的窄面",
+            "空洞里左后侧的内壁"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "每个面都是均匀的纯色",
+          "target": "stairs.faces",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "外墙和内壁每一面都是均匀的纯色；有渐变、阴影或纹理不满足。相邻面之间一两像素以内的极细拼接线不影响本条。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.faces"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.4",
+            "3.5.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧外墙",
+            "右前侧外墙",
+            "左后侧内壁",
+            "右后侧内壁"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "region",
+      "description": "楼梯中间的空洞",
+      "target": "stairs.hollow",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5",
+            "F8"
+          ],
+          "source_quote": "中间空着；往中间的空洞里看",
+          "target": "stairs.hollow",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "四侧台阶中间是一个向下凹的空洞；中间是实心的、被封成平面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.hollow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.1",
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "能看到左后侧的内壁，还有右后侧方柱朝左前方的那一面",
+          "target": "stairs.hollow",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "往空洞里看，能看到左后侧的内壁，以及右后侧方柱朝左前方的一面；缺少内壁、台阶像薄片一样悬着不满足。被红球挡住的部分不计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.hollow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左后侧的内壁",
+            "右后侧方柱朝左前方的一面"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "看不到底，也看不到黑色背景",
+          "target": "stairs.hollow",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "默认视角下，空洞里只有灰色的内壁，看不到底面，也没有露出黑色背景；露出背景或底面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.hollow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "relation",
+      "description": "楼梯在页面中的位置与大小",
+      "target": "stairs.placement",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "离我们最近的那条竖棱正好在页面左右的正中",
+          "target": "stairs.placement",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 三个视口的默认状态，并用真实的鼠标滚轮和键盘（End、方向键）试着滚动，不用脚本滚动。",
+          "check": "楼梯最靠近观看者的竖棱（两面外墙相接处）在页面的水平正中附近；明显偏左或偏右不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "上下位置在页面中间略偏上",
+          "target": "stairs.placement",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "楼梯在竖直方向上大致位于页面中部，正中或略偏上都可以；贴近页面顶部或底部不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "大约占四分之一的页面宽度",
+          "target": "stairs.placement",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "1280×900 下，楼梯的宽度约为页面宽度的四分之一；超过五分之二或不到七分之一不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "页面再宽，楼梯也不变大",
+          "target": "stairs.placement",
+          "applies_when": "宽屏 1280×900 与 1920×1080 两个视口的默认状态，对比尺寸。",
+          "check": "页面从 1280×900 变到 1920×1080 时，楼梯大小不变；跟着放大不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "整个画面等比缩小",
+          "target": "stairs.placement",
+          "applies_when": "窄屏 375×667 默认状态，与宽屏 1280×900对比。",
+          "check": "页面变窄到 375×667 时，整座楼梯等比缩小并完整显示；大小不变而被裁掉，或只压缩一个方向而变形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "转向箭头",
+      "target": "arrow",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "鼠标移到楼梯或红球上时，楼梯下面立即出现一个灰色箭头，移开后立即消失",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针先停在页面空白处采证，再移到楼梯外墙中部采证，移回空白处，再移到红球上采证。",
+          "check": "指针不在楼梯上时，页面上没有箭头。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "source_basis": "推断：移上去才出现、移开就消失，平时就没有箭头"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "鼠标移到楼梯或红球上时，楼梯下面立即出现一个灰色箭头",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针先停在页面空白处采证，再移到楼梯外墙中部采证，移回空白处，再移到红球上采证。",
+          "check": "指针移到楼梯或红球上时，页面上出现一个箭头；不出现，或同时出现两个不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1",
+            "M1.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "指针在楼梯上",
+            "指针在红球上"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "移开后立即消失",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900；默认视角与另一侧视角下，指针先停在楼梯上，再移到页面空白处，各采证一次。",
+          "check": "指针移开后箭头消失；一直留着不满足。箭头从来没有出现过的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover_then_leave",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1",
+            "M2.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "默认视角",
+            "另一侧视角"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "立即出现一个灰色箭头，移开后立即消失",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针移到楼梯上和移开时，动作后约 0.1 秒与 1 秒各采证一次。",
+          "check": "箭头的出现和消失都是立即的，没有渐显渐隐或移动的过程。箭头从来没有出现过的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_sequence",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "出现",
+            "消失"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "在最前面那条竖棱的正下方",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针先停在页面空白处采证，再移到楼梯外墙中部采证，移回空白处，再移到红球上采证。",
+          "check": "箭头在楼梯最前面的竖棱正下方，位于页面的水平正中；在楼梯的侧面、上方或明显偏向一边不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "和楼梯隔着一条窄缝",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针先停在页面空白处采证，再移到楼梯外墙中部采证，移回空白处，再移到红球上采证。",
+          "check": "箭头紧靠在楼梯下方，中间留一条窄缝；与楼梯重叠，或离得很远（超过箭头自身的高度）不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "楼梯宽度的三分之一多一点",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针先停在页面空白处采证，再移到楼梯外墙中部采证，移回空白处，再移到红球上采证。",
+          "check": "箭头宽度约为楼梯宽度的三分之一多一点；不到五分之一或超过六成不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "高大约是宽的三分之一",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角；指针先停在页面空白处采证，再移到楼梯外墙中部采证，移回空白处，再移到红球上采证。",
+          "check": "箭头是扁长的，高约为宽的三分之一；高和宽差不多，或扁成一条线不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "线条粗细大约是箭头宽度的十二分之一",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角，指针停在楼梯外墙中部；给 Judge 附箭头的 3 倍放大截图。",
+          "check": "箭头由较粗的线条画成，粗细约为箭头宽度的十二分之一；细如发丝，或粗到五分之一以上不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "一条向下弯的弧线，两端翘起",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角，指针停在楼梯外墙中部；给 Judge 附箭头的 3 倍放大截图。",
+          "check": "箭头的主体是一条向下弯的弧线，两端向上翘；是直线、向上拱或接近整圈的圆弧不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "箭头尖在左端，指向左上方",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角，指针停在楼梯外墙中部；给 Judge 附箭头的 3 倍放大截图。",
+          "check": "默认视角下，箭头尖在左端，指向左上方；在右端或两端都有不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "由两条短直线组成，不填充",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角，指针停在楼梯外墙中部；给 Judge 附箭头的 3 倍放大截图。",
+          "check": "箭头尖由两条短直线组成，是开口的；是实心三角形不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "灰色箭头",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900 默认视角，指针停在楼梯外墙中部；给 Judge 附箭头的 3 倍放大截图。",
+          "check": "箭头是均匀的灰色；纯白、近黑、有色彩或带渐变不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "箭头左右翻转，尖在右端，指向右上方",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900；点击楼梯一次后指针仍停在楼梯上采证，与默认视角悬停时对比。",
+          "check": "切换后指针仍在楼梯上时，箭头左右翻转，箭头尖在右端、指向右上方；方向没有变不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked_hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C15",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "其他都不变",
+          "target": "arrow",
+          "applies_when": "宽屏 1280×900；点击楼梯一次后指针仍停在楼梯上采证，与默认视角悬停时对比。",
+          "check": "翻转后的箭头与默认视角的箭头相比，位置、大小和颜色都不变。只比较两者是否一致，箭头本身的错误由前面各条判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked_hover",
+          "required_objects": [
+            "arrow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "位置",
+            "大小",
+            "颜色"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-02",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "切换视角",
+      "target": "view_switch",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "点击楼梯或红球，画面立即换成从另一侧看的样子",
+          "target": "view_switch",
+          "applies_when": "宽屏 1280×900；从默认视角点击楼梯外墙中部一次，指针移到空白处采证；重新加载后改为点击红球，再采证一次。",
+          "check": "点击楼梯或红球后，楼梯换成从另一侧看的样子；点击后没有变化不满足。转的方向由 C2 判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "click",
+          "required_objects": [
+            "view_switch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.1",
+            "M2.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "点击楼梯",
+            "点击红球"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "逆时针转了 90 度：原来的左角转到最前面，原来的前角转到右边",
+          "target": "view_switch",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "切换后，原来在左角的台阶到了最前面，原来在前角的台阶到了右边，相当于从上往下看逆时针转了 90 度；转的方向相反或角度明显不同不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_switch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "没有旋转的过程；再点一次，立即回到",
+          "target": "view_switch",
+          "applies_when": "宽屏 1280×900；点击楼梯后，以及再次点击后，动作后约 0.1 秒与 1.5 秒各采证一次。",
+          "check": "切换和恢复都是立即的，看不到旋转的过程。点击后本就没有变化的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_sequence",
+          "required_objects": [
+            "view_switch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.2",
+            "M2.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "切换",
+            "恢复"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "鼠标移开后停在这个视角",
+          "target": "view_switch",
+          "applies_when": "宽屏 1280×900；点击楼梯一次，指针移到空白处，等待 2 秒后采证。",
+          "check": "点击后把指针移开，画面仍停在另一侧视角；自动转回来不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_switch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "再点一次，立即回到最初的画面",
+          "target": "view_switch",
+          "applies_when": "宽屏 1280×900；点击楼梯一次，指针移到空白处采证，再点击楼梯一次，指针移到空白处采证，与最初的默认画面对比。",
+          "check": "再次点击后回到默认视角，画面与最初相同；继续转到别的角度，或留下差别不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_twice",
+          "required_objects": [
+            "view_switch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-03",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "页面静止",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "画面一直是静止的，红球不会滚动，传送带也不会走动",
+          "target": "page",
+          "applies_when": "宽屏 1280×900；默认视角和另一侧视角下，指针停在空白处，各间隔 2 秒连续截图。",
+          "check": "指针不动时，间隔 2 秒的截图相同：红球不滚动，传送带不移动，没有自动播放或循环的动画。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M4.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "默认视角",
+            "另一侧视角"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-04",
+      "dimension": "dynamic",
+      "type": "relation",
+      "description": "切换前后保持不变的内容",
+      "target": "view_b",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "俯视的角度",
+          "target": "view_b",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "切换后俯视角度不变，台阶面的扁菱形与默认视角一样扁；变得更俯或更平不满足。只比较切换前后是否改变，默认视角里已有的错误不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "楼梯和红球的大小",
+          "target": "view_b",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证。",
+          "check": "切换后方柱和红球的大小都不变；跟着放大或缩小不满足。只比较切换前后是否改变，默认视角里已有的错误不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "方柱",
+            "红球"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "背景以及台阶面和红球的颜色都不变",
+          "target": "view_b",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证。",
+          "check": "切换后背景、台阶面和红球的颜色都不变；有一处变了不满足。只比较切换前后是否改变，默认视角里已有的错误不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "背景",
+            "台阶面",
+            "红球"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "最前面的竖棱也还在原来的位置",
+          "target": "view_b",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证。",
+          "check": "切换后，楼梯最前面的竖棱及其底端与切换前在同一位置；整座楼梯跳到别处不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-05",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "另一侧视角：楼梯、缺口与红球",
+      "target": "view_b.stairs",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "整座楼梯带着红球逆时针转了 90 度",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "切换后仍是同一座楼梯：左前侧、右前侧的级数，与默认视角里左后侧、左前侧的级数分别一致；级数变了，或换成另一座楼梯不满足。默认视角级数本身的错误由 SR-04 判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3.1",
+            "M3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前侧",
+            "右前侧"
+          ],
+          "source_basis": "推断：还是同一座楼梯，功能第 5 段写明左前侧和左后侧各六级；原来的左后侧转到左前侧，原来的左前侧转到右前侧，各六级"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "最低的一级在左角，沿着左前侧、右前侧、右后侧一路升高",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "最低的一级在左角，沿左前侧、右前侧、右后侧逐级升高到最后一级；各级等高、有升有降或方向相反不满足。按立体的高度判，不按画面上的上下位置判。默认视角里已经判过的高低错误，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "从右后侧的末端朝左前方拐出来，紧挨着它前面的一级",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "最高的一级从右后侧的末端向左前方拐出，紧挨着它前面的一级；没有拐出、接着往后直走，或与前一级脱开不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "左后侧没有台阶，露出一个缺口",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "左后侧没有方柱，能看到最低一级和最高一级之间的缺口，楼梯没有闭合；左后侧也围着台阶、看不到缺口不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "一根实心的方柱，能看到朝左前方和朝右前方的两面",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "最高的一级是实心的方柱，能看到朝左前方和朝右前方的两面，都从台阶面向下延伸；只是一块悬空的薄板不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "朝左前方的面",
+            "朝右前方的面"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "下部被右前侧的台阶挡住",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "右前侧的台阶在前，挡住最高一级的下部；最高一级盖在前面的台阶上不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "楼梯中间是空的，能看到黑色背景",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带下方、各级台阶之间是空的，能看到黑色背景；被底板、墙面或别的颜色填满不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "红球还停在原来那级台阶的正中间",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "红球还在原来那一级台阶的中央（右前侧，从前角数起第四级）；留在屏幕原处、换到别的一级、悬空或陷进台阶不满足。默认视角就停错台阶的，只看它是否仍在同一级。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4",
+            "M2"
+          ],
+          "source_quote": "红球还停在原来那级台阶的正中间；俯视的角度",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "红球画在它身后的东西前面，挡住所在台阶面的后半部分和最高一级深灰色面的一部分；被它们盖住不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.6"
+          ],
+          "source_basis": "推断：球立在台阶正中，从斜上方看，必然挡住台阶面的后半部分和它后面最高一级的一部分"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "两种灰色不跟着楼梯转，朝左前方的面仍然是中灰色，朝右前方的面仍然是深灰色",
+          "target": "view_b.stairs",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "切换后，两种灰不跟着楼梯转：朝左前方的面仍是两种灰里较亮的，朝右前方的面仍是较暗的；两种灰对调了不满足。灰色本身准不准由 SR-06 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "view_b.stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1",
+            "M3.3.3",
+            "M3.3.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "朝左前方的面",
+            "朝右前方的面"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-06",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "另一侧视角：传送带",
+      "target": "belt",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "缺口上架着一条传送带",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "缺口上架着一条带子，连接最高一级和最低一级；没有、不止一条，或用台阶代替不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "上端接着最高一级台阶面的左下边，下端接着最低一级台阶面的右上边",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带的上端紧接最高一级台阶面的左下边，下端紧接最低一级台阶面的右上边；与台阶脱开、伸过台阶面，或接在别的地方不满足。下端被前面的台阶挡住一角不影响本条。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "上端",
+            "下端"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "在默认视角下看不到这条传送带",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附楼梯的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "默认视角下看不到传送带。确认根本没有传送带的，或已因默认视角露出缺口判 SR-05.C4 不满足的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "一条平直的带子",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带是平直的长条；弯曲、下垂或呈阶梯状不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "和台阶面一样宽",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带与台阶面同宽，两端的边与所接的台阶面边一样长；明显更窄或更宽不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "没有厚度",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带没有厚度，看不到侧边；是一块厚板或长方体不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "颜色是深灰色，比深灰色的墙面稍亮，比中灰色的墙面暗",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带是深灰色，比中灰色墙面暗、比深灰色墙面略亮；有别的色彩、接近白色或接近黑色不满足。只是与其中一面墙颜色相近的不因此判不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "三条中灰色的细线",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "传送带上有三条横贯的细横线；没有横线或数量不同不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "等距横着",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "横线沿传送带等距排列；挤在一端或疏密不均不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "中灰色的细线；比中灰色的墙面暗",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "横线是中灰色；接近白色、接近黑色或有别的色彩不满足。只判横线自己的颜色，不和传送带比。横线两侧的暗影由 C12 判。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "和带子两端的边平行",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "横线与传送带两端的边平行，在画面上从左上斜向右下；与传送带的长边垂直成直角，或沿长边方向不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "每条线的两侧都有一道窄窄的暗影，由深到浅融进带子的颜色，带子下端和台阶相接的地方也有一道",
+          "target": "belt",
+          "applies_when": "宽屏 1280×900；点击楼梯一次、切到另一侧视角后，指针移到空白处采证；给 Judge 附楼梯的 3 倍放大截图。",
+          "check": "每条横线两侧各有一道窄的暗影，由深到浅过渡到传送带的颜色；没有暗影，或是硬边的黑线不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "belt"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.4.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "三条横线的两侧",
+            "传送带下端与最低一级相接处"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动悬停、点击或连续采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求、同一取值作用在多个成员上时合为一条，只判一次、定一档；取值不同的拆开（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）。成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开。",
+    "consequences": {
+      "1.4 “楼梯左侧部分比右侧部分长，所以整体略偏左”": "由最前竖棱在页面正中（SR-08.C1）和左前侧六级、右前侧三级（SR-04.C2、C3）带来",
+      "1.5 “高约为页面高度的三分之一”": "由楼梯占页面的宽度（SR-08.C3）和宽高接近（SR-04.C6）带来",
+      "1.3 “俯角约 30 度”、3.3.1 “宽约为高的 2 倍”": "与水平棱边的倾斜程度是同一件事，由 SR-02.C2 合判一次；角度的数值第四步已放宽",
+      "3.1.1 “十四根”": "四侧的级数定下后总数随之确定（SR-04.C2、C3），不再单数一遍",
+      "3.1.2 俯视形状和四个角的朝向、3.1.4 “最前面的竖棱位于从左数约三分之二处”": "由四侧的级数（SR-04.C2、C3）和视角（SR-02）带来",
+      "3.4.2 “上边缘随台阶逐级升高，呈阶梯形”、下边缘的倾斜方向，3.5.2 “上边缘呈阶梯形”": "由台阶逐级升高（SR-05.C1）和视角（SR-02.C2）带来",
+      "3.4.3 “最前面的竖棱约为右角竖棱的九成”": "左右两角的高度比（SR-05.C6）和每级高差相同（SR-05.C2）定下后随之确定",
+      "3.5.1 空洞在画面上的位置和“左端收窄成尖角”": "由四侧台阶的围法和遮挡带来",
+      "M2.5 “移开后同样消失”": "与默认视角下移开后消失是同一要求，由 DR-01.C3 合判一次",
+      "M3.2 “左右两边等宽，整体水平居中，宽度约为默认状态的 1.3 倍”": "方柱大小不变、转了 90 度、两侧各六级之后随之确定（DR-04.C2、DR-02.C2、DR-05.C1）",
+      "M3.3.2 左角、前角与右角竖棱的高度比": "同一座楼梯换个方向看，由默认视角的高度比例（SR-05.C2、C6）带来",
+      "M3.3.3 哪一侧能看到台阶之间的竖直面、M3.3.4 “右边还能看到一小段内壁”": "由旋转后的视角带来；颜色在 DR-05.C10 里一起判",
+      "M3.4.2 传送带的倾斜方向和“两条长边互相平行”": "由两端相接的位置（DR-06.C2）和与台阶面同宽（DR-06.C5）带来"
+    }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-27 定：“模块改成：背景0.5分，视角与切换（两种视角）2分，楼梯（2种）、箭头和红球7.5分”。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "背景",
+        "cap": 0.5,
+        "requirements": [
+          "SR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "视角与切换（两种视角）",
+        "cap": 2.0,
+        "requirements": [
+          "SR-02",
+          "DR-02",
+          "DR-03",
+          "DR-04"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "楼梯（两种视角）、箭头和红球",
+        "cap": 7.5,
+        "requirements": [
+          "SR-08",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "DR-05",
+          "DR-06",
+          "DR-01",
+          "SR-03"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "prerequisite": "SR-04.C1",
+        "blocked": [
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-02.C1",
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C9",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-04.C7",
+          "SR-04.C8",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-06.C6",
+          "SR-06.C7",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "DR-01.C1",
+          "DR-01.C2",
+          "DR-01.C3",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-01.C7",
+          "DR-01.C8",
+          "DR-01.C9",
+          "DR-01.C10",
+          "DR-01.C11",
+          "DR-01.C12",
+          "DR-01.C13",
+          "DR-01.C14",
+          "DR-01.C15",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-02.C4",
+          "DR-02.C5",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-05.C1",
+          "DR-05.C2",
+          "DR-05.C3",
+          "DR-05.C4",
+          "DR-05.C5",
+          "DR-05.C6",
+          "DR-05.C7",
+          "DR-05.C8",
+          "DR-05.C9",
+          "DR-05.C10",
+          "DR-06.C1",
+          "DR-06.C2",
+          "DR-06.C4",
+          "DR-06.C5",
+          "DR-06.C6",
+          "DR-06.C7",
+          "DR-06.C8",
+          "DR-06.C9",
+          "DR-06.C10",
+          "DR-06.C11",
+          "DR-06.C12"
+        ],
+        "when": "确认没有立体的环形楼梯；只阻断确实无法观察的条件，形状不对但仍能看的照常判"
+      },
+      {
+        "prerequisite": "SR-03.C1",
+        "blocked": [
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C5",
+          "SR-03.C6",
+          "SR-03.C7",
+          "SR-03.C8",
+          "SR-03.C9",
+          "DR-05.C8",
+          "DR-05.C9"
+        ],
+        "when": "确认没有红球"
+      },
+      {
+        "prerequisite": "SR-04.C7",
+        "blocked": [
+          "SR-04.C5",
+          "SR-04.C8",
+          "SR-05.C6"
+        ],
+        "when": "确认没有外墙；颜色条件只阻断外墙这一个成员"
+      },
+      {
+        "prerequisite": "SR-07.C1",
+        "blocked": [
+          "SR-07.C2",
+          "SR-07.C3"
+        ],
+        "when": "确认中间是实心的"
+      },
+      {
+        "prerequisite": "DR-01.C2",
+        "blocked": [
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-01.C7",
+          "DR-01.C8",
+          "DR-01.C9",
+          "DR-01.C10",
+          "DR-01.C11",
+          "DR-01.C12",
+          "DR-01.C13",
+          "DR-01.C14",
+          "DR-01.C15"
+        ],
+        "when": "确认悬停时不出现箭头；切换后才有箭头的，DR-01.C14 照常判"
+      },
+      {
+        "prerequisite": "DR-02.C1",
+        "blocked": [
+          "DR-02.C2",
+          "DR-02.C4",
+          "DR-02.C5",
+          "DR-01.C14",
+          "DR-01.C15",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-05.C1",
+          "DR-05.C2",
+          "DR-05.C3",
+          "DR-05.C4",
+          "DR-05.C5",
+          "DR-05.C6",
+          "DR-05.C7",
+          "DR-05.C8",
+          "DR-05.C9",
+          "DR-05.C10",
+          "DR-06.C1",
+          "DR-06.C2",
+          "DR-06.C4",
+          "DR-06.C5",
+          "DR-06.C6",
+          "DR-06.C7",
+          "DR-06.C8",
+          "DR-06.C9",
+          "DR-06.C10",
+          "DR-06.C11",
+          "DR-06.C12"
+        ],
+        "when": "确认点击后楼梯没有换视角"
+      },
+      {
+        "prerequisite": "DR-06.C1",
+        "blocked": [
+          "DR-06.C2",
+          "DR-06.C4",
+          "DR-06.C5",
+          "DR-06.C6",
+          "DR-06.C7",
+          "DR-06.C8",
+          "DR-06.C9",
+          "DR-06.C10",
+          "DR-06.C11",
+          "DR-06.C12"
+        ],
+        "when": "确认没有传送带"
+      },
+      {
+        "prerequisite": "DR-06.C8",
+        "blocked": [
+          "DR-06.C9",
+          "DR-06.C10",
+          "DR-06.C11",
+          "DR-06.C12"
+        ],
+        "when": "确认传送带上没有横线；只是数量不同时照常判"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "默认视角的错误带到另一侧": "级数、方柱大小、颜色等在默认视角里已经错的，只在默认视角的条件里扣；另一侧的条件只看切换前后是否一致。",
+      "面的颜色": "默认视角由 SR-06.C5、C6 按朝向合判外墙、窄面和内壁；另一侧由 DR-05.C10 判两种灰有没有跟着楼梯转。",
+      "楼梯闭合与缺口": "默认视角看上去闭合由 SR-05.C4、C5 判；另一侧露出缺口由 DR-05.C4 判。两者是不同状态下的不同要求。",
+      "传送带缺失": "只由 DR-06.C1 和依赖规则处理；DR-06.C3（默认视角看不到）不再重复扣分。",
+      "箭头不出现": "由 DR-01.C2 和依赖规则处理；移开后消失、立即出现不再重复扣分。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C8",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C9",
+        "target": "ball",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C7",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C8",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "stairs.climb",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "stairs.climb",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "stairs.climb",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "stairs.climb",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "stairs.climb",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "stairs.climb",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C6",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C7",
+        "target": "stairs.faces",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "stairs.hollow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "stairs.hollow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "stairs.hollow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "stairs.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "stairs.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "stairs.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "stairs.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "stairs.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C2",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C3",
+        "target": "arrow",
+        "state": "hover_then_leave"
+      },
+      {
+        "evidence_id": "DR-01.C4",
+        "target": "arrow",
+        "state": "hover_sequence"
+      },
+      {
+        "evidence_id": "DR-01.C5",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C6",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C7",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C8",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C9",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C10",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C11",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C12",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C13",
+        "target": "arrow",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-01.C14",
+        "target": "arrow",
+        "state": "clicked_hover"
+      },
+      {
+        "evidence_id": "DR-01.C15",
+        "target": "arrow",
+        "state": "clicked_hover"
+      },
+      {
+        "evidence_id": "DR-02.C1",
+        "target": "view_switch",
+        "state": "click"
+      },
+      {
+        "evidence_id": "DR-02.C2",
+        "target": "view_switch",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C3",
+        "target": "view_switch",
+        "state": "click_sequence"
+      },
+      {
+        "evidence_id": "DR-02.C4",
+        "target": "view_switch",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C5",
+        "target": "view_switch",
+        "state": "click_twice"
+      },
+      {
+        "evidence_id": "DR-03.C1",
+        "target": "page",
+        "state": "idle"
+      },
+      {
+        "evidence_id": "DR-04.C1",
+        "target": "view_b",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C2",
+        "target": "view_b",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C3",
+        "target": "view_b",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C4",
+        "target": "view_b",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C1",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C2",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C3",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C4",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C5",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C6",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C7",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C8",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C9",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C10",
+        "target": "view_b.stairs",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C1",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C2",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C3",
+        "target": "belt",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-06.C4",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C5",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C6",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C7",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C8",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C9",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C10",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C11",
+        "target": "belt",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-06.C12",
+        "target": "belt",
+        "state": "clicked"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-27",
+    "checked": [
+      "source quotes are literal substrings of the final input.json paragraphs",
+      "step-4 consistency review against GT renders (user: 按清单改)",
+      "every input_full item is referenced by at least one condition",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "independent review",
+      "GT self-test",
+      "Judge run",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 45,
+    "dynamic": 47,
+    "total": 92
+  }
+}
