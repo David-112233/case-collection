@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 115，frozen 4，reported 19
+阶段分布：gt_ready 114，full_draft 1，frozen 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@
 | [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
-| [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
+| [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
 | [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
