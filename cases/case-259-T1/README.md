@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/ccprog/pen/RNwMPoo>（作者 ccprog，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C056；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：经纬织纹、交替遮挡
@@ -14,10 +14,11 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
+| `input_full.json` | 第一步：完整版需求 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+下一步：用户审核第一步的 [input_full.json](input_full.json)（GT 由 duet 筛选入库，用户还没有单独看过，可一并看），通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步，每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -34,3 +35,12 @@
 - **窄屏：** 织纹铺满任意宽度，不需要处理。
 - **来源自带、未改：** 页面比视口高 4px，但 `body` 是 `overflow: hidden`，不能滚动，看不出来，未改。
 - **自检：** 见 [review_20261227/static_check.md](review_20261227/static_check.md)。
+
+## 第一步：input_full.json（2026-12-27）
+
+[input_full.json](input_full.json) 按“页面整体 → 编织面 → 人像”写，由简到难。比例按 GT 的几何尺寸计算，并与约 1280×900 的截图核对。
+
+- **动效：** GT 没有动画、过渡、脚本和悬停点击，画面始终静止，`motion_constraints` 留空，GT 不用改。
+- **左右的写法：** 画面是平面的，左右都指页面方向；人像脸朝页面右侧。
+- **竖长页面（待用户定）：** 页面高宽比超过约 1.23 时（如 768×1024、375×667），人像的断口和深色在肩部下方中断，下端不封口，下面仍是编织面。来源就是这样，GT 未改；完整版 3.1.3 按现状写。
+- **较难看清：** 轮廓内的背景只比外面略深一点（约 #393d8a 对 #40459b），完整版 3.4 写了“只差一点，但能看出来”。
