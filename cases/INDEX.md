@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 116，full_draft 1，rules_draft 4，frozen 4，reported 19
+阶段分布：gt_ready 116，rules_draft 5，frozen 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@
 | [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 59 条已写，待用户审核并定模块上限 / 用户通过 full_draft：通过，开始第二步 |
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 93 条已写，待用户审核并定模块上限 / 用户通过 full_draft：通过，开始第二步 |
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 94 条已写，待用户审核并定模块上限 / 用户通过 full_draft：通过，开始第二步 |
-| [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；两处 GT 瑕疵待用户决定 / 用户通过 gt_ready：请你仿照case-255-258，再开5个新任务分别处理case-259-263 |
+| [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 191 条已写，待用户审核并定模块上限；GT 两处来源瑕疵已修 / 用户通过 full_draft：通过，两处都修 |
 | [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
