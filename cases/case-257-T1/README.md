@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/DanSmaR/pen/jOrNeWK>（作者 DanSmaR，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C054；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：木屋前廊、屋檐与围栏
@@ -14,12 +14,13 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `input_full.json` | 第一步：由 GT 写的完整版需求 |
+| `input.json`、`input_condense.md` | 第三步：最终需求和删句对照表 |
 | `rules_drafts/manual_v1/` | 第二步：规则 `eval_rules.json`、审核稿 `review.md`、生成脚本 |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核规则并定模块上限；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第三步（精简成 `input.json`），每步做完停下等用户。
+下一步：用户审核 `input.json`；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查），每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -49,4 +50,8 @@ GT 用户原话：“没问题”。[input_full.json](input_full.json) 按“页
 
 ## 第二步：规则草稿 manual_v1（2026-12-27）
 
-[eval_rules.json](rules_drafts/manual_v1/eval_rules.json) 共 13 条 Requirement、167 条 mandatory Evidence，全部静态，其中 33 条是并列合一。模块上限是建议值，待用户定。合并了哪些、没有合并哪些、较难判定的见 [review.md](rules_drafts/manual_v1/review.md)。
+[eval_rules.json](rules_drafts/manual_v1/eval_rules.json) 共 13 条 Requirement、167 条 mandatory Evidence，全部静态，其中 33 条是并列合一。模块上限用户定为：页面与小人 1、地台与楼梯 2、围栏 2.5、主屋与整体视角 4.5。合并了哪些、没有合并哪些、较难判定的见 [review.md](rules_drafts/manual_v1/review.md)。
+
+## 第三步：最终 input（2026-12-27）
+
+用户原话：“按建议上限，开始第三步”。[input.json](input.json) 由 input_full 改写成 16 个自然段，删掉的句子和推断依据见 [input_condense.md](input_condense.md)。规则未改，拿 167 条逐条对照过；推断较弱的一处（右边门廊立柱的下端被围栏挡住）等用户定补不补。

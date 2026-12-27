@@ -373,7 +373,7 @@ rules = {
         'consequences': NOT_SEPARATE,
     },
     'score_modules': {
-        'status': '建议值，待用户定。按 input_full 1.2 的组成部分划分：地台与楼梯合为一组，页面与小人合为一组；木屋整体的朝向、透视和配色归入主屋。',
+        'status': '用户 2026-12-27 定（“按建议上限，开始第三步”），在任何模型输出生成前设定。按 input_full 1.2 的组成部分划分：地台与楼梯合为一组，页面与小人合为一组；木屋整体的朝向、透视和配色归入主屋。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -411,7 +411,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
