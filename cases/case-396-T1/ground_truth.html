@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+  
+  <title>Animated Borromean Rings (with CSS variables)</title>
+
+  
+  
+  
+  
+<style>
+#content {
+  background: black;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ring-animation {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  font-size: 5vh;
+  --half-stroke-size: 1em;
+  --x-factor: 1.1547em;
+}
+
+.ring-animation .ring-a {
+  position: absolute;
+  transform: rotate(0);
+  --color: rgba(255, 0, 0, 1);
+}
+
+.ring-animation .ring-b {
+  position: absolute;
+  transform: rotate(120deg);
+  --color: rgba(0, 255, 0, 1);
+}
+
+.ring-animation .ring-c {
+  position: absolute;
+  transform: rotate(240deg);
+  --color: rgba(0, 0, 255, 1);
+}
+
+.ring-animation .origin-marker {
+  position: absolute;
+  border-top: 1px solid white;
+  border-left: 1px solid white;
+  height: var(--half-stroke-size);
+  width: var(--half-stroke-size);
+}
+
+/*
+  Generic stroke CSS class.
+  CSS Custom Properties ("variables") are used as a parameter-passing mechanism.
+
+  @param --half-stroke-size (from .ring-animation) - Line thickness
+  @param --half-x-factor (from .ring-animation) - .half-stroke-size / sqrt(3)
+
+  @param --width - Number of units wide
+  @param --top - Number of units the line should be pushed away from the origin
+  @param --left - Number of units the line should be pushed to the left of the origin
+  @param --skew-direction - Either -1 (right-leaning) or +1 (left-leaning)
+*/
+.ring-animation .half-stroke {
+  position: absolute;
+  background-color: var(--color);
+  border-color: var(--color);
+  /**
+    These aren't used for positioning each element.
+    They just set the basis for positioning the rest of the stuff.
+  **/
+  top: calc(-1 * var(--border-width, 0px));
+  left: -1px;
+  box-sizing: content-box;
+  height: calc(var(--half-stroke-size) + 1px);
+  width: calc(var(--x-factor) * var(--width) + 1px);
+  transform: rotate(var(--rotate, 0deg)) translate(calc(var(--x-factor) * ( var(--left, 0) /* Correct for the bottoms of right-leaning parallelograms swinging to the right. Right-leaning (inner; direction = -1): Subtract 0 Left-leaning (outer; direction = +1): Subtract 0.5 */ + (1 - var(--skew-direction)) / 4 )), calc(var(--half-stroke-size) * var(--top, 0))) skewX(calc(30deg * var(--skew-direction)));
+  transform-origin: 1px var(--border-width, 0px);
+}
+
+.ring-animation .inner {
+  --skew-direction: 1;
+  /*border-bottom: 1px solid var(--color);*/
+  border-left: 1px solid var(--color);
+  border-bottom-right-radius: 0.1em;
+}
+
+.ring-animation .outer {
+  --skew-direction: -1;
+  /*border-bottom: 1px solid var(--color);*/
+  border-left: 1px solid var(--color);
+}
+
+.ring-animation .vee-0-inner {
+  --top: 0;
+  --left: 0;
+  --width: 2;
+  --rotate: 0deg;
+}
+
+.ring-animation .vee-0-outer {
+  --top: 1;
+  --left: 0;
+  --width: 2;
+  --rotate: 0deg;
+}
+
+.ring-animation .vee-1-inner {
+  --top: 0;
+  --left: 2;
+  --width: 2;
+  --rotate: 0deg;
+}
+
+.ring-animation .vee-1-outer {
+  --top: 1;
+  --left: 2;
+  --width: 2;
+  --rotate: 0deg;
+}
+
+.ring-animation .vee-2-inner {
+  --top: 3;
+  --left: 1.5;
+  --width: 2;
+  --rotate: -60deg;
+}
+
+.ring-animation .vee-2-outer {
+  --top: 4;
+  --left: 1.5;
+  --width: 2;
+  --rotate: -60deg;
+}
+
+.ring-animation .vee-3-inner {
+  --top: 4;
+  --left: -1;
+  --width: 5;
+  --rotate: -120deg;
+}
+
+.ring-animation .vee-3-outer {
+  --top: 5;
+  --left: -1;
+  --width: 5;
+  --rotate: -120deg;
+}
+
+.ring-animation .vee-4-inner {
+  --top: 5;
+  --left: -1.5;
+  --width: 2;
+  --rotate: -180deg;
+}
+
+.ring-animation .vee-4-outer {
+  --top: 6;
+  --left: -1.5;
+  --width: 2;
+  --rotate: -180deg;
+}
+
+.ring-animation .vee-5-inner {
+  --top: 2;
+  --left: -4;
+  --width: 5;
+  --rotate: -240deg;
+}
+
+.ring-animation .vee-5-outer {
+  --top: 3;
+  --left: -4;
+  --width: 5;
+  --rotate: -240deg;
+}
+
+.ring-animation .vee-6-inner {
+  --top: 1;
+  --left: -1.5;
+  --width: 2;
+  --rotate: -300deg;
+}
+
+.ring-animation .vee-6-outer {
+  --top: 2;
+  --left: -1.5;
+  --width: 2;
+  --rotate: -300deg;
+}
+
+.ring-animation .vee-7-inner {
+  --top: 0;
+  --left: -1;
+  --width: 1;
+  --rotate: 0deg;
+}
+
+.ring-animation .vee-7-outer {
+  --top: 1;
+  --left: -1;
+  --width: 1;
+  --rotate: 0deg;
+}
+
+/* 光晕固定在脉动最亮的一刻 */
+.ring-animation {
+  box-shadow: 0 0 20em 4em rgba(255, 255, 255, 0.8);
+}
+</style>
+
+  </head>
+
+<body>
+  <div id="content">
+    <div class="ring-animation">
+    <div class="canvas-offset">
+      <div class="ring-a">
+        <div class="half-stroke inner vee-5-inner"></div>
+        <div class="half-stroke outer vee-5-outer"></div></div>
+      <div class="ring-b">
+        <div class="half-stroke inner vee-5-inner"></div>
+        <div class="half-stroke outer vee-5-outer"></div></div>
+      <div class="ring-c">
+        <div class="half-stroke inner vee-5-inner"></div>
+        <div class="half-stroke outer vee-5-outer"></div></div>
+      <div class="ring-a">
+        <div class="half-stroke inner vee-1-inner"></div>
+        <div class="half-stroke outer vee-1-outer"></div></div>
+      <div class="ring-b">
+        <div class="half-stroke inner vee-1-inner"></div>
+        <div class="half-stroke outer vee-1-outer"></div></div>
+      <div class="ring-c">
+        <div class="half-stroke inner vee-1-inner"></div>
+        <div class="half-stroke outer vee-1-outer"></div></div>
+      <div class="ring-a">
+        <div class="half-stroke inner vee-2-inner"></div>
+        <div class="half-stroke outer vee-2-outer"></div>
+        <div class="half-stroke inner vee-3-inner"></div>
+        <div class="half-stroke outer vee-3-outer"></div>
+        <div class="half-stroke inner vee-4-inner"></div>
+        <div class="half-stroke outer vee-4-outer"></div>
+        <div class="half-stroke inner vee-6-inner"></div>
+        <div class="half-stroke outer vee-6-outer"></div>
+        <div class="half-stroke inner vee-7-inner"></div>
+        <div class="half-stroke outer vee-7-outer"></div></div>
+      <div class="ring-b">
+        <div class="half-stroke inner vee-2-inner"></div>
+        <div class="half-stroke outer vee-2-outer"></div>
+        <div class="half-stroke inner vee-3-inner"></div>
+        <div class="half-stroke outer vee-3-outer"></div>
+        <div class="half-stroke inner vee-4-inner"></div>
+        <div class="half-stroke outer vee-4-outer"></div>
+        <div class="half-stroke inner vee-6-inner"></div>
+        <div class="half-stroke outer vee-6-outer"></div>
+        <div class="half-stroke inner vee-7-inner"></div>
+        <div class="half-stroke outer vee-7-outer"></div></div>
+      <div class="ring-c">
+        <div class="half-stroke inner vee-2-inner"></div>
+        <div class="half-stroke outer vee-2-outer"></div>
+        <div class="half-stroke inner vee-3-inner"></div>
+        <div class="half-stroke outer vee-3-outer"></div>
+        <div class="half-stroke inner vee-4-inner"></div>
+        <div class="half-stroke outer vee-4-outer"></div>
+        <div class="half-stroke inner vee-6-inner"></div>
+        <div class="half-stroke outer vee-6-outer"></div>
+        <div class="half-stroke inner vee-7-inner"></div>
+        <div class="half-stroke outer vee-7-outer"></div></div></div></div>
+  </div>
+  
+</body>
+
+</html>

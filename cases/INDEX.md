@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 124，rules_draft 5，frozen 4，reported 19
+阶段分布：gt_ready 133，rules_draft 5，frozen 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -158,3 +158,12 @@
 | [case-385-T2](case-385-T2/) | T2 | [Evirtual__package](https://css3dlab.edgarasneverdauskas.com/models/package/) | 礼盒立方体／丝带包边 | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-386-T1](case-386-T1/) | T1 | [Evirtual__blackhole](https://css3dlab.edgarasneverdauskas.com/models/blackhole/) | 倾斜吸积盘／明暗互遮／背后光环 | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-387-T1](case-387-T1/) | T1 | [Evirtual__campfire](https://css3dlab.edgarasneverdauskas.com/models/campfire/) | 交叠木柴／交叉火焰／石圈落地 | gt_ready | duet | 2026-12-27 | pending | 第二十二轮 C266–C275，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-388-T2](case-388-T2/) | T2 | [Evirtual__lipstick](https://css3dlab.edgarasneverdauskas.com/models/lipstick/) | 口红管／旋盖／膏体 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-389-T2](case-389-T2/) | T2 | [Evirtual__foldphone](https://css3dlab.edgarasneverdauskas.com/models/foldphone/) | 折叠手机／展开屏幕 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-390-T1](case-390-T1/) | T1 | [YukiyaSassa__vYewpy](https://codepen.io/YukiyaSassa/pen/vYewpy) |  | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-391-T2](case-391-T2/) | T2 | [tlauffs__mdzzQZX](https://codepen.io/tlauffs/pen/mdzzQZX) |  | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-392-T2](case-392-T2/) | T2 | [josetxu__GRMdpRM](https://codepen.io/josetxu/pen/GRMdpRM) |  | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-393-T3](case-393-T3/) | T3 | [orchimada__orbit-explode](https://orchimada.github.io/assets/diagrams/examples/orbit-explode.html) |  | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-394-T2](case-394-T2/) | T2 | [Evirtual__bookshelf](https://css3dlab.edgarasneverdauskas.com/models/bookshelf/) | 立体书架／书脊书顶 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-395-T2](case-395-T2/) | T2 | [josetxu__RwOrooX](https://codepen.io/josetxu/pen/RwOrooX) | 石质不可能三角／错位拼接 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-396-T1](case-396-T1/) | T1 | [pottersson__WNeBLxj](https://codepen.io/pottersson/pen/WNeBLxj) | 三环互扣／六边形环 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
