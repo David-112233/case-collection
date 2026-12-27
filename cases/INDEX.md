@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 31，rules_draft 3，input_draft 1，reported 19
+阶段分布：gt_ready 36，rules_draft 3，input_draft 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -60,3 +60,8 @@
 | [case-287-T2](case-287-T2/) | T2 | [Derzone__EdOmWm](https://codepen.io/Derzone/pen/EdOmWm) | 等轴楼层／抽片分离 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-288-T2](case-288-T2/) | T2 | [Webmassa__dOvxqN](https://codepen.io/Webmassa/pen/dOvxqN) | 彩色住宅规划／倾斜俯视 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-289-T3](case-289-T3/) | T3 | [davidkpiano__xLKBpM](https://codepen.io/davidkpiano/pen/xLKBpM) | 可变房间／立面重排 | gt_ready | duet | 2026-12-27 | pending | 第五轮 C096–C105，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-290-T1](case-290-T1/) | T1 | [gwenduling__bGNKwLe](https://codepen.io/gwenduling/pen/bGNKwLe) | 双层户型／家具墙体 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-291-T1](case-291-T1/) | T1 | [adevandry__dyjQopP](https://codepen.io/adevandry/pen/dyjQopP) | 沙漠远近层／岩峰遮日 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-292-T1](case-292-T1/) | T1 | [bteare__GbRJwo](https://codepen.io/bteare/pen/GbRJwo) | 三盆多肉／盆缘遮挡 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-293-T1](case-293-T1/) | T1 | [danielwarren__ejObVq](https://codepen.io/danielwarren/pen/ejObVq) | 地铁车厢／栏杆遮挡／门窗套框 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-294-T1](case-294-T1/) | T1 | [jonyablonski__GorZxO](https://codepen.io/jonyablonski/pen/GorZxO) | 黑白折带／直角海报 | gt_ready | duet | 2026-12-27 | pending | 第六轮 C106–C115，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
