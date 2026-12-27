@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 133，rules_draft 5，frozen 4，reported 19
+阶段分布：gt_ready 139，rules_draft 5，frozen 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -167,3 +167,9 @@
 | [case-394-T2](case-394-T2/) | T2 | [Evirtual__bookshelf](https://css3dlab.edgarasneverdauskas.com/models/bookshelf/) | 立体书架／书脊书顶 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-395-T2](case-395-T2/) | T2 | [josetxu__RwOrooX](https://codepen.io/josetxu/pen/RwOrooX) | 石质不可能三角／错位拼接 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-396-T1](case-396-T1/) | T1 | [pottersson__WNeBLxj](https://codepen.io/pottersson/pen/WNeBLxj) | 三环互扣／六边形环 | gt_ready | duet | 2026-12-27 | pending | 第二十三轮 C276–C285，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-397-T1](case-397-T1/) | T1 | [ShadowShahriar__BaKxrMw](https://codepen.io/ShadowShahriar/pen/BaKxrMw) | 纪念碑阶台／斜柱红日 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-398-T1](case-398-T1/) | T1 | [nazarboyko__XJpwmZa](https://codepen.io/nazarboyko/pen/XJpwmZa) | 汤锅／热气／锅沿内壁 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-399-T3](case-399-T3/) | T3 | [jh3y__KKVGoGJ](https://codepen.io/jh3y/pen/KKVGoGJ) | 可切开的黄油蛋糕／托盘 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-400-T2](case-400-T2/) | T2 | [SusCasasola__mLREVP](https://codepen.io/SusCasasola/pen/mLREVP) | 404 页面／不可能阶梯环 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-401-T1](case-401-T1/) | T1 | [ivorjetski__xMJoYO](https://codepen.io/ivorjetski/pen/xMJoYO) | 柠檬水杯／玻璃折射 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-402-T1](case-402-T1/) | T1 | [teplostanski__geometric_walls](https://geometric-walls.teplostanski.me/) | 几何墙面画框／光影切面 | gt_ready | duet | 2026-12-27 | pending | 第二十四轮 C286–C300，duet 按用户授权筛选入库；GT 已做好，待用户查看 |

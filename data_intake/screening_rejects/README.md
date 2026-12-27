@@ -2,7 +2,7 @@
 
 duet 按用户 2026-12-27 的要求记录（原话：“从现在开始，记录下来所有的淘汰的案例和原因”），全部筛完后由用户统一看。被淘汰的来源仍在 `data_intake/pending/`，可以随时改为留用。
 
-共 93 个。
+共 102 个。
 
 ## C052 立纸舞台、树与人物分层
 
@@ -747,3 +747,75 @@ duet 按用户 2026-12-27 的要求记录（原话：“从现在开始，记录
 [来源](https://codepen.io/DeyJordan/pen/xbVPmmv)｜第二十三轮 C276–C285｜截图从左到右：开场画面、勾选护封后
 
 ![C282](images/C282.jpg)
+
+## C289 
+
+是一个折纸编辑器工具，不是一幅画面；依赖整站脚本和 three.js，画面主体只有一张方形纸。
+
+[来源](https://origamio.hannesgao.workers.dev/)｜第二十四轮 C286–C300｜截图从左到右：开场画面、几秒后
+
+![C289](images/C289.jpg)
+
+## C292 等轴房屋编辑器
+
+是一个等轴房屋编辑器工具，打开先弹出模板选择窗口；内容多、交互多，没法收成一个静态页面。
+
+[来源](https://guim31.github.io/isometric-house-builder/)｜第二十四轮 C286–C300｜截图从左到右：开场画面、几秒后
+
+![C292](images/C292.jpg)
+
+## C293 市场规模流程图
+
+平面流程图，没有立体内容；靠脚本逐步画出，云端停在半透明的开头。
+
+[来源](https://codepen.io/kentchangdesign/pen/VrgoWY)｜第二十四轮 C286–C300｜截图从左到右：开场画面、几秒后
+
+![C293](images/C293.jpg)
+
+## C294 立体抽屉／弹出表情
+
+画面大半是系统表情和发光气泡，抽屉只有几个面，下方表情被窗口截断；价值在开合和漂浮动画。
+
+[来源](https://codepen.io/editor/aledebarba/pen/019055ff-5172-7bcd-89ef-16c7e39ef484?panel=details)｜第二十四轮 C286–C300｜截图从左到右：开场画面
+
+![C294](images/C294.jpg)
+
+## C295 深红小盒／压纹
+
+戒指盒很小，盒子和戒指都是平面图形，打开后也没有立体结构，太简单。
+
+[来源](https://codepen.io/lenasta92579651/pen/KKXbqWz)｜第二十四轮 C286–C300｜截图从左到右：合上、点开后
+
+![C295](images/C295.jpg)
+
+## C297 等轴机箱拆解（组件库）
+
+是一个 React 组件库的源码，没有可以直接打开的页面。
+
+[来源](https://isometric.buildlab.in/components/pc-case/)｜第二十四轮 C286–C300｜截图从左到右：没有可打开的页面
+
+![C297](images/C297.jpg)
+
+## C298 村庄全景／多层远山
+
+村庄画在 Canvas 上，靠外部脚本实时绘制，页面里还有一整块天气和时间的滑杆面板；换成网页结构等于重做。
+
+[来源](https://hilman2.github.io/village-world/)｜第二十四轮 C286–C300｜截图从左到右：开场画面
+
+![C298](images/C298.jpg)
+
+## C299 人眼剖面图工具页
+
+是一个教学网站的工具页，带导航、长文和一堆控件，立体内容只占一小块。
+
+[来源](https://studywithstem.github.io/tools/biology/human-eye/index.html)｜第二十四轮 C286–C300｜截图从左到右：开场画面、几秒后
+
+![C299](images/C299.jpg)
+
+## C300 伊斯兰几何纹样工具页
+
+是一个纹样生成工具页，纹样是平面的，右侧整列都是滑杆和按钮。
+
+[来源](https://evoluteur.github.io/islamic-patterns/)｜第二十四轮 C286–C300｜截图从左到右：开场画面、几秒后
+
+![C300](images/C300.jpg)
