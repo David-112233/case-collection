@@ -135,8 +135,8 @@ ev('3.3.1+3.1.1', '断口都在带子的交叉点上，沿人像的轮廓', '沿
 ev('3.3.1', '断口都在带子的交叉点上', '每处断口都以一个交叉点为中心；断在两个交叉点之间的半路上不满足。', J, 'zoom')
 ev('3.3.1', '一个挨一个', '断口沿轮廓一个挨一个（上下左右相邻或斜着相邻）连续排列，从左下的肩部绕过头顶到右下的胸前；只有零星几处，或中间缺了明显一段不满足。', J)
 ev('3.3.1', '轮廓以内和以外的其他交叉点都是正常的编织', '轮廓以内和以外都是正常的编织，没有散落的断口。', J)
-ev('3.3.2', '本来在上面的那根带子照常连续通过，不断开', '每处断口都有一根带子连续通过，只断一根；横竖两根都断开、中间成了空洞不满足。', J, 'zoom', key='through')
-ev('3.3.2', '本来从下面穿过的那根带子断开', '断开的是按编织规律本来从下面穿过的那根，连续通过的是本来在上面的那根；断的总是横带或总是竖带，与旁边的一上一下接不上不满足。', J, 'zoom')
+ev('3.3.2', '本来在下面的那根带子照常连续通过，不断开', '每处断口都有一根带子连续通过，只断一根；横竖两根都断开、中间成了空洞不满足。', J, 'zoom', key='through')
+ev('3.3.2', '本来压在上面的那根带子断开', '断开的是按编织规律本来压在上面的那根，连续通过的是本来在下面的那根；断的是本来在下面的那根，或断的总是横带、总是竖带不满足。', J, 'zoom')
 ev('3.3.3', '圆头', '断头是圆头；平直切断或尖头不满足。', J, 'zoom')
 ev('3.3.3', '黑色细边沿圆头连续包住', '黑色细边沿断头连续包住，与带子两侧的黑边连成一条；断头处没有描边不满足。', J, 'zoom')
 ev('3.3.4', '断头不碰到中间连续的带子', '断头与中间连续的带子之间有空隙，露出背景色；断头碰到带子，或伸到带子下面不满足。', J, 'zoom', key='clear')
@@ -215,6 +215,11 @@ MODULES = [
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
+# GT self-check 2026-12-27: how to tell which strand was cut (user: “改正并复查”)
+six = next(r for r in R if r['id'] == 'SR-06')['mandatory_evidence'][5]
+assert six['id'] == 'C6'
+six['note'] += '看断口两旁的正常交叉点来分辨：断开的那根在那里钻在下面，连续通过的那根在那里压在上面，就是对的。'
+
 rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-259',
@@ -222,7 +227,9 @@ rules = {
     'rule_status': 'FROZEN_BY_USER_INSTRUCTION',
     'freeze': {'status': 'FROZEN_BY_USER_INSTRUCTION', 'date': '2026-12-27', 'by': 'user', 'user_words': '冻结并做到 GT 自检',
                'before_outputs': True, 'ground_truth_sha256': hashlib.sha256((CASE / 'ground_truth.html').read_bytes()).hexdigest(),
-               'note': '用户 2026-12-27 确认冻结 GT、input.json、规则和模块上限；冻结时还没有任何模型输出。生成模型输出之前，GT 自检若发现规则有错可以改并记录（用户 2026-12-27，AGENTS.md 4.5）；生成之后不再改。'},
+               'note': '用户 2026-12-27 确认冻结 GT、input.json、规则和模块上限；冻结时还没有任何模型输出。生成模型输出之前，GT 自检若发现规则有错可以改并记录（用户 2026-12-27，AGENTS.md 4.5）；生成之后不再改。',
+               'corrections': [{'date': '2026-12-27', 'user_words': '改正并复查', 'before_outputs': True, 'evidence': 'SR-06.C6',
+                                'what': 'GT 自检发现断口处断开的带子写反了：GT 断的是本来压在上面的那根。input.json 第 9 段、input_full.json 3.3.2 和 SR-06.C6 一起改正，条数和上限不变。'}]},
     'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
     'input_source': {'path': 'input.json', 'status': 'final_input',
                      'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27“都按清单改”），来源改为最终 input.json 的段落（F1–F10）。'},
