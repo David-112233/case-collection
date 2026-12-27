@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/hernandack/pen/qEEMoxm>（作者 hernandack，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C065；档位：T3（按 GT 判定：GT 没有动画和脚本；点击开关后配料保持显示或隐藏，按难度模型 v2.1 为 T3）。
 - 特色：分层汉堡、切换配料
@@ -14,10 +14,11 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
+| `input_full.json` | 第一步：由 GT 写的完整版需求，待用户审核 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核 [input_full.json](input_full.json)，并决定 [GT 的两处瑕疵](review_20261227/gt_check_step1.md)改不改；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步（写规则）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -36,3 +37,9 @@
 - **窄屏：** 不足 560px 时等比缩小。
 - **来源自带、未改：** 没有指定字体，使用浏览器默认的衬线字体，未改。
 - **自检：** 见 [review_20261227/static_check.md](review_20261227/static_check.md)。
+
+## 第一步：input_full.json（2026-12-27）
+
+[input_full.json](input_full.json) 按“页面整体 → 配料开关 → 卡片 → 汉堡”写默认状态，交互和三种默认不显示的配料（洋葱、番茄酱、芥末酱）写在 `motion_constraints`。大小以约 1280×900 的页面为准，对照 GT 代码与截图量取。
+
+- **GT 核对：** 见 [gt_check_step1.md](review_20261227/gt_check_step1.md)。没有残留的动画、过渡、声音和外链；两处来源瑕疵待用户决定，GT 未改。若修酸黄瓜，4.8.2 和 4.8.3 两句同步改。
