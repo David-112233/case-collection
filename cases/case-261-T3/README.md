@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/jkantner/pen/vXBPLV>（作者 jkantner，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`gt_ready`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`full_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C059；档位：T3（按 GT 判定：GT 没有动画和脚本；点击楼梯后视角保持在另一侧，再点恢复，按难度模型 v2.1 为 T3）。
 - 特色：闭环楼梯、红球与缺口
@@ -13,11 +13,12 @@
 | `source.html` | 来源预览（去掉 CodePen 控制台包装） |
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
+| `input_full.json` | 第一步：完整版需求 |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户看 GT；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第一步（写 `input_full.json`），每步做完停下等用户。
+用户 2026-12-27 要求开始构建（原话：请你仿照case-255-258，再开5个新任务分别处理case-259-263）。下一步：用户审核第一步的 [input_full.json](input_full.json)（GT 也还没有单独看过），通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第二步，每步做完停下等用户。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -36,3 +37,14 @@
 - **窄屏：** 不足 480px 时等比缩小。
 - **来源自带、未改：** 页面比视口高 16px，但 `body` 是 `overflow: hidden`，不能滚动，未改。
 - **自检：** 见 [review_20261227/static_check.md](review_20261227/static_check.md)。
+
+## 第一步：input_full.json（2026-12-27）
+
+[input_full.json](input_full.json) 的静态部分按“页面整体 → 红球 → 楼梯”写默认视角；动效部分按“转向箭头 → 切换视角 → 另一侧视角的画面 → 静止”写，缺口和传送带只在点击后出现，所以写在动效部分。比例按 GT 的几何尺寸计算，并与 1280×900 的截图核对。
+
+- **左右的写法：** 楼梯没有正反面，左右、前后都指画面方向，文件里已写明。
+- **动效核对：** 点击后直接到终态，没有过渡和连续变化；1920、1280、375 三个宽度下，再次点击后的画面与最初逐像素相同。
+- **来源自带、未改，也未写入：**
+  - 红球原有的一圈阴影与台阶面在同一平面上，被台阶面盖住，画面上看不到，所以需求写“没有投影”。
+  - 楼梯周围的一小片黑色空白也会响应悬停或点击（有看不见的承载面），评测时只在楼梯和红球上操作。
+  - 相邻方柱的共面外墙之间有极细的拼接线，是浏览器渲染造成的。
