@@ -5,10 +5,12 @@ run_paid_evaluation.py, case-local; shared runtime files untouched). Case-255 di
 (settings panel, feed, fold, Open button; detail_render.py) chosen per condition by the frozen Judge config
 `case_detail_render`, and dynamic states replayed with case_actions.py. The full-page screenshot is always sent as
 well; a failed render is recorded on the sample and never removes evidence. Conditions of one batch that need the
-same region share one image. Written 2026-12-27 before any case-255 model output existed.
+same region share one image. Where a person cannot scroll the page at a size (page_scroll.py), the collector's
+full-document image is replaced by the viewport image, so hidden overflow is never shown to the Judge. Written 2026-12-27 before any case-255 model output existed.
 """
 from __future__ import annotations
 
+import copy
 import json
 import subprocess
 import sys
@@ -58,6 +60,43 @@ def render(html, region_name, state, settings, crop_directory):
     return result
 
 
+def scrollable(html, settings):
+    """Per static state, whether real input scrolls the page; {} when it cannot be measured (images stay as captured)."""
+    key = ("scroll", sha(Path(html)))
+    if key not in _CACHE:
+        work = Path(tempfile.mkdtemp(prefix="case255_scroll_"))
+        (work / "request.json").write_text(json.dumps({"html": str(html), "viewports": settings["state_viewports"]}), encoding="utf-8")
+        try:
+            subprocess.run([sys.executable, "-I", str(HERE / "page_scroll.py"), str(work / "request.json"), str(work / "response.json")],
+                           check=True, timeout=180, capture_output=True)
+            _CACHE[key] = json.loads((work / "response.json").read_text(encoding="utf-8"))
+        except Exception:
+            _CACHE[key] = {}
+    return _CACHE[key]
+
+
+def seen_page_only(request, before, moves):
+    """Swap a full-document image for the same sample's viewport image where the page cannot be scrolled."""
+    chosen = {a["asset_id"]: a for a in request["assets"]}
+    for sample in request["samples"]:
+        documents = [a for a in sample["asset_ids"] if chosen.get(a, {}).get("kind") == "document_context"]
+        viewport = next((a for a in before["assets"] if a["kind"] == "viewport" and a["asset_id"] in before["ids"][sample["sample_id"]]), None)
+        states = sample.get("state_templates", [])
+        if not documents or not viewport or not states or any(moves.get(s) is not False for s in states):
+            continue
+        viewport = dict(viewport)
+        if not {"width", "height"} <= viewport.keys():
+            from PIL import Image
+            with Image.open(light.base._source_path(viewport, before["directory"])) as image:
+                viewport.update(width=image.width, height=image.height)
+        sample["asset_ids"] = [viewport["asset_id"] if a in documents else a for a in sample["asset_ids"]]
+        sample["page_image"] = "VIEWPORT_NOT_SCROLLABLE"
+        chosen[viewport["asset_id"]] = viewport
+    used = {a for sample in request["samples"] for a in sample["asset_ids"]}
+    request["assets"] = [a for key, a in chosen.items() if key in used]
+    return request["assets"]
+
+
 def _evidence_id(request):
     for key in ("evidence_id",):
         if request.get(key):
@@ -67,12 +106,15 @@ def _evidence_id(request):
 
 
 def image_sources(request, directory, config):
-    chosen = _ORIGINAL(request, directory, config)
     settings = config.get("case_detail_render")
     if not settings:
-        return chosen
+        return _ORIGINAL(request, directory, config)
     if SUBJECT_HTML is None:
         raise ValueError("case_detail_render requires the subject HTML path")
+    before = {"assets": copy.deepcopy(request["assets"]), "directory": directory,
+              "ids": {s["sample_id"]: list(s["asset_ids"]) for s in request["samples"]}}
+    _ORIGINAL(request, directory, config)
+    chosen = seen_page_only(request, before, scrollable(SUBJECT_HTML, settings))
     eid = _evidence_id(request)
     region = settings["evidence_regions"].get(eid, settings["evidence_regions"].get(str(eid).split(".")[0]))
     if not region:

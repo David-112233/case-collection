@@ -110,12 +110,23 @@ def state_list(condition):
     return list(condition['sample_viewports'])
 
 
+# The compiler drops a rule's `note`, so the two notes of these rules go into the Judge's scope text. The first one says
+# how the unfolded height is found; it named the program, which does not measure it, so only the method is passed on.
+JUDGE_NOTES = {
+    '摊平高度由程序按同样文字在平铺评论里的行高估算。': '摊平高度按同样文字在平铺评论里的行高估算。',
+    '哪一行落在哪一段取决于字体的行高，差一行不判不满足。': '哪一行落在哪一段取决于字体的行高，差一行不判不满足。',
+}
+_notes = {c['note'] for r in manual['static_requirements'] + manual['dynamic_requirements'] for c in r['mandatory_evidence'] if c.get('note')}
+if _notes != set(JUDGE_NOTES):
+    raise ValueError('A rule note is not carried to the Judge: ' + str(_notes ^ set(JUDGE_NOTES)))
+
+
 def scope_text(condition, st):
     if st[0].startswith('dr_'):
         where = 'the 1280x900 screenshots of one interaction, in this order: ' + '; '.join(SHOT_LABELS[s] for s in st)
     else:
-        where = 'the full-page screenshot at ' + ', '.join(STATE_TEXT[s] for s in st) + ' and the enlarged image of the region it is about where attached'
-    return (condition['check'] + ' Judge only this condition, on ' + where + '.'
+        where = 'the page screenshot at ' + ', '.join(STATE_TEXT[s] for s in st) + ' (what a person sees; the whole document when the page scrolls) and the enlarged image of the region it is about where attached'
+    return (condition['check'] + JUDGE_NOTES.get(condition.get('note'), '') + ' Judge only this condition, on ' + where + '.'
             ' Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.')
 
 
@@ -172,7 +183,7 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_render.py', 'swiftshader_launch.py',
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'detail_render.py', 'page_scroll.py', 'swiftshader_launch.py',
                                      'case_actions.py', 'page_inventory.js')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
                                     'scripts/eval_rules_generation/runtime/semantic_policy_compatibility.py'],

@@ -219,6 +219,8 @@ RUNTIME_KEYS = {
     # device scale (detail_render.py). Fractions of the 1280x900 viewport from where the input puts the parts.
     "case_detail_render": {
         "viewport": {"width": 1280, "height": 900},
+        # Sizes at which page_scroll.py checks whether the page can be scrolled (else the viewport image is sent).
+        "state_viewports": {"wide": [1280, 900], "xwide": [1920, 1080], "short": [1280, 640], "narrow": [500, 800]},
         "regions": {"panel": {"fraction": [0, 0, 0.3, 0.75], "scale": 3}, "feed": {"fraction": [0.36, 0, 0.92, 1], "scale": 2},
                     "fold": {"fraction": [0.4, 0.1, 0.88, 0.56], "scale": 3}, "button": {"fraction": [0, 0, 0.2, 0.25], "scale": 3}},
         "states": {"wide": [], "dr_open_default": [], "dr_hover": ["hover_open"], "dr_left": ["hover_open", "leave"],
