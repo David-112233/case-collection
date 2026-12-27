@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 116，consistency_review 4，reported 19
+阶段分布：gt_ready 115，consistency_review 4，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@
 | [case-352-T1](case-352-T1/) | T1 | [camsel__OJjjOOe](https://codepen.io/camsel/pen/OJjjOOe) | 等轴铁路河道／树草遮挡／移动浮木 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-353-T1](case-353-T1/) | T1 | [celiarozalenm__GmVWbv](https://codepen.io/celiarozalenm/pen/GmVWbv) | 二维星空／行星与前后环带 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-354-T1](case-354-T1/) | T1 | [josetxu__VwXVGog](https://codepen.io/josetxu/pen/VwXVGog) | 平面编织／红米色条／交替遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-355-T1](case-355-T1/) | T1 | [noahblon__mRvOzq](https://codepen.io/noahblon/pen/mRvOzq) | 分层霸王龙头／截面深腔／指针转向 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-355-T1](case-355-T1/) | T1 | [jmsessink__RwgRZNg](https://codepen.io/jmsessink/pen/RwgRZNg) | SVG机器人／半透明纸页／前臂遮挡 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 / 原编号 case-374-T1，按用户要求顶替被删的霸王龙头 |
 | [case-356-T1](case-356-T1/) | T1 | [Chaipiphat-Pongprapachuen__OJrgVdW](https://codepen.io/Chaipiphat-Pongprapachuen/pen/OJrgVdW) | 等轴街角／门洞内壁／屋顶叠遮 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-357-T1](case-357-T1/) | T1 | [bodiche__EPdRBR](https://codepen.io/bodiche/pen/EPdRBR) | 半透明线框飞机／近远翼／透视网格 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-358-T1](case-358-T1/) | T1 | [hexagoncircle__zYrmVqb](https://codepen.io/hexagoncircle/pen/zYrmVqb) | 雨窗纱帘／透明纹理／窗台前景 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
@@ -144,4 +144,3 @@
 | [case-371-T1](case-371-T1/) | T1 | [amit_sheen__oNaNgJz](https://codepen.io/amit_sheen/pen/oNaNgJz) | 三立方体／逐段翻滚／相邻错位 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-372-T1](case-372-T1/) | T1 | [kevinnewcombe__MYKdjKX](https://codepen.io/kevinnewcombe/pen/MYKdjKX) | 透明花瓣／交叉旋叠／柔光混色 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-373-T1](case-373-T1/) | T1 | [Amir-Amar__QwLmoYB](https://codepen.io/Amir-Amar/pen/QwLmoYB) | 夜间列车／桁架遮挡／山脊藏月 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-374-T1](case-374-T1/) | T1 | [jmsessink__RwgRZNg](https://codepen.io/jmsessink/pen/RwgRZNg) | SVG机器人／半透明纸页／前臂遮挡 | gt_ready | duet | 2026-12-27 | pending | 第二十轮 C246–C255，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
