@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 39，rules_draft 2，input_draft 2，reported 19
+阶段分布：gt_ready 46，rules_draft 2，input_draft 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -68,3 +68,10 @@
 | [case-295-T3](case-295-T3/) | T3 | [alexa-barcena__raVbpLV](https://codepen.io/alexa-barcena/pen/raVbpLV) | 数据卡爆炸图／部件拆层 | gt_ready | duet | 2026-12-27 | pending | 第七轮 C116–C125，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-296-T1](case-296-T1/) | T1 | [ivorjetski__poQpveN](https://codepen.io/ivorjetski/pen/poQpveN) | 第一视角迷宫／墙体纵深 | gt_ready | duet | 2026-12-27 | pending | 第七轮 C116–C125，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-297-T1](case-297-T1/) | T1 | [jerzygorski__brmgpK](https://codepen.io/jerzygorski/pen/brmgpK) | 团队插画／前后叠层 | gt_ready | duet | 2026-12-27 | pending | 第七轮 C116–C125，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-298-T1](case-298-T1/) | T1 | [99tharun__nXzqVm](https://codepen.io/99tharun/pen/nXzqVm) | 镜头光圈／同心环／玻璃高光 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-299-T1](case-299-T1/) | T1 | [YusukeNakaya__ppoeWB](https://codepen.io/YusukeNakaya/pen/ppoeWB) | 环轨电车／挡墙遮蔽 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-300-T3](case-300-T3/) | T3 | [christadejesus__XWPmjed](https://codepen.io/christadejesus/pen/XWPmjed) | 信封翻盖／抽出信纸 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-301-T3](case-301-T3/) | T3 | [jh3y__mLaXRe](https://codepen.io/jh3y/pen/mLaXRe) | 等轴抽屉／平移露出侧壁 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-302-T3](case-302-T3/) | T3 | [josetxu__OJmZxzX](https://codepen.io/josetxu/pen/OJmZxzX) | 厚金属五环／交错／材质切换 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-303-T1](case-303-T1/) | T1 | [thebabydino__bGxGOod](https://codepen.io/thebabydino/pen/bGxGOod) | 透明斜切面／立方体穿插 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-304-T3](case-304-T3/) | T3 | [tonkec__eREBqr](https://codepen.io/tonkec/pen/eREBqr) | 冰箱翻门／多层货架 | gt_ready | duet | 2026-12-27 | pending | 第八轮 C126–C135，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
