@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 86，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 91，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -115,3 +115,8 @@
 | [case-342-T1](case-342-T1/) | T1 | [amit_sheen__NWBwmmr](https://codepen.io/amit_sheen/pen/NWBwmmr) | 长短摆球／透视遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-343-T1](case-343-T1/) | T1 | [cobra_winfrey__GRGNbvb](https://codepen.io/cobra_winfrey/pen/GRGNbvb) | 随机积木簇／多面错叠 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-344-T3](case-344-T3/) | T3 | [josetxu__RwdGmqp](https://codepen.io/josetxu/pen/RwdGmqp) | 灯塔昼夜／水面倒影 | gt_ready | duet | 2026-12-27 | pending | 第十五轮 C196–C205，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-345-T3](case-345-T3/) | T3 | [YusukeNakaya__ZadZxL](https://codepen.io/YusukeNakaya/pen/ZadZxL) | 车门前盖／打开露舱 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-346-T2](case-346-T2/) | T2 | [josetxu__zYzOwMw](https://codepen.io/josetxu/pen/zYzOwMw) | 悬空框架／不可能阶梯 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-347-T2](case-347-T2/) | T2 | [nishigaba__PJaQNg](https://codepen.io/nishigaba/pen/PJaQNg) | 等轴积木／悬停单块升起 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-348-T3](case-348-T3/) | T3 | [JapperCat__ZEMVbMJ](https://codepen.io/JapperCat/pen/ZEMVbMJ) | 纸箱翻盖／角度滑杆／内壁显露 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-349-T1](case-349-T1/) | T1 | [alvaromontoro__vEKXxEX](https://codepen.io/alvaromontoro/pen/vEKXxEX) | 方块彭罗斯三角／端点叠遮／等轴错觉 | gt_ready | duet | 2026-12-27 | pending | 第十六轮 C206–C215，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
