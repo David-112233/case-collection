@@ -1,11 +1,16 @@
-"""Build eval_rules.json and the listing part of review.md for case-260 (step 2: rules from input_full.json).
+"""Build eval_rules.json and the listing part of review.md for case-260.
+Rules were derived from input_full.json (step 2, input_full_refs); after step 4 every condition cites the final input.json
+(source_refs F1-F8, see final_sources.py), literally or as an inference with its basis.
 Run from the repo root: python cases/case-260-T1/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
 
+from final_sources import S
+
 CASE = Path(__file__).resolve().parents[2]
 OUTDIR = CASE / 'rules_drafts' / 'manual_v1'
 INPUT = CASE / 'input_full.json'
+FINAL = CASE / 'input.json'
 inp = json.loads(INPUT.read_text(encoding='utf-8'))
 FR = 'functional_requirements'
 assert not inp['motion_constraints'] and not inp['forbidden']
@@ -79,7 +84,7 @@ ev('2.2+2.1', '正六边形', '框架的外轮廓是正六边形，六条边大�
 ev('2.2', '一个角朝正上方，一个角朝正下方，左右两条边竖直', '六边形的一个角朝正上方、一个角朝正下方，左右两条边竖直；上下是平边，或整体歪斜不满足。', PJ)
 ev('2.3', '没有近大远小', '没有近大远小：同一方向的棱互相平行，各处的杆子不因远近变粗变细；能看出向远处收拢不满足。', PJ)
 ev('2.4', '六条沿六边形的六条边', '六边形的六条边上都有一条方杆；缺少某一条不满足。杆子中间断开不算缺。', J, members=RIM, key='rim')
-ev('2.4', '六条从中心分别通到六个角', '从中心到六个角各有一条方杆；缺少某一条，或没有通到角上不满足。杆子中间断开不算缺。', J, members=SPOKE, key='spokes')
+ev('2.4', '六条从中心分别通到六个角', '从中心到六个角各有一条方杆；缺少某一条，或没有通到角上不满足。杆子中间断开、被前面的零件挡住一段都不算缺。', J, members=SPOKE, key='spokes')
 ev('2.8', '六块大小相同的空当，均匀围在中心四周，透出背景的黄绿色', '外圈和中心的杆子之间有六块空当，能看到背景色；空当被面片填住，或被杆子完全挤没不满足。', PJ, members=['左上', '右上', '左', '右', '左下', '右下'])
 
 req('SR-03', '方杆的粗细与画法', 'bars')
@@ -88,20 +93,20 @@ ev('2.5', '粗细全部相同', '所有方杆粗细相同；有的明显更粗�
 ev('2.5', '竖杆在画面上的宽度约为框架总宽的六分之一', '竖杆在画面上的宽度（左右两个面合起来）约为框架总宽的六分之一；明显细成线条，或粗到几乎没有空当不满足。', PJ)
 ev('2.5', '棱角分明，没有圆角', '方杆的棱和角都是尖的，没有圆角。', J, 'zoom')
 ev('2.7', '描边', '面与面之间、零件边缘没有另加的描边或轮廓线；放大后才看得出的极细接缝不扣分。', J, 'zoom')
-ev('2.7+1.2', '阴影', '没有任何投影和阴影：背景上没有框架的影子，零件之间也没有互相投下的影子或发光。三种面的深浅不同不算阴影。', J, 'zoom')
+ev('2.7+1.2', '阴影', '没有任何投影和阴影：背景上没有框架的影子，零件之间也没有互相投下的影子。三种面的深浅不同不算阴影。', J, 'zoom')
 
 req('SR-04', '配色', 'colors')
-ev('2.6', '朝右的面最亮，为番茄红', '朝右的面（朝画面右下方的侧面）为番茄红，是三种面里最亮的；粉色、橙黄或其他色系，或不是最亮不满足。', PJ)
-ev('2.6', '朝上的面居中，为砖红色', '朝上的面为砖红色，深浅在三种面的中间；其他色系，或比朝右的面亮、比朝左的面暗不满足。', PJ)
-ev('2.6', '朝左的面最暗，为深红褐色', '朝左的面（朝画面左下方的侧面）为深红褐色，是三种面里最暗的；黑色、灰色或其他色系，或不是最暗不满足。', PJ)
+ev('2.6', '朝右的面最亮，为番茄红', '朝右的面（朝画面右下方的侧面）为明亮的番茄红；粉色、橙黄、暗红或其他色系不满足。只看这一种面。', PJ)
+ev('2.6', '朝上的面居中，为砖红色', '朝上的面为砖红色；明亮的番茄红、深褐或其他色系不满足。只看这一种面。', PJ)
+ev('2.6', '朝左的面最暗，为深红褐色', '朝左的面（朝画面左下方的侧面）为深红褐色；砖红、番茄红、黑色、灰色或其他色系不满足。只看这一种面。', PJ)
 ev('2.6', '七个零件都遵守这一规律', '朝向相同的面在各个零件上颜色相同；个别零件的同向面用了另一种深浅不满足。只看零件之间是否一致，颜色本身由前三条判。', PJ)
 ev('2.7', '每个面都是均匀的纯色，没有渐变', '每个面是均匀的一种颜色，没有渐变和高光。', PJ, members=['朝右的面', '朝上的面', '朝左的面'])
 
 req('SR-05', '断口', 'gaps', 'relation')
 ev('3.1+2.4', '十二处，每条方杆的正中各一处', '十二条方杆每条都断成两段；某条没有断开、连成一整根不满足。', J, 'zoom', members=E12, key='gaps')
-ev('3.1+2.4', '正中', '断口在每条方杆的正中，两段看上去一样长；明显偏向一端不满足。', PJ, members=E12)
+ev('3.1+2.4', '正中', '断口在整条方杆的正中（外圈的杆从一个角到另一个角，通向中心的杆从中心到角）；明显偏向一端不满足。杆子一头被前面的零件挡住、露出的两段长短不同不算。', PJ, members=E12)
 ev('3.1', '断口两边的杆端仍在同一条直线上', '断口两边的两段对齐在同一条直线上；错开或歪斜不满足。', J, 'zoom', members=E12)
-ev('3.2+3.5', '约为方杆粗细的五分之二', '断口很窄，约为方杆粗细的五分之二；宽到两段完全分开、中间露出贯通的背景，或窄到只剩一条细线不满足。', PJ, 'zoom', members=E12)
+ev('3.2+3.5', '约为方杆粗细的五分之二', '断口很窄，约为方杆粗细的五分之二；宽到两段完全分开、中间露出贯通的背景，或窄到只剩一条细线不满足。断口两侧各露出一个小三角形的背景是正常的，不算贯通。', PJ, 'zoom', members=E12)
 ev('3.2', '十二处相同', '各处断口的宽度大致相同；有的明显更宽或更窄不满足。', PJ)
 ev('3.3', '断面平整，与方杆垂直', '杆端是平整的方形断面，与杆子垂直；斜切、尖头或参差的断面不满足。', J, 'zoom', members=E12)
 ev('3.3', '竖杆看到下段朝上的端面', '竖杆的断口处能看到下段朝上的端面；看不到端面，或看到的是上段的底面不满足。', J, 'zoom', members=V4)
@@ -131,15 +136,25 @@ ev('4.6+4.7', '右上短杆在它们后面，露出朝上的面和朝右的面�
 # ================================================================ M4 center
 req('SR-07', '中心的十字件', 'center')
 ev('5.2+5.1+5.3', '六根短杆在中心相接，连成一体', '框架正中只有一个零件，六根短杆在中心接成一体，像立体的十字；画成一前一后两个分开的角、六根没有接在一起，或接头处有缝不满足。', J, 'zoom', key='center')
-ev('5.4', '三根的棱在画面正中的一点相接', '伸向正上、左下、右下的三根短杆在前面，它们的棱在正中的一点相接；棱对不上，或正中另有凸出、凹进的方块不满足。', J, 'zoom')
+ev('5.4', '三根的棱在框架正中的一点相接', '伸向正上、左下、右下的三根短杆，它们的棱在框架正中的一点相接；棱没有汇到一点不满足。', J, 'zoom')
 ev('5.5+5.4', '靠近中心的一端被前面的三根挡住', '伸向左上、右上、正下的三根短杆在后面，靠近中心的一端被前面三根挡住；画在前面三根之上不满足。', J, 'zoom', members=['左上', '右上', '正下'])
 ev('5.4+5.5', '向上的短杆能看到左侧的深红褐色面、右侧的番茄红面', '中心向上和向下的两根短杆，都能看到朝左和朝右的两个侧面；只有一个面不满足。颜色由配色各条判。', J, 'zoom', members=['正上', '正下'])
 ev('5.4+5.5', '左下的短杆能看到朝上的面和朝右的面', '中心伸向左下和右上的两根短杆，都能看到朝上的面和朝右的面；只有一个面不满足。颜色由配色各条判。', J, 'zoom', members=['左下', '右上'])
 ev('5.4+5.5', '右下的短杆能看到朝上的面和朝左的面', '中心伸向右下和左上的两根短杆，都能看到朝上的面和朝左的面；只有一个面不满足。颜色由配色各条判。', J, 'zoom', members=['右下', '左上'])
 
 # ================================================================ assemble
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {'F' + b.split('. ', 1)[0]: b for b in final[FR].split('\n\n')}
+assert list(S) == [f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']]
+for r in R:
+    for e in r['mandatory_evidence']:
+        para, quote, basis = S[f"{r['id']}.{e['id']}"]
+        assert quote in PARA[para], (r['id'], e['id'], quote)
+        e['input_full_refs'] = e['source_refs']
+        e['source_refs'], e['source_quote'] = [para], quote
+        e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
-used = {x for e in EV.values() for x in e['source_refs']}
+used = {x for e in EV.values() for x in e['input_full_refs']}
 assert not set(ITEMS) - used, sorted(set(ITEMS) - used)
 
 
@@ -172,16 +187,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-260',
     'tier': 'T1',
-    'rule_status': 'DRAFT_STEP2_PASSED_BY_USER',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step1_passed_by_user',
-                     'note': '第二步依据完整版；第四步一致性检查后改为引用最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED_PENDING_FREEZE',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27“按清单改”），来源改为最终 input.json 的段落（F1–F8）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 不作要求来源；第四步用于核对。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -231,7 +246,7 @@ rules = {
         'direct_duplicates': '同一事实只扣一次；门禁与 Evidence 不重复。',
         'shared': {
             '缺杆': '十二条方杆有没有只由 SR-02.C6、C7 判；转角件和中心件只判接头、可见的面和前后关系。',
-            '颜色': '三种面的颜色只由 SR-04.C1–C3 判，零件之间是否一致由 C4 判，是否均匀由 C5 判；SR-05 至 SR-07 只判面看不看得到。',
+            '颜色': '三种面的颜色只由 SR-04.C1–C3 各判各的，颜色都对时明暗顺序自然成立，不另判；零件之间是否一致由 C4 判，是否均匀由 C5 判；SR-05 至 SR-07 只判面看不看得到。',
             '断口': '断没断由 SR-05.C1 判，宽窄由 C4 判，看到哪一段的端面由 C7–C9 判，谁压住谁由 C10–C12 判。',
             '投影和阴影': '只由 SR-03.C6 判；其他多余内容只由 SR-01.C3 判。',
             '接头': '转角件的接头由 SR-06.C1 判，中心的接头由 SR-07.C1 判；其余各条只判面的形状和前后关系。',
@@ -244,9 +259,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json', 'every input_full item is cited by at least one rule',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is cited by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': len(EV), 'dynamic': 0, 'total': len(EV)},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -259,7 +274,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:

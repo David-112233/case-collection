@@ -1,5 +1,5 @@
 """Where each condition comes from in the final input.json: (paragraph, literal quote, inference basis or None).
-Step 3 cross-check; build_rules.py will use it in step 4. Self-check: python final_sources.py"""
+Used by build_rules.py since step 4. Self-check: python final_sources.py"""
 TWO = '每条杆子都能看到两个长长的面'
 S = {
  'SR-01.C1': ('F1', '均匀的亮黄绿色', None),
@@ -56,7 +56,7 @@ S = {
  'SR-06.C13': ('F4', TWO, '向上的短杆和沿下边的短杆除了朝外的侧面，另一个可见的长面分别是朝内的侧面和朝上的面'),
  'SR-06.C14': ('F7', '伸向中心的那根在它们后面，靠近转角的一头被挡住', None),
  'SR-07.C1': ('F8', '正中心是一个由六根短杆接成的整体，像一个立体的十字，没有接缝', None),
- 'SR-07.C2': ('F8', '它们的棱正好在画面正中的一点相接', None),
+ 'SR-07.C2': ('F8', '它们的棱正好在框架正中的一点相接', None),
  'SR-07.C3': ('F8', '靠近中心的一头被前面三根挡住', None),
  'SR-07.C4': ('F4', TWO, '竖着的杆子能看到的两个长面就是朝左和朝右的侧面'),
  'SR-07.C5': ('F4', TWO, '从斜上方看，左下到右上方向的杆子能看到的是朝上的面和朝右的面'),

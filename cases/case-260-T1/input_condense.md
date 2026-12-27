@@ -2,7 +2,7 @@
 
 日期：2026-12-27。起草：duet（Claude）。状态：用户 2026-12-27 通过（“通过，开始第四步”）。
 
-从 [input_full.json](input_full.json) 精简为 [input.json](input.json)（8 段，正文从约 2200 字减到约 1040 字）。条目编号指 input_full，段落编号 F1–F8 指 input.json。规则没有改动；59 条逐条对照的结果在 [final_sources.py](rules_drafts/manual_v1/final_sources.py)：50 条有原文，9 条靠推断，没有推不出来的。
+从 [input_full.json](input_full.json) 精简为 [input.json](input.json)（8 段，正文从约 2200 字减到约 1040 字）。条目编号指 input_full，段落编号 F1–F8 指 input.json。第三步时规则没有改动；59 条逐条对照的结果在 [final_sources.py](rules_drafts/manual_v1/final_sources.py)：50 条有原文，9 条靠推断，没有推不出来的。
 
 段落按模块排：F1 页面整体，F2–F6 框架整体与断口，F7 六个转角件，F8 中心十字件。
 
@@ -46,3 +46,7 @@
 ## 请用户看
 
 推断较弱的是 SR-06.C3、C11、C13（转角件在框架内侧露出的面），都靠 F4“每条杆子都能看到两个长长的面”一句。建议不补：这句对十二条杆都成立，补了会和它重复。
+
+## 第四步的修改（2026-12-27，用户：“按清单改”）
+
+- F8：“在画面正中的一点相接”改为“在框架正中的一点相接”，input_full.json 的 5.4 同步改。规则的修改见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。

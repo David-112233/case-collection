@@ -30,7 +30,7 @@
 | [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | frozen | duet | 2026-12-27 | pending | 用户“仿照case-255继续进行下一步评测”：评测准备、发布包和 GT 自检完成，164 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | frozen | duet | 2026-12-27 | pending | 用户“仿照case-255继续进行下一步评测”：评测准备、发布包和 GT 自检完成，95 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 与删句对照已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
-| [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | consistency_review | duet | 2026-12-27 | pending | 第四步问题清单已列：input 1 处、规则 8 条，待用户确认后再改 / 用户通过 input_draft：通过，开始第四步 |
+| [case-260-T1](case-260-T1/) | T1 | [jermin__beXaOx](https://codepen.io/jermin/pen/beXaOx) | 断接立方、折梁错视 | consistency_review | duet | 2026-12-27 | pending | 第四步已按清单修改（input 1 处、规则 8 条），共 59 条，待用户冻结 |
 | [case-261-T3](case-261-T3/) | T3 | [jkantner__vXBPLV](https://codepen.io/jkantner/pen/vXBPLV) | 闭环楼梯、红球与缺口 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 93 条，模块按用户 2026-12-27 所定（背景0.5、视角与切换2、楼梯箭头红球7.5），待用户通过规则 |
 | [case-262-T1](case-262-T1/) | T1 | [petebarr__BaymYWg](https://codepen.io/petebarr/pen/BaymYWg) | JAM海报、叠字裁切 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 94 条已写，待用户审核并定模块上限 / 用户通过 full_draft：通过，开始第二步 |
 | [case-263-T1](case-263-T1/) | T1 | [walickialbert__OJxOOGX](https://codepen.io/walickialbert/pen/OJxOOGX) | 学校入口、树冠盖柱 | rules_draft | duet | 2026-12-27 | pending | 第二步规则 191 条已写，待用户审核并定模块上限；GT 两处来源瑕疵已修 / 用户通过 full_draft：通过，两处都修 |

@@ -1,6 +1,6 @@
 # case-260 第四步：GT、input、规则三方一致性检查
 
-2026-12-27，duet。用户：“通过，开始第四步”。**目前只列问题，input、规则、GT 都还没改，等用户确认。**
+2026-12-27，duet。用户：“通过，开始第四步”。**用户 2026-12-27 回复“按清单改”，已按下文第 1 至 3 项修改；GT 没改。**
 
 对照材料：GT 在 1280×900、768×1024、1920×1080、375×667 四种视口的截图和测量、1280×900 的 4 倍放大图；按 input 的描述独立搭的几何模型（六个转角件、一个十字件、十二处断口、按方向决定谁压住谁），与 GT 逐像素比较只差边缘抗锯齿；[input.json](../../input.json)；[eval_rules.json](eval_rules.json)（59 条）。未调用任何接口。
 
@@ -79,3 +79,10 @@
 1. input.json 的 F8 和 input_full.json 的 5.4：“画面正中”改为“框架正中”。
 2. eval_rules.json：第 3 项 8 条改说法；59 条来源改到 input.json 的段落，9 条写明推断依据；`check_rules.py` 改按 input.json 校验。
 3. GT 不改。
+
+## 修改结果（2026-12-27）
+
+- input.json 的 F8 和 input_full.json 的 5.4：“画面正中”已改为“框架正中”。
+- eval_rules.json（由 build_rules.py 生成）：第 3 项 8 条按表改了说法；59 条来源改为 input.json 的段落（F1–F8），其中 9 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
+- 条件数（59）、合并条数（29）和模块上限（1 / 4 / 3 / 2）不变。
+- `check_rules.py` 按 input.json 校验通过。待用户冻结。

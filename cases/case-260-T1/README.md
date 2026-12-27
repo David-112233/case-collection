@@ -17,11 +17,11 @@
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，开始第二步”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-27 已通过（“通过，按建议分值”） |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-27 已通过（“通过，开始第四步”） |
-| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查，已列出问题和改法，待用户确认后再改 |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查；用户 2026-12-27 “按清单改”，input 1 处、规则 8 条已改 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户确认第四步的修改清单；按清单改完后由用户决定是否冻结。
+下一步：由用户决定是否冻结 GT、`input.json` 和规则；冻结后再按 [AGENTS.md](../../AGENTS.md) 4.5 评测。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
