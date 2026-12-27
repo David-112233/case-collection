@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求仿照 case-255 至 258 开始构建。四步已完成，用户 2026-12-27 已冻结 GT、`input.json` 和规则（“冻结，做到自检停”）。下一步：评测准备、发布包和 GT 自检，停在生成模型输出之前（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
+用户 2026-12-27 要求仿照 case-255 至 258 开始构建。四步已完成，用户 2026-12-27 已冻结 GT、`input.json` 和规则（“冻结，做到自检停”）。评测准备、发布包和 GT 自检已完成：94 条全过，没有调用接口（记录见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-262-T1/evaluation/EVALUATION_NOTES.md)）。下一步：等用户说有额度，再生成模型输出。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
