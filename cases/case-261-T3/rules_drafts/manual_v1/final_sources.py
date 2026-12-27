@@ -7,7 +7,7 @@ Check: python cases/case-261-T3/rules_drafts/manual_v1/final_sources.py"""
 import json
 from pathlib import Path
 
-LOOSER = ['SR-02.C2']
+LOOSER = []  # SR-02.C2 relaxed in step 4 (user 2026-12-27: 通过，按建议，开始第四步)
 FS = {}
 
 

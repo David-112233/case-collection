@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/jkantner/pen/vXBPLV>（作者 jkantner，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C059；档位：T3（按 GT 判定：GT 没有动画和脚本；点击楼梯后视角保持在另一侧，再点恢复，按难度模型 v2.1 为 T3）。
 - 特色：闭环楼梯、红球与缺口
@@ -15,14 +15,15 @@
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `input_full.json` | 第一步：由 GT 写的完整版需求（2026-12-27 用户通过） |
 | `rules_drafts/manual_v1/` | 第二步：规则草稿和审核稿 `review.md`（2026-12-27 用户通过并定上限） |
-| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照（2026-12-27，待用户审核） |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照（2026-12-27 用户通过） |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：一致性检查的问题清单（2026-12-27，待用户确认） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核 `input.json`；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查），每步做完停下等用户。
+下一步：用户确认第四步的 [问题清单](rules_drafts/manual_v1/consistency_review.md)，确认后修改；冻结由用户决定。
 
-用户 2026-12-27 原话：“通过，开始第三步”。
+用户 2026-12-27 原话：“通过，按建议，开始第四步”。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -60,3 +61,7 @@
 ## 第三步：`input.json`（2026-12-27，duet）
 
 见 [input_condense.md](input_condense.md)。规则条件没有改动。
+
+## 第四步：一致性检查（2026-12-27，duet）
+
+见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。GT 和 input 不用改；规则有 11 条建议改说法，待用户确认。已同意的 SR-02.C2 放宽已改。
