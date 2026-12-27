@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/walickialbert/pen/OJxOOGX>（作者 walickialbert，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C062；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：学校入口、树冠盖柱
@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你仿照case-255-258，再开5个新任务分别处理case-259-263”）。四步已完成。下一步：用户冻结 input、GT 和规则，之后按用户指示评测（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
+用户 2026-12-27 要求开始构建（原话：“请你仿照case-255-258，再开5个新任务分别处理case-259-263”）。四步已完成，用户 2026-12-27 已冻结 GT、`input.json` 和规则（“冻结，做到 GT 自检停”）。下一步：评测准备、发布包和 GT 自检，停在生成模型输出之前（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
