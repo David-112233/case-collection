@@ -8,6 +8,7 @@ hole of O, and pixel measurements on the captures.
 Running: python agent_judge_gt/gt_self_check.py  -> agent_judge_gt/gt_self_check.json
 """
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -94,12 +95,21 @@ budget = json.loads((RUN / "api_budget.json").read_text(encoding="utf-8"))
 open_ids = [r["evidence_id"] for r in rows if r["verdict"] == "UNRESOLVED"]
 assert set(open_ids) == set(PASS) and len(PASS) == len(open_ids), set(open_ids) ^ set(PASS)
 assert not budget["attempts"]
+# The text really sent to the Judge: the 11 rule notes and the 4 case waivers are in, every other condition is unchanged.
+ROOT = HERE.parents[5]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common"), str(HERE.parent / "preparation")]
+import judge_notes  # noqa: E402
+from build_light_plan import UPRIGHT_NOTES  # noqa: E402
+rules = json.loads((HERE.parents[1] / "rules_drafts/manual_v1/eval_rules.json").read_text(encoding="utf-8"))
+requests, with_note, wrong = judge_notes.check_run(RUN, rules, UPRIGHT_NOTES)
+assert (requests, with_note, wrong) == (len(PASS), 11 + len(UPRIGHT_NOTES), []), (requests, with_note, wrong)
 verdicts = [{"evidence_id": r["evidence_id"], "verdict": "PASS" if r["evidence_id"] in PASS else r["verdict"],
              "decided_by": "claude_agent" if r["evidence_id"] in PASS else "program",
              "reason": PASS.get(r["evidence_id"], r["reason"])} for r in rows]
 out = {"case_id": "case-256", "subject": "GT", "date": "2026-12-27",
        "user_words": "GT自检不需要调用接口，而是直接由你来评分即可",
        "run": "paid_runs/GT (release_candidate_01), 0 API requests, 0 CNY",
+       "judge_text_check": {"requests": requests, "with_note": with_note, "differ_from_rules": wrong},
        "gates": {g["gate_id"]: g["verdict"] for g in gates},
        "counts": {f"{who} {verdict}": n for (who, verdict), n in Counter((v["decided_by"], v["verdict"]) for v in verdicts).items()},
        "verdicts": verdicts}

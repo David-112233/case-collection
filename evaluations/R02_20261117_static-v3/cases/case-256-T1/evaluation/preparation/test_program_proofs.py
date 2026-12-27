@@ -15,6 +15,7 @@ CASE = HERE.parents[1]
 ROOT = HERE.parents[5]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts/case_tools/evaluation_common"))
 import case_program_proofs as proofs
 
 IDS = sorted(proofs.PROGRAM_IDS)
@@ -92,32 +93,32 @@ from playwright.sync_api import sync_playwright
 import swiftshader_launch
 swiftshader_launch.install()
 from scripts.eval_rules_generation.runtime.common import sha
-settings = build_light_plan.RUNTIME_KEYS["case_content_zoom"]
+keys = build_light_plan.RUNTIME_KEYS
 work = Path(tempfile.mkdtemp(prefix="c256v_"))
 for name in ("gt", "overflow_x_hidden"):
     (work / (name + ".html")).write_text(cases[name][0], encoding="utf-8")
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chromium", headless=True)
     for name in ("gt", "overflow_x_hidden"):
-        page = browser.new_page(viewport=settings["visible_page_viewports"]["wide"])
+        page = browser.new_page(viewport=keys["visible_page"]["state_viewports"]["wide"])
         page.goto((work / (name + ".html")).as_uri())
         page.wait_for_timeout(500)
         page.screenshot(path=work / (name + ".png"), full_page=True)
     browser.close()
 report["visible_page"] = {}
-for name, status in (("gt", "WHOLE_IMAGE_REACHABLE"), ("overflow_x_hidden", "HIDDEN_OVERFLOW_CUT")):
+for name, status in (("gt", "AS_CAPTURED"), ("overflow_x_hidden", "HIDDEN_OVERFLOW_CUT")):
     raw = Image.open(work / (name + ".png")).size
     zoom.SUBJECT_HTML = str(work / (name + ".html"))
     source = {"asset_id": "doc", "kind": "document_context", "path": name + ".png", "sha256": sha(work / (name + ".png"))}
     request = {"assets": [source], "samples": [{"sample_id": "s", "state_templates": ["wide"], "asset_ids": ["doc"]}]}
     zoom._ORIGINAL = lambda request, directory, config: request["assets"]
-    zoom.image_sources(request, work, {"case_content_zoom": settings, "light_asset_directory": str(work / "crops")})
+    zoom.image_sources(request, work, {**keys, "light_asset_directory": str(work / "crops")})
     sample, by_id = request["samples"][0], {a["asset_id"]: a for a in request["assets"]}
     sizes = [Image.open(zoom.legacy._source_path(by_id[a], work)).size for a in sample["asset_ids"]]
-    good = (sample["visible_page_status"] == status and sizes[0] == (1280, 1810) and len(sizes) == 5
+    good = (sample["page_image"] == status and sizes[0] == (1280, 1810) and len(sizes) == 5
             and len(by_id) == 5 and (raw == sizes[0]) == (name == "gt"))
     ok &= good
-    report["visible_page"][name] = {"raw_image": raw, "sent_images": sizes, "status": sample["visible_page_status"], "match": bool(good)}
+    report["visible_page"][name] = {"raw_image": raw, "sent_images": sizes, "status": sample["page_image"], "match": bool(good)}
 report["all_match"] = bool(ok)
 (HERE / "technical_tests_program_proofs.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(inside)

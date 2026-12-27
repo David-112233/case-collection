@@ -5,7 +5,7 @@ case-local 2x zooms of fixed regions, program proofs before the Judge. Case-256 
 states from render_baseline (wide 1280x900 for every condition; narrow 768x1024 only for the four
 conditions whose sample_viewports list it: fills the width, height ratio, proportional scaling, no
 horizontal scrolling); no dynamic requirement (motion_constraints is empty), so no action sequence.
-Every Chromium launch adds the SwiftShader flags (swiftshader_launch.py). Rules frozen 2026-12-27 by the
+Shared code (SwiftShader flags, rule notes, visible page): scripts/case_tools/evaluation_common. Rules frozen 2026-12-27 by the
 user's words ("好的，可以冻结") before generation; the GT self-check may still correct them before generation.
 """
 import os
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.eval_rules_generation.preparation.policy import read_json, save_json, preflight
 from scripts.eval_rules_generation.preparation.multi_case.compat import compile_bundle
 from scripts.eval_rules_generation.preparation.multi_case.run import build_binding, build_acquisition
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(ROOT / 'scripts/case_tools/evaluation_common'))
 import swiftshader_launch  # noqa: E402
 swiftshader_launch.install()
 
@@ -61,25 +61,11 @@ def state_list(condition):
     return [s for v in viewports for s in STATES_BY_VIEWPORT[v]]
 
 
-# The compiler drops a rule's `note`, so it never reached the Judge. Notes go in the scope text word for word. The notes
-# of SR-03.C9 and SR-09.C4 also say that an upright letter is charged there only, not again by the angle conditions;
-# the angle conditions get that same waiver, because the Judge reads each condition by itself.
-UPRIGHT = {eid: '字母摆正、没有倾斜时，由 %s 判，本条不判。' % by for by, eids in
-           {'SR-03.C9': ('SR-06.C8', 'SR-07.C5', 'SR-08.C5'), 'SR-09.C4': ('SR-09.C5',)}.items() for eid in eids}
-NOT_JUDGED = '（“不判”“不看”的情形不算不满足，不因此给 FAIL；看得见的其余内容照常判，没有其他问题就是 PASS。）'
-
-
-def note_text(eid, condition):
-    note = condition.get('note', '') + UPRIGHT.get(eid, '')
-    if not note:
-        return ''
-    return ' 备注：' + note + (NOT_JUDGED if '不判' in note or '不看' in note else '')
-
-
-def scope_text(eid, condition, st):
+def scope_text(condition, st):
+    # For the record only: the runtime sends the condition text (plus its note, judge_notes.py), not the scope.
     where = ('the full-page screenshot of the ' + ', '.join(STATE_TEXT[s] for s in st)
              + (' states' if len(st) > 1 else ' state') + ' and its 2x zooms of fixed regions')
-    return (condition['check'] + note_text(eid, condition) + ' Judge only this condition, on ' + where + '.'
+    return (condition['check'] + ' Judge only this condition, on ' + where + '.'
             ' Do not infer exact styles or thresholds from GT. Missing capture or ambiguous evidence => UNRESOLVED.')
 
 
@@ -90,7 +76,7 @@ for r in manual['static_requirements'] + manual['dynamic_requirements']:
         declarations.append({'requirement_id': r['id'], 'condition_id': c['id'],
             'targets': ['page'], 'assertions': [],
             'judge': {'predicate': 'api_judge', 'property': 'source_condition_visual', 'expected': c['check'],
-                      'states': st, 'quantifier': 'single', 'scope': scope_text(r['id'] + '.' + c['id'], c, st), 'mode': 'mandatory', 'targets': ['page']},
+                      'states': st, 'quantifier': 'single', 'scope': scope_text(c, st), 'mode': 'mandatory', 'targets': ['page']},
             'evidence_requirements': ['computed_styles', 'geometry', 'viewport_screenshot', 'target_crops', 'target_resolution_audit'],
             'coverage_note': 'Source user condition unchanged. Program proofs decide only certain pixel/geometry facts; otherwise the Judge route remains.'})
 
@@ -135,7 +121,9 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py', 'visible_page.py', 'swiftshader_launch.py')] +
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'light_content_zoom.py')] +
+                                   ['scripts/case_tools/evaluation_common/' + name for name in
+                                    ('swiftshader_launch.py', 'judge_notes.py', 'visible_page.py')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
                                     'scripts/eval_rules_generation/runtime/semantic_policy_compatibility.py'],
         'supplemental_facts': {'enabled': False}})

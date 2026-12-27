@@ -22,7 +22,9 @@ from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents
             if (p / "scripts/eval_rules_generation/runtime/light_batching.py").is_file())
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
+
+import judge_notes
 
 from scripts.eval_rules_generation.runtime import light_judge_v1_2_2 as light
 from scripts.eval_rules_generation.runtime.common import fingerprint, read, sha, write
@@ -201,6 +203,11 @@ def build_documents(acquisition, compiled, registry, input_data, destination,
             "light_build_report.json": report}
 
 
+# The notes of SR-03.C9 and SR-09.C4 say that an upright letter is charged there only, not again by the angle
+# conditions. The Judge reads each condition by itself, so the four angle conditions carry the same waiver.
+UPRIGHT_NOTES = {eid: "字母摆正、没有倾斜时，由 " + by + " 判，本条不判。" for eid, by in
+                 {"SR-06.C8": "SR-03.C9", "SR-07.C5": "SR-03.C9", "SR-08.C5": "SR-03.C9", "SR-09.C5": "SR-09.C4"}.items()}
+
 RUNTIME_KEYS = {
     "enabled": True, "status": "AUTHORIZED_RUN_WITH_SUBJECT_SPECIFIC_CAP", "budget_cny": 3,
     "credential_profile": "legacy",
@@ -212,9 +219,9 @@ RUNTIME_KEYS = {
     "light_target_labels": {"page": "整页（竖版海报：边框和 O、K、A、Y 四个立体字母）"},
     # Case-local 2x zooms of the four places the rules need detail for (light_content_zoom.py region_fractions).
     "case_content_zoom": {"scale": 2, "region_fractions": [[0.10, 0.18, 0.50, 0.44], [0.46, 0.02, 1.0, 0.24],
-                                                             [0.20, 0.36, 1.0, 0.64], [0.10, 0.62, 0.64, 0.99]], "max_side_px": 4096,
-                          # Hidden overflow is cut from the full-page image first (visible_page.py).
-                          "visible_page_viewports": {"wide": {"width": 1280, "height": 900}, "narrow": {"width": 768, "height": 1024}}},
+                                                             [0.20, 0.36, 1.0, 0.64], [0.10, 0.62, 0.64, 0.99]], "max_side_px": 4096},
+    # Shared code (evaluation_common/visible_page.py): cut overflow that the page hides from the page image.
+    "visible_page": {"state_viewports": {"wide": {"width": 1280, "height": 900}, "narrow": {"width": 768, "height": 1024}}},
     # 2026-12-01 (as case-217/222): in-band continuous severity (DEC-049/051), graded in the same Judge call (DEC-052).
     "severity_scale": "continuous-band/1.0", "light_inline_severity": "continuous-band/1.0",
     "redundancy_note": ("One full-document image per state (light_document_context_only): no viewport copy, no crops,"
@@ -224,10 +231,11 @@ RUNTIME_KEYS = {
 }
 
 
-def runtime_config(template):
-    """Enabled runtime Judge config: the template plus the fixed run keys above."""
+def runtime_config(template, rules):
+    """Enabled runtime Judge config: the template, the fixed run keys above and the rules' notes (judge_notes.py)."""
     config = copy.deepcopy(template)
     config.update(copy.deepcopy(RUNTIME_KEYS))
+    config["condition_notes"] = judge_notes.condition_notes(rules, UPRIGHT_NOTES)
     return config
 
 
@@ -268,7 +276,8 @@ def main():
         for filename, value in docs.items():
             write(destination / filename, value)
     if args.runtime and not args.validate_only:
-        write(args.runtime / "judge_config.json", runtime_config(docs["judge_config_template.json"]))
+        write(args.runtime / "judge_config.json", runtime_config(docs["judge_config_template.json"],
+                                                                    read(CASE / "rules_drafts/manual_v1/eval_rules.json")))
         write(args.runtime / "judge_partition_plan.json", docs["judge_partition_plan.json"])
     print(json.dumps(docs["light_build_report.json"], ensure_ascii=False))
 
