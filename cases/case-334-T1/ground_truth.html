@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+  
+  <title>3D CSS Grid Inverse UV Projection 🤙</title>
+
+  <style>
+button,hr,input{overflow:visible}audio,canvas,progress,video{display:inline-block}progress,sub,sup{vertical-align:baseline}html{font-family:sans-serif;line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0} menu,article,aside,details,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}figcaption,figure,main{display:block}figure{margin:1em 40px}hr{box-sizing:content-box;height:0}code,kbd,pre,samp{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}a:active,a:hover{outline-width:0}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}dfn{font-style:italic}mark{background-color:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}audio:not([controls]){display:none;height:0}img{border-style:none}svg:not(:root){overflow:hidden}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{}button,select{text-transform:none}[type=submit], [type=reset],button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:ButtonText dotted 1px}fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}[hidden],template{display:none}/*# sourceMappingURL=normalize.min.css.map */
+</style>
+
+  
+  
+<style>
+
+@layer normalize, base, demo, cubes;
+
+@layer cubes {
+  .cuboid {
+    width: 100%;
+    /*height: calc(200% - (var(--proximity, 0) * 200%));*/
+    height: 200%;
+    position: absolute;
+    bottom: 50%;
+    transform-origin: 50% 100%;
+    transform: rotateX(-90deg) translateY(50%)
+      scaleY(calc(1 - (var(--proximity, 0) * 0.9)));
+    container-type: size;
+
+    transform-style: preserve-3d;
+
+    div {
+      background: light-dark(
+        hsl(280 calc(10% + (var(--proximity, 0) * 280%)) 70%),
+        hsl(10 calc(10% + (var(--proximity, 0) * 280%)) 30%)
+      );
+    }
+
+    div:nth-of-type(1) {
+      position: absolute;
+      width: 100%;
+      height: 50cqb;
+      top: 0;
+      transform: translateY(-50%) rotateX(-90deg);
+    }
+    div:nth-of-type(2) {
+      position: absolute;
+      width: 50cqb;
+      height: 100%;
+      aspect-ratio: 1;
+      top: 0;
+      left: 0;
+      transform-origin: 0 50%;
+      transform: rotateY(-90deg) translateX(-50%);
+      filter: brightness(0.25);
+    }
+    div:nth-of-type(3) {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1;
+      top: 0;
+      left: 0;
+      transform-origin: 0 50%;
+      transform: translate3d(0, 0, 25cqb);
+      filter: brightness(0.5);
+    }
+  }
+
+}
+
+@layer demo {
+  .card {
+    position: relative;
+    width: calc(var(--width) * 1px);
+    height: calc(var(--height) * 1px);
+    transform: rotateX(calc(var(--x1, 0) * 1deg))
+      rotateY(calc(var(--y1, 0) * 1deg)) rotateX(calc(var(--x2, 0) * 1deg)); /* isometric-ish */
+    transform-style: preserve-3d;
+
+    display: grid;
+    grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+    gap: 4px;
+
+    div:not([class]) {
+      /*background: hsl(calc(0 + (var(--proximity, 0) * 120)) 100% 50%);*/
+      background: #0000;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transform-style: preserve-3d;
+
+      & > div {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+}
+
+@layer base {
+  :root {
+    --width: 300;
+    --height: 300;
+    --x1: -24;
+    --y1: 32;
+    --x2: 90;
+  }
+
+  html {
+    color-scheme: light dark;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light only;
+  }
+
+  *,
+  *:after,
+  *:before {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: light-dark(#fff, #000);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
+      Helvetica, Arial, sans-serif, system-ui;
+  }
+
+  body::before {
+    --size: 45px;
+    --line: color-mix(in hsl, canvasText, transparent 80%);
+    content: '';
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    background: linear-gradient(
+          90deg,
+          var(--line) 1px,
+          transparent 1px var(--size)
+        )
+        calc(var(--size) * 0.36) 50% / var(--size) var(--size),
+      linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0%
+        calc(var(--size) * 0.32) / var(--size) var(--size);
+    -webkit-mask: linear-gradient(-20deg, transparent 50%, white);
+            mask: linear-gradient(-20deg, transparent 50%, white);
+    top: 0;
+    transform-style: flat;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+}
+
+
+/* 窄屏等比缩小 */
+@media (max-width: 449px) {
+  .card {
+    zoom: calc(100vw / 450px);
+  }
+}
+</style>
+
+  </head>
+
+<body>
+    <div class="card" id="card">
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.3">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.3">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.99">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.99">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.99">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.99">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.3">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.72">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.3">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.09">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0.02">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div style="--proximity: 0">
+        <div>
+          <div class="cuboid">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  
+</body>
+
+</html>

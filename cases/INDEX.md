@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 75，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 82，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -104,3 +104,10 @@
 | [case-331-T1](case-331-T1/) | T1 | [pmk__KwvQXz](https://codepen.io/pmk/pen/KwvQXz) | 折扇开合／共用转轴 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-332-T2](case-332-T2/) | T2 | [PortalPacific__ZEZJKyv](https://codepen.io/PortalPacific/pen/ZEZJKyv) | 彩色块体／错层遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-333-T1](case-333-T1/) | T1 | [T0ASTY__KevbBj](https://codepen.io/T0ASTY/pen/KevbBj) | 房屋构件／滑入贴合 | gt_ready | duet | 2026-12-27 | pending | 第十三轮 C176–C185，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-334-T1](case-334-T1/) | T1 | [jh3y__JoYmpKp](https://codepen.io/jh3y/pen/JoYmpKp) | 立方柱阵／升起露网格 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-335-T3](case-335-T3/) | T3 | [jh3y__PoGQgjE](https://codepen.io/jh3y/pen/PoGQgjE) | 年份棱柱／转面光影 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-336-T1](case-336-T1/) | T1 | [Alex-Camman__YzbPKPe](https://codepen.io/Alex-Camman/pen/YzbPKPe) | 斜船跨水线／上下双色 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-337-T3](case-337-T3/) | T3 | [ckhammas__LYGRNKM](https://codepen.io/ckhammas/pen/LYGRNKM) | 细胞器嵌套／核仁强调 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-338-T3](case-338-T3/) | T3 | [honmanyau__vpzqpr](https://codepen.io/honmanyau/pen/vpzqpr) | 透明水岛／弧形楼梯换向 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-339-T1](case-339-T1/) | T1 | [josetxu__KKEvyYy](https://codepen.io/josetxu/pen/KKEvyYy) | 街机凹屏／前置摇杆 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-340-T1](case-340-T1/) | T1 | [srikant-code__OJMdqKW](https://codepen.io/srikant-code/pen/OJMdqKW) | 输送带环回／滚轮试管 | gt_ready | duet | 2026-12-27 | pending | 第十四轮 C186–C195，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
