@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 180，full_draft 9，consistency_review 1，frozen 8，reported 19
+阶段分布：gt_ready 179，full_draft 10，consistency_review 1，frozen 8，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 三处来源瑕疵待用户决定改不改 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 两处小瑕疵待用户决定改不改 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | full_draft | duet | 2026-12-27 | pending | 第一步完成，待用户审核；GT 三处瑕疵待用户决定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
-| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写好，待用户审核；GT 有一处来源瑕疵（场景贴页面上方）待用户决定 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-274-T1](case-274-T1/) | T1 | [thebabydino__XWJaXRp](https://codepen.io/thebabydino/pen/XWJaXRp) | 镂空圆徽章、斜向边饰 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-275-T1](case-275-T1/) | T1 | [towc__WbQLva](https://codepen.io/towc/pen/WbQLva) | 彩珠双环、内外互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-276-T3](case-276-T3/) | T3 | [MandySVG__KKWdaeg](https://codepen.io/MandySVG/pen/KKWdaeg) | 深海拉绳灯、显露鱼身 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
