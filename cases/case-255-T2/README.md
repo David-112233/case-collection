@@ -61,3 +61,7 @@
 ## 第三步：`input.json`（2026-12-27，duet）
 
 见 [input_condense.md](input_condense.md)。
+
+## 评测（2026-12-27，duet）
+
+规则已冻结。评测准备和 GT 自检已完成（202 条全过，未调用付费接口），停在生成模型输出之前，等用户有额度后继续。记录见 `evaluations/R02_20261117_static-v3/cases/case-255-T2/evaluation/EVALUATION_NOTES.md`。
