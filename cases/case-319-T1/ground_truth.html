@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+  
+  <meta charset="UTF-8">
+  
+
+  
+  
+
+  <title>➰📃 Paper Pirouette | 3D CSS-only flying page animation tutorial | @keyframers 2.18.0</title>
+
+  
+  <style>
+button,hr,input{overflow:visible}audio,canvas,progress,video{display:inline-block}progress,sub,sup{vertical-align:baseline}html{font-family:sans-serif;line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0} menu,article,aside,details,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}figcaption,figure,main{display:block}figure{margin:1em 40px}hr{box-sizing:content-box;height:0}code,kbd,pre,samp{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}a:active,a:hover{outline-width:0}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}dfn{font-style:italic}mark{background-color:#ff0;color:#000}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}audio:not([controls]){display:none;height:0}img{border-style:none}svg:not(:root){overflow:hidden}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:100%;line-height:1.15;margin:0}button,input{}button,select{text-transform:none}[type=submit], [type=reset],button,html [type=button]{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:ButtonText dotted 1px}fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}[hidden],template{display:none}/*# sourceMappingURL=normalize.min.css.map */
+</style>
+
+  
+  
+<style>
+*, *:before, *:after {
+  box-sizing: border-box;
+  position: relative;
+}
+
+* {
+  transform-style: preserve-3d;
+}
+
+:root {
+  --offscreen: 130vmax;
+  --color-bg: #EF735A;
+  --color-blue: #384969;
+  --color-shadow: #211842;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-bg);
+}
+
+#app {
+  height: 70vmin;
+  width: 40vmin;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateX(25vw) rotateX(-20deg) rotateY(-55deg);
+  background: var(--color-blue);
+  border-radius: 2vmin;
+  perspective: 10000px;
+}
+#app:before {
+  border: 10vmin solid white;
+  border-left-width: 2vmin;
+  border-right-width: 2vmin;
+  border-radius: inherit;
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  border: 10vmin solid white;
+  border-left-width: 2vmin;
+  border-right-width: 2vmin;
+  background: var(--color-blue);
+}
+#app > .papers, #app:before {
+  transform: translateZ(3vmin);
+}
+#app:after {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background: inherit;
+  border-radius: inherit;
+  transform: translateZ(1.5vmin);
+}
+#app > .shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+  background: var(--color-shadow);
+  border-radius: inherit;
+}
+
+.paper-shadow {
+  background: var(--color-shadow);
+  height: 50%;
+  width: 100%;
+  position: absolute;
+  top: calc(100% + 3vmin);
+  left: 0;
+  transform-origin: top center;
+}
+.papers {
+  width: 30vmin;
+  height: 40vmin;
+  background: white;
+}
+
+.paper {
+  --segments: 5;
+  --segment: calc(100% * 1 / var(--segments));
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+}
+.paper > .segment {
+  height: var(--segment);
+}
+
+.segment {
+  --rotate: 20deg;
+  height: 100%;
+  transform-origin: top center;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-top: none;
+  border-bottom: none;
+}
+.segment > .segment {
+  top: 98%;
+}
+/* ---------------------------------- */
+.paper.-rogue {
+  transform-origin: top center -5vmin;
+}
+.paper.-rogue .segment {
+  --rotate: 30deg;
+}
+.paper.-rogue > .segment {
+  transform-origin: left top 20vmin;
+}
+
+/* 每张纸和影子固定在动画第 2 秒 */
+.papers > .paper.-rogue {
+  transform: translate3d(0, 1.0693vmin, 4.3439vw) matrix3d(1, 0, 0, 0, 0, 0.9998, 0.0175, 0, 0, -0.0175, 0.9998, 0, 0, 0, 0, 1);
+}
+
+.paper.-rogue > .segment {
+  transform: matrix3d(1, 0, 0, 0, 0, 0.9508, 0.3097, 0, 0, -0.3097, 0.9508, 0, 0, 0, 0, 1);
+}
+
+.paper.-rogue > .segment > .segment,
+.paper.-rogue > .segment > .segment > .segment,
+.paper.-rogue > .segment > .segment > .segment > .segment,
+.paper.-rogue > .segment > .segment > .segment > .segment > .segment {
+  transform: matrix3d(1, 0, 0, 0, 0, 0.9306, 0.3659, 0, 0, -0.3659, 0.9306, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(2) {
+  transform: translate3d(0, 6.7093vmin, 27.2566vw) matrix3d(1, 0, 0, 0, 0, 0.994, 0.1096, 0, 0, -0.1096, 0.994, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(2) > .segment,
+.papers > .paper:nth-child(2) > .segment > .segment,
+.papers > .paper:nth-child(2) > .segment > .segment > .segment,
+.papers > .paper:nth-child(2) > .segment > .segment > .segment > .segment,
+.papers > .paper:nth-child(2) > .segment > .segment > .segment > .segment > .segment {
+  transform: matrix3d(1, 0, 0, 0, 0, 0.995, 0.0998, 0, 0, -0.0998, 0.995, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(3) {
+  transform: translate3d(0, 22.5457vmin, 91.592vw) matrix3d(1, 0, 0, 0, 0, 0.9327, 0.3606, 0, 0, -0.3606, 0.9327, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(3) > .segment,
+.papers > .paper:nth-child(3) > .segment > .segment,
+.papers > .paper:nth-child(3) > .segment > .segment > .segment,
+.papers > .paper:nth-child(3) > .segment > .segment > .segment > .segment,
+.papers > .paper:nth-child(3) > .segment > .segment > .segment > .segment > .segment {
+  transform: matrix3d(1, 0, 0, 0, 0, 0.9643, 0.265, 0, 0, -0.265, 0.9643, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(4) {
+  transform: translate3d(0, 32vmin, 130vw) matrix3d(1, 0, 0, 0, 0, 0.866, 0.5, 0, 0, -0.5, 0.866, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(4) > .segment,
+.papers > .paper:nth-child(4) > .segment > .segment,
+.papers > .paper:nth-child(4) > .segment > .segment > .segment,
+.papers > .paper:nth-child(4) > .segment > .segment > .segment > .segment,
+.papers > .paper:nth-child(4) > .segment > .segment > .segment > .segment > .segment {
+  transform: matrix3d(1, 0, 0, 0, 0, 0.9397, 0.342, 0, 0, -0.342, 0.9397, 0, 0, 0, 0, 1);
+}
+
+.papers > .paper:nth-child(5),
+.papers > .paper:nth-child(5) > .segment,
+.papers > .paper:nth-child(5) > .segment > .segment,
+.papers > .paper:nth-child(5) > .segment > .segment > .segment,
+.papers > .paper:nth-child(5) > .segment > .segment > .segment > .segment,
+.papers > .paper:nth-child(5) > .segment > .segment > .segment > .segment > .segment {
+  transform: none;
+}
+
+.shadow > .paper-shadow:nth-child(1) {
+  transform: translate(0, 1.9954vw) matrix(0.8, 0, 0, 0.1239, 0, 0);
+}
+
+.shadow > .paper-shadow:nth-child(2) {
+  transform: translate(0, 20.4558vw) matrix(0.8, 0, 0, 0.3967, 0, 0);
+}
+
+.shadow > .paper-shadow:nth-child(3) {
+  transform: translate(0, 95.6097vw) matrix(0.8, 0, 0, 0.8576, 0, 0);
+}
+
+.shadow > .paper-shadow:nth-child(4),
+.shadow > .paper-shadow:nth-child(5) {
+  transform: translate(0, 130vw) matrix(0.8, 0, 0, 1, 0, 0);
+}
+</style>
+
+  </head>
+
+<body>
+<div id="app">
+  <div class="papers" style="--total: 5">
+    
+    <div class="paper -rogue" style="--i: 0">
+      <div class="segment">
+        <div class="segment">
+          <div class="segment">
+            <div class="segment">
+              <div class="segment"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="paper" style="--i: 1">
+      <div class="segment">
+        <div class="segment">
+          <div class="segment">
+            <div class="segment">
+              <div class="segment"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="paper" style="--i: 2">
+      <div class="segment">
+        <div class="segment">
+          <div class="segment">
+            <div class="segment">
+              <div class="segment"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        
+    <div class="paper" style="--i: 3">
+      <div class="segment">
+        <div class="segment">
+          <div class="segment">
+            <div class="segment">
+              <div class="segment"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="paper" style="--i: 4">
+      <div class="segment">
+        <div class="segment">
+          <div class="segment">
+            <div class="segment">
+              <div class="segment"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  <div class="shadow">
+    <div class="paper-shadow" style="--i: 0"></div>
+    <div class="paper-shadow" style="--i: 1"></div>
+    <div class="paper-shadow" style="--i: 2"></div>
+    <div class="paper-shadow" style="--i: 3"></div>
+    <div class="paper-shadow" style="--i: 4"></div>
+  </div>
+</div>
+  
+  
+  
+</body>
+
+</html>

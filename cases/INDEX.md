@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 58，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 64，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -87,3 +87,9 @@
 | [case-314-T1](case-314-T1/) | T1 | [josetxu__MWRgLjM](https://codepen.io/josetxu/pen/MWRgLjM) | 唱盘／拾音臂叠压 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-315-T1](case-315-T1/) | T1 | [josetxu__OJQpKRK](https://codepen.io/josetxu/pen/OJQpKRK) | 木条穿插／榫口厚度 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-316-T1](case-316-T1/) | T1 | [konstantindenerz__xxyZJpO](https://codepen.io/konstantindenerz/pen/xxyZJpO) | 等轴厚片／球形切口 | gt_ready | duet | 2026-12-27 | pending | 第十轮 C146–C155，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-317-T1](case-317-T1/) | T1 | [tuckermassad__oVzgPa](https://codepen.io/tuckermassad/pen/oVzgPa) | 潜艇舷窗／玻璃与猫 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-318-T3](case-318-T3/) | T3 | [Avoloch__jENJZGy](https://codepen.io/Avoloch/pen/jENJZGy) | 互补斜边滑门／内文揭露 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-319-T1](case-319-T1/) | T1 | [ameru__rNNxNEQ](https://codepen.io/ameru/pen/rNNxNEQ) | 飞纸分段折弯／共面投影 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-320-T1](case-320-T1/) | T1 | [designerniraj__EJaVPa](https://codepen.io/designerniraj/pen/EJaVPa) | 等轴平台／半透明光柱 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-321-T2](case-321-T2/) | T2 | [jh3y__JjEegBK](https://codepen.io/jh3y/pen/JjEegBK) | 打印机机壳／嵌槽与托盘 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-322-T1](case-322-T1/) | T1 | [mbechara__RwXXoZr](https://codepen.io/mbechara/pen/RwXXoZr) | 机器人前臂／遮挡胸板 | gt_ready | duet | 2026-12-27 | pending | 第十一轮 C156–C165，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
