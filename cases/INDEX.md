@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 50，rules_draft 1，input_draft 3，reported 19
+阶段分布：gt_ready 50，rules_draft 1，input_draft 2，consistency_review 1，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@
 | [case-253-T2](case-253-T2/) | T2 | [ykadosh__bGKgxbe](https://codepen.io/ykadosh/pen/bGKgxbe) | 机械键盘、错排立体键帽 | reported | duet | 2026-12-22 | pending | 最终 kimi 4.0、qwen 3.25、deepseek 0（51 处复核改判由用户 09:50Z 确认） |
 | [case-254-T1](case-254-T1/) | T1 | [agathaco__JaGQPr](https://codepen.io/agathaco/pen/JaGQPr) | 夜景灯塔、光束与远山 | reported | duet | 2026-12-22 | pending | 用户 11:13Z“确认分数”：kimi 1.25、qwen 6.0、deepseek 0（流水线 10.0/5.2/1.9） |
 | [case-255-T2](case-255-T2/) | T2 | [jhsu__DjPdNG](https://codepen.io/jhsu/pen/DjPdNG) | 折叠信息流、连续纸褶 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 已写，待用户审核；7 条过细条件待用户定要不要删 / 用户通过 rules_draft：通过，上限按建议，开始第三步 |
-| [case-256-T1](case-256-T1/) | T1 | [Bathansneard__RwPjjKL](https://codepen.io/Bathansneard/pen/RwPjjKL) | OKAY厚字、字形盖压 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
+| [case-256-T1](case-256-T1/) | T1 | [Bathansneard__RwPjjKL](https://codepen.io/Bathansneard/pen/RwPjjKL) | OKAY厚字、字形盖压 | consistency_review | duet | 2026-12-27 | pending | 第四步检查已写，11 条规则建议放宽，待用户确认后修改 / 用户通过 input_draft：通过，开始第四步 |
 | [case-257-T1](case-257-T1/) | T1 | [DanSmaR__jOrNeWK](https://codepen.io/DanSmaR/pen/jOrNeWK) | 木屋前廊、屋檐与围栏 | input_draft | duet | 2026-12-27 | pending | 第三步 input.json 完成，待用户审核 / 用户通过 rules_draft：按建议上限，开始第三步 |
 | [case-258-T1](case-258-T1/) | T1 | [amit_sheen__WNEOPQa](https://codepen.io/amit_sheen/pen/WNEOPQa) | 套盒传送带、盖壁遮挡 | rules_draft | duet | 2026-12-27 | pending | 第二步规则已写（11 条 Requirement、96 条条件），模块上限用户已定（页面整体1、地面和阴影3、所有盒子6），待用户审核规则 / 用户通过 full_draft：通过，开始第二步 |
 | [case-259-T1](case-259-T1/) | T1 | [ccprog__RNwMPoo](https://codepen.io/ccprog/pen/RNwMPoo) | 经纬织纹、交替遮挡 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |

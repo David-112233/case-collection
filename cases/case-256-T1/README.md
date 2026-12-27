@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/Bathansneard/pen/RwPjjKL>（作者 Bathansneard，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C053；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：OKAY厚字、字形盖压
@@ -16,11 +16,12 @@
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，开始第二步”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-27 已通过（“通过，上限按建议”） |
-| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照（2026-12-27），待用户审核 |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-27 已通过（“通过，开始第四步”） |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查的问题和方案（2026-12-27），待用户确认后再改 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-GT 用户已通过（2026-12-27 原话：“没问题”）。下一步：用户审核 `input.json`，通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查），每步做完停下等用户。
+GT 用户已通过（2026-12-27 原话：“没问题”）。下一步：用户确认第四步的修改方案，再按方案改规则（[case-construction](../../reference/skills/case-construction/SKILL.md)）；冻结由用户做。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
