@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 97，input_draft 2，consistency_review 2，reported 19
+阶段分布：gt_ready 103，input_draft 2，consistency_review 2，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -126,3 +126,9 @@
 | [case-353-T1](case-353-T1/) | T1 | [celiarozalenm__GmVWbv](https://codepen.io/celiarozalenm/pen/GmVWbv) | 二维星空／行星与前后环带 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-354-T1](case-354-T1/) | T1 | [josetxu__VwXVGog](https://codepen.io/josetxu/pen/VwXVGog) | 平面编织／红米色条／交替遮挡 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-355-T1](case-355-T1/) | T1 | [noahblon__mRvOzq](https://codepen.io/noahblon/pen/mRvOzq) | 分层霸王龙头／截面深腔／指针转向 | gt_ready | duet | 2026-12-27 | pending | 第十七轮 C216–C225，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-356-T1](case-356-T1/) | T1 | [Chaipiphat-Pongprapachuen__OJrgVdW](https://codepen.io/Chaipiphat-Pongprapachuen/pen/OJrgVdW) | 等轴街角／门洞内壁／屋顶叠遮 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-357-T1](case-357-T1/) | T1 | [bodiche__EPdRBR](https://codepen.io/bodiche/pen/EPdRBR) | 半透明线框飞机／近远翼／透视网格 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-358-T1](case-358-T1/) | T1 | [hexagoncircle__zYrmVqb](https://codepen.io/hexagoncircle/pen/zYrmVqb) | 雨窗纱帘／透明纹理／窗台前景 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-359-T1](case-359-T1/) | T1 | [pyxofy__abMVewa](https://codepen.io/pyxofy/pen/abMVewa) | 航天飞机／储箱遮挡／双层烟幕 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-360-T1](case-360-T1/) | T1 | [Arthega__vYvggxj](https://codepen.io/Arthega/pen/vYvggxj) | 旋转金属戒环／内壁高光／独立环孔 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-361-T3](case-361-T3/) | T3 | [josetxu__xxmyPJo](https://codepen.io/josetxu/pen/xxmyPJo) | 科幻舱门／交错门缝／走廊纵深 | gt_ready | duet | 2026-12-27 | pending | 第十八轮 C226–C235，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
