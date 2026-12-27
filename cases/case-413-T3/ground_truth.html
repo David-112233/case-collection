@@ -176,6 +176,9 @@ transform: translate(-50%);
   box-shadow:inset 0 1.6rem 0.8rem #333,inset 1.6rem 0 0.8rem #222 ,inset 0 -1.6rem 0.8rem #333,inset -1.6rem 0 0.8rem #222,0 0 0 0.25rem #ccc ;
   z-index: 5;
 }
+.speaker.pop{
+  transform: translateY(-80%) scale(1.05);
+}
 .speaker.left{
   left: 4%;
 }
@@ -427,8 +430,12 @@ background: #0008;
 // 播放和停止互相切换；上一首、下一首原来只弹一下，不留状态，这里不处理
 (function () {
   var play = document.getElementById('playPauseBtn'), stop = document.getElementById('stopBtn');
-  play.addEventListener('change', function () { if (play.checked) stop.checked = false; });
-  stop.addEventListener('change', function () { play.checked = false; });
+  // 播放时两只喇叭停在胀大的一帧
+  function show() {
+    document.querySelectorAll('.speaker').forEach(function (s) { s.classList.toggle('pop', play.checked); });
+  }
+  play.addEventListener('change', function () { if (play.checked) stop.checked = false; show(); });
+  stop.addEventListener('change', function () { play.checked = false; show(); });
   ['prevBtn', 'nextBtn'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function (e) { e.preventDefault(); });
   });
