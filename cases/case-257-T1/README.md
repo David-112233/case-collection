@@ -20,7 +20,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核 `input.json`；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查），每步做完停下等用户。
+下一步：用户确认第四步列出的问题和改法，确认后再改。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -54,4 +54,8 @@ GT 用户原话：“没问题”。[input_full.json](input_full.json) 按“页
 
 ## 第三步：最终 input（2026-12-27）
 
-用户原话：“按建议上限，开始第三步”。[input.json](input.json) 由 input_full 改写成 16 个自然段，删掉的句子和推断依据见 [input_condense.md](input_condense.md)。规则未改，拿 167 条逐条对照过；推断较弱的一处（右边门廊立柱的下端被围栏挡住）等用户定补不补。
+用户原话：“按建议上限，开始第三步”。[input.json](input.json) 由 input_full 改写成 16 个自然段，删掉的句子和推断依据见 [input_condense.md](input_condense.md)。规则未改，拿 167 条逐条对照过；推断较弱的一处（右边门廊立柱的下端被围栏挡住）按用户的话补回。
+
+## 第四步：三方一致性检查（2026-12-27，待用户确认）
+
+用户原话：“补上这句，开始第四步”。列出 7 处不一致和改法，见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，用户确认后再改。
