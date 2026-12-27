@@ -1,0 +1,6527 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-257",
+  "tier": "T1",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-27",
+    "by": "user",
+    "user_words": "仿照case-255继续进行下一步评测。",
+    "before_outputs": true,
+    "ground_truth_sha256": "fc071d88a7773a7c28809c3fcc7ff13d3129532d33de9ec035823f13ac41cc96",
+    "note": "用户在被问“可以冻结 case-257 的 input、GT 和规则吗”之后要求仿照 case-255（先冻结再评测）继续，按此冻结 GT、input.json、规则和模块上限；冻结时没有任何模型输出。GT 自检若发现规则有错，可在生成模型输出之前修改（用户 2026-12-27，AGENTS.md 4.5）。",
+    "changes_before_outputs": [
+      "2026-12-27 GT 自检：SR-13.C17 的“窗的右边缘”后补“（画面左侧）”，与其他条目的写法一致，避免按画面方向看反；要求不变。"
+    ]
+  },
+  "input_sha256": "604ea027fd1b6b02009b440152788f808c888adff2df7ac429189a58917b460f",
+  "input_source": {
+    "path": "input.json",
+    "status": "final_input",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27：“按方案修改”），来源改为最终 input.json 的段落（F1–F16），推断的写明依据（source_basis）。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；不加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 只用于第四步对照和自测，不作要求来源。",
+    "model_outputs": "尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "xwide": {
+        "width": 1920,
+        "height": 1080
+      },
+      "narrow": {
+        "width": 500,
+        "height": 800
+      },
+      "note": "1920×1080 只用于位置和大小不变；500×800 只用于等比缩小；其余在 1280×900 核对。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "楼梯与小人、门与门廊、窗、围栏立柱的细节较小，给 Judge 附对应区域的 3 倍放大截图。",
+    "resources": "允许 JS。环境或采证失败记 UNRESOLVED。"
+  },
+  "measure_policy": {
+    "left_right": "左右以房子自身为准：有门的一面是正面，面朝门外站立时左手边为左。房子的右侧面在画面左侧。写“画面左侧/右侧”时才指画面方向。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判；条件里写的界限只用来排除明显不符。",
+    "program_first": "尺寸、位置、角度、颜色由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "mirrored": "房子左右画反只由 SR-03.C1 判；其余条件按画出来的那面侧墙和对应位置照常判，不因为画反重复扣。",
+    "members": "同一要求作用在多扇窗、多根立柱、多根横木等成员上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面整体：背景、位置、大小与缩放",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "均匀的浅米色背景",
+          "target": "page",
+          "applies_when": "1280×900 默认状态。",
+          "check": "整页背景为浅米色；纯白、深色或其他色系不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "均匀的浅米色背景",
+          "target": "page",
+          "applies_when": "1280×900 默认状态。",
+          "check": "背景是均匀的纯色，没有渐变、纹理或图案。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "靠近顶部画着一座立体的木屋；站着一个黑色小人",
+          "target": "page",
+          "applies_when": "1280×900 默认状态。",
+          "check": "页面上没有明显多余的标题、说明文字或按钮。只判这类页面级的多余内容，画面里的小装饰不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "推断：由“靠近顶部画着一座立体的木屋；站着一个黑色小人”推出，页面上的东西已经列全，明显多余的标题、说明和按钮不在其中"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "没有画地面，也没有影子",
+          "target": "page",
+          "applies_when": "1280×900 默认状态。",
+          "check": "木屋下方直接是背景，没有画出地面、草地或房子投在地上的影子。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "靠近顶部画着一座立体的木屋",
+          "target": "house",
+          "applies_when": "1280×900 与 1920×1080 两个视口的默认状态，对比位置和尺寸。",
+          "check": "木屋靠近页面顶部，屋顶上方只留一小段空白；整体放在页面中部或下部不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "水平方向大致居中、略偏左",
+          "target": "house",
+          "applies_when": "1280×900 与 1920×1080 两个视口的默认状态，对比位置和尺寸。",
+          "check": "木屋在水平方向大致居中，可以略偏左；明显靠右或贴在一侧不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "大约占页面宽度的六分之五",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "1280 宽的页面上，木屋连同地台约占页面宽度的六分之五；不到三分之二，或超出页面被切掉不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "总高是总宽的一半多一点",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "木屋从屋顶到楼梯脚的总高约为总宽的一半多一点；明显扁长（不到四成）或接近正方形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面再宽，木屋也不跟着放大",
+          "target": "house",
+          "applies_when": "1280×900 与 1920×1080 两个视口的默认状态，对比位置和尺寸。",
+          "check": "页面从 1280 变到 1920 宽时，木屋大小不变；随页面放大不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面变窄时，整幅画面跟着等比缩小",
+          "target": "house",
+          "applies_when": "500×800 默认状态，与 1280×900 对比。",
+          "check": "页面变到 500 宽时，整幅画面随宽度等比缩小，木屋仍然完整、各部分的相对位置和比例不变；被裁掉、大小不变或重新排列不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "element",
+      "description": "小人",
+      "target": "person",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "站着一个黑色小人",
+          "target": "person",
+          "applies_when": "1280×900 默认状态。",
+          "check": "页面上有一个小人；没有不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2",
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "站在楼梯最下面一级的前面，在楼梯靠画面左侧的那一头",
+          "target": "person",
+          "applies_when": "1280×900 默认状态。",
+          "check": "小人站在楼梯最下面一级的前方、靠楼梯在画面上的左端；站在地台上、门口或远离楼梯不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "挡住楼梯和靠墙一侧扶手的一部分",
+          "target": "person",
+          "applies_when": "1280×900 默认状态。",
+          "check": "小人画在楼梯和靠墙一侧的扶手前面，挡住它们的一部分；被楼梯或扶手挡住不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1",
+            "6.5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "大约有门的五分之四高",
+          "target": "person",
+          "applies_when": "1280×900 默认状态。",
+          "check": "小人在画面上的高度约为门高的五分之四；比门还高或不到门高的一半不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "扁平的纯黑剪影",
+          "target": "person",
+          "applies_when": "1280×900 默认状态。",
+          "check": "小人是扁平的剪影，没有明暗、体积感，也没有画出五官和衣服细节。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "部分推断：由“扁平的纯黑剪影”推出，剪影里不会有五官和衣服细节"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "头是竖长的椭圆",
+          "target": "person",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "头是竖长的椭圆；方形、横向椭圆不满足。接近正圆时按轻微偏差处理。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "和身体之间空一条细缝",
+          "target": "person",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "头和身体之间有一条细缝，不相连。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "肩是圆弧形的",
+          "target": "person",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "身体上端是圆弧形的肩；方肩或尖顶不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "身体下沿平直",
+          "target": "person",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "身体下端是平直的；收成圆底或尖底不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "两条分开的短腿，中间留一条窄缝",
+          "target": "person",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "身体下面有两条短腿，中间留一条窄缝；没有腿或两腿连成一块不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "没有画手臂",
+          "target": "person",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "小人没有画手臂。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "纯黑剪影",
+          "target": "person",
+          "applies_when": "1280×900 默认状态。",
+          "check": "小人全身纯黑；灰色、棕色或分段配色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "person"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "region",
+      "description": "木屋整体的朝向、视角、透视与配色",
+      "target": "house",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "正面朝画面右前方，右侧墙朝画面左前方",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "有门的正面朝向画面右前方，在画面的右半边；房子的右侧面在画面的左半边。左右画反（正面在画面左边）不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "房子斜对着我们；两面墙相交的墙角离我们最近",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "房子斜对着观看者，同时看得到相邻的两面墙，墙角在两面墙之间、离观看者最近；只看到一面墙的正视或侧视不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "能看到地台的顶面",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "视线高于地台，看得到地台的顶面；看不到顶面，或从很高处俯视、看得到两个屋顶斜面的顶面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1",
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "屋脊在画面上接近水平",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "主屋的屋脊在画面上接近水平；明显倾斜（超过约 10 度）不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "最近的墙角最高，两面墙往远处越来越矮",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "有明显的近大远小：离观看者最近的墙角最高，两面墙都向远处逐渐变矮；墙的上下边平行、没有近大远小不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "墙角和柱子在画面上都是竖直的",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "墙角、柱子等竖直的棱边在画面上保持竖直，不向内或向外倾斜。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "正面的墙脚往画面右侧上斜大约 12 度",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "正面的墙脚线向画面右侧上斜，约 12 度；水平、向下斜或陡到超过 25 度不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "右侧墙的墙脚往画面左侧上斜大约 15 度",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧面的墙脚线向画面左侧上斜，约 15 度；水平、向下斜或陡到超过 30 度不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "墙面最浅，地台和围栏更深",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "墙面比地台和围栏浅；墙面更深，或深浅分不出来不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "整座房子用由浅到深的木色",
+          "target": "house",
+          "applies_when": "1280×900 默认状态。",
+          "check": "木屋整体用由浅到深的木色；大面积用了木色以外的颜色不满足。屋顶条纹里的橄榄绿、白色的门不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "house"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "地台",
+      "target": "deck",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "主屋立在一块厚厚的地台上",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "主屋下面有一块平放的、有厚度的地台，主屋立在它上面；没有地台、只是一条线，或主屋悬空、陷进地台不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "四边都比主屋宽出一圈",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台在看得见的各边都比主屋的墙宽出一圈，形成走道；与墙齐平不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "厚度大约是墙高的六分之一",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台厚度约为墙高的六分之一；薄到不足墙高的十二分之一或厚到超过三分之一不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "地台右前方缺了一个角；正面靠右约三分之一的一段往后缩进",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台正面不是一条直边：靠房子右边（画面左侧）的一段向后缩进，另一段向前突出；正面是一整条直边，或缩进在房子左边不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "正面靠右约三分之一的一段往后缩进",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "缩进的一段约占正面宽度的三分之一，比突出的一段短；缩进段更长或只有很窄一条不满足。因近大远小，它在画面上会显得更宽一些。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "缩进的深度大约是地台前后长度的五分之一",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "缩进的深度约为地台前后长度的五分之一；只缩进一点点或缩进超过一半不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "地台顶面是深棕色",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台顶面为深棕色。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "右侧面是偏橄榄绿的棕色",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台右侧面（画面左侧的侧面）为偏橄榄绿的棕色；与其他面同色或没有偏绿不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "正面缩进的那段和缺角里朝右的那个面是中等棕色",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "缩进段的正面、两段之间的台阶面都为中等棕色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "缩进段的正面",
+            "两段之间的台阶面"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "正面突出的那段稍浅、偏橙",
+          "target": "deck",
+          "applies_when": "1280×900 默认状态。",
+          "check": "突出段的正面为稍浅、偏橙的棕色，比缩进段的正面浅；与缩进段同色或更深不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5",
+            "F6"
+          ],
+          "source_quote": "各个侧面的上边缘有一条细细的浅橙棕色亮边；每级踏面的边缘也有一条细细的浅橙棕色亮边",
+          "target": "deck_and_stairs_edges",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "地台各侧面的上边缘、楼梯各级踏面的边缘都有一条细的浅橙棕色亮边；没有亮边或粗成色带不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "deck_and_stairs_edges"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3",
+            "5.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "地台侧面的上边缘",
+            "楼梯踏面的边缘"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "门前楼梯",
+      "target": "stairs",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "楼梯就装在这个缺角里",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台正面的缺角处有一段楼梯；没有楼梯，或楼梯不在缺角处不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "贴着缺角里朝右的那个面，朝房子右侧（画面左下方）往下走",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态。",
+          "check": "楼梯与正面墙平行，朝房子右侧（画面左下方）逐级下降；正对着门向前下降，或朝相反方向下降不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "一共三级",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "楼梯有三级；数量不是三级不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "每级高度和深度都差不多",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "三级的高度和深度大致相同；某一级明显更高或更宽不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "最上面一级比地台顶面略低",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "最上面一级略低于地台顶面；高出地台，或比地台低出两级以上的高度不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "朝正面的一侧是一整块侧板，上沿跟着台阶呈阶梯形",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态。",
+          "check": "楼梯朝向正面的一侧是一整块侧板，上边缘是阶梯形；侧面镂空，或上边缘是斜线不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "踏面是中等棕色",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "踏面（水平面）为中等棕色。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "竖着的踢面更深",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "踢面（竖直面）比踏面深；两者同色分不出台阶，或踢面更浅不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "深褐色，是楼梯上最深的部分",
+          "target": "stairs",
+          "applies_when": "1280×900 默认状态。",
+          "check": "侧板为深褐色，是楼梯上最深的面。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stairs"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "围栏的整体与立柱",
+      "target": "fence_posts",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "地台边缘围着一圈矮围栏；固定在立柱的上部",
+          "target": "fence",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台上有一道沿边缘的围栏，由立柱和横木组成；没有围栏，或只有柱子、只有横木不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "大约是墙高的五分之一",
+          "target": "fence",
+          "applies_when": "1280×900 默认状态。",
+          "check": "围栏比较矮，约为墙高的五分之一；高到墙高的三分之一以上不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "在楼梯口断开",
+          "target": "fence",
+          "applies_when": "1280×900 默认状态。",
+          "check": "围栏在楼梯口断开，留出上地台的口子；横木挡住楼梯口不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "地台的右后角、右前角、左前角各一根",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台的右后角（画面最左）、右前角（两面墙交角的前方）、左前角（画面最右）各有一根立柱。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右后角",
+            "右前角",
+            "左前角"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "缩进段的内角一根",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态。",
+          "check": "缩进段与台阶面相交的内角有一根立柱。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "楼梯口两侧各一根（靠墙一侧，和正面突出段的右前角）",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态。",
+          "check": "楼梯口的两侧各有一根立柱：靠墙一侧一根、突出段的右前角一根。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠墙一侧",
+            "突出段的右前角"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "楼梯最下面一级的两端各一根",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态。",
+          "check": "楼梯最下面一级的两端各有一根立柱。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠墙一侧",
+            "外侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "细长的扁方柱",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "围栏立柱是细长的扁方柱；圆柱或粗墩不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "顶部是圆头",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "立柱顶部是圆头；平顶或尖顶不满足。顶端被挡住的不判。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "比横木略高",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "立柱顶端略高出横木；与横木齐平、低于横木，或高出一大截不满足。顶端被挡住的不判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "楼梯靠墙一侧上下两根和左前角那根，从棕色往下变成深褐色",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "楼梯靠墙一侧上下两根和左前角（画面最右）那根，从上端的棕色向下渐变到深褐色；没有渐变或越往下越浅不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "楼梯口靠墙一侧",
+            "楼梯脚靠墙一侧",
+            "左前角"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "其余五根从棕色往下变成浅橙棕色",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "其余五根立柱（右后角、右前角、内角、突出段的右前角、楼梯脚外侧）从上端的棕色向下渐变到浅橙棕色；没有渐变或越往下越深不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右后角",
+            "右前角",
+            "内角",
+            "突出段的右前角",
+            "楼梯脚外侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "侧边露出窄窄一条侧面",
+          "target": "fence_posts",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "立柱侧边露出一条窄窄的侧面，看得出厚度；没有厚度的单片不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_posts"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "element",
+      "description": "围栏横木",
+      "target": "fence_rails",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "地台的右侧、后侧、左侧、正面缩进段、正面突出段各有一根长横木",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "地台的右侧（画面左侧）、缩进段正面、突出段正面、后侧（画面最左端、主屋后面露出的一截）、左侧（画面右侧、主屋后面露出的一截）的边缘各有一根长横木。后侧和左侧只看露出的部分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧",
+            "缩进段正面",
+            "突出段正面",
+            "后侧",
+            "左侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "还有一根短的，从缩进段的内角连到楼梯口靠墙一侧的立柱",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "有一根短横木，从缩进段的内角通到楼梯口靠墙一侧的立柱。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "围栏每边只有一根横木",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "围栏每一边只有一道横木；上下两道或更多，或做成竖条栅栏不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "横木下面是空的，能看到后面",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "横木下方是空的，能透出后面的墙、地台顶面或背景；用实板封住不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7",
+            "F9"
+          ],
+          "source_quote": "横木是扁平的长木板；和横木一样是扁平的长木板",
+          "target": "rails_and_handrails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "横木和两根斜扶手都是扁平的长条木板；圆杆或细线不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rails_and_handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.2",
+            "6.5.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "水平横木",
+            "斜扶手"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "固定在立柱的上部",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "横木固定在立柱的上部；在立柱中间或底部不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "板高大约是围栏高度的五分之二",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "横木的高度约为围栏高度的五分之二；细到不足五分之一或宽到超过三分之二不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "地台边缘围着一圈矮围栏",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "各根横木沿着地台的边缘走，与对应的边缘平行；离开边缘或方向明显不一致不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.2",
+            "6.2"
+          ],
+          "source_basis": "推断：由“地台边缘围着一圈矮围栏”推出，沿边缘围一圈，横木必然与边缘平行"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "右侧和正面的横木是棕色",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧（画面左侧）和正面的横木为棕色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧",
+            "缩进段正面",
+            "突出段正面"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "后侧和左侧的横木，我们看到的是朝里的一面，是接近黑色的深褐色",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "后侧和左侧的横木（主屋两边露出的两截）为接近黑色的深褐色，比右侧和正面的横木深得多。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "后侧",
+            "左侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "横木和扶手的上边缘都有一条细细的浅橙棕色亮边",
+          "target": "rails_and_handrails",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "横木和斜扶手的上边缘都有一条细的浅橙棕色亮边；没有亮边或粗成色带不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "rails_and_handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.3",
+            "6.5.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "水平横木",
+            "斜扶手"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7",
+            "F4"
+          ],
+          "source_quote": "地台边缘围着一圈矮围栏；正面朝画面右前方，右侧墙朝画面左前方",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧和正面的横木挡在主屋和地台前面；被墙或地台盖住不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.4"
+          ],
+          "source_basis": "推断：由“地台边缘围着一圈矮围栏；正面朝画面右前方，右侧墙朝画面左前方”推出，右侧和正面朝着我们，这两边的横木在主屋前面"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7",
+            "F4"
+          ],
+          "source_quote": "地台边缘围着一圈矮围栏；正面朝画面右前方，右侧墙朝画面左前方",
+          "target": "fence_rails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "后侧和左侧的横木在主屋后面，只在画面上主屋的左右两边露出来；画在墙前面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "fence_rails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "后侧",
+            "左侧"
+          ],
+          "source_basis": "推断：由“地台边缘围着一圈矮围栏；正面朝画面右前方，右侧墙朝画面左前方”推出，后侧和左侧在主屋背后，横木必然被主屋挡住一部分"
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "element",
+      "description": "楼梯扶手",
+      "target": "handrails",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "楼梯两边各有一根斜扶手",
+          "target": "handrails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "楼梯两边各有一根斜扶手。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.5.1",
+            "6.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠墙一侧",
+            "外侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "从楼梯口的立柱上部斜到楼梯脚下的立柱上部",
+          "target": "handrails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "斜扶手的两端分别接在楼梯口和楼梯脚下的立柱上部；悬空或接不到立柱不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.5.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠墙一侧",
+            "外侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "顺着楼梯的坡度",
+          "target": "handrails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "斜扶手的坡度与楼梯一致；水平或明显更陡、更缓不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.5.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠墙一侧",
+            "外侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "靠墙一侧的那根颜色略深",
+          "target": "handrails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "靠墙一侧的扶手比外侧的略深；更浅或看不出差别不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9",
+            "F4"
+          ],
+          "source_quote": "楼梯两边各有一根斜扶手；正面朝画面右前方",
+          "target": "handrails",
+          "applies_when": "1280×900 默认状态。",
+          "check": "外侧的扶手在楼梯前面，挡住楼梯的一部分；被楼梯盖住不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "handrails"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.5.4"
+          ],
+          "source_basis": "推断：由“楼梯两边各有一根斜扶手；正面朝画面右前方”推出，外侧那根离我们更近，必然挡住楼梯的一部分"
+        }
+      ]
+    },
+    {
+      "id": "SR-09",
+      "dimension": "static",
+      "type": "element",
+      "description": "墙体与山墙",
+      "target": "walls",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "主屋的墙体是一个长方体",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "主屋的墙体是一个长方体；没有墙体，或墙面之间接不上、有明显缺口不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.1",
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "正面墙往上直接连着三角形的山墙",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "正面墙的上方有一个三角形山墙，一直到屋脊下面；屋顶下面是空的或透出背景不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "两者在同一个平面上，连成一片",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "山墙和下方的墙在同一平面上，连成一片，看不到分界线或台阶。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "山墙的高度大约是下面墙高的一半",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "山墙高度约为下方墙高的一半；不到四分之一或与墙一样高不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "正面墙大约有右侧墙的 1.5 倍宽",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "在画面上，正面墙的宽度约为右侧墙的 1.5 倍；右侧墙更宽，或正面墙超过右侧墙的 2.5 倍不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "墙面都是干净的纯色",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "墙面是均匀的纯色，没有木纹、拼板线或渐变。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "正面墙和山墙",
+            "右侧墙"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "正面墙和山墙是浅黄棕色",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "正面墙和山墙为浅黄棕色。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "正面墙",
+            "山墙"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "右侧墙是同色系、稍深一点的黄棕色",
+          "target": "walls",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧墙与正面墙同色系，略深一点；更浅、完全同色，或深到像另一种颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "walls"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-10",
+      "dimension": "static",
+      "type": "element",
+      "description": "窗",
+      "target": "windows",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "右侧墙和正面墙上各有两扇窗",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧墙和正面墙各有两扇窗。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.1",
+            "7.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧墙",
+            "正面墙"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "都在墙的中上部",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "窗都在墙的中上部；低到墙的下半部不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧墙的两扇",
+            "正面墙的两扇"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "同一面墙上的两扇一样高",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "同一面墙上的两扇窗在墙上的高度相同（随墙的透视一起倾斜）；一高一低不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧墙",
+            "正面墙"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "分别靠近墙的两端",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "同一面墙上的两扇窗分别靠近墙的两端；挤在一起或都在一侧不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧墙",
+            "正面墙"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "四扇一样大",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "四扇窗大小相同（近大远小造成的差别不算）。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "窗高大约是墙高的五分之二",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "窗的高度约为墙高的五分之二；不到四分之一或超过六成不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11",
+            "F4"
+          ],
+          "source_quote": "右侧墙和正面墙上各有两扇窗；近大远小很明显",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "窗贴在墙面上，随墙面的透视一起变形；仍是正对观看者的矩形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右侧墙的两扇",
+            "正面墙的两扇"
+          ],
+          "source_basis": "推断：由“右侧墙和正面墙上各有两扇窗；近大远小很明显”推出，窗在墙上，和墙是同一个透视"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "正对着看接近正方形",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态。",
+          "check": "窗框接近正方形，在画面上略显竖长；明显横长或瘦高（高超过宽的两倍）不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.3"
+          ],
+          "source_basis": "部分推断：由“正对着看接近正方形”推出，斜着看时宽度变窄，所以略显竖长"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "窗框四边一样宽",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "窗的四周都有边框，边框宽度大致相等。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "中间一条竖条和一条横条交叉成十字，把窗平分成四格",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "窗框内有一条竖条和一条横条，在正中交叉成十字，分成大小相同的四格；没有十字，或格数不是四格不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "玻璃是半透明的浅棕黄色，比窗框深",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "玻璃为浅棕黄色，比窗框深；蓝色、白色、黑色，或与窗框分不开不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "窗下沿有一条窗台",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "每扇窗的下沿有一条横向窄条（窗台）。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "比窗框略宽",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "窗台比窗框略宽，两边稍微伸出；与窗框等宽、更窄或宽出很多不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "两头是圆的",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "窗台两端是圆头；方头不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C15",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "玻璃上沿和窗台上沿各有一条细细的深棕色线",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "玻璃的上沿、窗台的上沿各有一条细的深棕色线。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.5",
+            "7.3.6"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "玻璃上沿",
+            "窗台上沿"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C16",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11"
+          ],
+          "source_quote": "十字条、玻璃和窗台从画面左到右由暗变亮",
+          "target": "windows",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "十字窗格、玻璃、窗台从画面左到右都由暗变亮；没有明暗变化或方向相反不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "windows"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.4",
+            "7.3.5",
+            "7.3.6"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "十字窗格",
+            "玻璃",
+            "窗台"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C17",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F11",
+            "F13"
+          ],
+          "source_quote": "窗框、十字条和窗台都是浅米黄色；浅米黄色的边框；浅米黄色的门楣；浅米黄色椭圆把手",
+          "target": "cream_trim",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "以下部件为浅米黄色：窗框、十字窗格（与窗框接近即可）、窗台、门板边框、门把手、门楣。只判已出现的部件。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cream_trim"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.3.3",
+            "7.3.4",
+            "7.3.6",
+            "7.4.4",
+            "7.4.6",
+            "7.4.7"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "窗框",
+            "十字窗格",
+            "窗台",
+            "门板边框",
+            "门把手",
+            "门楣"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-11",
+      "dimension": "static",
+      "type": "element",
+      "description": "门",
+      "target": "door",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "门在正面墙正中、两扇窗之间",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "正面墙的正中、两扇窗之间有一扇门；没有门，或门在右侧墙上、偏向一边不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.1",
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "下端挨着地台",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门洞的下端与地台相接；离地台有一段距离不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "门洞大约有墙高的五分之三",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门洞高度约为墙高的五分之三；不到一半或接近墙顶不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "正面墙宽的五分之一",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门洞宽度约为正面墙宽的五分之一；不到十分之一或超过三分之一不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "门洞靠右的一部分因此空了出来，能看到里面",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门洞靠房子右边（画面左侧）的一部分没有被门板挡住，能看到里面；看不到门洞不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3",
+            "7.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "比墙面深的黄棕色",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "露出的门洞里，上面一段为黄棕色，比外面的墙深。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "下面四成左右是深棕色",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "露出的门洞里，下面一段为深棕色，比上面一段深。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "分界清楚",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门洞里两种颜色之间是清晰的分界线；柔和渐变不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "上面六成左右；下面四成左右",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "分界线在门洞中间略偏下的位置，上段比下段高；下段更高，或下段只剩窄窄一条不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "门板和门洞一样大",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "有一块竖长长方形的门板，大小与门洞相当；没有门板，或明显比门洞大、小不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.4",
+            "7.4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "左、右、上三边有浅米黄色的边框",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门板的左、右、上三边有边框，下边没有。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "门板是纯白色，是整个画面最亮的地方",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门板中间为纯白色，是画面中最亮的部分。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "向外打开了大约 25 度",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门板向门外（朝观看者一侧）打开；关着，或向屋里打开不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "门轴在左边",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门轴在门洞的左边（画面右侧），转出来的是右边；门轴在另一边不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C15",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F12"
+          ],
+          "source_quote": "向外打开了大约 25 度",
+          "target": "door",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门板打开约 25 度，只开一点；几乎看不出打开，或开到一半以上（超过约 50 度）不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C16",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "一个很小的浅米黄色椭圆把手",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门板上有一个很小的椭圆形或圆形把手。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C17",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "门板右边缘的内侧、上下居中的地方",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "把手在门板右边缘（画面左侧）的内侧、上下大致居中；在门轴一侧，或明显靠上、靠下不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C18",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "门板上沿还有一条浅米黄色的门楣",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门板的上沿有一条横向窄条（门楣）。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C19",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "右端是圆头",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门楣的右端（画面左侧）是圆头。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C20",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "下沿有一条细细的深棕色线",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门楣的下沿有一条细的深棕色线。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C21",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F13"
+          ],
+          "source_quote": "跟着门板一起倾斜",
+          "target": "door",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "门楣随门板一起倾斜，与门板上沿平行；仍与墙面平行不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "door"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4.7"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-12",
+      "dimension": "static",
+      "type": "element",
+      "description": "屋顶",
+      "target": "roof",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "屋顶是左右两个斜面",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "主屋有一个左右两个斜面组成的双坡屋顶；没有屋顶、平顶或四坡顶不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.1",
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "屋脊从前往后",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "屋脊为前后方向，三角形的一头朝向正面；屋脊与正面平行不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "坡度相同",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "两个斜面的坡度相同，屋脊在正中；一边陡一边缓，或屋脊偏向一边不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "斜边在画面上大约 35 度",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "屋顶斜边在画面上约 35 度；平缓到不足 20 度或陡到超过 50 度不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "屋檐在四周都伸出墙外",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "前面、后面（画面最左端）和右边（画面左侧）的屋檐都伸出墙外，盖住墙的上边缘；与墙齐平或露出墙顶不满足。左边由 SR-12.C13 判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "前",
+            "后",
+            "右"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "条纹，从屋脊直通屋檐",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧斜面上有从屋脊直通屋檐的条纹，与斜面的斜边平行；没有条纹，或条纹是横向的不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "十条左右",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "条纹约十条；少于六条或多于十六条不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "一样宽的条纹",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "条纹宽度相同（近大远小造成的差别不算）。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "每条都由黄棕色渐变到橄榄绿",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "每条条纹由黄棕色渐变到橄榄绿；只有单一色系的明暗变化，没有橄榄绿不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "渐变到橄榄绿",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "条纹里两种颜色之间是柔和的渐变；硬边的双色相间，没有过渡不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "这一面的前沿和下沿有一条细细的棕色边",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "右侧斜面的前沿和下沿都有一条细的棕色边。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "前沿",
+            "下沿"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "左侧斜面只能看到伸出墙外那一截的底面，是山墙斜边外侧的一条深褐色斜带",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "左侧斜面只露出伸出墙外部分的底面，是山墙斜边外侧（画面右侧）的一条斜带；看不到这条斜带，或看到左侧斜面的顶面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.5",
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "下端超出正面墙在画面上的右边缘",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "这条斜带的下端超出正面墙在画面上的右边缘。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "深褐色斜带",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "这条斜带为深褐色，比右侧斜面深得多。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C15",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14"
+          ],
+          "source_quote": "两侧边缘稍浅",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "这条斜带的两侧边缘比中间浅。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C16",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F14",
+            "F4"
+          ],
+          "source_quote": "屋顶是左右两个斜面，坡度相同，屋脊从前往后；右侧墙朝画面左前方",
+          "target": "roof",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右侧斜面的顶面完整可见，呈平行四边形；缺一块，或画成三角形、梯形不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "roof"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5.3"
+          ],
+          "source_basis": "推断：由“屋顶是左右两个斜面，坡度相同，屋脊从前往后；右侧墙朝画面左前方”推出，右侧斜面朝着我们，前面没有东西挡，顶面完整可见，是平行四边形"
+        }
+      ]
+    },
+    {
+      "id": "SR-13",
+      "dimension": "static",
+      "type": "element",
+      "description": "门廊",
+      "target": "porch",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "门的正上方有一个小雨棚，从正面墙向前伸出",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "门的正上方有一个从正面墙向前伸出的小雨棚；没有雨棚、不在门上方，或只是贴在墙上的平面图形不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.2",
+            "7.6.1",
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "也是双坡的；前端是一个朝向正面的三角形",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚是双坡的，前端是一个朝向正面的三角形；平板或单坡不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.1",
+            "7.6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "屋脊和正面墙垂直",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚的屋脊与正面墙垂直；与正面墙平行不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "雨棚的顶端在山墙的范围里",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚顶端在山墙的范围内，低于主屋顶端；低到山墙以下，或高过主屋屋脊不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "下沿比门高",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚下沿高于门；压住门不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "在画面上略小于正面墙宽的一半",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚前端的宽度在画面上略小于正面墙宽的一半；不到四分之一或超过三分之二不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "前端的三角形是均匀的棕色",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚前端的三角形是均匀的棕色，比后面的山墙深；与山墙同色、分不出来不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "右侧斜面能看到顶面",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "看得到雨棚右侧斜面（画面左侧）的顶面。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "上端是浅黄棕色，往下慢慢变成深棕色",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚右侧斜面从上端的浅黄棕色向下逐渐变成深棕色；没有渐变或方向相反不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F15"
+          ],
+          "source_quote": "没有条纹",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚上没有主屋屋顶那样的条纹。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "左右两边各有一根细长的立柱",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "雨棚下有两根立柱，左右各一；没有立柱或数量不是两根不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.4",
+            "7.6.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "从雨棚下沿一直立到地台上",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "立柱上端接雨棚前端的下沿，下端立在地台顶面；悬空，或立在地台外面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边的立柱",
+            "右边的立柱"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "粗细一样",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "两根立柱粗细相同（近大远小造成的差别不算）；一粗一细不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "下端是小圆角",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态；给 Judge 附对应区域的 3 倍放大截图。",
+          "check": "立柱的下端是小圆角。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边的立柱",
+            "右边的立柱"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C15",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "从上端的深棕色渐变到下端的浅黄棕色",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "立柱从上端的深棕色渐变到下端的浅黄棕色；没有渐变或方向相反不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边的立柱",
+            "右边的立柱"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C16",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "右边的立柱挡住门洞的一部分",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右边的立柱（画面左侧的一根）在门洞前面，挡住门洞的一部分。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C17",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "左边的立柱挡住旁边那扇窗的右边缘",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "左边的立柱（画面右侧的一根）在正面左边那扇窗的前面，挡住窗的右边缘（画面左侧）；完全不碰窗，或挡住大半扇窗不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C18",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "右边那根的下端还被围栏挡住一点",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "右边立柱的下端在围栏后面，被围栏挡住一部分；画在围栏前面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C19",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F16"
+          ],
+          "source_quote": "细长的立柱",
+          "target": "porch",
+          "applies_when": "1280×900 默认状态。",
+          "check": "两根立柱都是细长的柱子；粗成墩子不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "porch"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边的立柱",
+            "右边的立柱"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动交互；本案没有动画和交互，motion_constraints 为空，没有动态条件。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求、同一取值作用在多个成员上时合为一条，只判一次、定一档；取值不同的拆开（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）。成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开。",
+    "consequences": {
+      "1.3 下方是大片空白背景": "木屋靠近顶部（SR-01.C5）、高度约为宽度的一半（SR-01.C8），下方自然是空白。",
+      "3.3 能看到的面": "由朝向和视线高度（SR-03.C1–C3）决定；屋顶底面由 SR-12 判。",
+      "3.4 靠颜色区分朝向": "各个面的颜色已在 SR-04、SR-05、SR-09 分别判。",
+      "4.2 台阶面朝向房子右侧": "缩进在房子右边（SR-04.C4），台阶面必然朝右。",
+      "6.3.1 八根立柱": "各处的立柱都在就是八根；数量不再另判（SR-06.C4–C7）。左后角看不到，不判。",
+      "7.3.5 玻璃半透明": "半透明与直接画成浅棕黄色在画面上分不出来，只判颜色（SR-10.C11）。",
+      "7.4.5 门板上下边缘更陡、右下角伸到墙脚线外": "门向外打开约 25 度（SR-11.C13–C15）必然带来的结果。"
+    }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-27 定（“按建议上限，开始第三步”），在任何模型输出生成前设定。按 input_full 1.2 的组成部分划分：地台与楼梯合为一组，页面与小人合为一组；木屋整体的朝向、透视和配色归入主屋。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与小人",
+        "cap": 1.0,
+        "requirements": [
+          "SR-01",
+          "SR-02"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "地台与楼梯",
+        "cap": 2.0,
+        "requirements": [
+          "SR-04",
+          "SR-05"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "围栏",
+        "cap": 2.5,
+        "requirements": [
+          "SR-06",
+          "SR-07",
+          "SR-08"
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "主屋与整体视角",
+        "cap": 4.5,
+        "requirements": [
+          "SR-03",
+          "SR-09",
+          "SR-10",
+          "SR-11",
+          "SR-12",
+          "SR-13"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "prerequisite": "SR-02.C1",
+        "blocked": [
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-02.C9",
+          "SR-02.C10",
+          "SR-02.C11",
+          "SR-02.C12"
+        ],
+        "when": "确认没有小人"
+      },
+      {
+        "prerequisite": "SR-04.C1",
+        "blocked": [
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-04.C7",
+          "SR-04.C8",
+          "SR-04.C9",
+          "SR-04.C10",
+          "SR-04.C11",
+          "SR-05.C1"
+        ],
+        "when": "确认没有地台；围栏或楼梯仍画出时，其余条件照常判"
+      },
+      {
+        "prerequisite": "SR-04.C4",
+        "blocked": [
+          "SR-04.C5",
+          "SR-04.C6"
+        ],
+        "when": "确认地台正面没有缩进；SR-04.C9、C10 按画出的正面照常判"
+      },
+      {
+        "prerequisite": "SR-05.C1",
+        "blocked": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-06.C7",
+          "SR-08.C3",
+          "SR-08.C5"
+        ],
+        "when": "确认没有楼梯；只是位置不对时照常判"
+      },
+      {
+        "prerequisite": "SR-06.C1",
+        "blocked": [
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-06.C6",
+          "SR-06.C7",
+          "SR-06.C8",
+          "SR-06.C9",
+          "SR-06.C10",
+          "SR-06.C11",
+          "SR-06.C12",
+          "SR-06.C13",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "SR-07.C5",
+          "SR-07.C6",
+          "SR-07.C7",
+          "SR-07.C8",
+          "SR-07.C9",
+          "SR-07.C10",
+          "SR-07.C11",
+          "SR-07.C12",
+          "SR-07.C13",
+          "SR-13.C18"
+        ],
+        "when": "确认完全没有围栏；只有立柱或只有横木时，已有的部分照常判"
+      },
+      {
+        "prerequisite": "SR-08.C1",
+        "blocked": [
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5"
+        ],
+        "when": "确认没有斜扶手；只缺一根时，只阻断与它有关的成员"
+      },
+      {
+        "prerequisite": "SR-09.C1",
+        "blocked": [
+          "SR-09.C2",
+          "SR-09.C3",
+          "SR-09.C4",
+          "SR-09.C5",
+          "SR-09.C6",
+          "SR-09.C7",
+          "SR-09.C8",
+          "SR-10.C1",
+          "SR-10.C2",
+          "SR-10.C3",
+          "SR-10.C4",
+          "SR-10.C5",
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "SR-10.C11",
+          "SR-10.C12",
+          "SR-10.C13",
+          "SR-10.C14",
+          "SR-10.C15",
+          "SR-10.C16",
+          "SR-10.C17",
+          "SR-11.C1",
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-11.C6",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9",
+          "SR-11.C10",
+          "SR-11.C11",
+          "SR-11.C12",
+          "SR-11.C13",
+          "SR-11.C14",
+          "SR-11.C15",
+          "SR-11.C16",
+          "SR-11.C17",
+          "SR-11.C18",
+          "SR-11.C19",
+          "SR-11.C20",
+          "SR-11.C21"
+        ],
+        "when": "确认没有墙体"
+      },
+      {
+        "prerequisite": "SR-09.C2",
+        "blocked": [
+          "SR-09.C3",
+          "SR-09.C4"
+        ],
+        "when": "确认没有山墙"
+      },
+      {
+        "prerequisite": "SR-10.C1",
+        "blocked": [
+          "SR-10.C2",
+          "SR-10.C3",
+          "SR-10.C4",
+          "SR-10.C5",
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "SR-10.C11",
+          "SR-10.C12",
+          "SR-10.C13",
+          "SR-10.C14",
+          "SR-10.C15",
+          "SR-10.C16",
+          "SR-13.C17"
+        ],
+        "when": "确认完全没有窗；只是数量不对时照常判已有的窗"
+      },
+      {
+        "prerequisite": "SR-10.C12",
+        "blocked": [
+          "SR-10.C13",
+          "SR-10.C14"
+        ],
+        "when": "确认没有窗台"
+      },
+      {
+        "prerequisite": "SR-11.C1",
+        "blocked": [
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-11.C6",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9",
+          "SR-11.C10",
+          "SR-11.C11",
+          "SR-11.C12",
+          "SR-11.C13",
+          "SR-11.C14",
+          "SR-11.C15",
+          "SR-11.C16",
+          "SR-11.C17",
+          "SR-11.C18",
+          "SR-11.C19",
+          "SR-11.C20",
+          "SR-11.C21",
+          "SR-13.C16"
+        ],
+        "when": "确认没有门；只是位置不对时照常判"
+      },
+      {
+        "prerequisite": "SR-11.C5",
+        "blocked": [
+          "SR-11.C6",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9"
+        ],
+        "when": "确认看不到门洞"
+      },
+      {
+        "prerequisite": "SR-11.C8",
+        "blocked": [
+          "SR-11.C9"
+        ],
+        "when": "确认门洞里只有一种颜色，没有分界；柔和渐变时 SR-11.C9 照常判"
+      },
+      {
+        "prerequisite": "SR-11.C10",
+        "blocked": [
+          "SR-11.C11",
+          "SR-11.C12",
+          "SR-11.C13",
+          "SR-11.C14",
+          "SR-11.C15",
+          "SR-11.C16",
+          "SR-11.C17",
+          "SR-11.C18",
+          "SR-11.C19",
+          "SR-11.C20",
+          "SR-11.C21"
+        ],
+        "when": "确认没有门板"
+      },
+      {
+        "prerequisite": "SR-11.C13",
+        "blocked": [
+          "SR-11.C14",
+          "SR-11.C15"
+        ],
+        "when": "确认门关着；向屋里打开时照常判"
+      },
+      {
+        "prerequisite": "SR-11.C16",
+        "blocked": [
+          "SR-11.C17"
+        ],
+        "when": "确认没有把手"
+      },
+      {
+        "prerequisite": "SR-11.C18",
+        "blocked": [
+          "SR-11.C19",
+          "SR-11.C20",
+          "SR-11.C21"
+        ],
+        "when": "确认没有门楣"
+      },
+      {
+        "prerequisite": "SR-12.C1",
+        "blocked": [
+          "SR-12.C2",
+          "SR-12.C3",
+          "SR-12.C4",
+          "SR-12.C5",
+          "SR-12.C6",
+          "SR-12.C7",
+          "SR-12.C8",
+          "SR-12.C9",
+          "SR-12.C10",
+          "SR-12.C11",
+          "SR-12.C12",
+          "SR-12.C13",
+          "SR-12.C14",
+          "SR-12.C15",
+          "SR-12.C16"
+        ],
+        "when": "确认没有屋顶"
+      },
+      {
+        "prerequisite": "SR-12.C6",
+        "blocked": [
+          "SR-12.C7",
+          "SR-12.C8",
+          "SR-12.C9",
+          "SR-12.C10"
+        ],
+        "when": "确认右侧斜面没有条纹；条纹方向不对时照常判"
+      },
+      {
+        "prerequisite": "SR-12.C12",
+        "blocked": [
+          "SR-12.C13",
+          "SR-12.C14",
+          "SR-12.C15"
+        ],
+        "when": "确认看不到左侧屋檐的底面"
+      },
+      {
+        "prerequisite": "SR-13.C1",
+        "blocked": [
+          "SR-13.C2",
+          "SR-13.C3",
+          "SR-13.C4",
+          "SR-13.C5",
+          "SR-13.C6",
+          "SR-13.C7",
+          "SR-13.C8",
+          "SR-13.C9",
+          "SR-13.C10"
+        ],
+        "when": "确认没有雨棚；立柱仍在时照常判"
+      },
+      {
+        "prerequisite": "SR-13.C8",
+        "blocked": [
+          "SR-13.C9"
+        ],
+        "when": "确认看不到雨棚斜面"
+      },
+      {
+        "prerequisite": "SR-13.C11",
+        "blocked": [
+          "SR-13.C12",
+          "SR-13.C13",
+          "SR-13.C14",
+          "SR-13.C15",
+          "SR-13.C16",
+          "SR-13.C17",
+          "SR-13.C18",
+          "SR-13.C19"
+        ],
+        "when": "确认没有门廊立柱；只缺一根时，只阻断与它有关的成员"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "左右画反": "只由 SR-03.C1 判。",
+      "小人挡住扶手": "只由 SR-02.C3 判，围栏模块不再设条件。",
+      "立柱数量": "只由各处立柱的存在条件（SR-06.C4–C7）判。",
+      "窗和门的浅米黄色": "只由 SR-10.C17 判，其他条件只看有无、形状和位置。",
+      "亮边": "地台和楼梯的由 SR-04.C11 判，横木和扶手的由 SR-07.C11 判。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C4",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C5",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C6",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C7",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C8",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C9",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C10",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C7",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C8",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C9",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C10",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C11",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C12",
+        "target": "person",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C8",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C9",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C10",
+        "target": "house",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C7",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C8",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C9",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C10",
+        "target": "deck",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C11",
+        "target": "deck_and_stairs_edges",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C8",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C9",
+        "target": "stairs",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "fence",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "fence",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "fence",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C6",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C7",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C8",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C9",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C10",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C11",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C12",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C13",
+        "target": "fence_posts",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C4",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C5",
+        "target": "rails_and_handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C6",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C7",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C8",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C9",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C10",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C11",
+        "target": "rails_and_handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C12",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C13",
+        "target": "fence_rails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "handrails",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C1",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C2",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C3",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C4",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C5",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C6",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C7",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C8",
+        "target": "walls",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C1",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C2",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C3",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C4",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C5",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C6",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C7",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C8",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C9",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C10",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C11",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C12",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C13",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C14",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C15",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C16",
+        "target": "windows",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C17",
+        "target": "cream_trim",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C1",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C2",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C3",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C4",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C5",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C6",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C7",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C8",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C9",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C10",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C11",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C12",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C13",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C14",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C15",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C16",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C17",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C18",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C19",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C20",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C21",
+        "target": "door",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C1",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C2",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C3",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C4",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C5",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C6",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C7",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C8",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C9",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C10",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C11",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C12",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C13",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C14",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C15",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-12.C16",
+        "target": "roof",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C1",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C2",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C3",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C4",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C5",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C6",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C7",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C8",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C9",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C10",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C11",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C12",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C13",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C14",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C15",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C16",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C17",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C18",
+        "target": "porch",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-13.C19",
+        "target": "porch",
+        "state": "default"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-27",
+    "checked": [
+      "source quotes are literal substrings of the final input.json paragraphs",
+      "step-4 consistency review against GT renders (user: 按方案修改)",
+      "every input_full item is referenced by at least one condition",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "independent review",
+      "GT self-test",
+      "Judge run",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 164,
+    "dynamic": 0,
+    "total": 164
+  }
+}
