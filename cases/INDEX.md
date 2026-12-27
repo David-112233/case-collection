@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 189，consistency_review 1，frozen 8，reported 19
+阶段分布：gt_ready 188，full_draft 1，consistency_review 1，frozen 8，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | gt_ready | duet | 2026-12-27 | pending | 用户 2026-12-27 原话：一轮一轮收集，每轮10个，筛选出来就直接处理后入库。GT 已做好，待用户查看 |
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
-| [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，来源瑕疵改法已列，待用户审核 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | gt_ready | duet | 2026-12-27 | pending | 第二轮 C066–C075，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
