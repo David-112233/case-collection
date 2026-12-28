@@ -37,7 +37,7 @@
 | [case-264-T1](case-264-T1/) | T1 | [Enrichr-Dev__yyMGqWe](https://codepen.io/Enrichr-Dev/pen/yyMGqWe) | 品牌页、镂空纸层 | consistency_review | duet | 2026-12-28 | pending | 第四步已按用户“都按清单改”修改（规则 5 条，来源换到 input.json），待用户冻结；冻结前还缺一次浏览器截图核对 |
 | [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | frozen | duet | 2026-12-28 | pending | 用户冻结 GT、input.json 和规则；下一步评测准备与 GT 自检，停在生成之前 |
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | frozen | duet | 2026-12-28 | pending | 用户冻结（“冻结，做到 GT 自检停”）；评测做到 GT 自检停，生成等用户有额度 |
-| [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | consistency_review | duet | 2026-12-28 | pending | 第四步问题清单已写（input 1 处、规则删 1 条改 23 条），待用户确认后再改；模块上限 0.5/4.5/5 / 用户通过 input_draft：通过，开始第四步 |
+| [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | consistency_review | duet | 2026-12-28 | pending | 第四步已按用户“都按清单改”修改（input 1 处，规则删 1 条改 23 条，现 114 条，来源换到 input.json），待用户冻结 |
 | [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | frozen | duet | 2026-12-28 | pending | 用户冻结（2026-12-28 原话：冻结，做到 GT 自检停）；评测做到 GT 自检停，生成等用户有额度 |
 | [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | frozen | duet | 2026-12-28 | pending | 用户冻结 GT、input.json 和规则；接着做评测准备和 GT 自检，停在生成之前 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | consistency_review | duet | 2026-12-28 | pending | 第四步已按清单改完（用户：都按清单改），规则 104 条，待用户冻结 |
