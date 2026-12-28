@@ -319,7 +319,7 @@ for x in prerequisites:
     assert x['prerequisite'] in EV and all(b in EV for b in x['blocked']), x
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
-MODULES = [  # proposed caps, waiting for the user
+MODULES = [  # caps set by the user, 2026-12-28
     {'id': 'M1', 'name': '页面背景', 'cap': 0.5, 'requirements': ['SR-01']},
     {'id': 'M2', 'name': '配料开关', 'cap': 2.0, 'requirements': ['SR-02', 'SR-03', 'SR-04', 'DR-01', 'DR-02']},
     {'id': 'M3', 'name': '卡片和汉堡', 'cap': 7.5,
@@ -379,7 +379,7 @@ rules = {
         'consequences': NOT_SEPARATE,
     },
     'score_modules': {
-        'status': '建议值，待用户定。',
+        'status': '用户 2026-12-28 定：“通过，按建议分值，开始第三步”（建议值 0.5 / 2 / 7.5）。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
