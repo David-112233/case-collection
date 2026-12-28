@@ -39,7 +39,7 @@
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | frozen | duet | 2026-12-28 | pending | 评测准备代码已写好；需开浏览器的步骤未跑，等用户定截图办法；未调接口 |
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | frozen | duet | 2026-12-28 | pending | 用户冻结 input、GT、规则（114 条，0.5/4.5/5）；接着做评测准备和 GT 自检，停在生成之前 |
 | [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | frozen | duet | 2026-12-28 | pending | 用户冻结（2026-12-28 原话：冻结，做到 GT 自检停）；评测做到 GT 自检停，生成等用户有额度 |
-| [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | frozen | duet | 2026-12-28 | pending | 用户冻结 GT、input.json 和规则；接着做评测准备和 GT 自检，停在生成之前 |
+| [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | frozen | duet | 2026-12-28 | pending | 用户“冻结，做到 GT 自检停”：评测准备、发布包和 GT 自检完成，101 条全过、门禁全过、未调接口；停在生成之前，等用户有额度 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | frozen | duet | 2026-12-28 | pending | 用户冻结；评测做到 GT 自检停，生成等用户有额度 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | frozen | duet | 2026-12-28 | pending | GT、input.json、规则（49 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | frozen | duet | 2026-12-28 | pending | 用户 2026-12-28 原话：冻结，做到 GT 自检停。GT、input.json、规则（219 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |

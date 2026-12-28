@@ -1,0 +1,4105 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-269",
+  "tier": "T1",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-28",
+    "by": "user",
+    "user_words": "冻结，做到 GT 自检停",
+    "before_outputs": true,
+    "ground_truth_sha256": "9453e7e1c2636b5667969581b94fffcc6f8ae1d6397096e84192587a0828b699",
+    "note": "用户 2026-12-28 确认冻结 GT、input.json、规则和模块上限；冻结时还没有任何模型输出。生成模型输出之前，GT 自检若发现规则有错可以改并记录（用户 2026-12-27，AGENTS.md 4.5）；生成之后不再改。评测做到 GT 自检停。"
+  },
+  "input_sha256": "0561507dd71b80c611157f91d245c80bb590a2fc6600fcfd1be4120542f3643a",
+  "input_source": {
+    "path": "input.json",
+    "status": "final_input",
+    "note": "条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-28“都按清单改”），来源改为最终 input.json 的段落（F1–F10）。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 不作要求来源；第四步已用于核对。",
+    "model_outputs": "尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "xwide": {
+        "width": 1920,
+        "height": 1080
+      },
+      "narrow": {
+        "width": 375,
+        "height": 667
+      },
+      "note": "1920×1080 和 375×667 只用于居中、大小不变和不滚动；其余在 1280×900 核对。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "插画只有约 300 像素见方，窗户、饰带和浪尖都很小，给 Judge 附整幅插画和船的 4 倍放大截图。",
+    "resources": "不需要外部资源。环境或采证失败记 UNRESOLVED。",
+    "known_artifacts": "远层的浪尖放大后是一小段平顶（约 2 像素），驾驶室窗的左上角比船舱斜边伸出约 1 像素。都不作要求，也不因此判不满足。"
+  },
+  "measure_policy": {
+    "left_right": "船头朝页面左侧；“前”指船头方向，“后”指船尾方向。海浪的远层在最上面，近层在最下面。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；条件里只用大致说法排除明显不符。",
+    "program_first": "尺寸、位置、角度、颜色、滚动和画面对比由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "drawing": "用元素、内嵌 SVG 或画布绘制都可以，只看画面。",
+    "members": "同一要求作用在几层浪、两根烟囱或几个视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面与画面：底色、位置、大小、形状、画法",
+      "target": "picture",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "白色的页面",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "插画以外的页面为白色；灰色、蓝色或其他颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面上只有一幅小小的正方形插画",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "页面上没有明显多余的内容，如标题、说明文字、按钮、灯塔、小岛或第二幅画；天空里多画的东西由 SR-02.C5 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "推断：页面上只有这幅插画，画里的东西也都列全了；从宽判，只判明显多余的内容"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "正方形插画",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "插画的画面为正方形；明显的长方形、圆形，或海天铺满整个页面不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "四个角是圆角，圆角半径大约是边长的十分之一",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "画面的四个角都是圆角，大小适中；直角、只有几个角是圆的，或圆得接近圆形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "天空和海水都铺满到边，超出圆角的部分裁掉",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "天空和海水一直铺到画面的边缘；画面里露出空白边，或海浪、船伸到画面的左右两边外面不满足。只是某一层浪没铺到边的，由 SR-03.C3 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "外面没有边框和投影",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "画面四周没有边框，也没有投影。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "插画左右居中",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 的默认状态；滚动用真实的鼠标滚轮和键盘（End、方向键）试，不用脚本滚动。",
+          "check": "画面在页面左右居中；明显偏向一边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "紧靠页面顶部，上面只留一条很窄的缝",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "画面靠在页面顶部，上面只留很窄的一条空隙；画面在页面的上下正中，或上面空出一大块不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "页面变宽或变窄，插画的大小都不变",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 的默认状态，对比插画的尺寸。",
+          "check": "1920×1080 和 375×667 下画面的大小与 1280×900 时相同；跟着页面变大或变小不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1920×1080",
+            "375×667"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "边长大约是页面高度的三分之一",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "1280×900 下画面较小，边长约为页面高度的三分之一；占到页面高度的一半以上，或小得像图标不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "不出现滚动条",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 的默认状态；滚动用真实的鼠标滚轮和键盘（End、方向键）试，不用脚本滚动。",
+          "check": "三个视口下都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "其他每个色块都是干净的纯色",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "海浪和船的每个色块都是一块平的颜色，没有渐变、高光、阴影和纹理。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "海浪",
+            "船"
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "没有描边",
+          "target": "picture",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "海浪和船都没有勾出轮廓线。船身、窗户本来就是黑色，不算描边。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "picture"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "region",
+      "description": "天空",
+      "target": "sky",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "蓝天；；天空上深下浅",
+          "target": "sky",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "天空为蓝色的渐变，上面深、下面浅；单一颜色，或上浅下深不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "sky"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "均匀的中蓝色",
+          "target": "sky",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "天空的上部为中等明度的蓝色；藏青、紫色、浅天蓝或其他色系不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "sky"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "上面大约一半是均匀的中蓝色，往下才慢慢变浅",
+          "target": "sky",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "天空上面约一半颜色基本不变，下面一半才逐渐变浅；从顶边就开始均匀变浅，或只在贴近海面处才变不满足。没有渐变的已由 SR-02.C1 判，本条不重复扣。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "sky"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "到海面附近是浅天蓝色",
+          "target": "sky",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "海面附近的天空为浅天蓝色；接近白色、橙色、粉色不满足。没有渐变的已由 SR-02.C1 判，本条不重复扣。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "sky"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "空荡荡的蓝天，没有云和太阳",
+          "target": "sky",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "天空里没有云、太阳、海鸟等多余的东西。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "sky"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "三层海浪：层数、前后、位置、颜色、浪形",
+      "target": "waves",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "海浪由远到近分三层",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "海浪分三层，看得出三种颜色的浪；只有一两层，或多于三层不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "近的压在远的前面",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "靠下的一层压在靠上的一层前面，浪尖盖住后面的一层；前后颠倒，或几层半透明地透在一起不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "每一层都从插画的最左边铺到最右边",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "三层浪都从画面的左边铺到右边；有一层只在一侧，或到不了边不满足。远层被船挡住的一段不判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "远层",
+            "中层",
+            "近层"
+          ],
+          "input_full_refs": [
+            "3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "浪峰在插画从上往下大约五分之三的地方",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "远层的浪尖约在画面从上往下的五分之三处，上面都是天空；在画面正中以上，或低到画面高度的四分之三以下不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2",
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "浪峰只比远层低一点",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "中层的浪尖比远层的略低，两层挨得很近，中间露出一条远层；一样高或更高不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "浪峰在插画从上往下大约十分之七的地方",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "近层的浪尖约在画面从上往下的十分之七处；高到画面正中，或只剩底边窄窄一条不满足。盖到船身上由 SR-05.C9 判。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "远层：偏紫的亮蓝色",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "远层的浪为偏紫的亮蓝色；与天空同色、天蓝、绿色或藏青不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "中层：深蓝色",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "中层的浪为深蓝色，看得出是蓝的；浅蓝、天蓝、绿色或接近黑色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "近层：接近黑色的藏青色",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近层的浪为很深的藏青色；中等明度的蓝色、绿色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "下凹圆弧；；浪谷是圆的，两个浪谷之间是朝上的尖浪峰",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "每层的上边缘都是下凹的圆弧，浪谷圆润，相邻两段在顶上接成朝上的尖峰；圆顶向上的波浪、起伏平滑的正弦线，或三角形锯齿不满足。浪峰顶端有极小的平头不算。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "远层",
+            "中层",
+            "近层"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "一排同样大小的下凹圆弧",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "同一层的圆弧一样宽；宽窄不一不满足。被船挡住和被画面边缘切断的圆弧不判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "远层",
+            "中层",
+            "近层"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "同一层的浪峰一样高",
+          "target": "waves",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "同一层的浪峰在一条水平线上；高低起伏不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "waves"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "远层",
+            "中层",
+            "近层"
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "各层浪的大小",
+      "target": "wave_sizes",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "每段圆弧大约有插画的十分之一宽",
+          "target": "wave_sizes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "远层的每个圆弧约为画面宽度的十分之一；宽到五分之一，或细碎得像锯齿不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "wave_sizes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "每段圆弧大约有插画的五分之一宽",
+          "target": "wave_sizes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "中层的每个圆弧约为画面宽度的五分之一；窄到十分之一，或宽到三分之一以上不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "wave_sizes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "每段圆弧大约有插画的五分之二宽",
+          "target": "wave_sizes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近层的每个圆弧约为画面宽度的五分之二；窄到四分之一以下，或整个画面只有一个大弧不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "wave_sizes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "插画的中间是一个完整的浪谷，左右两边的浪谷被插画边缘切断",
+          "target": "wave_sizes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近层在画面中间是一个完整的浪谷，两个浪峰分在左右；画面中间是浪峰不满足。近层圆弧太窄、浪峰多于两个的，已由上一条判，本条不重复扣。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "wave_sizes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "弧形比前两层扁",
+          "target": "wave_sizes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近层的圆弧比远层和中层更扁、更平缓；一样弯，或近层反而更弯不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "wave_sizes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "浪谷以下全是这个藏青色，一直铺到底边",
+          "target": "wave_sizes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近层的浪谷以下是一整片近层的颜色，一直铺到画面底边；露出别的颜色、空白或又一层浪不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "wave_sizes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.8"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "轮船整体：位置、大小、朝向、与海浪的前后关系",
+      "target": "ship",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "一艘轮船",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "画面里有一艘轮船，一眼能认出是船；没有船，或不止一艘不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "船在插画里左右大致居中",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "船在画面的左右居中，两边都留有一段海面；贴着一侧，或被画面边缘切断不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "船长大约是插画宽度的十分之七",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "船长约为画面宽度的十分之七；不到一半，或几乎顶到两边不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "露出水面的部分连烟囱一起，高度大约是插画的十分之三",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "船露出水面的部分（到烟囱顶）约为画面高度的十分之三；矮到五分之一以下，或高到一半不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "画的是正侧面",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船是正侧面，只看到一个侧面；画出甲板顶面或带透视的斜侧面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "船头朝页面左边",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态。",
+          "check": "船头朝左；朝右不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "远层的浪在船后面，只在船头和船尾两侧露出来",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "远层的浪在船的后面，被船挡住；远层的浪画在船身前面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "中层的浪在船前面，盖住船底",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "中层的浪在船的前面，盖住船身的底部；船浮在浪的上面、船底全部露出，或浪都在船后面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "近层的浪更低，碰不到船",
+          "target": "ship",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "近层的浪尖低于露出的船底，中间隔着中层的浪；近层的浪也盖到船身上不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ship"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "两根烟囱",
+      "target": "stacks",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6",
+            "F7"
+          ],
+          "source_quote": "两根烟囱",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船上有两根烟囱；没有烟囱，或数量不是两根不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "并排立在船舱顶上",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱立在白色船舱的顶上，底部贴着舱顶；悬空，或立在黑色船身上不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "大致在舱顶的中间、稍微偏向船尾",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "两根烟囱在舱顶的中间一带；挤在舱顶最前端或最后端，或分立在两头不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "中间只隔一条窄缝，大约是一根烟囱宽度的四分之一",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "两根烟囱挨得很近，中间只有一条窄缝；隔开一根烟囱那么宽，或连在一起不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "两根一模一样",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "两根烟囱的高度、粗细和样子相同；一高一低，或样子不同不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "高大约是宽的 1.5 倍",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱较粗短，高约为宽的 1.5 倍；细长的管子，或宽比高大不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "比船舱还高",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱的高度大于白色船舱的高度；比船舱矮不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "顶边仍然水平，两侧互相平行",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱的轮廓是四边形，顶边水平、两侧平行；上细下粗、顶端是圆口或斜切不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "整根往船尾方向倾斜",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱向船尾一侧倾斜；直立，或倒向船头不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "倾斜大约 12 度",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱只是稍微倾斜；斜得像要倒下不满足。直立或方向相反的已由上一条判，本条不重复扣。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "烟囱顶上大约五分之二是鲜红色",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱的顶部为鲜红色；没有红色，或是橙色、粉色、暗红不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "下面是黑色",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "烟囱红色以下的部分为黑色；其他颜色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "大约五分之二是鲜红色",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "红色占烟囱高度的将近一半；只有顶端一条细边，或占了大半根不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "分界线是水平的",
+          "target": "stacks",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "红色与黑色的分界线是水平的；随烟囱斜着，或是弧线不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stacks"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "靠船头一根",
+            "靠船尾一根"
+          ],
+          "input_full_refs": [
+            "5.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "element",
+      "description": "白色船舱",
+      "target": "cabin",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "从上到下是两根烟囱、一层白色船舱和一条黑色船身",
+          "target": "cabin",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "黑色船身的上面有一层船舱，紧贴船身；没有船舱、分成好几层，或悬在船身上方不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cabin"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.1",
+            "4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "白色船舱",
+          "target": "cabin",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱为白色；灰色、黄色或其他颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cabin"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "大约有船长的五分之三",
+          "target": "cabin",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱的长度约为船长的五分之三；不到五分之二，或几乎与船一样长不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cabin"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "后面留出一段没有船舱的船身，大约是船长的五分之一",
+          "target": "cabin",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱后面留出一段没有船舱的船身，约为船长的五分之一；船舱一直顶到船尾，或后面空出一大半不满足。船舱太长造成的已由上一条（SR-07.C3）判，本条不重复扣。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cabin"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "上窄下宽的梯形",
+          "target": "cabin",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱是上窄下宽的梯形；长方形、圆弧顶，或上宽下窄不满足。前下角被船头挡住不算。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cabin"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "前后两侧斜得一样多",
+          "target": "cabin",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱前后两侧倾斜的程度相同；一侧直立一侧倾斜，或明显一缓一陡不满足。不是梯形的已由上一条判，本条不重复扣。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "cabin"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "element",
+      "description": "圆形舷窗",
+      "target": "portholes",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "三个黑色的实心圆形舷窗",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱上有三个舷窗；没有舷窗，或数量不是三个不满足。驾驶室窗不算在内。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "船舱的中段有三个",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "三个舷窗在船舱的中段；挤在最前端或最后端不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "排成水平的一行",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "三个舷窗排成水平的一行；高低错开不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "在舱高的正中间",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "舷窗在船舱高度的中间；贴着舱顶或舱底不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "三个一样大",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "三个舷窗一样大。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "直径大约是舱高的三分之一",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "舷窗的直径约为船舱高度的三分之一；小得像一个点，或几乎顶满船舱不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "彼此隔开差不多一个舷窗的距离",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "三个舷窗的间隔基本相等；一宽一窄不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "推断：两处都隔开同样的距离，间隔就相等"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "彼此隔开差不多一个舷窗的距离",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "舷窗之间的空隙约为一个舷窗的直径；挨在一起，或隔得很开、铺满整个船舱不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "圆形舷窗",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "舷窗都是圆形；方形或长圆形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "黑色的实心",
+          "target": "portholes",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "舷窗是实心的黑色；空心圆环，或蓝色、黄色等其他颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "portholes"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-09",
+      "dimension": "static",
+      "type": "element",
+      "description": "驾驶室窗",
+      "target": "bridge_window",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "船舱最前面的上半部分还有一个黑色的驾驶室窗",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱靠船头的一端有一个驾驶室窗；没有，或在船尾一端不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "最前面的上半部分",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "驾驶室窗在船舱的上半部分；在下半部分不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "前端贴着船舱前面的斜边",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "驾驶室窗的前端贴着船舱的前侧斜边，看上去开在船舱的最前面；与斜边之间隔着一段白色不满足。稍微伸出斜边一点可以。窗不在船头一端的已由 SR-09.C1 判，本条不重复扣。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "横着的细长条；；长大约是高的 3 倍",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "驾驶室窗是横向的细长条，长约为高的 3 倍；圆形、方块或竖长条不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "高大约是舱高的四分之一",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "驾驶室窗的高度约为船舱高度的四分之一；细成一条线，或占了船舱一半高不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "两端也顺着这条斜边的方向倾斜",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "驾驶室窗的两端是斜的，上端偏向船尾，与船舱前侧斜边同向；两端竖直，或斜向相反不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "黑色的驾驶室窗",
+          "target": "bridge_window",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "驾驶室窗为黑色；其他颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bridge_window"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "6.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-10",
+      "dimension": "static",
+      "type": "element",
+      "description": "船身的轮廓",
+      "target": "hull",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "从船头一直贯穿到船尾",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船舱下面是一条船身，从船头一直贯穿到船尾；没有船身，或断成几截不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "黑色船身",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "除红色饰带外，船身为黑色；蓝色、棕色、灰色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "最前端是一个尖角，前缘从这里向后下方斜着收进水里",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船头的最前端是上面的一个尖角，前缘从这里向后下方斜着收进水里；船头是竖直的、圆的，或下面比上面更靠前不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "大约 45 度",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船头前缘的斜度约为 45 度；陡得接近竖直，或平缓得接近水平不满足。前缘不是斜的已由上一条判，本条不重复扣。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "船尾的边缘是竖直的",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船尾的边缘是竖直的；斜的或圆弧形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "靠船头的一段比后面高出一截",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船身靠船头的一段比后面高出一截；整条船身一样高，或后面更高不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "大约有船长的十分之三",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "高出的一段约为船长的十分之三；只有船头一小点，或超过船长的一半不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "前后两段的顶边都是水平的",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船头高出的一段和后段的顶边都是水平的；弯曲或向一头翘起不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "船头一段",
+            "后段"
+          ],
+          "input_full_refs": [
+            "7.2",
+            "7.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "后端用一小段斜线降到后面的高度",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "高出的一段在后端用一小段斜线降下来；是竖直的台阶，或从船头一路缓缓降到船尾不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F9"
+          ],
+          "source_quote": "挡住船舱前下方的一角",
+          "target": "hull",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "高出的一段挡住白色船舱前下方的一角；船舱完整地露在前面，或两者完全错开不满足。没有高出一段的已由 SR-10.C6 判，本条不重复扣。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hull"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-11",
+      "dimension": "static",
+      "type": "element",
+      "description": "船身上的红色饰带",
+      "target": "stripe",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "一条红色饰带；；从船头前缘一直到船尾",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "船身上有一条饰带，从船头前缘一直到船尾；没有饰带、有好几条，或只有半截不满足。被浪尖隔断不算断开。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "饰带的下边缘是一条水平线",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带是水平的，前后两段的下边缘在同一条水平线上；倾斜、弯曲，或下边缘有台阶不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5",
+            "7.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7",
+            "F10"
+          ],
+          "source_quote": "鲜红色；；和烟囱顶上的红色一样",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带为鲜红色，与烟囱顶部的红色相同；橙色、暗红、白色或其他颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "船头的一段比较粗，大约是后面的 2 倍",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带在船头一段明显比后段粗，约为 2 倍；前后一样粗，或后段更粗不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "变细的地方上边缘用一小段斜线降下来，和船头那段顶边的斜线方向一致",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带由粗变细的地方，上边缘是一小段斜线，从前上斜到后下；是竖直的台阶，或整条慢慢变细不满足。前后一样粗的已由上一条判，本条不重复扣。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "饰带上面的黑色船身比饰带宽",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带上面留有一段黑色船身，比饰带宽；饰带贴着船身的上边缘，或上面只剩一条细黑边不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "下面还有黑色的船底，只在中层的三个浪谷里露出弧形的一块",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带下面还有黑色的船底，在浪谷里露出弧形的一块；浪谷里只看到红色，或看不到船底不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.7",
+            "7.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "中层有三个浪峰向上伸到饰带上",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "中层的浪峰向上伸到饰带上，把它隔断；浪尖都在饰带下面，或把饰带整条盖住不满足。浪都在船后面的已由 SR-05.C8 判，本条不重复扣。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.7"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F10"
+          ],
+          "source_quote": "把它隔成四段",
+          "target": "stripe",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 4 倍放大截图（device_scale_factor 4）。",
+          "check": "饰带被三个浪峰隔成四段；段数明显不对不满足。中层圆弧宽度不对（SR-04.C2）、浪都在船后面（SR-05.C8）或浪尖没有伸到饰带（SR-11.C8）造成的，本条不重复扣。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "stripe"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "7.7"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。motion_constraints 为空，没有动态条件。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求、同一取值作用在多个成员上时合为一条，只判一次、定一档；取值不同的拆开（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）。成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开。",
+    "consequences": {
+      "1.4 375 宽的屏幕上约占五分之四": "由大小不变（SR-01.C9）带来",
+      "2.1 天空约占画面高度的五分之三": "天空的下沿就是远层的浪，与远层的位置（SR-03.C4）是同一件事",
+      "3.3 “越近越深”": "由三层各自的颜色（SR-03.C7 至 C9）带来",
+      "3.6、3.7 “是远层的 2 倍”“是中层的 2 倍”，中层五个浪峰": "由各层圆弧的宽度（SR-04）带来",
+      "4.4 从上到下为烟囱、船舱、船身": "由烟囱立在舱顶（SR-06.C2）、船舱在船身上面（SR-07.C1）带来",
+      "7.3 后段连着船舱底边、延伸到船尾": "由船舱在船身上面（SR-07.C1）和船身贯穿整个船长（SR-10.C1）带来",
+      "7.7 三个浪谷": "由中层圆弧的宽度（SR-04.C2）和饰带被隔成四段（SR-11.C9）带来"
+    }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-28 定：“通过，按建议分值”。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面与天空",
+        "cap": 1.0,
+        "requirements": [
+          "SR-01",
+          "SR-02"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "海浪",
+        "cap": 3.0,
+        "requirements": [
+          "SR-03",
+          "SR-04"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "轮船",
+        "cap": 6.0,
+        "requirements": [
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "SR-09",
+          "SR-10",
+          "SR-11"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "prerequisite": "SR-05.C1",
+        "blocked": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-06.C6",
+          "SR-06.C7",
+          "SR-06.C8",
+          "SR-06.C9",
+          "SR-06.C10",
+          "SR-06.C11",
+          "SR-06.C12",
+          "SR-06.C13",
+          "SR-06.C14",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "SR-07.C5",
+          "SR-07.C6",
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "SR-08.C9",
+          "SR-08.C10",
+          "SR-09.C1",
+          "SR-09.C2",
+          "SR-09.C3",
+          "SR-09.C4",
+          "SR-09.C5",
+          "SR-09.C6",
+          "SR-09.C7",
+          "SR-10.C1",
+          "SR-10.C2",
+          "SR-10.C3",
+          "SR-10.C4",
+          "SR-10.C5",
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "SR-11.C1",
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-11.C6",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9"
+        ],
+        "when": "确认没有船；只是画得不像时，能对应上的部位照常判"
+      },
+      {
+        "prerequisite": "SR-03.C1",
+        "blocked": [
+          "SR-03.C2",
+          "SR-03.C5",
+          "SR-03.C6",
+          "SR-03.C8",
+          "SR-03.C9",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9"
+        ],
+        "when": "确认缺少某一层浪；只阻断缺少的那一层对应的条件，多出一层时照常判"
+      },
+      {
+        "prerequisite": "SR-06.C1",
+        "blocked": [
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-06.C6",
+          "SR-06.C7",
+          "SR-06.C8",
+          "SR-06.C9",
+          "SR-06.C10",
+          "SR-06.C11",
+          "SR-06.C12",
+          "SR-06.C13",
+          "SR-06.C14"
+        ],
+        "when": "确认没有烟囱；只缺一根时只阻断缺少的那一根，两根之间的比较和间距也算阻断"
+      },
+      {
+        "prerequisite": "SR-07.C1",
+        "blocked": [
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "SR-07.C5",
+          "SR-07.C6",
+          "SR-10.C10",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C7",
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "SR-08.C9",
+          "SR-08.C10",
+          "SR-09.C1",
+          "SR-09.C2",
+          "SR-09.C3",
+          "SR-09.C4",
+          "SR-09.C5",
+          "SR-09.C6",
+          "SR-09.C7"
+        ],
+        "when": "确认没有船舱；船舱分成好几层时按最下面一层照常判"
+      },
+      {
+        "prerequisite": "SR-08.C1",
+        "blocked": [
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "SR-08.C9",
+          "SR-08.C10"
+        ],
+        "when": "确认没有舷窗；只是数量不对时照常判"
+      },
+      {
+        "prerequisite": "SR-09.C1",
+        "blocked": [
+          "SR-09.C2",
+          "SR-09.C3",
+          "SR-09.C4",
+          "SR-09.C5",
+          "SR-09.C6",
+          "SR-09.C7"
+        ],
+        "when": "确认没有驾驶室窗；只是位置不对时照常判"
+      },
+      {
+        "prerequisite": "SR-10.C1",
+        "blocked": [
+          "SR-10.C2",
+          "SR-10.C3",
+          "SR-10.C4",
+          "SR-10.C5",
+          "SR-10.C6",
+          "SR-10.C7",
+          "SR-10.C8",
+          "SR-10.C9",
+          "SR-10.C10",
+          "SR-11.C1",
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-11.C6",
+          "SR-11.C7",
+          "SR-11.C8",
+          "SR-11.C9"
+        ],
+        "when": "确认没有船身"
+      },
+      {
+        "prerequisite": "SR-10.C6",
+        "blocked": [
+          "SR-10.C7",
+          "SR-10.C9"
+        ],
+        "when": "确认船头没有高出的一段"
+      },
+      {
+        "prerequisite": "SR-11.C1",
+        "blocked": [
+          "SR-11.C2",
+          "SR-11.C3",
+          "SR-11.C4",
+          "SR-11.C5",
+          "SR-11.C6",
+          "SR-11.C8",
+          "SR-11.C9"
+        ],
+        "when": "确认没有饰带；有几条时按最明显的一条照常判"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "大小": "不同视口下的大小由 SR-01.C9 判，其余大小和比例只看 1280×900。",
+      "浪的位置": "远层浪尖的高度就是天空的下沿，只由 SR-03.C4 判。",
+      "前后遮挡": "三层浪之间由 SR-03.C2 判；船与各层浪由 SR-05.C7 至 C9 判；浪尖隔断饰带由 SR-11.C8、C9 判。",
+      "没有渐变或倾斜时": "方向已经不满足的，程度不再另扣，见 SR-02.C3、C4，SR-06.C10，SR-07.C6，SR-10.C4，SR-11.C5。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C4",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C5",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C6",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C7",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C8",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C9",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C10",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C11",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C12",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C13",
+        "target": "picture",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "sky",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "sky",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "sky",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "sky",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "sky",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C8",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C9",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C10",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C11",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C12",
+        "target": "waves",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "wave_sizes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "wave_sizes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "wave_sizes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "wave_sizes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "wave_sizes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "wave_sizes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C8",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C9",
+        "target": "ship",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C6",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C7",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C8",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C9",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C10",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C11",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C12",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C13",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C14",
+        "target": "stacks",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "cabin",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "cabin",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "cabin",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C4",
+        "target": "cabin",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C5",
+        "target": "cabin",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C6",
+        "target": "cabin",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C6",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C7",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C8",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C9",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C10",
+        "target": "portholes",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C1",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C2",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C3",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C4",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C5",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C6",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-09.C7",
+        "target": "bridge_window",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C1",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C2",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C3",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C4",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C5",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C6",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C7",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C8",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C9",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-10.C10",
+        "target": "hull",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C1",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C2",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C3",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C4",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C5",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C6",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C7",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C8",
+        "target": "stripe",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-11.C9",
+        "target": "stripe",
+        "state": "default"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-28",
+    "checked": [
+      "source quotes are literal substrings of final input.json paragraphs",
+      "consistency review (step 4) applied",
+      "every input_full item is referenced by a condition or listed in granularity_policy.consequences",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "independent review",
+      "GT self-test",
+      "Judge run",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 101,
+    "dynamic": 0,
+    "total": 101
+  }
+}

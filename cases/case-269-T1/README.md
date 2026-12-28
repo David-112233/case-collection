@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-28 已冻结 GT、`input.json` 和规则（“冻结，做到 GT 自检停”）。下一步：按 [AGENTS.md](../../AGENTS.md) 4.5 做评测准备和 GT 自检，停在生成模型输出之前。
+用户 2026-12-28 已冻结 GT、`input.json` 和规则（“冻结，做到 GT 自检停”）。评测准备、发布包和 GT 自检已完成：101 条全过，规则没有改动，见 [评测记录](../../evaluations/R02_20261117_static-v3/cases/case-269-T1/evaluation/EVALUATION_NOTES.md)。下一步：等用户说有额度，再生成三个模型的输出（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
