@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/hernandack/pen/qEEMoxm>（作者 hernandack，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C065；档位：T3（按 GT 判定：GT 没有动画和脚本；点击开关后配料保持显示或隐藏，按难度模型 v2.1 为 T3）。
 - 特色：分层汉堡、切换配料
@@ -16,11 +16,12 @@
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，两处都修，开始第二步”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-28 已通过（“通过，按建议分值，开始第三步”）；`final_sources.py` 是每条条件在 `input.json` 里的来源 |
-| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核 |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-28 已通过（“通过，不补，开始第四步”） |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查的问题清单，待用户确认后再改 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核 [input.json](input.json) 和 [input_condense.md](input_condense.md)；通过后按 [case-construction](../../reference/skills/case-construction/SKILL.md) 做第四步（三方一致性检查，先只列问题）。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户确认 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) 里的改法，确认后再改 input 和规则。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -55,3 +56,7 @@
 ## 第三步：input.json（2026-12-28）
 
 正文从约 3260 字减到约 1980 字，删句对照见 [input_condense.md](input_condense.md)。133 条规则逐条对照，每条都有来源，其中 2 条靠推断。
+
+## 第四步：三方一致性检查（2026-12-28）
+
+见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)：GT 不用改，input 2 处说法、规则 28 条说法建议改，等用户确认。

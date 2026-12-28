@@ -1,6 +1,6 @@
 # case-266 第三步：删句与改写对照
 
-日期：2026-12-28。起草：duet（Claude）。状态：待用户审核。
+日期：2026-12-28。起草：duet（Claude）。状态：用户 2026-12-28 已通过（“通过，不补，开始第四步”）。
 
 从 [input_full.json](input_full.json) 精简为 [input.json](input.json)（功能 10 段、交互 5 段，正文从约 3260 字减到约 1980 字）。条目编号指 input_full（动效条目加前缀 M），段落编号 F1–F10、M1–M5 指 input.json。规则条件没有改动；133 条逐条对照的结果在 [final_sources.py](rules_drafts/manual_v1/final_sources.py)，每条都有来源，其中 2 条靠推断。
 
