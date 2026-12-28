@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/Enrichr-Dev/pen/yyMGqWe>（作者 Enrichr-Dev，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C063；档位：T1（按 GT 判定：GT 去掉了自动漂移、指针视差和星点闪烁，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：品牌页、镂空纸层
@@ -16,11 +16,12 @@
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，三处都改”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-27 已通过（“通过，上限按建议”） |
-| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核 |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-27 已通过（“通过，开始第四步”） |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查的问题清单，待用户确认，还没有改 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核第三步的 `input.json`，通过后做三方一致性检查。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户确认第四步的问题清单，确认后修改规则，再由用户决定是否冻结。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
