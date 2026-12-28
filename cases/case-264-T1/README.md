@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/Enrichr-Dev/pen/yyMGqWe>（作者 Enrichr-Dev，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C063；档位：T1（按 GT 判定：GT 去掉了自动漂移、指针视差和星点闪烁，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：品牌页、镂空纸层
@@ -15,11 +15,12 @@
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，三处都改”） |
-| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，待用户审核 |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-27 已通过（“通过，上限按建议”） |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核第二步的规则和模块上限，通过后写 `input.json`。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户审核第三步的 `input.json`，通过后做三方一致性检查。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -52,4 +53,8 @@
 
 ## 第二步：规则（2026-12-27）
 
-见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：10 条 Requirement、67 条条件，其中 13 条是合并条件。模块和上限待用户定。
+见 [rules_drafts/manual_v1/review.md](rules_drafts/manual_v1/review.md)：10 条 Requirement、67 条条件，其中 13 条是合并条件。模块和上限由用户 2026-12-27 定：“通过，上限按建议”（页面整体和底面 0.5、纸层和阴影 6.5、品牌文字 3）。
+
+## 第三步：input.json（2026-12-27）
+
+见 [input_condense.md](input_condense.md)。规则没有改动；67 条在 input.json 里的来源见 [final_sources.py](rules_drafts/manual_v1/final_sources.py)。
