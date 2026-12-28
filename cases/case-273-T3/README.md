@@ -53,3 +53,7 @@
 ## 第四步：一致性检查（2026-12-28）
 
 见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。GT 不用改；input 2 句、规则 18 条已按用户“都按清单改”改完，条数仍是 70 条，来源换成最终 `input.json`。
+
+## 冻结与评测准备（2026-12-28）
+
+用户原话“冻结，做到 GT 自检停”，GT、`input.json` 和规则已冻结。评测准备见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-273-T3/evaluation/EVALUATION_NOTES.md)：不用浏览器的部分已写好；改错测试、发布包和 GT 自检等截图办法定下来再做。没有调用付费接口。
