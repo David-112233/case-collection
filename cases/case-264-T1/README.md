@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/Enrichr-Dev/pen/yyMGqWe>（作者 Enrichr-Dev，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C063；档位：T1（按 GT 判定：GT 去掉了自动漂移、指针视差和星点闪烁，没有脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：品牌页、镂空纸层
@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。四步已完成。下一步：补一次浏览器截图核对，由用户冻结 input、GT 和规则，之后按用户指示评测（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。四步已完成，用户 2026-12-27 看过本地截图后已冻结 GT、`input.json` 和规则（“截图没问题，冻结”）。下一步：等用户指示评测（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
