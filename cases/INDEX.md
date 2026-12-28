@@ -42,7 +42,7 @@
 | [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写，模块上限 1/3/6，待用户审核 / 用户通过 rules_draft：通过，按建议分值 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
-| [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | consistency_review | duet | 2026-12-28 | pending | 第四步问题清单已列，待用户确认后再改 / 用户通过 input_draft：通过，不补 |
+| [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | consistency_review | duet | 2026-12-28 | pending | 第四步已按清单修改（用户：都按清单改），待用户冻结 |
 | [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | consistency_review | duet | 2026-12-28 | pending | 第四步问题清单已列（input 2 句、规则 18 条），待用户确认后再改 / 用户通过 input_draft：通过，开始第四步 |
 | [case-274-T1](case-274-T1/) | T1 | [thebabydino__XWJaXRp](https://codepen.io/thebabydino/pen/XWJaXRp) | 镂空圆徽章、斜向边饰 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-275-T1](case-275-T1/) | T1 | [towc__WbQLva](https://codepen.io/towc/pen/WbQLva) | 彩珠双环、内外互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
