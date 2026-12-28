@@ -1,7 +1,8 @@
-"""Build eval_rules.json and the listing part of review.md for case-272 (step 2 of case-construction).
-Every condition cites input_full.json: source_refs are its item numbers, source_quote is a literal piece of the first item.
+"""Build eval_rules.json and the listing part of review.md for case-272.
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-272-T1/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -21,7 +22,6 @@ NOT_SEPARATE = {
     '1.1 页面的组成': '由各部分自己的条件带来，在来源里一并注明；其中“没有文字、没有按钮”由 SR-01 判',
     '1.2 “只有月亮、亮着的窗和门、几个角色的五官带有明显的颜色”': '由各部分自己的颜色条件带来',
     '1.7 “左右都指页面方向”': '写法说明，不是画面要求',
-    '1.5 星星不跟着缩放': '是例外说明，不作要求，画成跟着缩放也不扣分',
     '9.5 “前屋的墙挡住右塔左下角的一部分”': '两面墙都是黑色，重叠处看不出谁在前',
     '10.6 “底边接近墙脚”': '墙脚与山丘都是黑色，看不出界线',
     '10.6 “是房屋上最大的发光面”': '由大门的高度（SR-11）和右塔窗的高度（SR-13）带来',
@@ -62,7 +62,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -87,7 +87,7 @@ ev('2.2', '很多细小的圆点', '夜空里散布着很多细小的星星，�
 ev('2.2', '不显眼', '星星又小又暗，不抢眼；星星很大、很亮，或画成五角星不满足。', PJ, 'zoom', key='stars_dim')
 ev('2.3+1.1', '横在页面最上方', '页面最上方有几团云；没有云，或云在页面中部、下部不满足。', PJ, key='clouds')
 ev('2.3', '边缘非常模糊，没有清晰的轮廓', '云的边缘非常模糊，像雾一样散开；有清晰轮廓的卡通云朵不满足。', J, key='cloud_blur')
-ev('2.3', '灰白色的半透明云', '云为灰白色，半透明，偏暗；纯白不透明、黑色或彩色不满足。', PJ, key='cloud_c')
+ev('2.3', '灰白色的半透明云', '云为灰白色，半透明；纯白不透明、黑色或彩色不满足。', PJ, key='cloud_c')
 ev('2.3', '一团在左上角，被页面边缘切去一部分', '左上角有一团云，被页面边缘切去一部分。', PJ, key='cloud_l')
 ev('2.3', '其余连成一长片，从房屋尖顶的左侧一直伸到尖顶右侧很远处', '另有一长片云，从房屋尖顶的左侧一直伸到尖顶右侧很远处；只是尖顶旁边的一小团，或只在尖顶一侧不满足。', PJ, key='cloud_r')
 ev('2.3', '最右侧约五分之一没有云', '页面最右侧的一段没有云；云一直铺到右边缘不满足。', PJ, key='cloud_gap')
@@ -96,8 +96,8 @@ ev('1.6', '不出现滚动条', '三个视口下都没有滚动条，也不能�
 
 # ================================================================ M2 moon, hill, props outside the house
 req('SR-02', '月亮', 'moon', 'element')
-ev('3.2+1.1', '完整的正圆形满月', '有一个完整的正圆形满月，边缘清晰；没有月亮、画成月牙、压扁，或边缘糊成一团不满足。', PJ, key='moon')
-ev('3.1', '在页面左上部、房屋的左边', '月亮在页面的左上部、房屋的左边；在右侧、在房屋背后，或贴在页面角落不满足。', PJ, key='moon_p')
+ev('3.2+1.1', '完整的正圆形满月', '有一轮完整的正圆满月；没有月亮、画成月牙，或压扁不满足。', PJ, key='moon')
+ev('3.1', '在页面左上部、房屋的左边', '月亮在页面的左上部、房屋的左边；在右侧，或在房屋背后不满足。', PJ, key='moon_p')
 ev('3.1', '直径约为页面高度的五分之一', '月亮的直径约为页面高度的五分之一；不到八分之一或超过三分之一不满足。', P, key='moon_s')
 ev('3.2', '亮白色', '月亮为亮白色；黄色、橙色或灰暗的颜色不满足。', PJ, key='moon_c')
 ev('3.3', '左侧边缘有一道月牙形的浅灰色阴影', '月亮的左侧边缘有一道浅灰色的月牙形阴影，向右逐渐变白；没有阴影，或阴影在右侧、下侧不满足。', PJ, 'zoom', key='moon_sh')
@@ -156,7 +156,7 @@ ev('6.8', '位置略高', '右边一只蝙蝠的位置比另外两只略高。',
 req('SR-06', '左右两段木围栏', 'fences', 'element')
 ev('8.1+1.1', '在电线杆和房屋之间', '电线杆和房屋之间有一段木围栏；没有，或位置不对不满足。', PJ, key='fl')
 ev('7.1+1.1', '紧靠右塔的右墙脚', '右塔的右墙脚旁有一段木围栏；没有，或离房屋很远不满足。', PJ, key='fr')
-ev('8.1', '比右侧围栏宽一些', '左侧围栏比右侧围栏宽一些；比右侧窄，或宽到两倍不满足。', P, key='fl_w')
+ev('8.1', '比右侧围栏宽一些', '左侧围栏比右侧围栏宽一些；比右侧窄，或宽出很多不满足。', P, key='fl_w')
 ev('8.1', '高度约为页面高度的七分之一', '左侧围栏的高度约为页面高度的七分之一；不到十二分之一或超过四分之一不满足。', P, key='fl_h')
 ev('7.1', '高度约为页面高度的八分之一', '右侧围栏的高度约为页面高度的八分之一；不到十二分之一或超过五分之一不满足。', P, key='fr_h')
 ev('8.2+7.2', '四块竖板', '每段围栏有四块竖板。右侧插着南瓜灯的那块也算竖板。', PJ, 'zoom', members=['左侧围栏', '右侧围栏'], key='f_v')
@@ -201,7 +201,7 @@ ev('1.4', '左右大致居中', '房屋在页面中左右大致居中；明显�
 ev('1.4', '立在山丘顶上', '房屋立在山丘顶上；悬空，或与山丘之间露出夜空不满足。', PJ, key='h_g')
 ev('1.4', '约占页面高度的九成多', '1280×900 下，从页面底边到最高的屋顶尖约占页面高度的九成多；不到四分之三，或屋顶尖伸出页面不满足。', P, key='h_h')
 ev('1.4', '左右总宽约为页面宽度的四成', '1280×900 下，房屋（不含阳台和弯管）左右总宽约为页面宽度的四成；不到四分之一或超过六成不满足。', P, key='h_w')
-ev('1.5', '画面随页面宽、高中较短的一边等比缩放', '页面变大到 1920×1080、变窄到 500×800 时，房屋、电线杆、围栏、墓碑和月亮跟着等比放大、缩小；大小固定不变，或只在一个方向上拉伸不满足。', PJ, 'three', members=['1920×1080', '500×800'], key='scale')
+ev('1.5', '房屋、屋外布景和月亮随页面宽、高中较短的一边等比缩放', '页面变大到 1920×1080、变窄到 500×800 时，房屋、电线杆、围栏、墓碑和月亮跟着等比放大、缩小；大小固定不变，或只在一个方向上拉伸不满足。', PJ, 'three', members=['1920×1080', '500×800'], key='scale')
 ev('1.5', '房屋、电线杆、围栏和墓碑始终左右居中、贴着页面底部', '不同大小的页面上，房屋与电线杆、围栏、墓碑的相对位置保持不变，整体贴着页面底部；互相错位，或离开底部悬在半空不满足。500×800 下电线杆左侧的横担和电线被页面边缘切掉，不因此判不满足。', PJ, 'three', members=['1920×1080', '500×800'], key='scale_p')
 ev('1.5', '月亮和云始终在页面上部', '500×800 下，月亮和云仍在页面上部，与底部的房屋之间空出一大片夜空；跟着房屋挤到页面下部不满足。', PJ, 'three', members=['月亮', '云'], key='scale_m')
 ev('9.2+12.3+12.8+12.9+13.1+13.3', '墙和屋顶都是纯黑色', '房屋的各个部分，以及猫和小怪物的身体都是黑色；画成棕色、灰色、紫色等不满足。', PJ, members=['三面墙', '三个屋顶', '阳台', '烟囱和弯管', '猫的身体', '小怪物的身体'], key='black_h')
@@ -219,7 +219,7 @@ ev('10.3', '在三角形屋顶的中间', '前屋屋顶的中间有一扇圆窗�
 ev('10.3', '直径约为屋顶高度的三分之一', '圆窗的直径约为屋顶高度的三分之一；不到五分之一或超过一半不满足。', P, 'zoom', key='rw_s')
 ev('10.4', '被一竖一横两根黑色窗棂分成四格', '圆窗被一竖一横两根黑色窗棂分成四格。', J, 'zoom', key='rw_g')
 ev('10.4', '没有亮灯', '圆窗没有亮灯，是暗的；发出黄色、橙色的光不满足。', PJ, 'zoom', key='rw_d')
-ev('10.4', '玻璃上部为灰黑色，向下逐渐变成暗青蓝色', '圆窗的玻璃上部灰黑，向下逐渐变成暗青蓝色；整片同色，或没有青蓝色不满足。', PJ, 'zoom', key='rw_c')
+ev('10.4', '玻璃上部为灰黑色，向下逐渐变成暗青蓝色', '圆窗的玻璃上部灰黑，向下逐渐变成暗青蓝色；整片同色，或没有青蓝色不满足。玻璃画成亮灯的黄色、橙色时，已由“没有亮灯”一条判，本条不因此判不满足。', PJ, 'zoom', key='rw_c')
 ev('10.5', '左右紧挨着、互相重叠', '圆窗里有两只幽灵，左右紧挨着、互相重叠；没有幽灵、数量不对，或分得很开不满足。', J, 'zoom', key='gh')
 ev('10.5', '半透明的灰白色，很淡', '幽灵为半透明的灰白色，很淡；不透明的纯白或其他颜色不满足。', PJ, 'zoom', members=['左', '右'], key='gh_c')
 ev('10.5', '圆头，身体像一块罩下来的布', '幽灵为圆头，身体像一块罩下来的布；画成人形或圆球不满足。', J, 'zoom', members=['左', '右'], key='gh_s')
@@ -246,7 +246,7 @@ ev('10.10', '左边一截伸到墙外', '敞开的门扇左边一截伸到墙外
 ev('10.10', '参差的竖板顶端和竖板之间的细缝', '伸到墙外的一截能看出是木板钉成的：竖板顶端参差，竖板之间有细缝；是一整块平板不满足。', J, 'zoom', key='leaf_b')
 
 req('SR-12', '亮着的门窗、窗里人影和两座塔楼共同的样式', 'house.shared', 'element')
-ev('11.4+10.7+12.6', '透出均匀的橙黄色灯光', '大门和两座塔楼的窗都亮着，透出均匀的橙黄色灯光；没有亮灯、白色或其他颜色，或明显一块亮一块暗不满足。', PJ, members=['大门', '右塔的窗', '高塔的窗'], key='lit')
+ev('11.4+10.7+12.6', '透出均匀的橙黄色灯光', '大门和两座塔楼的窗都亮着，透出均匀的橙黄色灯光；没有亮灯、白色或其他颜色，或明显一块亮一块暗不满足。人影和框格盖住的地方不算。', PJ, members=['大门', '右塔的窗', '高塔的窗'], key='lit')
 ev('10.9+11.5+12.7', '一个深棕色的全身剪影', '门窗里的人影都是深棕色的剪影，没有画出五官和衣服的颜色；纯黑、彩色不满足。', PJ, 'zoom', members=['门里的怪人', '右塔的怪人', '高塔的女巫'], key='sil_c')
 ev('10.9+10.5+11.5+12.7', '在黑色框格的后面', '人影和幽灵都在黑色框格的后面，框格完整地压在它们上面；人影盖住框格不满足。', J, 'zoom', members=['门里的怪人', '圆窗的幽灵', '右塔的怪人', '高塔的女巫'], key='sil_o')
 ev('11.2+12.2', '像一顶尖帽子，顶端细尖，两条边向内弯成弧线，越往下越向外撇开', '两座塔楼的屋顶都像一顶尖帽子：顶端细尖，两条边向内弯成弧线，越往下越向外撇开；两边是直线的三角形，或向外鼓不满足。', PJ, members=['右塔', '高塔'], key='hat')
@@ -266,7 +266,7 @@ ev('11.3', '高度约为墙面高度的一半', '右塔的窗高约为墙面高�
 ev('11.5', '位于窗的中间偏右', '右塔的窗里有一个怪人的剪影，在窗的中间偏右；没有，或贴在左侧不满足。', J, 'zoom', key='fk')
 ev('11.5', '几乎占满窗的高度', '右塔的怪人很高大，几乎占满窗的高度；只有窗的一半高不满足。', PJ, 'zoom', key='fk_h')
 ev('11.5', '面朝左', '右塔的怪人面朝左；面朝右或正对着我们不满足。', J, 'zoom', key='fk_f')
-ev('11.5', '头顶扁平', '右塔的怪人头顶扁平，头是方的；圆头不满足。', J, 'zoom', key='fk_t')
+ev('11.5', '头顶扁平', '右塔的怪人头顶扁平；圆头不满足。', J, 'zoom', key='fk_t')
 ev('11.5', '头发参差', '右塔的怪人头发边缘参差。', J, 'zoom', key='fk_hair')
 ev('11.5', '身体宽厚', '右塔的怪人身体宽厚；细瘦不满足。', J, 'zoom', key='fk_b')
 ev('11.5', '双臂向左平伸', '右塔的怪人手臂向左平伸；手臂垂下或举过头顶不满足。', J, 'zoom', key='fk_a')
@@ -285,7 +285,7 @@ ev('12.7', '位于窗的中间', '高塔的窗里有一个女巫的剪影，在�
 ev('12.7', '面朝右', '女巫面朝右；面朝左或正对着我们不满足。', J, 'zoom', key='wi_f')
 ev('12.7', '头戴宽帽檐的尖帽', '女巫戴着宽帽檐的尖帽；没有帽子不满足。', J, 'zoom', key='wi_h')
 ev('12.7', '鼻子尖尖地突出', '女巫的鼻子尖尖地突出。', J, 'zoom', key='wi_n')
-ev('12.7', '穿长裙', '女巫穿着向下散开的长裙；看不出裙子不满足。', J, 'zoom', key='wi_d')
+ev('12.7', '穿长裙', '女巫穿着长裙；看不出裙子不满足。', J, 'zoom', key='wi_d')
 ev('12.7', '一只手向右平伸，握着一根横着的细棍', '女巫一只手向右平伸，握着一根横着的细棍。', J, 'zoom', key='wi_a')
 ev('12.7', '两只穿尖头鞋的脚', '裙子下面露出两只穿尖头鞋的脚。', J, 'zoom', key='wi_s')
 ev('12.7', '悬空，没有踩到窗底', '女巫的脚悬空，没有踩到窗底。', PJ, 'zoom', key='wi_fl')
@@ -341,6 +341,23 @@ STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
 
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for k, e in EV.items():
+    paras, quote, basis = FS[k]
+    paras, parts = paras.split('+'), quote.split('；；')
+    assert all(any(q in PARA[x] for x in paras) for q in parts), k
+    e['source_refs'], e['source_quote'] = paras, '；'.join(parts)
+    e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+    e['source_basis'] = '推断：' + basis if basis else '明确写出'
+for r in R:
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
+
 
 def ids(rid, *skip):
     return [k for k in EV if k.startswith(rid + '.') and k not in skip]
@@ -375,6 +392,9 @@ prerequisites = [
     pre(KEYS['wl'], after('wl_n', 'wl_c', 'wl_e'), '确认没有左侧电线'),
     pre(KEYS['bats'], after(*BATS[1:]), '确认没有倒挂的蝙蝠；只是数量不对时，已有的照常判'),
     pre(KEYS['fl'], after('fl_w', 'fl_h', 'f_v', 'f_b', 'f_u', 'f_c', 'f_o', 'f_sky'), '确认没有左侧围栏时，只阻断左侧围栏的成员和宽度对比'),
+    pre(KEYS['fl'], after('sk_p', 'sk_h', 'sk_o', 'sk_rh'), '确认没有左侧围栏；骷髅仍在时，它自己的样子照常判'),
+    pre(KEYS['fr'], after('pk_3', 'pk_w'), '确认没有右侧围栏；南瓜灯仍在时，它自己的样子照常判'),
+    pre(KEYS['occ'], after('gap2'), '确认前屋的屋顶没有挡在高塔前面'),
     pre(KEYS['fr'], after('fl_w', 'fr_h', 'f_v', 'f_b', 'f_u', 'f_c', 'f_o', 'f_t', 'f_sky'), '确认没有右侧围栏时，只阻断右侧围栏的成员和条件'),
     pre(KEYS['pk'], ids('SR-07', KEYS['pk']), '确认没有南瓜灯；只是位置不对时照常判'),
     pre(KEYS['pk_m'], after('pk_t'), '确认南瓜灯没有嘴'),
@@ -416,7 +436,7 @@ SECTION = {'M1': {'1', '2', 'M1'}, 'M2': {'1', '3', '4', '5', '6', '7', '8'}, 'M
 for m in MODULES:
     for q in R:
         if q['id'] in m['requirements']:
-            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
+            assert all(e['input_full_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -424,16 +444,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-272',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，三处都改”，三处指 GT 的瑕疵，已改，input_full 11.5、12.7 随之改写）。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-28“都按清单改”），来源改为最终 input.json 的段落（F1–F16、M1）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -496,7 +516,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -511,7 +531,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:
