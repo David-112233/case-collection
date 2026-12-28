@@ -1,11 +1,16 @@
-"""Build eval_rules.json and the listing part of review.md for case-269 (step 2: source is input_full.json).
+"""Build eval_rules.json and the listing part of review.md for case-269.
+Rules were derived from input_full.json (step 2, input_full_refs); after step 4 every condition cites the final input.json
+(source_refs F1-F10, see final_sources.py), literally or as an inference with its basis.
 Run from the repo root: python cases/case-269-T1/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
 
+from final_sources import FS, paragraphs
+
 CASE = Path(__file__).resolve().parents[2]
 OUTDIR = CASE / 'rules_drafts' / 'manual_v1'
 INPUT = CASE / 'input_full.json'
+FINAL = CASE / 'input.json'
 inp = json.loads(INPUT.read_text(encoding='utf-8'))
 FR = 'functional_requirements'
 ITEMS = {}
@@ -78,7 +83,7 @@ ev('1.1', '没有文字、按钮和其他元素', '页面上没有明显多余�
 ev('1.2', '正方形', '插画的画面为正方形；明显的长方形、圆形，或海天铺满整个页面不满足。', P, 'wide', key='square')
 ev('1.2', '四角圆润，圆角半径约为边长的十分之一', '画面的四个角都是圆角，大小适中；直角、只有几个角是圆的，或圆得接近圆形不满足。', PJ, 'wide', key='corner')
 ev('1.2', '天空和海水都铺满画面，超出圆角的部分被裁掉', '天空和海水一直铺到画面的边缘；画面里露出空白边，或海浪、船伸到画面的左右两边外面不满足。只是某一层浪没铺到边的，由 SR-03.C3 判。', PJ, 'wide', key='fill')
-ev('1.2', '没有边框和投影', '画面四周没有边框，也没有投影或发光。', PJ, 'wide', key='frame')
+ev('1.2', '没有边框和投影', '画面四周没有边框，也没有投影。', PJ, 'wide', key='frame')
 ev('1.3', '水平居中', '画面在页面左右居中；明显偏向一边不满足。', P, 'three', members=VIEWS, key='center')
 ev('1.3', '紧靠页面顶部，只留一条很窄的空隙', '画面靠在页面顶部，上面只留很窄的一条空隙；画面在页面的上下正中，或上面空出一大块不满足。', P, 'wide', key='top')
 ev('1.4', '页面变宽或变窄时，画面大小不变', '1920×1080 和 375×667 下画面的大小与 1280×900 时相同；跟着页面变大或变小不满足。', P, 'size', members=['1920×1080', '375×667'], key='fixed')
@@ -90,7 +95,7 @@ ev('1.6', '没有描边', '海浪和船都没有勾出轮廓线。船身、窗�
 req('SR-02', '天空', 'sky', 'region')
 ev('2.2', '上深下浅的蓝色渐变', '天空为蓝色的渐变，上面深、下面浅；单一颜色，或上浅下深不满足。', PJ, 'wide', key='grad')
 ev('2.2', '均匀的中蓝色', '天空的上部为中等明度的蓝色；藏青、紫色、浅天蓝或其他色系不满足。', PJ, 'wide', key='sky_top')
-ev('2.2', '上面大约一半是均匀的中蓝色，往下逐渐变浅', '天空上面约一半颜色基本不变，下面一半才逐渐变浅；从顶边就开始均匀变浅，或只在贴近海面处才变不满足。没有渐变的已由上一条判，本条不重复扣。', PJ, 'wide', key='grad_hold')
+ev('2.2', '上面大约一半是均匀的中蓝色，往下逐渐变浅', '天空上面约一半颜色基本不变，下面一半才逐渐变浅；从顶边就开始均匀变浅，或只在贴近海面处才变不满足。没有渐变的已由 SR-02.C1 判，本条不重复扣。', PJ, 'wide', key='grad_hold')
 ev('2.2', '到海面附近为浅天蓝色', '海面附近的天空为浅天蓝色；接近白色、橙色、粉色不满足。没有渐变的已由 SR-02.C1 判，本条不重复扣。', PJ, 'wide', key='sky_low')
 ev('2.3', '没有云、太阳和海鸟', '天空里没有云、太阳、海鸟等多余的东西。', PJ, 'wide', key='sky_clean')
 
@@ -100,12 +105,12 @@ ev('3.1', '由远到近共三层', '海浪分三层，看得出三种颜色的�
 ev('3.1', '近的一层压在远的一层前面', '靠下的一层压在靠上的一层前面，浪尖盖住后面的一层；前后颠倒，或几层半透明地透在一起不满足。', J, key='order')
 ev('3.1', '三层都横贯画面左右', '三层浪都从画面的左边铺到右边；有一层只在一侧，或到不了边不满足。远层被船挡住的一段不判。', PJ, members=WAVES, key='span')
 ev('3.2+2.1', '远层的浪尖在画面高度约五分之三处', '远层的浪尖约在画面从上往下的五分之三处，上面都是天空；在画面正中以上，或低到画面高度的四分之三以下不满足。', P, 'wide', key='far_y')
-ev('3.2', '中层比远层略低', '中层的浪尖比远层的略低，两层挨得很近，中间露出一条远层；一样高、更高，或把远层全部盖住不满足。', PJ, key='mid_y')
-ev('3.2', '近层的浪尖在画面高度约十分之七处', '近层的浪尖约在画面从上往下的十分之七处；高到盖住大半艘船，或只剩底边窄窄一条不满足。', P, 'wide', key='near_y')
+ev('3.2', '中层比远层略低', '中层的浪尖比远层的略低，两层挨得很近，中间露出一条远层；一样高或更高不满足。', PJ, key='mid_y')
+ev('3.2', '近层的浪尖在画面高度约十分之七处', '近层的浪尖约在画面从上往下的十分之七处；高到画面正中，或只剩底边窄窄一条不满足。盖到船身上由 SR-05.C9 判。', P, 'wide', key='near_y')
 ev('3.3', '远层为偏紫的亮蓝色', '远层的浪为偏紫的亮蓝色；与天空同色、天蓝、绿色或藏青不满足。', PJ, key='far_c')
 ev('3.3', '中层为深蓝色', '中层的浪为深蓝色，看得出是蓝的；浅蓝、天蓝、绿色或接近黑色不满足。', PJ, key='mid_c')
 ev('3.3', '近层为接近黑色的藏青色', '近层的浪为很深的藏青色；中等明度的蓝色、绿色不满足。', PJ, key='near_c')
-ev('3.4', '由一排相同的下凹圆弧首尾相接而成', '每层的上边缘都是下凹的圆弧，浪谷圆润，相邻两段在顶上接成朝上的尖峰；圆顶向上的波浪、起伏平滑的正弦线，或三角形锯齿不满足。', J, members=WAVES, key='shape')
+ev('3.4', '由一排相同的下凹圆弧首尾相接而成', '每层的上边缘都是下凹的圆弧，浪谷圆润，相邻两段在顶上接成朝上的尖峰；圆顶向上的波浪、起伏平滑的正弦线，或三角形锯齿不满足。浪峰顶端有极小的平头不算。', J, members=WAVES, key='shape')
 ev('3.4', '一排相同的下凹圆弧', '同一层的圆弧一样宽；宽窄不一不满足。被船挡住和被画面边缘切断的圆弧不判。', PJ, members=WAVES, key='even_w')
 ev('3.4', '同一层的浪峰一样高', '同一层的浪峰在一条水平线上；高低起伏不满足。', PJ, members=WAVES, key='even_h')
 
@@ -149,8 +154,8 @@ req('SR-07', '白色船舱', 'cabin', 'element')
 ev('6.1+4.4', '在烟囱和船身之间', '黑色船身的上面有一层船舱，紧贴船身；没有船舱、分成好几层，或悬在船身上方不满足。', PJ, key='cabin')
 ev('6.2', '白色', '船舱为白色；灰色、黄色或其他颜色不满足。', PJ, key='cabin_c')
 ev('6.1', '长度约为船长的五分之三', '船舱的长度约为船长的五分之三；不到五分之二，或几乎与船一样长不满足。', P, key='cabin_w')
-ev('6.1', '船尾一侧留出一段没有船舱的船身，约为船长的五分之一', '船舱后面留出一段没有船舱的船身，约为船长的五分之一；船舱一直顶到船尾，或后面空出一大半不满足。', P, key='cabin_x')
-ev('6.2', '上窄下宽的梯形', '船舱是上窄下宽的梯形；长方形、圆弧顶，或上宽下窄不满足。', PJ, key='cabin_shape')
+ev('6.1', '船尾一侧留出一段没有船舱的船身，约为船长的五分之一', '船舱后面留出一段没有船舱的船身，约为船长的五分之一；船舱一直顶到船尾，或后面空出一大半不满足。船舱太长造成的已由上一条（SR-07.C3）判，本条不重复扣。', P, key='cabin_x')
+ev('6.2', '上窄下宽的梯形', '船舱是上窄下宽的梯形；长方形、圆弧顶，或上宽下窄不满足。前下角被船头挡住不算。', PJ, key='cabin_shape')
 ev('6.2', '前后两侧对称地向内倾斜', '船舱前后两侧倾斜的程度相同；一侧直立一侧倾斜，或明显一缓一陡不满足。不是梯形的已由上一条判，本条不重复扣。', PJ, key='cabin_sym')
 
 req('SR-08', '圆形舷窗', 'portholes', 'element')
@@ -168,7 +173,7 @@ ev('6.3', '黑色实心', '舷窗是实心的黑色；空心圆环，或蓝色�
 req('SR-09', '驾驶室窗', 'bridge_window', 'element')
 ev('6.4', '一个，在船舱靠船头一端的上半部分', '船舱靠船头的一端有一个驾驶室窗；没有，或在船尾一端不满足。', PJ, key='bridge')
 ev('6.4', '上半部分', '驾驶室窗在船舱的上半部分；在下半部分不满足。', P, key='bridge_y')
-ev('6.4', '前端贴着船舱的前侧斜边', '驾驶室窗的前端贴着船舱的前侧斜边，看上去开在船舱的最前面；与斜边之间隔着一段白色不满足。稍微伸出斜边一点可以。', J, key='bridge_front')
+ev('6.4', '前端贴着船舱的前侧斜边', '驾驶室窗的前端贴着船舱的前侧斜边，看上去开在船舱的最前面；与斜边之间隔着一段白色不满足。稍微伸出斜边一点可以。窗不在船头一端的已由 SR-09.C1 判，本条不重复扣。', J, key='bridge_front')
 ev('6.4', '横向的细长平行四边形，长度约为高度的 3 倍', '驾驶室窗是横向的细长条，长约为高的 3 倍；圆形、方块或竖长条不满足。', PJ, key='bridge_ratio')
 ev('6.4', '高度约为船舱高度的四分之一', '驾驶室窗的高度约为船舱高度的四分之一；细成一条线，或占了船舱一半高不满足。', P, key='bridge_h')
 ev('6.4', '上端向船尾方向倾斜，与船舱前侧斜边的倾斜方向一致', '驾驶室窗的两端是斜的，上端偏向船尾，与船舱前侧斜边同向；两端竖直，或斜向相反不满足。', PJ, key='bridge_lean')
@@ -184,7 +189,7 @@ ev('7.2', '靠船头的一段比后面高出一截', '船身靠船头的一段�
 ev('7.2', '约为船长的十分之三', '高出的一段约为船长的十分之三；只有船头一小点，或超过船长的一半不满足。', P, key='fore_len')
 ev('7.2+7.3', '顶边水平', '船头高出的一段和后段的顶边都是水平的；弯曲或向一头翘起不满足。', PJ, members=['船头一段', '后段'], key='top_flat')
 ev('7.2', '用一小段斜线降到后面船身的高度', '高出的一段在后端用一小段斜线降下来；是竖直的台阶，或从船头一路缓缓降到船尾不满足。', J, key='fore_slope')
-ev('7.2', '挡住了白色船舱前下方的一角', '高出的一段挡住白色船舱前下方的一角；船舱完整地露在前面，或两者完全错开不满足。', J, key='fore_occ')
+ev('7.2', '挡住了白色船舱前下方的一角', '高出的一段挡住白色船舱前下方的一角；船舱完整地露在前面，或两者完全错开不满足。没有高出一段的已由 SR-10.C6 判，本条不重复扣。', J, key='fore_occ')
 
 req('SR-11', '船身上的红色饰带', 'stripe', 'element')
 ev('7.4', '一条，从船头前缘水平地延伸到船尾', '船身上有一条饰带，从船头前缘一直到船尾；没有饰带、有好几条，或只有半截不满足。被浪尖隔断不算断开。', PJ, key='stripe')
@@ -194,11 +199,20 @@ ev('7.5', '船头一段较粗，约为后段的 2 倍', '饰带在船头一段�
 ev('7.5', '粗细变化处的上边缘是一小段斜线，与船头甲板后端的斜线方向一致', '饰带由粗变细的地方，上边缘是一小段斜线，从前上斜到后下；是竖直的台阶，或整条慢慢变细不满足。前后一样粗的已由上一条判，本条不重复扣。', J, key='stripe_step')
 ev('7.6', '上面的黑色比饰带宽', '饰带上面留有一段黑色船身，比饰带宽；饰带贴着船身的上边缘，或上面只剩一条细黑边不满足。', PJ, key='stripe_top')
 ev('7.7+7.6', '只在三个浪谷里露出弧形的黑色船底', '饰带下面还有黑色的船底，在浪谷里露出弧形的一块；浪谷里只看到红色，或看不到船底不满足。', J, key='bottom')
-ev('7.7', '三个浪峰向上伸到红色饰带', '中层的浪峰向上伸到饰带上，把它隔断；浪尖都在饰带下面，或把饰带整条盖住不满足。', PJ, key='cut')
-ev('7.7', '把饰带隔成四段', '饰带被三个浪峰隔成四段；段数明显不对不满足。中层圆弧宽度不对（SR-04.C2）或浪尖没有伸到饰带（上一条）造成的，本条不重复扣。', PJ, key='cut_n')
+ev('7.7', '三个浪峰向上伸到红色饰带', '中层的浪峰向上伸到饰带上，把它隔断；浪尖都在饰带下面，或把饰带整条盖住不满足。浪都在船后面的已由 SR-05.C8 判，本条不重复扣。', PJ, key='cut')
+ev('7.7', '把饰带隔成四段', '饰带被三个浪峰隔成四段；段数明显不对不满足。中层圆弧宽度不对（SR-04.C2）、浪都在船后面（SR-05.C8）或浪尖没有伸到饰带（SR-11.C8）造成的，本条不重复扣。', PJ, key='cut_n')
 
 # ================================================================ dependencies, modules, output
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+PARA = paragraphs(CASE)
+assert list(FS) == list(EV)
+for k, e in EV.items():
+    para, quote, basis = FS[k]
+    refs = para.split('+')
+    assert all(any(q in PARA[p] for p in refs) for q in quote.split('；；')), (k, quote)
+    e['input_full_refs'] = e['source_refs']
+    e['source_refs'], e['source_quote'] = refs, quote
+    e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
 
 
 def ids(rid, *skip):
@@ -237,7 +251,7 @@ SECTION = {'M1': {'1', '2'}, 'M2': {'3'}, 'M3': {'4', '5', '6', '7'}}  # whole i
 for m in MODULES:
     for q in R:
         if q['id'] in m['requirements']:
-            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
+            assert all(e['input_full_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -246,15 +260,15 @@ rules = {
     'case_id': 'case-269',
     'tier': 'T1',
     'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，四处都修”，四处指 GT 的瑕疵，已修）。第四步后来源改为最终 input.json。'},
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-28“都按清单改”），来源改为最终 input.json 的段落（F1–F10）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -316,7 +330,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-28',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by a condition or listed in granularity_policy.consequences',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is referenced by a condition or listed in granularity_policy.consequences',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': len(EV), 'dynamic': 0, 'total': len(EV)},
@@ -329,9 +343,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input 段落 | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])}{'（推断）' if e['source_basis'] != '明确写出' else ''} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:
@@ -342,7 +356,7 @@ MARK = '<!-- 以下由 build_rules.py 生成，勿手改 -->'
 rv = OUTDIR / 'review.md'
 head = rv.read_text(encoding='utf-8').split(MARK)[0] if rv.exists() else ''
 rv.write_text(head + MARK + '\n' + '\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
-used = {x for e in EV.values() for x in e['source_refs']}
+used = {x for e in EV.values() for x in e['input_full_refs']}
 print('items without a condition:', sorted(set(ITEMS) - used))
 print('requirements', len(R), 'evidence', len(EV), 'merged', sum('members' in e for e in EV.values()),
       {DN[d]: sum(e['decider'] == d for e in EV.values()) for d in DN}, 'items', len(ITEMS))
