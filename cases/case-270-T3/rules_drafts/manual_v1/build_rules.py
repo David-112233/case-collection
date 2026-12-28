@@ -280,7 +280,7 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-270',
     'tier': 'T3',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
+    'rule_status': 'DRAFT_STEP2_APPROVED_NOT_FROZEN',
     'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
     'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
                      'note': '用户 2026-12-27 通过第一步（“通过，三处都改”）；GT 三处瑕疵已改，完整版相应的句子已同步。第四步后来源改为最终 input.json。'},
@@ -326,7 +326,7 @@ rules = {
         'consequences': NOT_SEPARATE,
     },
     'score_modules': {
-        'status': '建议值，待用户定。M1 = 功能第 1 节的背景、多余内容和滚动；M2 = 功能第 2 节和动效全部；M3 = 功能第 3、4 节，加上第 1 节里摆件的视角、位置和大小。',
+        'status': '用户 2026-12-28 定（“通过，上限按建议”）。M1 = 功能第 1 节的背景、多余内容和滚动；M2 = 功能第 2 节和动效全部；M3 = 功能第 3、4 节，加上第 1 节里摆件的视角、位置和大小。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,
@@ -364,7 +364,7 @@ DN = {P: '程序', PJ: '程序→Judge', J: 'Judge'}
 lines = []
 for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
-    lines.append(f"\n## {m['id']} {m['name']}：建议上限 {m['cap']}，{n} 条")
+    lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
