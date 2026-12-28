@@ -291,7 +291,7 @@ for x in prerequisites:
     assert x['prerequisite'] in EV and all(b in EV for b in x['blocked']), x
 n_s = sum(len(r['mandatory_evidence']) for r in STAT)
 n_d = sum(len(r['mandatory_evidence']) for r in DYN)
-MODULES = [  # proposed caps, waiting for the user
+MODULES = [  # caps set by the user on 2026-12-28
     {'id': 'M1', 'name': '页面背景', 'cap': 0.5, 'requirements': ['SR-01']},
     {'id': 'M2', 'name': '合拢的三明治、气泡和投影', 'cap': 4.5,
      'requirements': ['SR-02', 'SR-03', 'SR-04', 'SR-05', 'SR-06', 'SR-07', 'SR-08', 'SR-09', 'SR-10']},
@@ -305,10 +305,10 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-267',
     'tier': 'T2',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
+    'rule_status': 'DRAFT_STEP2_APPROVED',
     'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
     'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，两处都修”）。第四步后来源改为最终 input.json。'},
+                     'note': '用户 2026-12-27 通过第一步（“通过，两处都修”），2026-12-28 通过第二步（“通过，按建议分值”）。第四步后来源改为最终 input.json。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
@@ -352,7 +352,7 @@ rules = {
         'consequences': NOT_SEPARATE,
     },
     'score_modules': {
-        'status': '建议值，待用户定。',
+        'status': '用户 2026-12-28 定：“通过，按建议分值”。',
         'formula': 'D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。',
         'assignment': '模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。',
         'modules': MODULES,

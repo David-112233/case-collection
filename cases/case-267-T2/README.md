@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/rafaelavlucas/pen/WBWxwv>（作者 rafaelavlucas，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C068；档位：T2（按 GT 判定：GT 没有动画和脚本；指针移到三明治上各层分开，移开即还原，按难度模型 v2.1 为 T2）。
 - 特色：三明治拆层、镂空奶酪
@@ -16,11 +16,12 @@
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `review_20261227/gt_fix_trial/` | 两处来源瑕疵修改前后的对比截图，左为改前，右为改后 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，两处都修”） |
-| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`（115 条）、`review.md` 和生成脚本，待用户审核并定模块上限 |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`（115 条）、`review.md` 和生成脚本，用户 2026-12-28 已通过（“通过，按建议分值”） |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核；规则逐条对照见 `rules_drafts/manual_v1/final_sources.py` |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”），同日通过第一步和 GT 的修改（“通过，两处都修”）。下一步：用户审核第二步的规则并定模块上限，通过后精简成 `input.json`。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”），同日通过第一步和 GT 的修改（“通过，两处都修”）。2026-12-28 通过第二步的规则和模块上限（“通过，按建议分值”）。下一步：用户审核 `input.json`，通过后做三方一致性检查。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
