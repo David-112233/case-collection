@@ -17,7 +17,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。第一步已通过，GT 三处已改（见下表）。第二步规则在 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，用户 2026-12-28 通过，上限 0.5 / 3 / 6.5。第三步 [input.json](input.json) 和 [input_condense.md](input_condense.md) 用户 2026-12-28 通过。第四步问题清单在 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，等用户确认后再改。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。第一步已通过，GT 三处已改（见下表）。第二步规则在 [rules_drafts/manual_v1/](rules_drafts/manual_v1/review.md)，用户 2026-12-28 通过，上限 0.5 / 3 / 6.5。第三步 [input.json](input.json) 和 [input_condense.md](input_condense.md) 用户 2026-12-28 通过。第四步问题清单在 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)，用户 2026-12-28 回复“都按清单改”，已改。下一步：用户冻结 input、GT 和规则。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 

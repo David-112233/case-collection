@@ -1,6 +1,8 @@
-"""Build eval_rules.json and the listing part of review.md for case-265 (step 2: source is input_full.json).
+"""Build eval_rules.json and the listing part of review.md for case-265.
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-265-T1/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -64,7 +66,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -105,17 +107,17 @@ ev('2.1+1.2', '四层，由外到内一层套一层，每一层都比外面一�
 ev('2.2.1', '不规则的圆润蛋形，没有尖角', '第一层（最外层）是不规则的圆润蛋形；长方形、正圆、规整的椭圆，或带尖角不满足。', J, key='egg')
 ev('2.2.1', '长的方向从左上斜到右下：左端最突出的地方偏上，右端最突出的地方偏下', '第一层的长轴从左上斜向右下，左端最突出处偏上，右端最突出处偏下；方向相反不满足。外形太规整、看不出方向的，已由“蛋形”那一条判，本条不重复扣。', PJ, key='tilt')
 ev('2.3.1+2.4.1', '不规则的圆润形状', '第二、第三层都是不规则的圆润形状；规整的椭圆、圆或长方形不满足。', J, members=['第二层', '第三层'], key='irregular')
-ev('2.3.1', '顶部有一段水平的直边', '第二层的顶部有一段看得出来的水平直边；顶部是尖的或一路弯下去不满足。', J, 'zoom', key='l2')
-ev('2.4.1', '左上的弧线更长更缓，最高处偏右', '第三层的左上是一段长而缓的弧线，最高处在中间偏右；最高处明显偏左不满足。', PJ, 'zoom', key='l3')
+ev('2.3.1', '顶部有一段水平的直边', '第二层的顶部有一段看得出来的水平直边；顶部是尖的或一路弯下去不满足。这一层画成规整的椭圆或圆时，已由“第二、第三层都是不规则的圆润形状”那一条判，本条算满足。', J, 'zoom', key='l2')
+ev('2.4.1', '左上的弧线更长更缓，最高处偏右', '第三层的左上是一段长而缓的弧线，最高处在中间偏右；最高处明显偏左不满足。这一层画成规整的椭圆或圆时，已由“第二、第三层都是不规则的圆润形状”那一条判，本条算满足。', PJ, 'zoom', key='l3')
 ev('2.5.1', '左右对称的横向椭圆', '第四层（最里层）是左右对称的横向椭圆；正圆、不规则形状不满足。被树和鹿挡住的部分按露出的边缘判断。', PJ, key='inner_shape')
 ev('2.5.1', '宽约为纸雕总宽的三分之二，高约为纸雕总高的十分之七', '第四层约占纸雕总宽的三分之二、总高的十分之七；缩成中间一小块，或几乎占满纸雕不满足。', P, key='inner_size')
 ev('2.2.2', '明亮的宝蓝色', '第一层为明亮的宝蓝色；浅蓝、暗蓝、紫色或其他色系不满足。', PJ, key='l1c')
 ev('2.3.2+2.4.2+2.5.2', '比第一层深的蓝色', '四层都是蓝色系，从外到里一层比一层深，相邻两层看得出分界；深浅顺序颠倒，或相邻两层同色不满足。', PJ, members=['第二层比第一层深', '第三层比第二层深', '第四层比第三层深'], key='depth')
 ev('2.5.2', '接近黑色的深藏蓝色', '第四层为接近黑色的深藏蓝色；中等明度的蓝色，或不带蓝的纯黑不满足。', PJ, key='sky')
 ev('2.6', '每圈在顶部的宽度相近，约为纸雕高度的二十分之一', '外面三层在顶部各露出一条窄边，三条的宽度相近；有一层在顶部看不到，或宽度相差悬殊不满足。', PJ, members=['第一层', '第二层', '第三层'], key='top_rim')
-ev('2.6', '最明显的是第一层：左上、右侧和右下宽，右上和左下窄', '第一层露出的边带宽窄不均：左上、右侧和右下宽，右上和左下窄；整圈一样宽，或宽窄的位置相反不满足。左下被白树挡住的部分不判。', PJ, key='rim')
-ev('2.7', '每一层都沿自己的洞口边缘向内有一圈柔和的深色阴影', '四层沿各自的洞口边缘向内都有一圈深色阴影；没有阴影，或阴影落在洞口外面不满足。', PJ, 'zoom', members=['第一层', '第二层', '第三层', '第四层'], key='shadow')
-ev('2.7', '紧贴边缘处最深，向里很快变淡', '洞口内的阴影是柔和的，紧贴边缘处最深，向里变淡；是一圈边缘清晰的硬边不满足。', J, 'zoom', members=['第一层', '第二层', '第三层', '第四层'], key='soft')
+ev('2.6', '最明显的是第一层：左上、右侧和右下宽，右上和左下窄', '第一层露出的边带宽窄不均：左上、右侧和右下宽，右上和左下窄；整圈一样宽，或宽窄的位置相反不满足。左下被白树挡住的部分不判。第一层外形规整、边带因此均匀时，已由“第一层是蛋形”那一条判，本条算满足。', PJ, key='rim')
+ev('2.7', '每一层都沿自己的洞口边缘向内有一圈柔和的深色阴影', '四层沿各自的边缘向内都有一圈深色阴影；没有阴影，或阴影落在这一层外面不满足。', PJ, 'zoom', members=['第一层', '第二层', '第三层', '第四层'], key='shadow')
+ev('2.7', '紧贴边缘处最深，向里很快变淡', '各层边缘内侧的阴影是柔和的，紧贴边缘处最深，向里变淡；是一圈边缘清晰的硬边不满足。', J, 'zoom', members=['第一层', '第二层', '第三层', '第四层'], key='soft')
 ev('2.7', '最里层的阴影明显更宽、更柔和，使夜空的四周比中间暗', '最里层的阴影比外面三层更宽，夜空四周比中间暗；与外面几层一样窄不满足。', PJ, 'zoom', key='wide_shadow')
 
 req('SR-04', '月亮', 'moon', 'element')
@@ -141,12 +143,12 @@ req('SR-06', '后排的两棵深色树', 'back_trees', 'element')
 ev('5.1+1.2', '两棵，在夜空和第三层的前面', '白树的后面有两棵深色的树，立在夜空和第三层纸的前面；没有深色的树、数量不是两棵，或被夜空盖住不满足。', PJ, key='back')
 ev('5.1', '左边一棵紧靠月亮的左侧', '左边的深色树紧靠在月亮的左侧；离月亮很远，或在月亮右侧不满足。', PJ, key='back_l')
 ev('5.1', '右边一棵在纸雕中间偏右，鹿的背后', '右边的深色树在纸雕中间偏右，立在鹿的背后；贴着纸雕的右边，或与鹿完全错开不满足。', PJ, key='back_r')
-ev('5.2', '两棵的形状和大小相同', '两棵深色树的形状和大小相同；明显一大一小或样子不同不满足。只比较没有被挡住的部分。', PJ, key='back_same')
-ev('5.2', '高度约为纸雕高度的三分之二', '深色树的高度约为纸雕高度的三分之二；不到一半，或顶到纸雕外沿不满足。', P, members=['左边一棵', '右边一棵'], key='back_h')
+ev('5.2', '两棵的形状和大小相同', '两棵深色树的形状和大小相同；明显一大一小或样子不同不满足。只比较没有被挡住、也没有被切掉的部分。', PJ, key='back_same')
+ev('5.2', '高度约为纸雕高度的三分之二', '深色树的高度约为纸雕高度的三分之二；明显矮一大截，或顶到纸雕外沿不满足。', P, members=['左边一棵', '右边一棵'], key='back_h')
 ev('5.3', '左边一棵的位置比右边一棵略高', '左边深色树的树尖比右边的略高；右边更高，或高出一大截不满足。', P, key='back_high')
 ev('5.4', '均匀的暗蓝紫色', '深色树为暗蓝紫色；绿色、灰色、黑色、白色不满足。', PJ, members=['左边一棵', '右边一棵'], key='back_c')
-ev('5.4', '比夜空亮一点，与夜空的反差不大，但能看清轮廓', '深色树比夜空亮一点，看得清轮廓，但不抢眼；与夜空混成一片，或亮得像前景不满足。', J, members=['左边一棵', '右边一棵'], key='back_contrast')
-ev('5.5', '两棵树都不超出第三层的洞口，底部被洞口的下沿切掉一点', '深色树留在第三层的洞口以内，底部被洞口的下沿切掉；树盖到第二层纸上，或底部悬在夜空里不满足。', J, 'zoom', members=['左边一棵', '右边一棵'], key='back_clip')
+ev('5.4', '比夜空亮一点，与夜空的反差不大，但能看清轮廓', '深色树比夜空亮一点，看得清轮廓，但不抢眼；与夜空混成一片，或亮得像前景不满足。颜色本身就不对（如白色、绿色）时，已由“深色树为暗蓝紫色”那一条判，本条算满足。', J, members=['左边一棵', '右边一棵'], key='back_contrast')
+ev('5.5', '两棵树都不超出第三层的洞口，底部被洞口的下沿切掉一点', '深色树不超出第三层的轮廓，底部被第三层的下边缘切掉；树盖到第二层纸上，或底部悬在夜空里不满足。', J, 'zoom', members=['左边一棵', '右边一棵'], key='back_clip')
 
 req('SR-07', '前排的两棵白色树，以及四棵树共同的树形', 'front_trees', 'element')
 ev('6.1+1.2', '两棵，在纸雕的左右两边各一棵', '纸雕的左右两边各有一棵白色的树；没有白树、只有一棵，或都在同一边不满足。', PJ, key='front')
@@ -159,21 +161,21 @@ ev('6.3', '右边一棵的高度约为纸雕高度的七成，最宽处略多于
 ev('6.3', '右边一棵比左边略大', '右边的白树比左边略大；两棵一样大、左边更大，或大小悬殊不满足。按最宽处或树尖部分比较，不看被切掉多少。', PJ, key='front_bigger')
 ev('6.4', '右边一棵的树尖比左边的高', '右边白树的树尖比左边的高；一样高或更低不满足。', P, key='front_high')
 ev('6.5', '纯白', '前排的树为纯白色；灰色、浅蓝、绿色不满足。', PJ, members=['左边一棵', '右边一棵'], key='front_c')
-ev('6.5', '内部没有明暗和纹理', '白树内部是一整片平的颜色，没有明暗、线条和纹理。', J, 'zoom', members=['左边一棵', '右边一棵'], key='front_plain')
-ev('6.6', '左边一棵的左下部分被轮廓的弧线斜着切掉一大块，看不到完整的底部', '左边白树的左下部分沿纸雕外沿的弧线被斜着切掉一大块；树伸到纸雕外面，或底部完整不满足。', J, 'zoom', key='cut_l')
-ev('6.6', '右边一棵只有右下角被弧线切掉，左下方的枝条完整', '右边白树的右下角沿纸雕外沿的弧线被切掉，左下方的枝条完整；树伸到纸雕外面，或右下角没有被切不满足。', J, 'zoom', key='cut_r')
+ev('6.5', '内部没有明暗和纹理', '白树内部是一整片平的颜色，没有明暗、线条和纹理。枝条间露出后面颜色的小镂空不算。', J, 'zoom', members=['左边一棵', '右边一棵'], key='front_plain')
+ev('6.6', '两棵树都不超出第一层的蛋形轮廓', '两棵白树都不伸到纸雕外面，靠外的下角沿纸雕外沿的弧线被切掉；树伸到纸雕外面，或完整地立在纸雕里、没有被切不满足。', J, 'zoom', members=['左边一棵', '右边一棵'], key='cut')
+ev('6.6', '左边一棵的左下部分被轮廓的弧线斜着切掉一大块，看不到完整的底部；右边一棵只有右下角被弧线切掉，左下方的枝条完整', '两棵白树被切的多少不同：左边切掉左下一大块，看不到完整的底部；右边只切掉右下角，左下方的枝条完整。两棵切得一样多，或左右相反不满足。两棵都没有被切时，已由“两棵白树都不伸到纸雕外面”那一条判，本条算满足。', J, 'zoom', key='cut_diff')
 ev('6.6', '底部露出一小截树干', '右边白树的底部露出一小截树干；没有树干，或树干很长不满足。', J, 'zoom', key='trunk')
 ev('6.7+6.1', '左边一棵挡住后排左边那棵树的左下部分', '白树挡在后排的深色树前面：左边一棵挡住左侧深色树的左下部分，右边一棵挡住右侧深色树右边的一点枝条；两排完全错开，或深色树在前不满足。', J, 'zoom', members=['左边一对', '右边一对'], key='occ_front')
 
 req('SR-08', '鹿', 'deer', 'element')
 ev('7.1+1.2', '一头', '画面里有一头鹿，一眼能认出是鹿；没有、不止一头，或认不出是什么动物不满足。', PJ, key='deer')
 ev('7.1', '在纸雕的中间偏右，紧挨着前排右边那棵树的左侧', '鹿在纸雕的中间偏右，紧挨着右边白树的左侧；在左半边、正贴着左边白树，或被白树挡住大半不满足。', PJ, key='deer_pos')
-ev('7.1', '站在画面底部，脚落在第二层洞口的下沿', '鹿站在画面底部，脚落在第二层洞口的下沿附近；悬在夜空里，或踩到纸雕外面不满足。', PJ, 'zoom', key='deer_stand')
+ev('7.1', '站在画面底部，脚落在第二层洞口的下沿', '鹿站在画面底部，脚落在第二层的下边缘附近；悬在夜空里，或踩到纸雕外面不满足。', PJ, 'zoom', key='deer_stand')
 ev('7.2', '从蹄到角尖的高度约为纸雕高度的一半', '鹿连角的高度约为纸雕高度的一半；小得只占一角，或高过两棵白树不满足。', P, key='deer_h')
 ev('7.3', '纯白的侧面剪影', '鹿为纯白色；棕色、灰色、深蓝不满足。', PJ, key='deer_c')
-ev('7.3', '没有画眼睛、斑纹和明暗', '鹿的身上没有画眼睛、嘴线、斑纹和明暗。', J, 'zoom', key='deer_plain')
+ev('7.3', '没有画眼睛、斑纹和明暗', '鹿的身上没有画眼睛、斑纹和明暗。角根和耳朵之间露出背景的小缺口不算。', J, 'zoom', key='deer_plain')
 ev('7.4', '身体侧对画面，臀部在左、胸部在右', '鹿侧身站立，臀部在左，胸部和前腿在右；身体方向相反，或正对画面不满足。', J, key='deer_body')
-ev('7.4+7.5', '头向后转，脸朝左', '鹿的头转向身后，嘴鼻朝左，与身体的方向相反；脸朝右或正对画面不满足。', J, key='deer_face')
+ev('7.4+7.5', '头向后转，脸朝左', '鹿的脸和嘴鼻朝左；脸朝右或正对画面不满足。身体方向由“臀部在左”那一条判，本条只看脸的朝向。', J, key='deer_face')
 ev('7.5', '脖子粗壮，从胸部向上竖起', '脖子粗壮，从胸部向上竖起；细长、平伸，或低头不满足。', J, 'zoom', key='neck')
 ev('7.5', '头的右侧有一只竖起、向右上方伸出的大耳朵', '头的右侧有一只明显的大耳朵，向右上方伸出；没有不满足。', J, 'zoom', key='ear')
 ev('7.6', '一对，从头顶向左右两边展开', '鹿头顶有一对角，向左右两边展开；没有角或只有一支不满足。', J, 'zoom', key='antler')
@@ -186,7 +188,7 @@ ev('7.8', '四条，都能分清', '能分清四条腿；条数不对，或几�
 ev('7.8', '两条前腿在右边，并排竖直站立，靠得很近', '右边的两条前腿竖直并排，靠得很近，中间只有一条细缝；叉得很开，或明显弯折不满足。', J, 'zoom', key='fore')
 ev('7.8', '靠左的一条向左后方斜着伸出', '左边两条后腿前后分开，靠左的一条向左后方斜着伸出；竖直站立，或两条后腿并在一起不满足。', J, 'zoom', key='hind_l')
 ev('7.8', '靠右的一条膝盖处弯折', '靠右的那条后腿在关节处弯折；是一条直棍不满足。', J, 'zoom', key='hind_r')
-ev('7.9', '靠右的那条后腿的蹄子完整，没有碰到洞口下沿，中间隔着一小条', '靠右的那条后腿的蹄子完整，没有碰到第二层洞口的下沿，中间隔着一小条；蹄子被切掉，或与下沿贴住不满足。', J, 'zoom', key='hoof')
+ev('7.9', '靠右的那条后腿的蹄子完整，没有碰到洞口下沿，中间隔着一小条', '靠右的那条后腿的蹄子完整，没有碰到第二层的下边缘，中间隔着一小条；蹄子被切掉，或与下边缘贴住不满足。', J, 'zoom', key='hoof')
 ev('7.10', '鹿在后排右边那棵树的前面，挡住它的中下部', '鹿挡在后排右边那棵深色树的前面，盖住它的中下部；树画在鹿的前面不满足。', J, 'zoom', key='occ_deer')
 
 req('SR-09', '树和鹿投下的影子', 'cast_shadows', 'relation')
@@ -199,6 +201,23 @@ assert not missing, missing
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for k, e in EV.items():
+    paras, quote, basis = FS[k]
+    paras, parts = paras.split('+'), quote.split('；；')
+    assert all(any(q in PARA[x] for x in paras) for q in parts), k
+    e['source_refs'], e['source_quote'] = paras, '；'.join(parts)
+    e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+    e['source_basis'] = '推断：' + basis if basis else '明确写出'
+for r in R:
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
 
 
 def ids(rid, *skip):
@@ -238,7 +257,7 @@ SECTION = {'M1': {'1', 'M1'}, 'M2': {'1', '2', '3', '4'}, 'M3': {'5', '6', '7'}}
 for m in MODULES:
     for q in R:
         if q['id'] in m['requirements']:
-            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
+            assert all(e['input_full_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -246,16 +265,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-265',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_USER_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，三处都改，开始第二步”，三处指 GT 的问题，已改）。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-28“都按清单改”），来源改为最终 input.json 的段落（F1–F11、M1）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -306,7 +325,7 @@ rules = {
         'direct_duplicates': '同一事实只扣一次；门禁与 Evidence 不重复。',
         'shared': {
             '缩放': '不同视口下的大小和比例只由 SR-02 判，其余条件只看 1280×900。',
-            '投影': '后排树、前排树和鹿投在后面的影子，包括落在月亮上的，只由 SR-09 判一次；各层洞口内的阴影由 SR-03 判。',
+            '投影': '后排树、前排树和鹿投在后面的影子，包括落在月亮上的，只由 SR-09 判一次；各层边缘内侧的阴影由 SR-03 判。',
             '前后遮挡': '枝条挡月亮由 SR-04 判，前排树挡后排树由 SR-07 判，鹿挡后排树由 SR-08 判，雪点在后面由 SR-05 判，各判一次。',
             '树形': '四棵树的上尖下宽和枝条参差由 SR-07 判一次；后排的瘦高与前排的宽大由“前排更宽大”一条判。',
         },
@@ -318,7 +337,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -333,7 +352,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:
