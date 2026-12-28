@@ -1,6 +1,6 @@
 # case-270 manual_v1 采分点审核稿
 
-2026-12-28，duet 按案例构建流程（DEC-054）第二步起草，条件最初由 [input_full.json](../../input_full.json) 推出，第四步后来源改为最终 [input.json](../../input.json)（表中 F=功能段落，M=动效段落）。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。用户 2026-12-28 通过规则和模块上限（“通过，上限按建议”），并同意第四步的修改（“都按清单改”），见 [consistency_review.md](consistency_review.md)。待用户冻结。没有任何模型输出，也没有调用接口。
+2026-12-28，duet 按案例构建流程（DEC-054）第二步起草，条件最初由 [input_full.json](../../input_full.json) 推出，第四步后来源改为最终 [input.json](../../input.json)（表中 F=功能段落，M=动效段落）。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。用户 2026-12-28 通过规则和模块上限（“通过，上限按建议”），并同意第四步的修改（“都按清单改”），见 [consistency_review.md](consistency_review.md)。**2026-12-28 已冻结（“冻结，做到 GT 自检停”）**，冻结时没有任何模型输出，也没有调用接口。
 
 **13 条 Requirement，104 条 mandatory Evidence**（默认画面 77、需要悬停或点击 27）；判定方式：程序 17、程序→Judge 51、Judge 36。`check_rules.py` 结构检查通过。
 
