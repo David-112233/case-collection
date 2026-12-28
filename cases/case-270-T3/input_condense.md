@@ -2,7 +2,7 @@
 
 日期：2026-12-28。起草：duet（Claude）。状态：用户 2026-12-28 通过（“通过，保留现在的写法”）。
 
-从 [input_full.json](input_full.json) 精简为 [input.json](input.json)（功能 9 段、交互 5 段，正文从约 2650 字减到约 1660 字）。条目编号指 input_full（动效条目加前缀 M），段落编号 F1–F9、M1–M5 指 input.json。第三步没有改动规则；逐条对照的结果在 [final_sources.py](rules_drafts/manual_v1/final_sources.py)，103 条都有来源，其中 11 条靠推断（7 条是外圈颜色，见下）。
+从 [input_full.json](input_full.json) 精简为 [input.json](input.json)（功能 9 段、交互 5 段，正文从约 2650 字减到约 1660 字）。条目编号指 input_full（动效条目加前缀 M），段落编号 F1–F9、M1–M5 指 input.json。第三步没有改动规则；第四步（用户“都按清单改”）又改了 F1、F6 各一处说法，见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)；逐条对照的结果在 [final_sources.py](rules_drafts/manual_v1/final_sources.py)，103 条都有来源，其中 11 条靠推断（7 条是外圈颜色，见下）。
 
 段落按用户定的三个模块排：F1 页面背景；F2 按钮；F3–F9 爱心摆件（F3 视角和摆放，F4 底座，F5 底座文字，F6 影子，F7–F9 爱心）；M1–M5 按钮与线框。
 
@@ -37,7 +37,7 @@
 - 2.1：“距离约为按钮高度的一半”改写为 F2“大约半个按钮高的距离”。
 - M3.3：“位于从前往后数的第 4 层”改写为 M4“位于前后方向的正中一层”。
 
-没有换成大致说法的数值，第四步不需要因此放宽规则。
+没有换成大致说法的数值。
 
 ## 用户的决定
 

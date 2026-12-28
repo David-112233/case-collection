@@ -1,6 +1,8 @@
 """Build eval_rules.json and the listing part of review.md for case-270 (step 2 of case-construction).
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-270-T3/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -26,10 +28,10 @@ NOT_SEPARATE = {
     '3.4 “没有文字”': '多余的文字由 SR-01.C3 合判',
     '4.1.1 “27 个”': '六行的格数定下后总数随之确定（SR-07），不再单数一遍',
     '4.1.3 “最宽处 7 个方块”': '由第二、三行占满 7 格（SR-07.C3）带来',
-    '4.3.1 颜色的规律、内外圈的个数': '由九种颜色各在哪几格（SR-08）带来',
+    '4.3.1 颜色的规律、内外圈的个数': '由九种颜色各在哪几格（SR-08.C1 至 C9）带来；外圈的顺序由 SR-08.C10 判',
     'M3.3 “左右两端与线框齐平”': '由线框 7 格宽（DR-03.C2）和爱心嵌在格子里（DR-03.C6）带来',
     'M3.4 “重叠的地方略亮”': '由半透明的线条带来',
-    'M3.5 “底座表面没有横向的格线”': '是来源画法留下的细节，画不画都不影响线框的样子，不作要求；建议第三步从 input 里删去',
+    'M3.5 “底座表面没有横向的格线”': '是来源画法留下的细节，画不画都不影响线框的样子，不作要求；第三步已从 input 里删去',
 }
 
 W = '宽屏 1280×900'
@@ -79,7 +81,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -98,14 +100,14 @@ NAME = '按方块的整体颜色认，正面、侧面因明暗变深不算；所
 
 req('SR-01', '背景与页面', 'page', 'region')
 ev('1.2', '铺满整页的深色渐变', '整页背景是很深的颜色，从暗蓝灰到接近黑色；浅色、中等亮度或鲜艳的颜色不满足。', PJ)
-ev('1.2', '页面底部正中最亮，为暗蓝灰色，向四周逐渐变暗', '背景是平滑的渐变，底部正中最亮，往两侧和顶部逐渐变暗；纯色、最亮处在别的位置或有明显色带边界不满足。', PJ)
+ev('1.2', '页面底部正中最亮，为暗蓝灰色，向四周逐渐变暗', '背景是平滑的渐变，底部正中最亮，往两侧和顶部逐渐变暗；纯色、最亮处在别的位置或有明显色带边界不满足。放大后才看得出的细微色阶不影响本条。', PJ)
 ev('1.1', '没有其他文字、图标和元素', '页面上除了摆件和左上角的按钮，没有明显多余的内容，如标题、说明文字、另外的按钮或物体。主体自身的小装饰不影响本条。', PJ)
 ev('1.7', '页面固定为一屏，不出现滚动条', '各视口下都没有滚动条，也不能滚动。', P, 'scroll', members=['1280×900', '1920×1080', '375×667', '1280×640'])
 
 req('SR-02', '视角与摆放', 'scene.view', 'relation')
 ev('1.3+3.1.3', '从斜上方俯视', '视线从斜上方俯视摆件：底座和方块的顶面看得到，竖直的面也看得到；平视（看不到顶面）或正俯视（看不到爱心的正面）不满足。', J)
 ev('1.3+3.1.2+3.1.3', '摆件水平转了约 30 度，正面朝向画面左下方', '摆件斜放：正面朝画面左下方，同时能看到朝画面右侧的侧面，底座最近的一个角在前方偏右；正对着观看者，或正面朝向画面右下方不满足。', J, key='yaw')
-ev('1.4', '离观看者近的一端（画面右侧）的方块比远的一端（画面左侧）略大', '有近大远小：爱心离观看者近的一端（画面右侧）的方块比远的一端略大；两端一样大，或变形夸张不满足。', PJ, 'zoom')
+ev('1.4', '离观看者近的一端（画面右侧）的方块比远的一端（画面左侧）略大', '有近大远小：爱心离观看者近的一端的方块比远的一端略大；两端一样大，或变形夸张不满足。按摆件自己的朝向判，朝向画错的由 C2 判，不在本条重复扣分。', PJ, 'zoom')
 ev('1.5', '左右大致居中', '摆件在页面左右大致居中；明显偏向一边不满足。', P, 'center', members=['1280×900', '1920×1080', '375×667'])
 ev('1.5', '上下明显偏下，上方是大片空白背景', '摆件在页面里偏下，上方留出的空白明显比下方多；上下居中或偏上不满足。', P)
 ev('1.6', '总高约为页面高度的一半', '1280×900 下，摆件（爱心加底座）的总高约为页面高度的一半；不到三分之一或超过七成不满足。', P)
@@ -127,16 +129,16 @@ ev('3.2', '没有纹理和网格', '默认状态下底座顶面是光滑的，�
 req('SR-04', '底座上的文字', 'base.title', 'element')
 ev('3.3.2', '“Heart”', '底座上有文字“Heart”，拼写和大小写一致；没有或写错不满足。', PJ, 'zoom', key='title')
 ev('3.3.2', '在这一面的正中', '文字在底座正面（朝画面左下的那一面）上，左右、上下都居中；在顶面、别的侧面或明显偏向一端不满足。', J, 'zoom')
-ev('3.3.2', '文字贴在斜面上，随这一面一起倾斜，左高右低', '文字贴在底座的斜面上，和这一面一起倾斜，画面上左高右低；水平摆正、浮在底座前面不满足。', J, 'zoom')
+ev('3.3.2', '文字贴在斜面上，随这一面一起倾斜，左高右低', '文字贴在底座的斜面上，跟着所在的这一面一起倾斜；水平摆正、浮在底座前面不满足。摆件朝向画错、使倾斜方向相反的，由 SR-02.C2 判，不在本条重复扣分。', J, 'zoom')
 ev('3.3.2', '字高约为这一面高度的三分之一', '文字很小，字高约为这一面高度的三分之一；几乎占满或超出这一面不满足。', PJ, 'zoom')
 ev('3.3.2', '中灰色', '文字是中灰色；白色、有别的色彩，或暗到认不出来不满足。', PJ, 'zoom')
 ev('3.3.2', '无衬线字体', '文字是无衬线字体；衬线体或手写体不满足。', J, 'zoom')
 
 req('SR-05', '底座下方的影子', 'base.shadow', 'element')
 ev('3.5.1', '一片，在底座的下方', '底座下方有一片影子；没有不满足。', PJ, 'zoom', key='shadow')
-ev('3.5.1', '只在正面和右侧面的下边外侧露出一窄条', '影子沿底座正面和朝画面右侧的侧面的下边露出来；只露在一侧，或露在底座后面、上方不满足。', J, 'zoom', members=['正面下边', '右侧面下边'])
+ev('3.5.1', '只在正面和右侧面的下边外侧露出一窄条', '影子沿看得到的两个侧面的下边露出来；只露在一侧，或露在底座后面、上方不满足。摆件朝向画错的由 SR-02.C2 判，不在本条重复扣分。', J, 'zoom', members=['正面下边', '另一个侧面的下边'])
 ev('3.5.2+3.5.1', '露出的部分宽度与底座侧面的高度差不多', '影子与底座底面差不多大，露出的一条与底座侧面的高度差不多宽；大片铺开，或只剩一条细线不满足。', PJ, 'zoom')
-ev('3.5.2', '比背景暗，但比底座淡，能与底座分开', '影子比周围的背景暗，又比底座淡，能和底座分开；比背景亮、与底座连成一片黑，或淡得看不出来不满足。', PJ, 'zoom')
+ev('3.5.2', '比背景暗，与底座之间能看出分界', '影子比周围的背景暗，和底座之间能看出分界；比背景亮、与底座连成一片分不开，或淡得看不出来不满足。', PJ, 'zoom')
 ev('3.5.2', '边缘清晰', '影子的边缘清晰，是一条直边；边缘明显模糊、散开不满足。', J, 'zoom')
 
 req('SR-06', '爱心的组成与姿态', 'heart', 'element')
@@ -148,7 +150,7 @@ ev('4.1.2', '竖直立在底座顶面', '爱心竖直立着，尖朝下；平躺
 ev('4.1.2', '正中', '爱心立在底座顶面的正中；明显偏向一边或一角不满足。', J, 'zoom')
 ev('4.1.2', '最下面的一个方块落在底座上，其余方块悬空', '爱心最下面的方块正好落在底座顶面上；整颗悬空，或陷进底座不满足。', J, 'zoom')
 ev('4.1.2+1.3', '爱心的面与底座的正面平行', '爱心的正面与底座有文字的一面朝向相同，和底座的边平行；与底座成斜角，或转到侧对着文字的方向不满足。', J, 'zoom')
-ev('4.1.4', '露在外面的顶面；露在外面的朝画面右侧的侧面', '方块是实心的：露在外面的顶面和朝画面右侧的侧面都画出来了；缺面、能看穿不满足。', J, 'zoom', members=['顶面', '侧面'])
+ev('4.1.4', '露在外面的顶面；露在外面的朝画面右侧的侧面', '方块是实心的：露在外面的顶面和侧面都画出来了；缺面、能看穿不满足。朝向或视角画错、使某一面看不到的，由 SR-02 判，不在本条重复扣分。', J, 'zoom', members=['顶面', '侧面'])
 ev('4.1.5', '顶面最亮，正面次之，侧面最暗', '同一个方块的三个面是同一种颜色的深浅变化，顶面最亮、正面次之、侧面最暗；三面一样亮或顺序不同不满足。', PJ, 'zoom')
 ev('4.1.5', '每个面都是均匀的纯色', '方块的每个面都是均匀的纯色；有渐变、高光或纹理不满足。', PJ, 'zoom')
 ev('4.1.5', '没有描边', '默认状态下方块没有描边；看得见边框线不满足。' + HAIR, J, 'zoom')
@@ -163,16 +165,17 @@ ev('4.2.4', '5 个，两端各空一格', '第四行有 5 个方块，两端各�
 ev('4.2.5', '3 个，在正中三格', '第五行有 3 个方块，在正中；个数或位置不同不满足。', PJ, 'zoom')
 ev('4.2.6', '1 个，在正中一格', '最下面一行只有 1 个方块，在正中，形成爱心的尖；个数或位置不同不满足。', PJ, 'zoom')
 
+RING = '只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。'
 req('SR-08', '方块的颜色', 'heart.colors', 'element')
 
 
-def color(name, ref, quote, bad, cells):
-    ev(ref, quote, f'下列方块是{name}：{"、".join(cells)}（行从上到下，格从画面左边到右边数）；{bad}不满足。{NAME}', PJ, 'zoom', members=cells)
+def color(name, ref, quote, bad, cells, ring=True):
+    ev(ref, quote, f'下列方块是{name}：{"、".join(cells)}（行从上到下，格从画面左边到右边数）；{bad}不满足。{NAME}' + (RING if ring else ''), PJ, 'zoom', members=cells)
 
 
 color('粉色', '4.3.3+4.3.4+4.3.5+4.3.6+4.3.1', '粉色', '明显是别的颜色',
-      ['第二行第 2、6 格', '第三行第 2 至 6 格', '第四行第 3、5 格', '第五行第 4 格'])
-color('玫红色', '4.3.8+4.3.3+4.3.5', '玫红色共三个，比粉色更深、更鲜艳', '不比粉色更深，或明显是别的颜色', ['第二行第 3 格', '第二行第 5 格', '第四行第 4 格'])
+      ['第二行第 2、6 格', '第三行第 2 至 6 格', '第四行第 3、5 格', '第五行第 4 格'], ring=False)
+color('玫红色', '4.3.8+4.3.3+4.3.5', '玫红色共三个，比粉色更深、更鲜艳', '不比粉色更深，或明显是别的颜色', ['第二行第 3 格', '第二行第 5 格', '第四行第 4 格'], ring=False)
 color('薄荷绿', '4.3.2+4.3.3', '薄荷绿', '明显是别的颜色，或是深绿、荧光绿', ['第一行第 2 格', '第二行第 1 格'])
 color('浅青色', '4.3.2+4.3.4', '浅青色', '明显是别的颜色，或与薄荷绿、天蓝色分不开', ['第一行第 3 格', '第三行第 1 格'])
 color('天蓝色', '4.3.3+4.3.5', '天蓝色', '明显是别的颜色，或是深蓝', ['第二行第 4 格', '第四行第 2 格'])
@@ -180,13 +183,14 @@ color('淡紫色', '4.3.2+4.3.6', '淡紫色', '明显是别的颜色，或是�
 color('浅黄色', '4.3.2+4.3.7', '浅黄色', '明显是别的颜色，或是橙黄、荧光黄', ['第一行第 6 格', '第六行第 4 格'])
 color('浅粉橙色', '4.3.3+4.3.6', '浅粉橙色', '明显是别的颜色，或与珊瑚红色分不开', ['第二行第 7 格', '第五行第 5 格'])
 color('珊瑚红色', '4.3.4+4.3.5', '珊瑚红色', '明显是别的颜色，或与粉色分不开', ['第三行第 7 格', '第四行第 6 格'])
+ev('4.3.1+4.3.2+4.3.3+4.3.4+4.3.5+4.3.6+4.3.7', '两边都依次是绿、青、蓝、紫、黄、粉橙、红', '外圈方块的排列顺序：上沿从第一行最左边的方块到第三行最右边的方块，下沿从第二行最左边的方块绕过尖到第四行最右边的方块，两遍都从画面左边往右依次为薄荷绿、浅青色、天蓝色、淡紫色、浅黄色、浅粉橙色、珊瑚红色；有一遍整个排反、错开，或没有按顺序排不满足。只判排列，个别方块颜色不对由 C3 至 C9 判，缺方块由 SR-07 判，都不在本条重复扣分。', PJ, 'zoom', members=['上沿一遍', '下沿一遍'])
 
 req('SR-09', '按钮', 'button', 'element')
 ev('1.1+2.1', '页面左上角有一个按钮', '页面上有一个按钮；没有不满足。', PJ, key='button')
 ev('2.1', '在页面左上角，与左边、上边的距离相等', '按钮在页面左上角，离左边和上边都是差不多的一小段距离；在别的位置，或紧贴页面边缘不满足。', P)
 ev('2.2', '宽为高的 5 倍', '按钮是横长方形，宽约为高的 5 倍；接近方形，或细长到 9 倍以上不满足。', P)
 ev('2.2', '圆角很小', '按钮的四角是很小的圆角；完全直角，或两端是半圆不满足。', PJ, 'btn')
-ev('2.3', '叠在背景上呈均匀的深灰色', '默认时按钮底色是均匀的深灰色，比背景略亮；纯白、有别的色彩、带渐变或与背景分不开不满足。', PJ, 'btn')
+ev('2.3', '叠在背景上呈均匀的深灰色', '默认时按钮底色是均匀的深灰色，比背景略亮；纯白、有别的色彩、带渐变或与背景分不开不满足。背景透出来的极轻微深浅变化不影响本条。', PJ, 'btn')
 ev('2.3', '没有边框', '按钮没有看得见的边框线。', J, 'btn')
 ev('2.3', '阴影', '按钮没有看得见的投影或外发光。', J, 'btn')
 ev('2.4', '“Wire frame”', '按钮文字是“Wire frame”，拼写、大小写和空格一致。', P, 'btn', key='label')
@@ -213,8 +217,8 @@ ev('M2.4', '鼠标移开后，线框和按钮的浅灰底黑字都保持不变',
 ev('M2.5', '再次点击按钮，线框消失，按钮回到原来的底色和文字颜色，画面与最初完全相同', '再次点击后线框消失，按钮恢复，画面与最初相同；线框关不掉，或留下差别不满足。', P, 'back')
 
 req('DR-03', '线框的样子', 'grid', 'element', 'dynamic')
-ev('M3.1', '由大小与爱心方块相同的格子组成', '线框由一个个小立方体格子组成，格子与爱心的方块一样大；明显更大或更小不满足。', J, 'onz')
-ev('M3.1', '长、宽、高都是 7 格', '线框的长、宽、高都是 7 格；有一个方向格数不同不满足。', PJ, 'onz', members=['长', '宽', '高'])
+ev('M3.1', '由大小与爱心方块相同的格子组成', '线框由一个个小立方体格子组成，格子与爱心的方块一样大；明显更大或更小不满足。只有外框、没有格子的，由 C3 判，不在本条重复扣分。', J, 'onz')
+ev('M3.1', '长、宽、高都是 7 格', '线框的长、宽、高都是 7 格；有一个方向格数不同不满足。只有外框、没有格子的，由 C3 判，不在本条重复扣分。', PJ, 'onz', members=['长', '宽', '高'])
 ev('M3.1', '每个格子的边都画出来，能透过前面的线看到后面的线', '线框里面的格子也画了出来，能透过前面的线看到后面层层的线；只有外框，或只有最外面一层格子不满足。', J, 'onz')
 ev('M3.2', '立在底座顶面的正中，四边与底座的边平行，每边离底座边缘约一格', '线框立在底座顶面的正中，四周与底座边缘之间留出差不多一格；偏向一边，或伸出底座不满足。只因线框的格数不对造成的，由 C2 判，不在本条重复扣分。', J, 'onz')
 ev('M3.2', '四边与底座的边平行', '线框的边与底座的边平行，和摆件一起呈现立体透视；斜着放，或只是贴在屏幕上的平面网格不满足。', J, 'onz')
@@ -224,7 +228,7 @@ ev('M3.3', '爱心顶上还有一层空格', '线框比爱心高出一层空格�
 ev('M3.4', '很细的直线', '格线是很细的直线；粗线条、虚线不满足。', J, 'onz')
 ev('M3.4', '半透明的白色，很淡', '格线是很淡的半透明白色；不透明的亮白、深色或有别的色彩不满足。', PJ, 'onz')
 ev('M3.4', '格子里没有填色', '格子是空的，没有填色；格子蒙上一层看得见的颜色不满足。', PJ, 'onz')
-ev('M3.5', '最下面一层格子的竖线一直落到底座上', '线框最下面落在底座的顶面上；整个悬空，或穿到底座下面不满足。', J, 'onz')
+ev('M3.5', '最下面一层格子的竖线一直落到底座上', '线框最下面落在底座的顶面上；整个悬空，或穿到底座下面不满足。最下面有没有贴着底座的一圈横线都不影响本条。', J, 'onz')
 ev('M3.6', '爱心前面的线从方块上面横过', '爱心前面的格线从方块表面上横过，看得到淡淡的线；爱心把前面的线全部挡掉不满足。', J, 'onz')
 ev('M3.6', '爱心后面的线被方块挡住', '爱心后面的格线被方块挡住，爱心仍是不透明的；后面的线透过方块显出来不满足。', J, 'onz')
 
@@ -240,6 +244,24 @@ assert not missing, missing
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for r in R:
+    for e in r['mandatory_evidence']:
+        paras, quote, basis = FS[f"{r['id']}.{e['id']}"]
+        paras, parts = paras.split('+'), quote.split('；；')
+        assert all(any(q in PARA[x] for x in paras) for q in parts), (r['id'], e['id'])
+        e['source_refs'] = paras
+        e['source_quote'] = '；'.join(parts)
+        e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+        e['source_basis'] = '推断：' + basis if basis else '明确写出'
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
 
 
 def ids(rid, *skip):
@@ -280,16 +302,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-270',
     'tier': 'T3',
-    'rule_status': 'DRAFT_STEP2_APPROVED_NOT_FROZEN',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，三处都改”）；GT 三处瑕疵已改，完整版相应的句子已同步。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_CONSISTENCY_REVIEWED_NOT_FROZEN',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input_after_consistency_review',
+                     'note': '用户 2026-12-27 通过第一步（“通过，三处都改”）；GT 三处瑕疵已改，完整版相应的句子已同步。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-28：“都按清单改”）后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': '每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 只用于第四步核对和评测前的自检，不作要求来源。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -339,7 +361,7 @@ rules = {
     'attribution_policy': {
         'direct_duplicates': '同一事实只扣一次；门禁与 Evidence 不重复。',
         'shared': {
-            '方块的格数与颜色': '位置上有没有方块由 SR-07 判；颜色由 SR-08 按同色分组判，缺方块的位置不再扣颜色。',
+            '方块的格数与颜色': '位置上有没有方块由 SR-07 判；颜色由 SR-08.C1 至 C9 按同色分组判，外圈的顺序由 C10 判；缺方块的位置不再扣颜色。',
             '近大远小与方块大小': 'SR-02.C3 判有没有透视；SR-06.C2 判方块本身是否一样大，透视造成的差别不算。',
             '底座的颜色': 'SR-03.C6 判各面是不是深灰到黑色，C8、C9 判渐变方向，C7 判面与面能不能分开。',
             '没有变化的交互': '悬停或点击没有效果，由 DR-01.C1、DR-02.C1、DR-02.C2 判；立即、保持、恢复不再重复扣分。',
@@ -353,7 +375,7 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+                     'checked': ['source quotes are literal substrings of the final input.json paragraphs', 'step-4 consistency review against GT renders (user: 都按清单改)', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -366,9 +388,9 @@ for m in MODULES:
     n = sum(len(r['mandatory_evidence']) for r in R if r['id'] in m['requirements'])
     lines.append(f"\n## {m['id']} {m['name']}：上限 {m['cap']}，{n} 条")
     for r in (r for r in R if r['id'] in m['requirements']):
-        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
+        lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input 段落 | 来源 | 判定内容 | 方式 |\n|---|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {('推断：' if e['source_basis'] != '明确写出' else '') + e['source_quote'] + ('（' + e['source_basis'][3:] + '）' if e['source_basis'] != '明确写出' else '')} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:

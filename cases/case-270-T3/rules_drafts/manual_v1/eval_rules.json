@@ -2,19 +2,19 @@
   "schema_version": "semantic-eval-rules/3.0",
   "case_id": "case-270",
   "tier": "T3",
-  "rule_status": "DRAFT_STEP2_APPROVED_NOT_FROZEN",
-  "input_sha256": "02ef91cb30663ed8f01f429bc8e0618a369da4669182b800d19b31ad00da5fba",
+  "rule_status": "DRAFT_CONSISTENCY_REVIEWED_NOT_FROZEN",
+  "input_sha256": "79078db59db049f61d28d2445fa185b66c21e860bad0f4fc19ccc6a6ace88078",
   "input_source": {
-    "path": "input_full.json",
-    "status": "step_2_full_version",
-    "note": "用户 2026-12-27 通过第一步（“通过，三处都改”）；GT 三处瑕疵已改，完整版相应的句子已同步。第四步后来源改为最终 input.json。"
+    "path": "input.json",
+    "status": "final_input_after_consistency_review",
+    "note": "用户 2026-12-27 通过第一步（“通过，三处都改”）；GT 三处瑕疵已改，完整版相应的句子已同步。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-28：“都按清单改”）后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据。"
   },
   "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
   "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
   "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
   "source_policy": {
-    "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
-    "gt": "ground_truth.html 只用于第四步自测，不作要求来源。",
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 只用于第四步核对和评测前的自检，不作要求来源。",
     "model_outputs": "尚无本案模型输出。"
   },
   "render_baseline": {
@@ -102,7 +102,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F1"
           ],
           "source_quote": "铺满整页的深色渐变",
           "target": "page",
@@ -117,7 +117,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -127,12 +131,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.2"
+            "F1"
           ],
-          "source_quote": "页面底部正中最亮，为暗蓝灰色，向四周逐渐变暗",
+          "source_quote": "底部正中最亮，是暗蓝灰色，越往四周越暗",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
-          "check": "背景是平滑的渐变，底部正中最亮，往两侧和顶部逐渐变暗；纯色、最亮处在别的位置或有明显色带边界不满足。",
+          "check": "背景是平滑的渐变，底部正中最亮，往两侧和顶部逐渐变暗；纯色、最亮处在别的位置或有明显色带边界不满足。放大后才看得出的细微色阶不影响本条。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -142,7 +146,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -152,9 +160,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1"
+            "F1"
           ],
-          "source_quote": "没有其他文字、图标和元素",
+          "source_quote": "页面上只有左上角的一个按钮和一个立体摆件",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "页面上除了摆件和左上角的按钮，没有明显多余的内容，如标题、说明文字、另外的按钮或物体。主体自身的小装饰不影响本条。",
@@ -167,7 +175,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "推断：页面上只有这两样，没有标题、说明文字和别的物体；只判明显多余的内容"
         },
         {
           "id": "C4",
@@ -177,9 +189,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.7"
+            "F1"
           ],
-          "source_quote": "页面固定为一屏，不出现滚动条",
+          "source_quote": "不出现滚动条",
           "target": "page",
           "applies_when": "宽屏 1280×900、1920×1080、窄屏 375×667 与矮屏 1280×640 的默认状态，并用真实的鼠标滚轮和键盘（End、方向键）试着滚动，不用脚本滚动。",
           "check": "各视口下都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -196,13 +208,17 @@
             "narrow",
             "short"
           ],
+          "input_full_refs": [
+            "1.7"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "1280×900",
             "1920×1080",
             "375×667",
             "1280×640"
-          ]
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -224,10 +240,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3",
-            "3.1.3"
+            "F3"
           ],
-          "source_quote": "从斜上方俯视",
+          "source_quote": "从斜上方大约 30 度往下看摆件",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "视线从斜上方俯视摆件：底座和方块的顶面看得到，竖直的面也看得到；平视（看不到顶面）或正俯视（看不到爱心的正面）不满足。",
@@ -240,7 +255,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.3",
+            "3.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -250,11 +270,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.3",
-            "3.1.2",
-            "3.1.3"
+            "F3"
           ],
-          "source_quote": "摆件水平转了约 30 度，正面朝向画面左下方",
+          "source_quote": "正面朝着画面左下方，右边还能看到它的一个侧面，底座有一个角朝前、略偏右",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "摆件斜放：正面朝画面左下方，同时能看到朝画面右侧的侧面，底座最近的一个角在前方偏右；正对着观看者，或正面朝向画面右下方不满足。",
@@ -267,7 +285,13 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.3",
+            "3.1.2",
+            "3.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -277,12 +301,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.4"
+            "F3"
           ],
-          "source_quote": "离观看者近的一端（画面右侧）的方块比远的一端（画面左侧）略大",
+          "source_quote": "有一点近大远小，爱心的右端离我们近，方块比左端的略大",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "有近大远小：爱心离观看者近的一端（画面右侧）的方块比远的一端略大；两端一样大，或变形夸张不满足。",
+          "check": "有近大远小：爱心离观看者近的一端的方块比远的一端略大；两端一样大，或变形夸张不满足。按摆件自己的朝向判，朝向画错的由 C2 判，不在本条重复扣分。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -292,7 +316,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -302,9 +330,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.5"
+            "F3"
           ],
-          "source_quote": "左右大致居中",
+          "source_quote": "摆件左右居中",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 三个视口的默认状态。",
           "check": "摆件在页面左右大致居中；明显偏向一边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -320,12 +348,16 @@
             "xwide",
             "narrow"
           ],
+          "input_full_refs": [
+            "1.5"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "1280×900",
             "1920×1080",
             "375×667"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -335,9 +367,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.5"
+            "F3"
           ],
-          "source_quote": "上下明显偏下，上方是大片空白背景",
+          "source_quote": "上下偏下，上面留出一大片背景",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "摆件在页面里偏下，上方留出的空白明显比下方多；上下居中或偏上不满足。",
@@ -350,7 +382,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -360,9 +396,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F3"
           ],
-          "source_quote": "总高约为页面高度的一半",
+          "source_quote": "大约是页面高度的一半",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "1280×900 下，摆件（爱心加底座）的总高约为页面高度的一半；不到三分之一或超过七成不满足。",
@@ -375,7 +411,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -385,9 +425,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F3"
           ],
-          "source_quote": "页面更宽、更高时大小不变",
+          "source_quote": "页面再大，摆件也不变大",
           "target": "scene.view",
           "applies_when": "宽屏 1280×900 与 1920×1080 两个视口的默认状态，对比尺寸。",
           "check": "页面从 1280×900 变到 1920×1080 时，摆件大小不变；跟着放大不满足。",
@@ -401,7 +441,11 @@
           "sample_viewports": [
             "wide",
             "xwide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -411,9 +455,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.6"
+            "F3"
           ],
-          "source_quote": "页面较窄（宽度不足 560）或较矮（高度不足 800）时，摆件等比缩小，不变形，底座不会被页面边缘切掉",
+          "source_quote": "页面宽度不足 560 或高度不足 800 时，摆件等比缩小，底座不会被页面边缘切掉",
           "target": "scene.view",
           "applies_when": "窄屏 375×667 与矮屏 1280×640 的默认状态，分别与宽屏 1280×900对比。",
           "check": "页面变窄到 375×667、变矮到 1280×640 时，摆件都等比缩小，底座完整；底座被页面边缘切掉，或只压缩一个方向而变形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -429,11 +473,15 @@
             "narrow",
             "short"
           ],
+          "input_full_refs": [
+            "1.6"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "375×667",
             "1280×640"
-          ]
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -455,9 +503,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F4"
           ],
-          "source_quote": "一块，扁平的正方形台子",
+          "source_quote": "一块扁平的正方形台子",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "爱心下面有一块扁平的正方形底座；没有底座，或是圆形、明显的长条形不满足。",
@@ -470,7 +518,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -480,9 +532,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F4"
           ],
-          "source_quote": "四周的侧面向外倾斜，底面比顶面略大一圈",
+          "source_quote": "四周的侧面往外斜，底面比顶面大一圈",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座的侧面向外倾斜，底面比顶面大一圈，像削平的矮棱台；侧面竖直或向内收不满足。",
@@ -495,7 +547,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -505,9 +561,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.1"
+            "F4"
           ],
-          "source_quote": "没有圆角",
+          "source_quote": "棱角分明",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座的边和角是尖锐的直棱；有明显圆角不满足。",
@@ -520,7 +576,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -530,9 +590,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F4"
           ],
-          "source_quote": "顶面的边长约为爱心宽度的 1.3 倍",
+          "source_quote": "顶面的边长大约是爱心宽度的 1.3 倍",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "底座顶面的边长比爱心宽一些，约为爱心宽度的 1.3 倍；比爱心还窄，或达到两倍以上不满足。",
@@ -545,7 +605,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -555,9 +619,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.4"
+            "F4"
           ],
-          "source_quote": "约为一个方块高度的三分之二",
+          "source_quote": "厚度只有大约三分之二个方块高",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座很薄，厚度不到一个方块；比一个方块还厚，或薄得看不出厚度不满足。",
@@ -570,7 +634,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -580,12 +648,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.5",
-            "3.2",
-            "3.3.1",
-            "3.4"
+            "F4"
           ],
-          "source_quote": "整体为黑色，各面都是深灰到黑色",
+          "source_quote": "底座整体是黑色，每个面都是从深灰到黑的渐变",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座的顶面、正面和侧面都在深灰到黑色之间；有别的色彩，或出现中灰、浅色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -599,12 +664,19 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "3.1.5",
+            "3.2",
+            "3.3.1",
+            "3.4"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "顶面",
             "正面",
             "侧面"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -614,10 +686,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.1.5",
-            "3.3.1"
+            "F4"
           ],
-          "source_quote": "面与面之间靠明暗差别分得开",
+          "source_quote": "几个面之间能看出深浅差别",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座的顶面、正面和侧面之间有明暗差别，看得出面的分界；糊成一片黑、分不出面不满足。",
@@ -630,7 +701,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.1.5",
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -640,10 +716,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2",
-            "3.3.1"
+            "F4"
           ],
-          "source_quote": "画面左侧的角最亮，为深灰色，向画面右侧逐渐变成纯黑色",
+          "source_quote": "顶面和正面都是左边稍亮，往右越来越黑",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座的顶面和正面都是平滑渐变，画面左侧较亮，向右逐渐变黑；纯色或方向相反不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -657,11 +732,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "3.2",
+            "3.3.1"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "顶面",
             "正面"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -671,9 +751,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.4"
+            "F4"
           ],
-          "source_quote": "靠近观看者的一端为很深的灰色，往远处渐变到黑色",
+          "source_quote": "侧面是靠近我们的一端稍亮，往远处变黑",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座的侧面靠近观看者的一端略亮，往远处渐变到黑色；方向相反不满足。差别本来就很小，看不清的不因此判不满足。",
@@ -686,7 +766,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -696,9 +780,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.2"
+            "F4"
           ],
-          "source_quote": "没有纹理和网格",
+          "source_quote": "顶面是光滑的，没有纹理",
           "target": "base",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "默认状态下底座顶面是光滑的，没有纹理和网格。",
@@ -711,7 +795,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.2"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -733,9 +821,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "“Heart”",
+          "source_quote": "写着“Heart”",
           "target": "base.title",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座上有文字“Heart”，拼写和大小写一致；没有或写错不满足。",
@@ -748,7 +836,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -758,9 +850,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "在这一面的正中",
+          "source_quote": "底座正面的正中",
           "target": "base.title",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "文字在底座正面（朝画面左下的那一面）上，左右、上下都居中；在顶面、别的侧面或明显偏向一端不满足。",
@@ -773,7 +865,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -783,12 +879,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "文字贴在斜面上，随这一面一起倾斜，左高右低",
+          "source_quote": "字贴在斜面上，跟着这一面一起倾斜，左高右低",
           "target": "base.title",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "文字贴在底座的斜面上，和这一面一起倾斜，画面上左高右低；水平摆正、浮在底座前面不满足。",
+          "check": "文字贴在底座的斜面上，跟着所在的这一面一起倾斜；水平摆正、浮在底座前面不满足。摆件朝向画错、使倾斜方向相反的，由 SR-02.C2 判，不在本条重复扣分。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -798,7 +894,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -808,9 +908,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
-          "source_quote": "字高约为这一面高度的三分之一",
+          "source_quote": "大约是这一面高度的三分之一",
           "target": "base.title",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "文字很小，字高约为这一面高度的三分之一；几乎占满或超出这一面不满足。",
@@ -823,7 +923,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -833,7 +937,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
           "source_quote": "中灰色",
           "target": "base.title",
@@ -848,7 +952,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -858,7 +966,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.3.2"
+            "F5"
           ],
           "source_quote": "无衬线字体",
           "target": "base.title",
@@ -873,7 +981,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.3.2"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -895,9 +1007,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.1"
+            "F6"
           ],
-          "source_quote": "一片，在底座的下方",
+          "source_quote": "底座下面有一片半透明的黑色影子",
           "target": "base.shadow",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座下方有一片影子；没有不满足。",
@@ -910,7 +1022,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -920,12 +1036,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.1"
+            "F6"
           ],
-          "source_quote": "只在正面和右侧面的下边外侧露出一窄条",
+          "source_quote": "沿着正面和右侧面的下边各露出一条",
           "target": "base.shadow",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "影子沿底座正面和朝画面右侧的侧面的下边露出来；只露在一侧，或露在底座后面、上方不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "影子沿看得到的两个侧面的下边露出来；只露在一侧，或露在底座后面、上方不满足。摆件朝向画错的由 SR-02.C2 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -936,11 +1052,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "3.5.1"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "正面下边",
-            "右侧面下边"
-          ]
+            "另一个侧面的下边"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -950,10 +1070,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.2",
-            "3.5.1"
+            "F6"
           ],
-          "source_quote": "露出的部分宽度与底座侧面的高度差不多",
+          "source_quote": "和底座的底面差不多大；露出的宽度和底座侧面的高度差不多",
           "target": "base.shadow",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "影子与底座底面差不多大，露出的一条与底座侧面的高度差不多宽；大片铺开，或只剩一条细线不满足。",
@@ -966,7 +1085,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.2",
+            "3.5.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -976,12 +1100,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.2"
+            "F6"
           ],
-          "source_quote": "比背景暗，但比底座淡，能与底座分开",
+          "source_quote": "影子比背景暗，和底座之间能看出分界",
           "target": "base.shadow",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "影子比周围的背景暗，又比底座淡，能和底座分开；比背景亮、与底座连成一片黑，或淡得看不出来不满足。",
+          "check": "影子比周围的背景暗，和底座之间能看出分界；比背景亮、与底座连成一片分不开，或淡得看不出来不满足。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -991,7 +1115,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1001,7 +1129,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "3.5.2"
+            "F6"
           ],
           "source_quote": "边缘清晰",
           "target": "base.shadow",
@@ -1016,7 +1144,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "3.5.2"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1038,9 +1170,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F7"
           ],
-          "source_quote": "正方体紧挨着拼成一颗像素风格的爱心",
+          "source_quote": "爱心由一样大的正方体紧挨着拼成，像一张放大的像素图",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "底座上有一颗由彩色正方体拼成的像素风格立体爱心；没有爱心，或是光滑的、平面的爱心不满足。具体每行几格由 SR-07 判。",
@@ -1053,7 +1185,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1063,9 +1199,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F7"
           ],
-          "source_quote": "大小相同的正方体",
+          "source_quote": "一样大的正方体",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "每个方块都是大小相同的正方体；有的明显更大，或是长方体不满足。近大远小造成的差别不算。",
@@ -1078,7 +1214,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1088,9 +1228,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F7"
           ],
-          "source_quote": "紧挨着",
+          "source_quote": "紧挨着拼成",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "相邻的方块紧挨着，之间没有空隙；露出缝隙或背景不满足。方块接缝处一两像素以内的极细拼接线不影响本条。",
@@ -1103,7 +1243,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1113,7 +1257,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.1"
+            "F7"
           ],
           "source_quote": "只有一个方块厚",
           "target": "heart",
@@ -1128,7 +1272,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1138,7 +1286,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.2"
+            "F7"
           ],
           "source_quote": "竖直立在底座顶面",
           "target": "heart",
@@ -1153,7 +1301,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1163,9 +1315,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.2"
+            "F7"
           ],
-          "source_quote": "正中",
+          "source_quote": "底座顶面的正中",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心立在底座顶面的正中；明显偏向一边或一角不满足。",
@@ -1178,7 +1330,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -1188,9 +1344,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.2"
+            "F7"
           ],
-          "source_quote": "最下面的一个方块落在底座上，其余方块悬空",
+          "source_quote": "只有最下面的那个方块落在底座上",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心最下面的方块正好落在底座顶面上；整颗悬空，或陷进底座不满足。",
@@ -1203,7 +1359,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -1213,10 +1373,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.2",
-            "1.3"
+            "F7"
           ],
-          "source_quote": "爱心的面与底座的正面平行",
+          "source_quote": "和底座的正面平行",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心的正面与底座有文字的一面朝向相同，和底座的边平行；与底座成斜角，或转到侧对着文字的方向不满足。",
@@ -1229,7 +1388,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.2",
+            "1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -1239,12 +1403,13 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.4"
+            "F7",
+            "F9"
           ],
-          "source_quote": "露在外面的顶面；露在外面的朝画面右侧的侧面",
+          "source_quote": "正方体；顶面最亮，正面稍暗，侧面最暗",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "方块是实心的：露在外面的顶面和朝画面右侧的侧面都画出来了；缺面、能看穿不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "方块是实心的：露在外面的顶面和侧面都画出来了；缺面、能看穿不满足。朝向或视角画错、使某一面看不到的，由 SR-02 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "screenshot_visual",
           "decider": "judge",
           "viewport": "wide",
@@ -1255,11 +1420,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.1.4"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "顶面",
             "侧面"
-          ]
+          ],
+          "source_basis": "推断：方块是实心的正方体，露在外面的顶面和侧面自然都看得到"
         },
         {
           "id": "C10",
@@ -1269,9 +1438,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.5"
+            "F9"
           ],
-          "source_quote": "顶面最亮，正面次之，侧面最暗",
+          "source_quote": "顶面最亮，正面稍暗，侧面最暗",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "同一个方块的三个面是同一种颜色的深浅变化，顶面最亮、正面次之、侧面最暗；三面一样亮或顺序不同不满足。",
@@ -1284,7 +1453,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -1294,7 +1467,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.5"
+            "F9"
           ],
           "source_quote": "每个面都是均匀的纯色",
           "target": "heart",
@@ -1309,7 +1482,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -1319,7 +1496,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.5"
+            "F9"
           ],
           "source_quote": "没有描边",
           "target": "heart",
@@ -1334,7 +1511,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -1344,9 +1525,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.6"
+            "F9"
           ],
-          "source_quote": "爱心没有在底座上投下影子",
+          "source_quote": "爱心没有在底座上留下影子",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "底座顶面上没有爱心的影子；有看得见的投影不满足。",
@@ -1359,7 +1540,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -1369,9 +1554,10 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.4"
+            "F7",
+            "F3"
           ],
-          "source_quote": "爱心挡住底座顶面远处的一部分边缘",
+          "source_quote": "立在底座顶面的正中；从斜上方",
           "target": "heart",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "前后遮挡正确：爱心在前，挡住它后面的底座边缘；底座盖住了爱心不满足。",
@@ -1384,7 +1570,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.4"
+          ],
+          "source_basis": "推断：爱心立在底座中间，从斜上方看，必然挡住它后面的底座边缘"
         }
       ]
     },
@@ -1406,9 +1596,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.1.3"
+            "F7"
           ],
-          "source_quote": "高 6 个方块",
+          "source_quote": "从上到下一共六行",
           "target": "heart.shape",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心从上到下只有 6 行方块；多出别的行不满足。缺少的行由 C2 至 C6 判，不在本条重复扣分。",
@@ -1421,7 +1611,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.1.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1431,9 +1625,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2.1"
+            "F7"
           ],
-          "source_quote": "4 个，在第 2、3、5、6 格，中间空一格",
+          "source_quote": "第一行左右各两个，中间空一格，两端也各空一格",
           "target": "heart.shape",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "最上面一行有 4 个方块，两个一组，两组之间空一格，两端也各空一格；个数或位置不同不满足。",
@@ -1446,7 +1640,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1456,11 +1654,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2.2",
-            "4.2.3",
-            "4.1.3"
+            "F7"
           ],
-          "source_quote": "7 个，占满",
+          "source_quote": "第二行和第三行都是满满的 7 个",
           "target": "heart.shape",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "第二、第三行都是 7 个方块，占满整个宽度；个数不同或中间有空缺不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1474,11 +1670,17 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.2.2",
+            "4.2.3",
+            "4.1.3"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第二行",
             "第三行"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1488,9 +1690,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2.4"
+            "F7"
           ],
-          "source_quote": "5 个，两端各空一格",
+          "source_quote": "第四行是中间 5 个",
           "target": "heart.shape",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "第四行有 5 个方块，两端各空一格；个数或位置不同不满足。",
@@ -1503,7 +1705,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1513,9 +1719,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2.5"
+            "F7"
           ],
-          "source_quote": "3 个，在正中三格",
+          "source_quote": "第五行是中间 3 个",
           "target": "heart.shape",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "第五行有 3 个方块，在正中；个数或位置不同不满足。",
@@ -1528,7 +1734,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1538,9 +1748,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.2.6"
+            "F7"
           ],
-          "source_quote": "1 个，在正中一格",
+          "source_quote": "最后一行只有正中间 1 个",
           "target": "heart.shape",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "最下面一行只有 1 个方块，在正中，形成爱心的尖；个数或位置不同不满足。",
@@ -1553,7 +1763,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "4.2.6"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1575,13 +1789,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.3",
-            "4.3.4",
-            "4.3.5",
-            "4.3.6",
-            "4.3.1"
+            "F8"
           ],
-          "source_quote": "粉色",
+          "source_quote": "里面的方块都是粉色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "下列方块是粉色：第二行第 2、6 格、第三行第 2 至 6 格、第四行第 3、5 格、第五行第 4 格（行从上到下，格从画面左边到右边数）；明显是别的颜色不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1595,13 +1805,21 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.3",
+            "4.3.4",
+            "4.3.5",
+            "4.3.6",
+            "4.3.1"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第二行第 2、6 格",
             "第三行第 2 至 6 格",
             "第四行第 3、5 格",
             "第五行第 4 格"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1611,11 +1829,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.8",
-            "4.3.3",
-            "4.3.5"
+            "F8"
           ],
-          "source_quote": "玫红色共三个，比粉色更深、更鲜艳",
+          "source_quote": "只有三个是更深、更鲜艳的玫红色：两个在第二行，紧挨着凹口底下那个天蓝色方块的左右两边，一个在第四行正中间",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "下列方块是玫红色：第二行第 3 格、第二行第 5 格、第四行第 4 格（行从上到下，格从画面左边到右边数）；不比粉色更深，或明显是别的颜色不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -1629,12 +1845,18 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.8",
+            "4.3.3",
+            "4.3.5"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第二行第 3 格",
             "第二行第 5 格",
             "第四行第 4 格"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1644,13 +1866,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2",
-            "4.3.3"
+            "F8"
           ],
-          "source_quote": "薄荷绿",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；薄荷绿",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是薄荷绿：第一行第 2 格、第二行第 1 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是深绿、荧光绿不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是薄荷绿：第一行第 2 格、第二行第 1 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是深绿、荧光绿不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1661,11 +1882,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.2",
+            "4.3.3"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第一行第 2 格",
             "第二行第 1 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
         },
         {
           "id": "C4",
@@ -1675,13 +1901,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2",
-            "4.3.4"
+            "F8"
           ],
-          "source_quote": "浅青色",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；浅青色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是浅青色：第一行第 3 格、第三行第 1 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或与薄荷绿、天蓝色分不开不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是浅青色：第一行第 3 格、第三行第 1 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或与薄荷绿、天蓝色分不开不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1692,11 +1917,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.2",
+            "4.3.4"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第一行第 3 格",
             "第三行第 1 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
         },
         {
           "id": "C5",
@@ -1706,13 +1936,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.3",
-            "4.3.5"
+            "F8"
           ],
-          "source_quote": "天蓝色",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；天蓝色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是天蓝色：第二行第 4 格、第四行第 2 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是深蓝不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是天蓝色：第二行第 4 格、第四行第 2 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是深蓝不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1723,11 +1952,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.3",
+            "4.3.5"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第二行第 4 格",
             "第四行第 2 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
         },
         {
           "id": "C6",
@@ -1737,13 +1971,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2",
-            "4.3.6"
+            "F8"
           ],
-          "source_quote": "淡紫色",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；淡紫色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是淡紫色：第一行第 5 格、第五行第 3 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是深紫不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是淡紫色：第一行第 5 格、第五行第 3 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是深紫不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1754,11 +1987,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.2",
+            "4.3.6"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第一行第 5 格",
             "第五行第 3 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
         },
         {
           "id": "C7",
@@ -1768,13 +2006,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.2",
-            "4.3.7"
+            "F8"
           ],
-          "source_quote": "浅黄色",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；浅黄色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是浅黄色：第一行第 6 格、第六行第 4 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是橙黄、荧光黄不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是浅黄色：第一行第 6 格、第六行第 4 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或是橙黄、荧光黄不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1785,11 +2022,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.2",
+            "4.3.7"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第一行第 6 格",
             "第六行第 4 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
         },
         {
           "id": "C8",
@@ -1799,13 +2041,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.3",
-            "4.3.6"
+            "F8"
           ],
-          "source_quote": "浅粉橙色",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；浅粉橙色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是浅粉橙色：第二行第 7 格、第五行第 5 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或与珊瑚红色分不开不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是浅粉橙色：第二行第 7 格、第五行第 5 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或与珊瑚红色分不开不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1816,11 +2057,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.3",
+            "4.3.6"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第二行第 7 格",
             "第五行第 5 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
         },
         {
           "id": "C9",
@@ -1830,13 +2076,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "4.3.4",
-            "4.3.5"
+            "F8"
           ],
-          "source_quote": "珊瑚红色",
+          "source_quote": "一遍从第一行最左边的方块开始；另一遍从第二行最左边的方块开始；珊瑚红色",
           "target": "heart.colors",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "下列方块是珊瑚红色：第三行第 7 格、第四行第 6 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或与粉色分不开不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "下列方块是珊瑚红色：第三行第 7 格、第四行第 6 格（行从上到下，格从画面左边到右边数）；明显是别的颜色，或与粉色分不开不满足。按方块的整体颜色认，正面、侧面因明暗变深不算；所在位置没有方块的，由 SR-07 判，不在本条重复扣分。只因整遍排反或错开造成的，由 C10 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1847,11 +2092,56 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "4.3.4",
+            "4.3.5"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "第三行第 7 格",
             "第四行第 6 格"
-          ]
+          ],
+          "source_basis": "推断：按给出的顺序沿上沿、下沿各数一遍，就能定出每种颜色的两个方块"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "按薄荷绿、浅青色、天蓝色、淡紫色、浅黄色、浅粉橙色、珊瑚红色的顺序排了两遍；到第三行最右边的方块结束；到第四行最右边的方块结束",
+          "target": "heart.colors",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "外圈方块的排列顺序：上沿从第一行最左边的方块到第三行最右边的方块，下沿从第二行最左边的方块绕过尖到第四行最右边的方块，两遍都从画面左边往右依次为薄荷绿、浅青色、天蓝色、淡紫色、浅黄色、浅粉橙色、珊瑚红色；有一遍整个排反、错开，或没有按顺序排不满足。只判排列，个别方块颜色不对由 C3 至 C9 判，缺方块由 SR-07 判，都不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "heart.colors"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "4.3.1",
+            "4.3.2",
+            "4.3.3",
+            "4.3.4",
+            "4.3.5",
+            "4.3.6",
+            "4.3.7"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "上沿一遍",
+            "下沿一遍"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -1873,10 +2163,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "1.1",
-            "2.1"
+            "F1"
           ],
-          "source_quote": "页面左上角有一个按钮",
+          "source_quote": "左上角的一个按钮",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "页面上有一个按钮；没有不满足。",
@@ -1889,7 +2178,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "1.1",
+            "2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -1899,9 +2193,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.1"
+            "F2"
           ],
-          "source_quote": "在页面左上角，与左边、上边的距离相等",
+          "source_quote": "离页面左边和上边都是大约半个按钮高的距离",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "按钮在页面左上角，离左边和上边都是差不多的一小段距离；在别的位置，或紧贴页面边缘不满足。",
@@ -1914,7 +2208,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -1924,9 +2222,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "宽为高的 5 倍",
+          "source_quote": "宽是高的 5 倍",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
           "check": "按钮是横长方形，宽约为高的 5 倍；接近方形，或细长到 9 倍以上不满足。",
@@ -1939,7 +2237,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -1949,9 +2251,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "圆角很小",
+          "source_quote": "四角只有一点点圆",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "按钮的四角是很小的圆角；完全直角，或两端是半圆不满足。",
@@ -1964,7 +2266,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -1974,12 +2280,12 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "叠在背景上呈均匀的深灰色",
+          "source_quote": "看起来是均匀的深灰色",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
-          "check": "默认时按钮底色是均匀的深灰色，比背景略亮；纯白、有别的色彩、带渐变或与背景分不开不满足。",
+          "check": "默认时按钮底色是均匀的深灰色，比背景略亮；纯白、有别的色彩、带渐变或与背景分不开不满足。背景透出来的极轻微深浅变化不影响本条。",
           "kind": "geometry_or_color_with_visual",
           "decider": "program+judge",
           "viewport": "wide",
@@ -1989,7 +2295,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -1999,9 +2309,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "没有边框",
+          "source_quote": "没有边框和阴影",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "按钮没有看得见的边框线。",
@@ -2014,7 +2324,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -2024,9 +2338,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.3"
+            "F2"
           ],
-          "source_quote": "阴影",
+          "source_quote": "没有边框和阴影",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "按钮没有看得见的投影或外发光。",
@@ -2039,7 +2353,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -2049,9 +2367,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "“Wire frame”",
+          "source_quote": "写着“Wire frame”",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "按钮文字是“Wire frame”，拼写、大小写和空格一致。",
@@ -2064,7 +2382,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -2074,9 +2396,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "水平、垂直都居中",
+          "source_quote": "按钮正中",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "文字在按钮里水平、垂直都居中；明显偏向一边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2090,11 +2412,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "2.4"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "水平",
             "垂直"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -2104,9 +2430,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "较小的",
+          "source_quote": "字比较小",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "文字较小，四周留有明显的空白；几乎撑满按钮的高度不满足。",
@@ -2119,7 +2445,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -2129,9 +2459,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
-          "source_quote": "常规粗细",
+          "source_quote": "普通粗细",
           "target": "button",
           "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处；给 Judge 附按钮的 3 倍放大截图。",
           "check": "文字是常规粗细；明显的粗体不满足。",
@@ -2144,7 +2474,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -2154,7 +2488,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
           "source_quote": "无衬线字体",
           "target": "button",
@@ -2169,7 +2503,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -2179,7 +2517,7 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.4"
+            "F2"
           ],
           "source_quote": "浅灰白色",
           "target": "button",
@@ -2194,7 +2532,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "2.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -2204,9 +2546,9 @@
             "functional_requirements"
           ],
           "source_refs": [
-            "2.2"
+            "F2"
           ],
-          "source_quote": "页面变窄时大小不变",
+          "source_quote": "页面变窄时它的大小不变",
           "target": "button",
           "applies_when": "窄屏 375×667 默认状态，与宽屏 1280×900对比。",
           "check": "页面变窄到 375×667 时，按钮大小不变；跟着缩小或放大不满足。",
@@ -2220,7 +2562,11 @@
           "sample_viewports": [
             "wide",
             "narrow"
-          ]
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     }
@@ -2244,10 +2590,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2",
-            "M1.1"
+            "M1"
           ],
-          "source_quote": "按钮底色立即变亮一些，成为中灰色",
+          "source_quote": "按钮的底色立即变亮一点，成为中灰色",
           "target": "button.hover",
           "applies_when": "宽屏 1280×900；指针先停在页面空白处采证，再移到按钮上采证；给 Judge 附按钮的 3 倍放大截图。",
           "check": "指针移到按钮上时，按钮底色变亮一些，仍是灰色；没有变化、变暗或变成别的颜色不满足。",
@@ -2260,7 +2605,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2",
+            "M1.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2270,7 +2620,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
           "source_quote": "文字颜色不变",
           "target": "button.hover",
@@ -2285,7 +2635,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2295,7 +2649,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
           "source_quote": "移开后立即恢复",
           "target": "button.hover",
@@ -2310,7 +2664,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M1.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -2320,9 +2678,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M1.2"
+            "M1"
           ],
-          "source_quote": "立即变亮一些，成为中灰色，文字颜色不变；移开后立即恢复",
+          "source_quote": "立即变亮一点；立即恢复",
           "target": "button.hover",
           "applies_when": "宽屏 1280×900；指针移到按钮上和移开时，动作后约 0.1 秒与 1 秒各采证一次。",
           "check": "变亮和恢复都是立即的，没有渐变过程。悬停时本就没有变化的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2336,11 +2694,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "M1.2"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "变亮",
             "恢复"
-          ]
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -2362,10 +2724,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.3",
-            "M2.1"
+            "M2"
           ],
-          "source_quote": "爱心周围立即出现一个立方体形状的线框",
+          "source_quote": "点击按钮，爱心周围立即出现一个立方体形状的线框",
           "target": "toggle",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证。",
           "check": "点击按钮后，爱心周围出现一个立方体形状的线框；没有出现，或只给方块加了描边不满足。",
@@ -2378,7 +2739,12 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.3",
+            "M2.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2388,9 +2754,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.2"
+            "M2"
           ],
-          "source_quote": "底色立即变成浅灰色，比悬停时更亮",
+          "source_quote": "按钮的底色同时变成浅灰色，比悬停时更亮",
           "target": "toggle",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附按钮的 3 倍放大截图，与默认、悬停时并排。",
           "check": "点击后按钮底色变成浅灰色，比默认和悬停时都亮；没有变化，或变成别的颜色不满足。",
@@ -2403,7 +2769,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2413,9 +2783,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.2"
+            "M2"
           ],
-          "source_quote": "文字变为黑色",
+          "source_quote": "文字变成黑色",
           "target": "toggle",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附按钮的 3 倍放大截图，与默认、悬停时并排。",
           "check": "点击后按钮文字变成黑色；仍是浅色，或变成别的颜色不满足。",
@@ -2428,7 +2798,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -2438,11 +2812,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.3",
-            "M2.2",
-            "M2.5"
+            "M2"
           ],
-          "source_quote": "没有过渡",
+          "source_quote": "都没有过渡；线框立即消失",
           "target": "toggle",
           "applies_when": "宽屏 1280×900；点击按钮后，以及再次点击后，动作后约 0.1 秒与 1.5 秒各采证一次。",
           "check": "线框的出现和消失、按钮颜色的变化都是立即的，没有渐变或移动的过程。本就没有变化的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2456,12 +2828,18 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "M2.3",
+            "M2.2",
+            "M2.5"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "线框出现",
             "线框消失",
             "按钮变色"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -2471,9 +2849,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.4"
+            "M2"
           ],
-          "source_quote": "鼠标移开后，线框和按钮的浅灰底黑字都保持不变",
+          "source_quote": "鼠标移开后一直保持这个样子",
           "target": "toggle",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处，等待 2 秒后采证。",
           "check": "指针移开后，线框仍然显示，按钮仍是选中的样子；自动消失或恢复不满足。本就没有变化的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2487,11 +2865,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "M2.4"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "线框",
             "按钮"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -2501,9 +2883,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M2.5"
+            "M2"
           ],
-          "source_quote": "再次点击按钮，线框消失，按钮回到原来的底色和文字颜色，画面与最初完全相同",
+          "source_quote": "再点一次按钮，线框立即消失，全部恢复原样",
           "target": "toggle",
           "applies_when": "宽屏 1280×900；点击按钮两次，指针移到页面空白处采证，与最初的默认画面对比。",
           "check": "再次点击后线框消失，按钮恢复，画面与最初相同；线框关不掉，或留下差别不满足。",
@@ -2516,7 +2898,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M2.5"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -2538,12 +2924,12 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
-          "source_quote": "由大小与爱心方块相同的格子组成",
+          "source_quote": "和爱心方块一样大的小格子",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "线框由一个个小立方体格子组成，格子与爱心的方块一样大；明显更大或更小不满足。",
+          "check": "线框由一个个小立方体格子组成，格子与爱心的方块一样大；明显更大或更小不满足。只有外框、没有格子的，由 C3 判，不在本条重复扣分。",
           "kind": "dom_interaction",
           "decider": "judge",
           "viewport": "wide",
@@ -2553,7 +2939,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2563,12 +2953,12 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
           "source_quote": "长、宽、高都是 7 格",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "线框的长、宽、高都是 7 格；有一个方向格数不同不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "check": "线框的长、宽、高都是 7 格；有一个方向格数不同不满足。只有外框、没有格子的，由 C3 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
           "kind": "dom_interaction",
           "decider": "program+judge",
           "viewport": "wide",
@@ -2579,12 +2969,16 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "M3.1"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "长",
             "宽",
             "高"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2594,9 +2988,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.1"
+            "M3"
           ],
-          "source_quote": "每个格子的边都画出来，能透过前面的线看到后面的线",
+          "source_quote": "里面每个格子的边也都画出来，能透过前面的线看到后面的线",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "线框里面的格子也画了出来，能透过前面的线看到后面层层的线；只有外框，或只有最外面一层格子不满足。",
@@ -2609,7 +3003,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C4",
@@ -2619,9 +3017,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.2"
+            "M4"
           ],
-          "source_quote": "立在底座顶面的正中，四边与底座的边平行，每边离底座边缘约一格",
+          "source_quote": "底座顶面的正中，和底座的边平行，每边离底座边缘大约一格",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "线框立在底座顶面的正中，四周与底座边缘之间留出差不多一格；偏向一边，或伸出底座不满足。只因线框的格数不对造成的，由 C2 判，不在本条重复扣分。",
@@ -2634,7 +3032,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C5",
@@ -2644,9 +3046,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.2"
+            "M4"
           ],
-          "source_quote": "四边与底座的边平行",
+          "source_quote": "和底座的边平行",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "线框的边与底座的边平行，和摆件一起呈现立体透视；斜着放，或只是贴在屏幕上的平面网格不满足。",
@@ -2659,7 +3061,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.2"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C6",
@@ -2669,9 +3075,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.3"
+            "M4"
           ],
-          "source_quote": "爱心正好嵌在线框的格子里",
+          "source_quote": "爱心正好嵌在格子里",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心的方块正好落在格子里，方块的边与格线对齐；错开不满足。只因格子大小不对造成的，由 C1 判，不在本条重复扣分。",
@@ -2684,7 +3090,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C7",
@@ -2694,9 +3104,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.3"
+            "M4"
           ],
-          "source_quote": "位于从前往后数的第 4 层",
+          "source_quote": "位于前后方向的正中一层",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心在线框前后方向的正中一层，前面和后面都有格子；贴在最前面或最后面不满足。",
@@ -2709,7 +3119,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C8",
@@ -2719,9 +3133,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.3"
+            "M4"
           ],
-          "source_quote": "爱心顶上还有一层空格",
+          "source_quote": "头顶上还空着一层格子",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "线框比爱心高出一层空格；与爱心齐平，或高出两层以上不满足。只因线框的格数不对造成的，由 C2 判，不在本条重复扣分。",
@@ -2734,7 +3148,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C9",
@@ -2744,7 +3162,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.4"
+            "M3"
           ],
           "source_quote": "很细的直线",
           "target": "grid",
@@ -2759,7 +3177,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C10",
@@ -2769,7 +3191,7 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.4"
+            "M3"
           ],
           "source_quote": "半透明的白色，很淡",
           "target": "grid",
@@ -2784,7 +3206,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C11",
@@ -2794,9 +3220,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.4"
+            "M3"
           ],
-          "source_quote": "格子里没有填色",
+          "source_quote": "格子里不填颜色",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "格子是空的，没有填色；格子蒙上一层看得见的颜色不满足。",
@@ -2809,7 +3235,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.4"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C12",
@@ -2819,12 +3249,12 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.5"
+            "M4"
           ],
-          "source_quote": "最下面一层格子的竖线一直落到底座上",
+          "source_quote": "线框立在底座顶面",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
-          "check": "线框最下面落在底座的顶面上；整个悬空，或穿到底座下面不满足。",
+          "check": "线框最下面落在底座的顶面上；整个悬空，或穿到底座下面不满足。最下面有没有贴着底座的一圈横线都不影响本条。",
           "kind": "dom_interaction",
           "decider": "judge",
           "viewport": "wide",
@@ -2834,7 +3264,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.5"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C13",
@@ -2844,9 +3278,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.6"
+            "M4"
           ],
-          "source_quote": "爱心前面的线从方块上面横过",
+          "source_quote": "前面的线从方块表面上横过",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心前面的格线从方块表面上横过，看得到淡淡的线；爱心把前面的线全部挡掉不满足。",
@@ -2859,7 +3293,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.6"
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C14",
@@ -2869,9 +3307,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M3.6"
+            "M4"
           ],
-          "source_quote": "爱心后面的线被方块挡住",
+          "source_quote": "后面的线被方块挡住",
           "target": "grid",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证；给 Judge 附摆件的 3 倍放大截图（device_scale_factor 3）。",
           "check": "爱心后面的格线被方块挡住，爱心仍是不透明的；后面的线透过方块显出来不满足。",
@@ -2884,7 +3322,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M3.6"
+          ],
+          "source_basis": "明确写出"
         }
       ]
     },
@@ -2906,9 +3348,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M4.1"
+            "M5"
           ],
-          "source_quote": "没有自动播放或循环的动画",
+          "source_quote": "画面一直是静止的，摆件不会转动或晃动",
           "target": "page",
           "applies_when": "宽屏 1280×900；默认状态和线框打开后，指针停在空白处，各间隔 2 秒连续截图。",
           "check": "指针不动时，间隔 2 秒的截图相同：摆件不旋转、不晃动，没有自动播放或循环的动画。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2922,11 +3364,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "M4.1"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "默认状态",
             "线框打开后"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C2",
@@ -2936,9 +3382,9 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M4.1"
+            "M5"
           ],
-          "source_quote": "鼠标在画面其他位置移动或点击时没有任何变化",
+          "source_quote": "鼠标在别的地方移动或点击也没有任何变化",
           "target": "page",
           "applies_when": "宽屏 1280×900 默认状态；指针依次移到爱心、底座和背景空白处，并各点击一次，每步采证。",
           "check": "指针在爱心、底座和背景上移动或点击时，画面没有变化；摆件跟着转动或倾斜不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
@@ -2952,11 +3398,15 @@
           "sample_viewports": [
             "wide"
           ],
+          "input_full_refs": [
+            "M4.1"
+          ],
           "member_scoring": "one_evidence_multiple_members",
           "members": [
             "移动",
             "点击"
-          ]
+          ],
+          "source_basis": "明确写出"
         },
         {
           "id": "C3",
@@ -2966,9 +3416,10 @@
             "motion_constraints"
           ],
           "source_refs": [
-            "M4.1"
+            "M5",
+            "M2"
           ],
-          "source_quote": "除上述变化外，页面始终静止",
+          "source_quote": "除此之外，画面一直是静止的；爱心周围立即出现",
           "target": "page",
           "applies_when": "宽屏 1280×900；点击按钮一次，指针移到页面空白处采证。",
           "check": "打开线框后，爱心、底座和背景的位置、大小和颜色都不变，只多出线框；镜头转动或摆件移动不满足。方块边缘一两像素的变化不影响本条。",
@@ -2981,7 +3432,11 @@
           ],
           "sample_viewports": [
             "wide"
-          ]
+          ],
+          "input_full_refs": [
+            "M4.1"
+          ],
+          "source_basis": "推断：打开线框只多出线框，其余内容不动"
         }
       ]
     }
@@ -3005,10 +3460,10 @@
       "3.4 “没有文字”": "多余的文字由 SR-01.C3 合判",
       "4.1.1 “27 个”": "六行的格数定下后总数随之确定（SR-07），不再单数一遍",
       "4.1.3 “最宽处 7 个方块”": "由第二、三行占满 7 格（SR-07.C3）带来",
-      "4.3.1 颜色的规律、内外圈的个数": "由九种颜色各在哪几格（SR-08）带来",
+      "4.3.1 颜色的规律、内外圈的个数": "由九种颜色各在哪几格（SR-08.C1 至 C9）带来；外圈的顺序由 SR-08.C10 判",
       "M3.3 “左右两端与线框齐平”": "由线框 7 格宽（DR-03.C2）和爱心嵌在格子里（DR-03.C6）带来",
       "M3.4 “重叠的地方略亮”": "由半透明的线条带来",
-      "M3.5 “底座表面没有横向的格线”": "是来源画法留下的细节，画不画都不影响线框的样子，不作要求；建议第三步从 input 里删去"
+      "M3.5 “底座表面没有横向的格线”": "是来源画法留下的细节，画不画都不影响线框的样子，不作要求；第三步已从 input 里删去"
     }
   },
   "score_modules": {
@@ -3089,6 +3544,7 @@
           "SR-08.C7",
           "SR-08.C8",
           "SR-08.C9",
+          "SR-08.C10",
           "DR-03.C1",
           "DR-03.C6",
           "DR-03.C7",
@@ -3230,7 +3686,7 @@
   "attribution_policy": {
     "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
     "shared": {
-      "方块的格数与颜色": "位置上有没有方块由 SR-07 判；颜色由 SR-08 按同色分组判，缺方块的位置不再扣颜色。",
+      "方块的格数与颜色": "位置上有没有方块由 SR-07 判；颜色由 SR-08.C1 至 C9 按同色分组判，外圈的顺序由 C10 判；缺方块的位置不再扣颜色。",
       "近大远小与方块大小": "SR-02.C3 判有没有透视；SR-06.C2 判方块本身是否一样大，透视造成的差别不算。",
       "底座的颜色": "SR-03.C6 判各面是不是深灰到黑色，C8、C9 判渐变方向，C7 判面与面能不能分开。",
       "没有变化的交互": "悬停或点击没有效果，由 DR-01.C1、DR-02.C1、DR-02.C2 判；立即、保持、恢复不再重复扣分。",
@@ -3548,6 +4004,11 @@
         "state": "default"
       },
       {
+        "evidence_id": "SR-08.C10",
+        "target": "heart.colors",
+        "state": "default"
+      },
+      {
         "evidence_id": "SR-09.C1",
         "target": "button",
         "state": "default"
@@ -3783,7 +4244,8 @@
     "independent_review": false,
     "date": "2026-12-27",
     "checked": [
-      "source quotes are literal substrings of input_full.json items",
+      "source quotes are literal substrings of the final input.json paragraphs",
+      "step-4 consistency review against GT renders (user: 都按清单改)",
       "every input_full item is referenced by at least one condition",
       "module and dependency IDs resolve",
       "check_rules.py structural check"
@@ -3797,8 +4259,8 @@
     ]
   },
   "evidence_count": {
-    "static": 76,
+    "static": 77,
     "dynamic": 27,
-    "total": 103
+    "total": 104
   }
 }
