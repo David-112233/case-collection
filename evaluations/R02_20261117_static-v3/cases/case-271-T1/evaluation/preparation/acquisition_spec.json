@@ -1,0 +1,158 @@
+{
+  "case_id": "case-271",
+  "state_templates": {
+    "wide": {
+      "scenario": "initial_wide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "xwide": {
+      "scenario": "initial_xwide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "narrow": {
+      "scenario": "initial_narrow",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_open_0": {
+      "scenario": "dr_open",
+      "phase": "dr_open_0",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_open_1s": {
+      "scenario": "dr_open",
+      "phase": "dr_open_1s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_open_4s": {
+      "scenario": "dr_open",
+      "phase": "dr_open_4s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_wide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_xwide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_narrow": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_open": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_open_0",
+        "dr_open_1s",
+        "dr_open_4s"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_open_0"
+          ],
+          "observation_label": "just opened, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 1000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_open_1s"
+          ],
+          "observation_label": "1 s later"
+        },
+        {
+          "action": "wait",
+          "ms": 3000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_open_4s"
+          ],
+          "observation_label": "4 s after opening"
+        }
+      ],
+      "restore": "isolated page; pointer outside; disposed afterwards"
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x900, 1920x1080 and 375x667 (rules render_baseline); each condition uses exactly its sample_viewports.",
+      "Each static state adds one full-document image; the conditions about the box judged at 1280x900 alone also get one native enlarged view of it (box_view.py, rules render_baseline.detail_crops).",
+      "Background, position, size, outline proportions and scrolling are measured by the program probe; DR-01: collector captures when the page opens, 1 s and 4 s later; opening motion, hovering and clicking are measured by the program probe.",
+      "Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py)."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "928ec9f0c5c90753f46cd32c5e27551924037a5b4c3008f11a70f4c1016ce5fd",
+  "auxiliary_states": []
+}
