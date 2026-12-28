@@ -1,11 +1,16 @@
-"""Build eval_rules.json and the listing part of review.md for case-264 (step 2: rules from input_full.json).
+"""Build eval_rules.json and the listing part of review.md for case-264.
+Rules were derived from input_full.json (step 2, input_full_refs); after step 4 every condition cites the final input.json
+(source_refs F1-F9 and M1, see final_sources.py), literally or as an inference with its basis.
 Run from the repo root: python cases/case-264-T1/rules_drafts/manual_v1/build_rules.py"""
 import hashlib, json, re
 from pathlib import Path
 
+from final_sources import S
+
 CASE = Path(__file__).resolve().parents[2]
 OUTDIR = CASE / 'rules_drafts' / 'manual_v1'
 INPUT = CASE / 'input_full.json'
+FINAL = CASE / 'input.json'
 inp = json.loads(INPUT.read_text(encoding='utf-8'))
 FR, MC = 'functional_requirements', 'motion_constraints'
 assert inp[MC] and not inp['forbidden']
@@ -90,9 +95,9 @@ ev('3.5', '宽度约为页面宽度的四分之一多一点', '最内圈的洞�
 ev('3.5', '高度约为页面高度的三分之一', '最内圈的洞高约为页面高度的三分之一；不到四分之一，或超过一半不满足。', PJ)
 ev('3.6', '洞边完整地露在页面内', '从里往外第二到第五圈的洞边完整地露在页面内；有被页面边缘裁掉的不满足。', PJ, members=['第二圈', '第三圈', '第四圈', '第五圈'])
 ev('3.7', '洞的上下边正好贴着页面的上下边，左右两侧离页面边缘还有一段距离', '第六圈的洞上下边贴着或几乎贴着页面的上下边，左右两侧仍完整地露在页面内；上下离页面边缘还很远，或左右也被裁掉不满足。', PJ)
-ev('3.8+3.3', '第七圈的右侧刚好到页面右边缘', '第七圈的洞左侧离页面左边缘有一小段距离，右侧到达或几乎贴着页面右边缘；右侧也留出同样宽的一段，或左侧反而更靠边不满足。', PJ)
-ev('3.8+3.3', '第八圈的右侧大部分伸出页面，只在右上角和右下角露出弧线', '第八圈（最外圈）的洞左侧露出从上到下的弧线，右侧大部分在页面外，只在右上角和右下角露出一点；左右露出的一样多，或整圈都看不到不满足。', PJ)
-ev('3.8', '上下都被页面边缘裁掉', '最外面两圈的洞比页面还高，上下都被页面边缘裁掉；洞的上边或下边露在页面内不满足。', PJ, members=['第七圈', '第八圈'])
+ev('3.8+3.3', '第七圈的右侧刚好到页面右边缘', '第七圈的洞左侧露出从上到下的弧线，右侧到达或几乎贴着页面右边缘；右侧也明显留着一段不满足。整圈都露在页面里的由“上下都被裁掉”一条判，本条视为满足。', PJ)
+ev('3.8+3.3', '第八圈的右侧大部分伸出页面，只在右上角和右下角露出弧线', '第八圈（最外圈）的洞左侧露出从上到下的弧线，右侧大部分在页面外，只在右上角和右下角露出一点；左右露出的一样多，或整圈都看不到不满足。整圈都露在页面里的由“上下都被裁掉”一条判，本条视为满足。', PJ)
+ev('3.8', '上下都被页面边缘裁掉', '第七、第八圈的洞比页面还高，上下都被页面边缘裁掉；洞的上边或下边露在页面内，或整圈都露在页面里不满足。', PJ, members=['第七圈', '第八圈'])
 ev('3.10', '洞也变成竖长的椭圆', '页面变成 500×800 时，洞跟着变成竖长形，高度大于宽度；仍是横向的椭圆，或保持正圆不满足。', PJ, 'narrow')
 
 req('SR-04', '纸层的颜色', 'papers.color')
@@ -117,7 +122,7 @@ ev('5.1', '上面一行是拼图图标和品牌名，图标在左，品牌名在
 ev('5.1', '图标在左，品牌名在右', '图标在品牌名的左边。', P)
 ev('5.1', '都水平居中', '两行在页面中都水平居中。上面一行按图标加品牌名的总宽算。', P, 'all', members=ALL)
 ev('5.2', '整组位于页面正中', '两行合起来在页面中上下居中，没有明显偏上或偏下。', P, 'all', members=ALL)
-ev('5.2+1.2', '不被任何一层纸挡住', '品牌文字在所有纸层的前面，完整露出；有一部分被纸或阴影盖住不满足。', PJ)
+ev('5.2+1.2', '不被任何一层纸挡住', '品牌文字在所有纸层的前面，完整露出；有一部分被纸盖住不满足。', PJ)
 ev('5.3+5.5.3+5.2', '总宽约为页面宽度的一半', '上面一行很大，总宽约为页面宽度的一半；不到三分之一，或超过三分之二不满足。', P)
 ev('5.4.4+5.6.5', '均匀的亮柠檬黄，偏绿', '图标和标语都是亮柠檬黄，可以略偏绿；橙黄、纯绿、白色或暗黄不满足。', PJ, members=['拼图图标', '标语'])
 ev('5.5.2+5.6.2', '无衬线的粗体字', '品牌名和标语都是无衬线字体；衬线体、手写体不满足。不判具体是哪种字体。', J, members=['品牌名', '标语'])
@@ -131,7 +136,7 @@ ev('5.4.1', '上、左、下三边各有一个向外凸出的圆头', '主体的
 ev('5.4.1', '右边有一个向内凹的圆形缺口', '主体的右边有一个向内凹的圆形缺口；没有缺口，或右边也是凸出的圆头不满足。', J, 'zoom')
 ev('5.4.4+5.4.1', '均匀的亮柠檬黄', '图标内部是均匀的一种颜色，没有图案或渐变。', PJ, 'zoom')
 ev('5.4.1', '没有描边', '图标是实心的，没有另加的描边；只画出轮廓线不满足。', J, 'zoom')
-ev('5.4.2', '高度与品牌名的大写字母 E 差不多', '图标连同圆头的高度与大写字母 E 差不多；不到 E 的三分之二，或超过一倍半不满足。', P)
+ev('5.4.2', '高度与品牌名的大写字母 E 差不多', '图标连同圆头的高度与大写字母 E 差不多；明显矮一大截，或高一大截不满足。', P)
 ev('5.4.3', '与品牌名上下居中对齐', '图标与品牌名上下居中对齐，没有明显偏高或偏低。', P)
 ev('5.4.3', '约半个图标宽的空隙', '图标与品牌名之间的空隙约为半个图标宽；紧贴在一起，或超过一个图标宽不满足。', P)
 
@@ -150,8 +155,20 @@ ev('5.6.3', '字母高度约为品牌名大写字母的一半', '标语的字母
 ev('5.6.4', '间隔小于标语自身的字高', '标语紧跟在品牌名下方，间隔小于标语的字高；两者相碰，或间隔超过标语的字高不满足。', P)
 
 # ================================================================ assemble
+final = json.loads(FINAL.read_text(encoding='utf-8'))
+PARA = {p + b.split('. ', 1)[0]: (f, b) for f, p in ((FR, 'F'), (MC, 'M')) for b in final[f].split('\n\n')}
+assert list(S) == [f"{r['id']}.{e['id']}" for r in R for e in r['mandatory_evidence']]
+for r in R:
+    for e in r['mandatory_evidence']:
+        ref, quote, basis = S[f"{r['id']}.{e['id']}"]
+        paras = ref.split('+')
+        assert all(any(q in PARA[x][1] for x in paras) for q in quote.split('；')), (r['id'], e['id'], quote)
+        assert {PARA[x][0] for x in paras} == set(e['source_fields'])
+        e['input_full_refs'] = e['source_refs']
+        e['source_refs'], e['source_quote'] = paras, quote
+        e['source_basis'] = ('推断：' + basis) if basis else '明确写出'
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
-used = {x for e in EV.values() for x in e['source_refs']}
+used = {x for e in EV.values() for x in e['input_full_refs']}
 assert set(ITEMS) - used == HEADINGS, sorted(set(ITEMS) - used)
 
 
@@ -182,16 +199,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-264',
     'tier': 'T1',
-    'rule_status': 'DRAFT_STEP2_PASSED_BY_USER',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step1_passed_by_user',
-                     'note': '第二步依据完整版；第四步一致性检查后改为引用最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-27“都按清单改”），来源改为最终 input.json 的段落（F1–F9、M1）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 不作要求来源；第四步用于核对。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -242,6 +259,7 @@ rules = {
         'shared': {
             '底面的明暗': '太暗由 SR-02.C3 判，太亮由 SR-02.C4 判，色系由 SR-02.C2 判。',
             '标准椭圆': '洞是标准椭圆由 SR-03.C4 判；SR-03.C6 只看各层是否为同一形状放大。',
+            '外面两圈画小了': '整圈都露在页面里时只由 SR-03.C16 判，SR-03.C14、C15 视为满足。',
             '洞的偏移': '前六圈是否居中由 SR-03.C7 判；最外两圈偏右由 SR-03.C14、C15 判。',
             '前后次序': '只由阴影落在洞的里侧还是外侧看出来，由 SR-05.C2 判，不在纸层里另设条件。',
             '多余元素': '只由 SR-01.C3 判。',
@@ -254,9 +272,9 @@ rules = {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
     'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json', 'every input_full item is cited by at least one rule',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is cited by at least one rule',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
-                     'not_performed': ['consistency review (step 4)', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
+                     'not_performed': ['browser screenshot of the final GT', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': sum(k.startswith('SR') for k in EV), 'dynamic': sum(k.startswith('DR') for k in EV), 'total': len(EV)},
 }
 (OUTDIR / 'eval_rules.json').write_text(json.dumps(rules, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -269,7 +287,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 合并的对象 |\n|---|---|')
 for k, e in EV.items():
     if 'members' in e:

@@ -1,5 +1,5 @@
 """Where each condition comes from in the final input.json: (paragraph, literal quote, inference basis or None).
-Step 3 cross-check; build_rules.py will use it in step 4. Self-check: python final_sources.py"""
+Step 3 cross-check; build_rules.py uses it. Self-check: python final_sources.py"""
 S = {
  'SR-01.C1': ('F1', '整个页面由八张叠在一起的深绿色纸铺满', None),
  'SR-01.C2': ('F1', '画面正好一屏，不出现滚动条', None),

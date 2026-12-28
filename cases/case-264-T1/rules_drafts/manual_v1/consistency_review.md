@@ -1,6 +1,6 @@
 # case-264 第四步：GT、input、规则三方一致性检查
 
-2026-12-27，duet。用户：“通过，开始第四步”。**状态：只列问题和改法，GT、input、规则都还没有改，等用户确认。**
+2026-12-27，duet。用户：“通过，开始第四步”。**用户 2026-12-27 回复“都按清单改”，已按第 1 到 3 项修改，结果见文末；下面的“现在”指修改之前。**
 
 对照材料：GT 代码里的数值，按这些数值重画的 1280×900、1920×1080、500×800 三张图和测量；[input.json](../../input.json)；[eval_rules.json](eval_rules.json)（67 条）。未调用 Judge 或任何 API。**没有浏览器截图**，见第 6 项。
 
@@ -74,3 +74,9 @@
 
 1. 按第 1、2 项改 5 条规则。
 2. 67 条的来源换到 input.json，重跑 `check_rules.py`。
+
+## 修改结果（2026-12-27）
+
+- eval_rules.json（由 build_rules.py 生成）：SR-03.C14、C15、C16、SR-06.C6、SR-07.C6 按清单改了说法；67 条来源改为 input.json 的段落（F1–F9、M1），其中 2 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
+- 条件数（67）、合并条数（13）和模块上限（0.5 / 6.5 / 3）不变；GT、input.json、input_full.json 没改。
+- `check_rules.py` 按 input.json 校验通过。第 6 项的浏览器截图还没有补。待用户冻结。
