@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 179，consistency_review 4，frozen 15，reported 19
+阶段分布：gt_ready 179，consistency_review 3，frozen 16，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | consistency_review | duet | 2026-12-28 | pending | 第四步已按清单改完（用户：都按清单改），规则 104 条，待用户冻结 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | frozen | duet | 2026-12-28 | pending | GT、input.json、规则（49 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | frozen | duet | 2026-12-28 | pending | 用户 2026-12-28 原话：冻结，做到 GT 自检停。GT、input.json、规则（219 条）和模块上限已冻结；做到 GT 自检停，生成等用户有额度 |
-| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | consistency_review | duet | 2026-12-28 | pending | 第四步已按用户“都按清单改”修改（input 2 句、规则 18 条，来源换到 input.json），待用户冻结 / 用户通过 input_draft：通过，开始第四步 |
+| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | frozen | duet | 2026-12-28 | pending | 用户 2026-12-28 冻结 GT、input.json、规则（70 条）和模块上限；做到 GT 自检停，生成等用户有额度 |
 | [case-274-T1](case-274-T1/) | T1 | [thebabydino__XWJaXRp](https://codepen.io/thebabydino/pen/XWJaXRp) | 镂空圆徽章、斜向边饰 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-275-T1](case-275-T1/) | T1 | [towc__WbQLva](https://codepen.io/towc/pen/WbQLva) | 彩珠双环、内外互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-276-T3](case-276-T3/) | T3 | [MandySVG__KKWdaeg](https://codepen.io/MandySVG/pen/KKWdaeg) | 深海拉绳灯、显露鱼身 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
