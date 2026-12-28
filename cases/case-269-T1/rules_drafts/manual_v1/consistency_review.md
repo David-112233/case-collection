@@ -92,4 +92,4 @@
 - eval_rules.json（由 build_rules.py 生成）：第 2 项 11 条按表改了说法，其余 90 条的判定内容不变；101 条来源改为 input.json 的段落（F1–F10），其中 2 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
 - **与清单不同的一处：** SR-10.C10 只在正文加了“不重复扣”，没有补进依赖表。依赖表的含义是上下游都判 FAIL（DEC-029），补进去会和正文的“不重复扣”相反。
 - 条件数（101）、合并条数（18）和模块上限（1 / 3 / 6）不变。
-- `check_rules.py` 按 input.json 校验通过。待用户冻结。
+- `check_rules.py` 按 input.json 校验通过。用户 2026-12-28 已冻结（“冻结，做到 GT 自检停”）。
