@@ -1,4 +1,4 @@
-"""case-270 GT 瑕疵修法试样：不改 GT，只在内存里替换样式并出对比图。"""
+"""case-270 GT 瑕疵修法试样：不改 GT，只在内存里替换样式并出对比图。2026-12-28 起 GT 已按右列改好，重跑时两列会相同；要重看对比请传入改前的 GT（提交 4c78de6f）。"""
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw

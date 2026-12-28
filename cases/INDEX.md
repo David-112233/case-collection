@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 179，full_draft 3，rules_draft 2，input_draft 5，frozen 9，reported 19
+阶段分布：gt_ready 179，full_draft 2，rules_draft 3，input_draft 5，frozen 9，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 两处来源瑕疵待用户决定（用户尚未单独确认 GT） / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
 | [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | input_draft | duet | 2026-12-28 | pending | 用户通过第二步并定模块上限 0.5/5/4.5（2026-12-28 原话：通过，上限按建议）；第三步 input.json 与删句对照待用户审核 |
 | [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，来源瑕疵改法已列，待用户审核 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
-| [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | full_draft | duet | 2026-12-27 | pending | 第一步 input_full.json 已写，待用户审核；GT 三处来源瑕疵待用户决定改不改 / 用户通过 gt_ready：请你新开10个对话，继续按顺序进行案例构建。四步走 |
+| [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | rules_draft | duet | 2026-12-28 | pending | GT 三处瑕疵已改；第二步规则 103 条已写，待用户审核并定模块上限 / 用户通过 full_draft：通过，三处都改 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | rules_draft | duet | 2026-12-28 | pending | GT 两处瑕疵已修；第二步规则 49 条，模块上限为建议值，待用户审核 / 用户通过 full_draft：通过，两处都修 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，按建议分值 |
 | [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | rules_draft | duet | 2026-12-28 | pending | GT 已改为上下居中；第二步规则 70 条已写好，待用户审核并定模块上限 / 用户通过 full_draft：通过，按建议改 GT |
