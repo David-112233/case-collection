@@ -17,11 +17,11 @@
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-28 已通过（“通过，按建议改 GT”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-28 已通过（“通过，按建议分值”） |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-28 已通过（“通过，开始第四步”） |
-| `rules_drafts/manual_v1/consistency_review.md` | 第四步：一致性检查的问题清单，待用户确认 |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：一致性检查；用户 2026-12-28 “都按清单改”，input 2 句、规则 18 条已改 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（“请你新开10个对话，继续按顺序进行案例构建。四步走”）。第一步已通过，GT 按同意的改法改成上下居中。第二、三步已通过。下一步：用户确认第四步的问题清单，确认后再改。
+用户 2026-12-27 要求开始构建（“请你新开10个对话，继续按顺序进行案例构建。四步走”）。第一步已通过，GT 按同意的改法改成上下居中。第二、三步已通过。第四步已按清单改完。下一步：用户决定是否冻结 GT、`input.json` 和规则。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
@@ -52,4 +52,4 @@
 
 ## 第四步：一致性检查（2026-12-28）
 
-见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。GT 不用改；建议改 input 2 句、规则 18 条，待用户确认，还没有改。
+见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)。GT 不用改；input 2 句、规则 18 条已按用户“都按清单改”改完，条数仍是 70 条，来源换成最终 `input.json`。
