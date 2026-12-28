@@ -86,4 +86,4 @@
 - input.json：F9 改一句。input_full.json：1.5 改一句，条目编号不变。
 - eval_rules.json（由 build_rules.py 生成）：第 2、3 项的 8 条按表改了说法，第 4 项的 3 组依赖已补；219 条的来源改为 input.json 的段落（F1–F16、M1），其中 2 条写明推断依据，原 input_full 条目号留在 `input_full_refs`；`input_sha256` 改为 input.json 的哈希。
 - 与修改前逐条对比，只有这 8 条的判定内容有变化。条件数（219）、合并条数（40）和模块上限（0.5 / 3 / 6.5）不变，GT 没改。
-- `check_rules.py` 按 input.json 校验通过。待用户冻结。
+- `check_rules.py` 按 input.json 校验通过。用户 2026-12-28 已冻结（“冻结，做到 GT 自检停”）。
