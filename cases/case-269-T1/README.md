@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/red-tyger-the-looper/pen/KKNgMyK>（作者 red-tyger-the-looper，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（入库于 2026-12-27），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C070；档位：T1（按 GT 判定：GT 没有动画、脚本和交互，按难度模型 v2.1 为 T1）。
 - 特色：海浪夹船、近浪遮船底
@@ -15,11 +15,12 @@
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-28 已通过（“通过，四处都修”） |
-| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，待用户审核和定模块上限 |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-28 已通过（“通过，按建议分值”） |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核规则、定模块上限；通过后做第三步（精简成 `input.json`）。
+下一步：用户审核 `input.json`；通过后做第四步（三方一致性检查）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 

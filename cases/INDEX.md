@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 179，rules_draft 5，input_draft 5，frozen 9，reported 19
+阶段分布：gt_ready 179，rules_draft 4，input_draft 6，frozen 9，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写，待用户审核；模块上限用户定为 0.5/2/7.5 / 用户通过 rules_draft：通过，按建议分值，开始第三步 |
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | rules_draft | duet | 2026-12-28 | pending | 第二步规则 115 条已写，待用户审核并定模块上限；GT 两处来源瑕疵已修 / 用户通过 full_draft：通过，两处都修 |
 | [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | input_draft | duet | 2026-12-28 | pending | 用户通过第二步并定模块上限 0.5/5/4.5（2026-12-28 原话：通过，上限按建议）；第三步 input.json 与删句对照待用户审核 |
-| [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | rules_draft | duet | 2026-12-28 | pending | GT 四处瑕疵已修；第二步规则 101 条，待用户审核和定模块上限 / 用户通过 full_draft：通过，四处都修 |
+| [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写，模块上限 1/3/6，待用户审核 / 用户通过 rules_draft：通过，按建议分值 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | rules_draft | duet | 2026-12-28 | pending | GT 三处瑕疵已改；第二步规则 103 条已写，待用户审核并定模块上限 / 用户通过 full_draft：通过，三处都改 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | rules_draft | duet | 2026-12-28 | pending | GT 两处瑕疵已修；第二步规则 49 条，模块上限为建议值，待用户审核 / 用户通过 full_draft：通过，两处都修 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，按建议分值 |
