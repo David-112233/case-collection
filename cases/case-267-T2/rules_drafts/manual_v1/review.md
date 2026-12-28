@@ -1,6 +1,6 @@
 # case-267 manual_v1 采分点审核稿
 
-2026-12-28，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-27 通过第一步：“通过，两处都修”）。未冻结、未对 GT 自检、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。用户 2026-12-28 通过第二步（“通过，按建议分值”）和第四步的清单（“都按清单改”），已按 [consistency_review.md](consistency_review.md) 修改：删 1 条、改 23 条，来源换成 input.json。
+2026-12-28，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-27 通过第一步：“通过，两处都修”）。起草时未对 GT 自检、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。用户 2026-12-28 通过第二步（“通过，按建议分值”）和第四步的清单（“都按清单改”），已按 [consistency_review.md](consistency_review.md) 修改：删 1 条、改 23 条，来源换成 input.json。用户 2026-12-28 冻结（“冻结，做到 GT 自检停”）。
 
 **17 条 Requirement，114 条 mandatory Evidence**（合拢画面 72、悬停 42），其中 21 条是合并条件。input_full 的 42 个条目都有对应条件，`check_rules.py` 结构检查通过。
 
