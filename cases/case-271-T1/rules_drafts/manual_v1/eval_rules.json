@@ -1,0 +1,1992 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-271",
+  "tier": "T1",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "input_sha256": "be865f97874dc3e9e5457b9807e7fc88a45b01ab0012e3ebe500bd9ee2636766",
+  "input_source": {
+    "path": "input_full.json",
+    "status": "step_2_full_version",
+    "note": "用户 2026-12-27 通过第一步（“通过，两处都修”，两处指 GT 的来源瑕疵，已修）。第四步后来源改为最终 input.json。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 只用于第四步自测，不作要求来源。",
+    "model_outputs": "尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "xwide": {
+        "width": 1920,
+        "height": 1080
+      },
+      "narrow": {
+        "width": 375,
+        "height": 667
+      },
+      "note": "1920×1080 和 375×667 只用于居中、大小和位置随页面的变化、不滚动；其余在 1280×900 核对。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "箱盖的灰色细线、箱内竖线和斜线只有一两个像素宽，给 Judge 附 3 倍放大截图。",
+    "resources": "不需要外部资源。环境或采证失败记 UNRESOLVED。",
+    "known_artifacts": "斜边的锯齿、箱盖与箱口交界处一像素左右的混色，不作要求，也不因此判不满足。"
+  },
+  "measure_policy": {
+    "left_right": "左右一律按页面方向，前后指离观看者近或远。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；条件里只用大致说法排除明显不符。",
+    "program_first": "尺寸、位置、角度、颜色、滚动和画面对比由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "drawing": "用元素、内嵌 SVG 或画布绘制都可以，只看画面。",
+    "members": "同一要求作用在两个外侧面、几片箱盖、几处空隙或几个视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "页面背景：颜色、多余内容、滚动",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.2"
+          ],
+          "source_quote": "高饱和度的玫红色",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "背景为鲜艳的玫红色；粉白、暗红、紫色、橙红或其他色系不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.2"
+          ],
+          "source_quote": "均匀铺满整页，没有渐变和图案",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "背景是铺满整页的一种均匀颜色，没有渐变、图案，也没有露出别的底色。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.1"
+          ],
+          "source_quote": "没有文字、按钮、图标和其他物体",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "纸箱以外没有明显多余的内容，如标题、说明文字、按钮、图标或别的物体。箱子下面的投影不在这里判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.6"
+          ],
+          "source_quote": "不出现滚动条",
+          "target": "page",
+          "applies_when": "宽屏 1280×900、1920×1080 与手机宽度 375×667 的默认状态；滚动用真实的鼠标滚轮和键盘（End、方向键）试，不用脚本滚动。",
+          "check": "三个视口下都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "region",
+      "description": "纸箱整体：构成、位置、大小、缩放与视角",
+      "target": "box",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.1",
+            "1.1"
+          ],
+          "source_quote": "一个略扁的方形箱体",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "画面上有一个立体的方形箱体；没有箱子，或只是一个平面的方块、图标不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.1",
+            "2.2"
+          ],
+          "source_quote": "上口敞开",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱体上口敞开，能看到里面；上口被盖住或画成实心的顶面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.3",
+            "1.5"
+          ],
+          "source_quote": "左右居中",
+          "target": "box",
+          "applies_when": "宽屏 1280×900、1920×1080 与手机宽度 375×667 的默认状态；滚动用真实的鼠标滚轮和键盘（End、方向键）试，不用脚本滚动。",
+          "check": "三个视口下，纸箱都在页面左右居中；明显偏向一侧不满足。箱盖左右伸出略有不同造成的小偏差不算。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.3"
+          ],
+          "source_quote": "整个纸箱在页面上半部分，下方是大片空白的背景",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "整个纸箱在页面的上半部分，下方留大片空白；上下居中或偏下不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "宽度不到页面宽度的三分之一",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "连同翻开的箱盖，纸箱宽度略小于页面宽度的三分之一；接近或超过页面宽度的一半，或不到页面宽度的六分之一不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "纸箱大小不变",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 与 1920×1080 的默认状态，对比纸箱的大小和位置。",
+          "check": "页面从 1280×900 变到 1920×1080 时，纸箱大小不变；跟着明显变大或变小不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "与页面顶端的距离不变",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 与 1920×1080 的默认状态，对比纸箱的大小和位置。",
+          "check": "页面从 1280×900 变到 1920×1080 时，纸箱与页面顶端的距离不变；明显下移或上移不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "页面窄到手机宽度时，纸箱等比缩小，左右两侧仍留有空隙",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 与手机宽度 375×667 的默认状态，对比纸箱的大小和位置。",
+          "check": "手机宽度下纸箱等比缩小，左右两侧都留有空隙；两侧被切掉、贴住页面边，或被压扁不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "narrow",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "narrow",
+            "wide"
+          ]
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.2"
+          ],
+          "source_quote": "箱体的一条竖棱正对观看者",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱体的一条竖棱正对观看者，左右两个外侧面都斜着露出来；只看到一个正面，或一面正对、另一面只剩窄边不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.3"
+          ],
+          "source_quote": "箱体左右两条外侧竖边向下略微收拢",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体有轻微的近大远小：左右两条外侧竖边越往下越靠拢，下面比上面稍窄；两条竖边完全平行、向下张开，或收拢得像漏斗不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.4"
+          ],
+          "source_quote": "正对观看者的竖棱，高度略多于箱体宽度的一半",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱体偏矮偏宽：正对观看者的竖棱，高度略多于箱体宽度的一半；高度接近或超过箱体宽度，或不到宽度的三分之一不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.6"
+          ],
+          "source_quote": "箱子上没有胶带、文字、标签和印刷图案",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱子上没有胶带、文字、标签、图标这类印刷内容。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.6"
+          ],
+          "source_quote": "箱子下面没有投影",
+          "target": "box",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱子下面和旁边没有投影。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "箱体外侧的左前面和右前面",
+      "target": "box.body",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4",
+            "3.1",
+            "3.2"
+          ],
+          "source_quote": "两个面的底边在竖棱下端相交成一个尖角",
+          "target": "box.body",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "左前面和右前面的底边都向中间斜下去，在竖棱下端交成朝下的尖角；底边是一条水平线，或向中间翘起不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.body"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.2"
+          ],
+          "source_quote": "比左前面略窄",
+          "target": "box.body",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "右前面比左前面略窄；两面一样宽、右前面更宽，或窄到不足左前面的一半不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.body"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.3",
+            "5.3"
+          ],
+          "source_quote": "竖棱上没有描边",
+          "target": "box.body",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体外侧的竖棱、外侧竖边和底边都没有描边；箱盖自己的灰色细线不算。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.body"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5",
+            "3.1",
+            "3.2"
+          ],
+          "source_quote": "柠檬黄和橙黄",
+          "target": "box.body",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "面上只有柠檬黄和橙黄两种颜色；牛皮纸的棕色、米色、纯橙红或其他色系不满足。渐变的方向不在这里判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.body"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前面",
+            "右前面"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.1",
+            "3.2"
+          ],
+          "source_quote": "左侧为橙黄色，向右渐变为柠檬黄",
+          "target": "box.body",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "面的左侧是橙黄色，向右平滑过渡到柠檬黄；整面一种颜色，或方向相反不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.body"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前面",
+            "右前面"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "箱口和箱内",
+      "target": "box.inside",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1"
+          ],
+          "source_quote": "左右长、上下扁的菱形",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱口是左右长、上下扁的菱形；上下高度超过左右宽度的一半，或扁到几乎看不见箱内不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1"
+          ],
+          "source_quote": "前面的角正好在竖棱的顶端",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱口与箱体接在一起：箱口前面的角正好落在竖棱的顶端；明显错开或中间有缝不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2",
+            "2.2"
+          ],
+          "source_quote": "后面的角向下有一条竖线，把箱内分成左后内壁和右后内壁两部分",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "从箱口后面的角向下有一条竖直的分界，箱内分成左右两面内壁；箱内是一整块颜色，看不出两面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2"
+          ],
+          "source_quote": "线很细，接近黑色",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两面内壁之间是一条很细的近黑色竖线；没有这条深色线，或线很粗不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3"
+          ],
+          "source_quote": "左上端为暗金黄色，向右下逐渐变深，经过棕色，到右下角为接近黑色的深褐色",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "左后内壁左上端是暗金黄色，向右下逐渐变深，到右下角接近黑色；整面一种颜色、与箱外一样亮，或方向相反不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.4"
+          ],
+          "source_quote": "从箱口后角斜向左下有一条清楚的明暗分界",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "左后内壁上有一条从箱口后角斜向左下的明暗分界，右下方比左上方深一档；只有平滑渐变、看不出分界，或分界方向不同不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.5",
+            "2.5"
+          ],
+          "source_quote": "靠内壁分界线的一侧为深棕色，向右逐渐变浅，到最右端为橙黄色",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "右后内壁靠分界线的一侧是深棕色，向右逐渐变浅，到最右端是橙黄色；整面一种颜色、与箱外一样亮，或方向相反不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.2"
+          ],
+          "source_quote": "看不到箱底",
+          "target": "box.inside",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱内只看到两面内壁，看不到箱底。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "box.inside"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "四片箱盖：数量、连接、形状与颜色",
+      "target": "flaps",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.1",
+            "2.1"
+          ],
+          "source_quote": "四片，左前、右前、左后、右后各一片，分别从箱口的四条边向外翻开",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱口的四条边上各有一片向外翻开的箱盖，共四片；没有箱盖、数量不是四片，或有的盖在箱口上不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.1"
+          ],
+          "source_quote": "根部与箱口的边完全贴合，没有缝隙",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖的根部与箱口的边贴合，中间没有露出背景的缝，也没有错位。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前",
+            "右前",
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.2"
+          ],
+          "source_quote": "平整的四边形，没有弯曲",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖是平整的四边形；弯曲、带圆角，或是三角形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前",
+            "右前",
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.2"
+          ],
+          "source_quote": "连着箱口的边与箱口这条边一样长",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖的根部与它所在的箱口边一样长；明显短一截或伸出两端不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前",
+            "右前",
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.3"
+          ],
+          "source_quote": "每片箱盖的四条边都有一圈很细的灰色线",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖四周有一圈很细的灰色线；没有这圈线，或是粗的、黑色的描边不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前",
+            "右前",
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.4"
+          ],
+          "source_quote": "后面两片之间、左侧两片之间、右侧两片之间的空隙里是玫红色背景",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "相邻两片箱盖互不相连，中间是尖端对着箱口角的 V 形空隙，空隙里露出玫红色背景；两片连在一起或互相重叠不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左后与右后之间",
+            "左前与左后之间",
+            "右前与右后之间"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5",
+            "5.6",
+            "5.7",
+            "5.11",
+            "5.12"
+          ],
+          "source_quote": "四片箱盖都用同样的两种颜色，柠檬黄和橙黄",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱盖上只有柠檬黄和橙黄两种颜色；牛皮纸的棕色、米色、纯橙红或其他色系不满足。渐变的方向不在这里判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前",
+            "右前",
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.7",
+            "5.11"
+          ],
+          "source_quote": "左侧为柠檬黄，向右渐变为橙黄色",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱盖左侧是柠檬黄，向右平滑过渡到橙黄色；整片一种颜色，或方向相反不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "右后",
+            "左前"
+          ]
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.6"
+          ],
+          "source_quote": "连着箱口的一边为柠檬黄，向上渐变为顶端的橙黄色",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "左后箱盖的根部是柠檬黄，向上平滑过渡到顶端的橙黄色；整片一种颜色，或方向相反不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.12"
+          ],
+          "source_quote": "连着箱口的一边为橙黄色，向外渐变为外沿的柠檬黄",
+          "target": "flaps",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "右前箱盖的根部是橙黄色，向外平滑过渡到外沿的柠檬黄；整片一种颜色，或方向相反不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "后面两片箱盖的姿态",
+      "target": "flaps.back",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.5"
+          ],
+          "source_quote": "斜着向上、向外翻起，高高立在箱口后面",
+          "target": "flaps.back",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱盖斜着向上、向外翻起，立在箱口后面；放平、垂到箱体后面，或竖直向上没有外斜不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.back"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.5"
+          ],
+          "source_quote": "两片的顶端差不多一样高",
+          "target": "flaps.back",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "后面两片箱盖的顶端差不多一样高；明显一高一低不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.back"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.5"
+          ],
+          "source_quote": "都是靠中间的角最高，向外侧降低",
+          "target": "flaps.back",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱盖的顶边靠中间的一端最高，向外侧斜着降低；顶边水平，或外侧更高不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.back"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左后",
+            "右后"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.2"
+          ],
+          "source_quote": "伸出的长度约为箱体边长的一半",
+          "target": "flaps.back",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "后面的箱盖伸出的长度约为箱口边长的一半；只有窄窄一条，或比箱口的边还长不满足。前面两片的长度由 SR-07.C2 判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.back"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左后",
+            "右后"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "element",
+      "description": "前面两片箱盖的姿态",
+      "target": "flaps.front",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.8",
+            "5.10"
+          ],
+          "source_quote": "向外翻过水平，外沿略微下垂",
+          "target": "flaps.front",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "箱盖向外翻过水平，外沿比根部低，盖在箱体前面，挡住外侧面的上部；向上翘起、贴着箱壁垂直垂下，或被箱体挡住不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左前",
+            "右前"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.9"
+          ],
+          "source_quote": "每侧伸出约为箱体宽度的四分之一",
+          "target": "flaps.front",
+          "applies_when": "宽屏 1280×900 默认状态，指针停在页面空白处。",
+          "check": "左前箱盖的左端和右前箱盖的右端伸到箱体之外，每侧伸出约为箱体宽度的四分之一；没有伸出箱体，或伸出超过箱体宽度的一半不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左侧",
+            "右侧"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "5.10",
+            "5.4"
+          ],
+          "source_quote": "竖棱本身完全露出",
+          "target": "flaps.front",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附对应部位的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两片前箱盖之间分开，正对观看者的竖棱从上到下完全露出；竖棱上段被箱盖挡住，或两片在竖棱前连成一片不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flaps.front"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "页面静止，没有交互",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.2"
+          ],
+          "source_quote": "始终静止，没有落下、弹跳或开盖的动画",
+          "target": "page",
+          "applies_when": "宽屏 1280×900；页面打开后立即开始，约 4 秒内连续截图，指针停在空白处。",
+          "check": "页面打开后连续截到的画面都相同：纸箱一开始就是箱盖翻开的样子，没有落下、弹跳、开盖或其他动画。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.1"
+          ],
+          "source_quote": "鼠标悬停或点击都不会引起任何变化",
+          "target": "page",
+          "applies_when": "宽屏 1280×900；指针依次悬停在箱体、箱内和四片箱盖上，再各点击一次，每次采证后移回空白处，与默认状态对比。",
+          "check": "指针悬停在箱体、箱内和箱盖上，以及点击它们之后，画面没有变化。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover_click",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "悬停",
+            "点击"
+          ]
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动悬停、点击或连续采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求、同一取值作用在多个成员上时合为一条，只判一次、定一档；取值不同的拆开（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）。成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开。",
+    "consequences": {
+      "1.4 纸箱高度约为页面高度的四分之一": "由宽度（SR-02.C5）、箱体比例（SR-02.C11）和后面两片箱盖的长度（SR-06.C4）带来",
+      "1.7 左右、前后的方位说明": "写法说明，不是画面要求",
+      "2.2 “从斜上方俯看”": "由露出箱内（SR-02.C2）、底边向下斜（SR-03.C1）和箱口的扁菱形（SR-04.C1）带来",
+      "2.4 箱体宽度约为整个纸箱的三分之二": "与前面两片箱盖每侧伸出约四分之一（SR-07.C2）是同一件事",
+      "2.5 箱内是棕色到近黑的深色": "由两面内壁各自的颜色（SR-04.C5、C7）带来",
+      "3.3 竖棱处黄橙相接的清楚分界": "由两个外侧面的渐变方向（SR-03.C5）带来",
+      "4.1 箱口左右两角高度接近、4.2 分界线略偏左": "由箱体的朝向带来，已由右前面略窄（SR-03.C2）判过",
+      "5.5 后面两片是整个纸箱最高的部分": "由后面两片向上翻起（SR-06.C1）带来",
+      "5.9 左右两端是最左、最右的点": "由前面两片的伸出长度（SR-07.C2）带来",
+      "5.10 前面两片盖住的高度、“越靠近竖棱盖得越少”": "由前面两片的姿态和伸出长度（SR-07.C1、C2）带来"
+    }
+  },
+  "score_modules": {
+    "status": "建议值，待用户定。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面背景",
+        "cap": 0.5,
+        "requirements": [
+          "SR-01",
+          "DR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "箱体和箱内",
+        "cap": 5.0,
+        "requirements": [
+          "SR-02",
+          "SR-03",
+          "SR-04"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "四片箱盖",
+        "cap": 4.5,
+        "requirements": [
+          "SR-05",
+          "SR-06",
+          "SR-07"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "prerequisite": "SR-02.C1",
+        "blocked": [
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-02.C7",
+          "SR-02.C8",
+          "SR-02.C9",
+          "SR-02.C10",
+          "SR-02.C11",
+          "SR-02.C12",
+          "SR-02.C13",
+          "SR-03.C1",
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C5",
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-04.C7",
+          "SR-04.C8",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-05.C10",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3"
+        ],
+        "when": "确认画面上没有立体的箱子；画成平面时，仍能对应上的位置、大小、颜色照常判"
+      },
+      {
+        "prerequisite": "SR-02.C2",
+        "blocked": [
+          "SR-04.C1",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-04.C7",
+          "SR-04.C8"
+        ],
+        "when": "确认箱口是封住的，看不到箱内"
+      },
+      {
+        "prerequisite": "SR-04.C3",
+        "blocked": [
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-04.C7"
+        ],
+        "when": "确认箱内没有分成两面内壁"
+      },
+      {
+        "prerequisite": "SR-05.C1",
+        "blocked": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-05.C10",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3"
+        ],
+        "when": "确认没有箱盖；只缺几片时，只阻断缺少的那几片的成员和条件"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "缩放": "不同视口下的大小和位置只由 SR-02.C3、C6–C8 判，其余条件只看 1280×900。",
+      "颜色与方向": "用错颜色由 SR-03.C4、SR-05.C7 判；渐变有无和方向由各自的方向条件判。颜色错但深浅走向对的，方向条件不再判不满足。",
+      "箱盖长度": "后面两片由 SR-06.C4 判，前面两片由 SR-07.C2 判。",
+      "前后遮挡": "前箱盖盖在箱体前面由 SR-07.C1 判；竖棱露出由 SR-07.C3 判。",
+      "投影与多余内容": "箱子下面的投影由 SR-02.C13 判，箱子上的印刷内容由 SR-02.C12 判，箱子以外的内容由 SR-01.C3 判。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C4",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C7",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C8",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C9",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C10",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C11",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C12",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C13",
+        "target": "box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "box.body",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "box.body",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "box.body",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "box.body",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "box.body",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C7",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C8",
+        "target": "box.inside",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C8",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C9",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C10",
+        "target": "flaps",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "flaps.back",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "flaps.back",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "flaps.back",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "flaps.back",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "flaps.front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "flaps.front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "flaps.front",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "page",
+        "state": "idle"
+      },
+      {
+        "evidence_id": "DR-01.C2",
+        "target": "page",
+        "state": "hover_click"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-27",
+    "checked": [
+      "source quotes are literal substrings of input_full.json items",
+      "every input_full item is referenced by at least one condition",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "independent review",
+      "GT self-test",
+      "Judge run",
+      "freeze",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 47,
+    "dynamic": 2,
+    "total": 49
+  }
+}
