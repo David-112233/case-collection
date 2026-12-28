@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 179，rules_draft 1，input_draft 4，consistency_review 5，frozen 9，reported 19
+阶段分布：gt_ready 179，input_draft 5，consistency_review 5，frozen 9，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
 | [case-272-T1](case-272-T1/) | T1 | [ghostwrk__NWQKYyb](https://codepen.io/ghostwrk/pen/NWQKYyb) | 鬼屋、窗框内外遮挡 | consistency_review | duet | 2026-12-28 | pending | 第四步问题清单已列，待用户确认后再改 / 用户通过 input_draft：通过，不补 |
-| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | rules_draft | duet | 2026-12-28 | pending | GT 已改为上下居中；第二步规则 70 条已写好，待用户审核并定模块上限 / 用户通过 full_draft：通过，按建议改 GT |
+| [case-273-T3](case-273-T3/) | T3 | [rukh__jbMrmo](https://codepen.io/rukh/pen/jbMrmo) | 霓虹宝箱、三排互挡 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写好，待用户审核 / 用户通过 rules_draft：通过，按建议分值 |
 | [case-274-T1](case-274-T1/) | T1 | [thebabydino__XWJaXRp](https://codepen.io/thebabydino/pen/XWJaXRp) | 镂空圆徽章、斜向边饰 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-275-T1](case-275-T1/) | T1 | [towc__WbQLva](https://codepen.io/towc/pen/WbQLva) | 彩珠双环、内外互遮 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-276-T3](case-276-T3/) | T3 | [MandySVG__KKWdaeg](https://codepen.io/MandySVG/pen/KKWdaeg) | 深海拉绳灯、显露鱼身 | gt_ready | duet | 2026-12-27 | pending | 第三轮 C076–C085，duet 按用户授权筛选入库；GT 已做好，待用户查看 |

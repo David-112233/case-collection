@@ -1,12 +1,12 @@
 # case-273 manual_v1 采分点审核稿
 
-2026-12-28，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-28 通过第一步：“通过，按建议改 GT”）。未冻结、未对 GT 自检、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
+2026-12-28，duet 按案例构建流程（DEC-054）第二步起草，依据 [input_full.json](../../input_full.json)（用户 2026-12-28 通过第一步：“通过，按建议改 GT”）。用户 2026-12-28 通过第二步（“通过，按建议分值”）。未冻结、未对 GT 自检、未调用 Judge 或任何 API。规则：[eval_rules.json](eval_rules.json)，由 [build_rules.py](build_rules.py) 生成；改条件请改脚本后重跑。
 
 **13 条 Requirement，70 条 mandatory Evidence**（默认画面 48、需要点击或悬停 22），其中 13 条是合并条件。input_full 的 41 个条目都有对应条件，`check_rules.py` 结构检查通过。
 
-## 模块与上限（建议值，待用户定）
+## 模块与上限（用户 2026-12-28 定：“通过，按建议分值”）
 
-| 模块 | 建议上限 | 对应 input_full 的小节 | Requirement | 条件数 |
+| 模块 | 上限 | 对应 input_full 的小节 | Requirement | 条件数 |
 |---|---:|---|---|---:|
 | M1 页面背景 | 0.5 | 1 页面整体里的背景、没有多余内容、不滚动 | SR-01 | 3 |
 | M2 地面与宝箱排布 | 2.0 | 1 页面整体里的视角、位置和大小；2 地面；3 宝箱的排布 | SR-02 至 SR-05 | 22 |
