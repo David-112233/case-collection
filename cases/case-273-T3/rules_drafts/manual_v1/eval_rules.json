@@ -1,0 +1,2756 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-273",
+  "tier": "T3",
+  "rule_status": "DRAFT_PENDING_USER_REVIEW",
+  "input_sha256": "ffdc1583c717c0fab0d8655216d5fa33a2b9bfdd902289d98b55bd41e166e582",
+  "input_source": {
+    "path": "input_full.json",
+    "status": "step_2_full_version",
+    "note": "用户 2026-12-28 通过第一步（“通过，按建议改 GT”）。第四步后来源改为最终 input.json。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 只用于第四步自测，不作要求来源。",
+    "model_outputs": "尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "xwide": {
+        "width": 1920,
+        "height": 1080
+      },
+      "narrow": {
+        "width": 375,
+        "height": 667
+      },
+      "short": {
+        "width": 1280,
+        "height": 640
+      },
+      "note": "1920×1080 只用于大小不变、居中和不滚动；375×667 和 1280×640 只用于等比缩小和不滚动（input 说宽不足 980 或高不足 720 才缩小）；其余在 1280×900 核对。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "单个宝箱在画面上宽一百到两百多像素，边框只有几像素粗，宝箱和地面线条给 Judge 附 3 倍放大截图。",
+    "resources": "不需要外部资源。环境或采证失败记 UNRESOLVED。",
+    "known_artifacts": "两条并在一起的边框之间放大后可能有一条极细的暗缝，线条边缘可能有轻微锯齿（都是浏览器渲染立体面造成的），不作要求，也不因此判不满足。"
+  },
+  "measure_policy": {
+    "left_right": "左右一律按画面方向；宝箱的正面指朝画面右下方的长面，端面指朝画面左下方的短面，后侧指画面左上方一侧。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；条件里只用大致说法排除明显不符。",
+    "program_first": "尺寸、位置、颜色、滚动和画面对比由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "proportion": "长度、厚度、高度和空隙的比例按立体的实际尺寸推断，不直接量画面上的长度。",
+    "implementation": "用立体变换、画布或图形绘制都可以，只看画面和点击结果。",
+    "pointer": "只点击当前露在外面的部分；被别的宝箱挡住的地方不点。",
+    "members": "同一要求、同一取值作用在多个宝箱、多个面、多个点击位置或多个视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "背景与页面",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.2"
+          ],
+          "source_quote": "均匀的纯黑色",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "整页背景是均匀的纯黑色；其他颜色、渐变或纹理不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.1"
+          ],
+          "source_quote": "没有文字、按钮和其他元素",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "页面上没有明显多余的内容，如标题、说明文字、按钮或另外的物体。宝箱自身多出的装饰由 SR-06.C7 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.7"
+          ],
+          "source_quote": "页面固定为一屏，不出现滚动条",
+          "target": "page",
+          "applies_when": "宽屏 1280×900、1920×1080、375×667 与 1280×640 四个视口的默认状态，并用真实的鼠标滚轮和键盘（End、方向键）试着滚动，不用脚本滚动。",
+          "check": "四个视口下都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow",
+            "short"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080",
+            "375×667",
+            "1280×640"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "relation",
+      "description": "视角",
+      "target": "scene.view",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.3",
+            "4.1.3"
+          ],
+          "source_quote": "从斜上方俯视",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "视线从斜上方俯视：能同时看到宝箱的顶部和侧面，地面是一个铺开的平面；正俯视（看不到箱体侧面）或接近平视（地面压成一条线）不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.3",
+            "3.2",
+            "2.1"
+          ],
+          "source_quote": "有明显的近大远小",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "有明显的近大远小：最近的一个宝箱在画面上约为最远一个的两倍大；远近的宝箱看起来一样大，或悬殊到四倍以上不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "一个角朝向观看者",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "地面转了一个角度：一个角朝向观看者，在场景的最下方，另外两个角分别在画面左侧和右侧；地面的一条边正对观看者、与页面底边平行不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.4"
+          ],
+          "source_quote": "位于画面下方偏右",
+          "target": "scene.view",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "地面最靠近观看者的角在场景中间偏右，左下方的边因此比右侧的边长；这个角在正中或偏左不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.view"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "relation",
+      "description": "场景在页面中的位置与大小",
+      "target": "scene.placement",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "左右大致居中（略偏左）",
+          "target": "scene.placement",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "场景整体在页面中左右大致居中，略偏左或略偏右都可以；明显靠向一侧不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "上下居中",
+          "target": "scene.placement",
+          "applies_when": "宽屏 1280×900 与 1920×1080 两个视口的默认状态。",
+          "check": "场景整体在页面中上下大致居中；明显靠近页面顶部或底部不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900",
+            "1920×1080"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.5"
+          ],
+          "source_quote": "场景的宽和高分别约为页面宽和高的三分之二",
+          "target": "scene.placement",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "1280×900 下，场景的宽度约为页面宽度的三分之二；不到一半，或几乎占满页面宽度不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.6"
+          ],
+          "source_quote": "页面更大时，场景大小不变",
+          "target": "scene.placement",
+          "applies_when": "宽屏 1280×900 与 1920×1080 两个视口的默认状态，对比尺寸。",
+          "check": "页面从 1280×900 变到 1920×1080 时，场景大小不变；跟着放大不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.6"
+          ],
+          "source_quote": "页面较窄（宽不足 980）或较矮（高不足 720）时，整个场景等比缩小，不变形",
+          "target": "scene.placement",
+          "applies_when": "窄屏 375×667 与矮屏 1280×640 的默认状态，与宽屏 1280×900对比。",
+          "check": "页面变窄到 375×667、变矮到 1280×640 时，整个场景都等比缩小、完整显示；大小不变而被裁掉，或只压缩一个方向而变形不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "scene.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "narrow",
+            "short"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "375×667",
+            "1280×640"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "region",
+      "description": "地面",
+      "target": "ground",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.1",
+            "1.1"
+          ],
+          "source_quote": "平放在宝箱下方",
+          "target": "ground",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "宝箱下方有一块用线条画出的平放的地面；没有地面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ground"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.2"
+          ],
+          "source_quote": "平分成三行三列，共九个",
+          "target": "ground",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "地面分成三行三列共九个格子；行数或列数不同不满足。被宝箱挡住的部分按露出的线推断。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ground"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.2",
+            "2.1"
+          ],
+          "source_quote": "大小相同的正方形格子",
+          "target": "ground",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "九个格子是大小相同的正方形，按透视推断；格子明显是长方形，或大小不一不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ground"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.3"
+          ],
+          "source_quote": "亮绿色，略微偏黄",
+          "target": "ground",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "地面的线条是亮绿色，略微偏黄；黄色、青色、暗绿或别的颜色不满足。纯绿到黄绿都可以。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ground"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.4"
+          ],
+          "source_quote": "格子之间的分隔线比最外圈的边线粗，约为两倍",
+          "target": "ground",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "远近相当的地方相比，格子之间的分隔线比最外圈的边线粗，约为两倍；一样粗，或最外圈更粗不满足。因远近不同造成的大小和粗细差别不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ground"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "2.5"
+          ],
+          "source_quote": "格子内部为黑色",
+          "target": "ground",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "格子内部是黑色，与页面背景分不出来；填了别的颜色、渐变或纹理不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "ground"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "relation",
+      "description": "九个宝箱的排布",
+      "target": "chests.layout",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.1",
+            "1.1"
+          ],
+          "source_quote": "九个",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态（九个宝箱全部盖着）。",
+          "check": "页面上有九个宝箱；数量不同不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.1",
+            "3.4"
+          ],
+          "source_quote": "每个格子里放一个",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "每个格子里放一个宝箱，在画面上从左到右成三列、每列前后三个；有的格子空着、一个格子里有两个，或宝箱压在格子的分隔线上不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.1"
+          ],
+          "source_quote": "放在格子的正中央",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "宝箱在自己格子的正中央；明显偏向格子的一边或一角不满足。压在分隔线上的由 C2 判，不在本条重复扣分。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.2"
+          ],
+          "source_quote": "九个宝箱的形状、颜色和实际大小完全相同",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "九个宝箱的形状、颜色和实际大小都相同；有的形状、颜色不同，或按远近推断后仍明显更大或更小不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.3"
+          ],
+          "source_quote": "长边都沿画面的左下至右上方向",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "九个宝箱朝向一致，长边都与地面从左下往右上的一组格线平行；长边沿另一组格线、斜放，或朝向不一不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.4"
+          ],
+          "source_quote": "约为宝箱长度的四分之一",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "同一列前后两个宝箱之间的空隙较小，约为宝箱长度的四分之一；碰在一起，或空隙超过宝箱长度的一半不满足。按地面上的距离推断，不按画面上的遮挡判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "3.5"
+          ],
+          "source_quote": "近处的宝箱挡住后一个宝箱端面的左侧部分",
+          "target": "chests.layout",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "近处的宝箱画在远处的宝箱前面，挡住后一个宝箱端面的左侧部分；远处的宝箱盖在近处的上面不满足。因为各面透明、能看穿造成的，由 SR-06.C9 判，不在本条重复扣分。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chests.layout"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "宝箱的组成与画法",
+      "target": "chest",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.1"
+          ],
+          "source_quote": "下方是长方体箱体",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "宝箱下方是一个立体的长方体箱体；没有箱体、只是平面图形，或是别的形状不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.1"
+          ],
+          "source_quote": "上方是拱形箱盖",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "宝箱上方有一个向上拱起的箱盖；没有箱盖，或是平盖、尖顶不满足。拱面是折面还是曲面由 SR-08.C1 判。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.1"
+          ],
+          "source_quote": "箱盖正好盖在箱体上，长度和前后厚度都与箱体相同",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖与箱体对齐，长度和前后厚度都与箱体相同，两者之间没有空隙；箱盖悬空、歪斜，或明显伸出、缩进箱体不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.2",
+            "4.2.1"
+          ],
+          "source_quote": "箱体的长度约为前后厚度的 2 倍",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体的长度约为前后厚度的 2 倍；接近正方，或超过 3 倍不满足。按透视推断。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.2",
+            "4.2.1"
+          ],
+          "source_quote": "高度与前后厚度相同",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体的高度与前后厚度接近，端面看上去是正方形；高度不到厚度的七成，或超过厚度的 1.4 倍不满足。按透视推断。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.2",
+            "4.3.1",
+            "4.3.3"
+          ],
+          "source_quote": "箱盖的高度约为箱体高度的一半",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖拱起的高度约为箱体高度的一半，两端是半圆形的轮廓；不到三成（扁平），或与箱体差不多高不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.1.1"
+          ],
+          "source_quote": "没有锁扣、把手、箱脚和花纹",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "宝箱上没有锁扣、把手、箱脚和花纹；有其中任何一样不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2.2",
+            "4.3.2",
+            "4.3.4",
+            "1.8"
+          ],
+          "source_quote": "每个面都是黑色",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体和箱盖的每个面都是黑色，只有边框带颜色；填了别的颜色，或各面有明暗深浅变化不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "箱体的面",
+            "箱盖的弧面",
+            "箱盖的端面"
+          ]
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.8",
+            "3.5"
+          ],
+          "source_quote": "近处的面会挡住后面的线条，不是能看穿的线框",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "宝箱的面是不透明的，挡住身后的东西；能透过宝箱看到它背面的棱线、地面线条或后面的宝箱不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.8"
+          ],
+          "source_quote": "线条为均匀的纯色，边缘清晰，没有光晕、渐变、投影和明暗变化",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "所有线条都是边缘清晰的均匀纯色；带发光、模糊或渐变不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "地面的线条",
+            "箱体的边框",
+            "箱盖的边框"
+          ]
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "1.8"
+          ],
+          "source_quote": "没有光晕、渐变、投影和明暗变化",
+          "target": "chest",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "宝箱在地面和其他宝箱上没有投影；有看得见的阴影不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "element",
+      "description": "箱体的边框",
+      "target": "chest.box",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2.2"
+          ],
+          "source_quote": "四周有一圈",
+          "target": "chest.box",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体的面四周各有一圈完整的边框，棱边都勾出来；缺边不满足。被挡住的部分不计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "正面",
+            "端面"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2.2"
+          ],
+          "source_quote": "蓝紫色",
+          "target": "chest.box",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体边框是蓝紫色；纯蓝、天蓝、偏红的紫色或别的颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2.3"
+          ],
+          "source_quote": "约为箱体高度的二十分之一",
+          "target": "chest.box",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体的边框是细线，近处宝箱上约为箱体高度的二十分之一；粗到十分之一以上，或细到几乎看不清不满足。因远近不同造成的大小和粗细差别不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.2.3"
+          ],
+          "source_quote": "两条边框并在一起，看起来更粗",
+          "target": "chest.box",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱体正面与端面相接的那条竖棱比面上其他的竖边粗；一样粗不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.box"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "element",
+      "description": "箱盖的弧面与端面",
+      "target": "chest.lid",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.1"
+          ],
+          "source_quote": "是有棱角的折面，不是光滑的曲面",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖的拱面由平面折成，端面的轮廓能看出折角；是光滑的圆弧不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.1"
+          ],
+          "source_quote": "能看到其余五块",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖的拱面能看到五块沿长度方向的细长平面；看到的块数不同不满足。最靠后的一块很窄，露出一条边就算看到。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.1"
+          ],
+          "source_quote": "同样大小",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "各块细长平面的实际大小相同，都与宝箱等长；有的明显更宽或更短不满足。因倾斜和远近造成的宽窄差别不影响本条。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.2"
+          ],
+          "source_quote": "相邻两块的边框并在一起，形成沿宝箱长度方向的亮蓝色粗条，与黑色细长条相间",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "拱面上沿宝箱长度方向是粗条和黑色细长条相间，粗条由相邻两块的边框并成，明显比单条边框粗；没有条纹、条纹横着绕过箱盖，或只是一条条细线不满足。颜色由 C5 判。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.2"
+          ],
+          "source_quote": "亮蓝色（天蓝色）",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "拱面边框是亮蓝色（天蓝色）；深蓝、蓝紫、青绿或别的颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.3",
+            "4.1.3"
+          ],
+          "source_quote": "底边平直，与箱体端面的顶边等宽并相接，上方的折线与六块平面的边缘重合",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖朝画面左下的一端是封住的：一个底边平直、上缘沿着拱面的端面，正好与箱体端面的顶边相接；一端敞开，或端面与拱面对不上不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.4"
+          ],
+          "source_quote": "深蓝色细边，比弧面的亮蓝色更深",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖端面的边是深蓝色，看得出比拱面的亮蓝色更深；与拱面同色，或是别的颜色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "4.3.4"
+          ],
+          "source_quote": "也比箱体的边框更细",
+          "target": "chest.lid",
+          "applies_when": "宽屏 1280×900 默认状态；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖端面的边比箱体的边框细；一样粗或更粗不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "chest.lid"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "开关宝箱",
+      "target": "chest.toggle",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.1",
+            "M1.2"
+          ],
+          "source_quote": "点击任意一个宝箱",
+          "target": "chest.toggle",
+          "applies_when": "宽屏 1280×900；每次重新加载后点击一个宝箱露在外面的箱体或箱盖，九个各试一次，逐次采证。",
+          "check": "九个宝箱每一个点击后都能打开；有的点了没有反应不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "click",
+          "required_objects": [
+            "chest.toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左列最近的",
+            "左列中间的",
+            "左列最远的",
+            "中列最近的",
+            "中列中间的",
+            "中列最远的",
+            "右列最近的",
+            "右列中间的",
+            "右列最远的"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.1",
+            "M1.4"
+          ],
+          "source_quote": "点在箱体或箱盖的任何位置都可以，包括黑色的面",
+          "target": "chest.toggle",
+          "applies_when": "宽屏 1280×900；对画面右下方最近的宝箱，每次重新加载后点一个位置采证；后两个位置先打开宝箱再点。",
+          "check": "点在宝箱的不同位置都有效：盖着时点箱体、点箱盖都能打开，打开后点箱体、点翻开的箱盖都能合上；有的位置没有反应不满足。整个宝箱都点不开的由 C1 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "click",
+          "required_objects": [
+            "chest.toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "盖着时点箱体的黑色面",
+            "盖着时点箱盖",
+            "打开后点箱体",
+            "打开后点翻开的箱盖"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.2",
+            "M1.4"
+          ],
+          "source_quote": "没有翻动的过程",
+          "target": "chest.toggle",
+          "applies_when": "宽屏 1280×900；点击最近的宝箱后，以及再次点击后，动作后约 0.1 秒与 1.5 秒各采证一次。",
+          "check": "打开和合上都是立即的，看不到箱盖翻动的过程。点击后本就没有变化的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_sequence",
+          "required_objects": [
+            "chest.toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "打开",
+            "合上"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.3"
+          ],
+          "source_quote": "鼠标移开后，箱盖保持打开",
+          "target": "chest.toggle",
+          "applies_when": "宽屏 1280×900；点击最近的宝箱一次，指针移到黑色背景上，等待 2 秒后采证。",
+          "check": "点击后把指针移开，箱盖保持打开；自动合上不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.4"
+          ],
+          "source_quote": "再次点击同一个宝箱",
+          "target": "chest.toggle",
+          "applies_when": "宽屏 1280×900；点击最近的宝箱一次，再点击一次，指针移到黑色背景上采证，与最初的默认画面对比。",
+          "check": "再次点击已打开的宝箱，箱盖合上，画面与最初相同；合不上，或合上后留下差别不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_twice",
+          "required_objects": [
+            "chest.toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.5"
+          ],
+          "source_quote": "点击一个不会改变其他宝箱",
+          "target": "chest.toggle",
+          "applies_when": "宽屏 1280×900；从默认状态逐个点击九个宝箱，每点一次采证一次，直到全部打开。",
+          "check": "每个宝箱单独开关：点开一个，其他宝箱不变，九个可以全部打开；点开一个会连带打开别的，或让已打开的合上不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "click_all",
+          "required_objects": [
+            "chest.toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-02",
+      "dimension": "dynamic",
+      "type": "relation",
+      "description": "箱盖翻开的方式",
+      "target": "chest.lid.open",
+      "source_fields": [
+        "functional_requirements",
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements",
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.2",
+            "M2.1.1",
+            "3.3"
+          ],
+          "source_quote": "向后翻开",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖向后翻开，立在箱体的后侧（画面左上方一侧），盖口朝向宝箱正面（画面右下方）；翻到正面一侧、朝端面方向翻，或盖口朝后不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.1.1",
+            "M1.2"
+          ],
+          "source_quote": "底边仍与箱体后侧的上边缘相接",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖以箱体后侧的上边缘为轴，翻开后底边仍与这条边相接；箱盖整个抬起、平移，或与箱体脱开不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.1.1",
+            "M1.2"
+          ],
+          "source_quote": "接近竖直地立着",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖翻开后接近竖直地立着，稍微前倾或后仰都可以；只掀开一条缝或半开（不到约 60 度），或向后倒平不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1.2",
+            "M2.2.3"
+          ],
+          "source_quote": "箱体不动",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "打开后，箱体的正面和端面与盖着时完全相同；箱体移动、变形或变色不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-03",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "打开后的箱盖",
+      "target": "chest.lid.open",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.1.2"
+          ],
+          "source_quote": "能看到箱盖的内壁，是凹进去的折面",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "从盖口能看到箱盖的内壁，是向里凹的；盖口被一块平面封住，或箱盖像一块平板不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.1.2"
+          ],
+          "source_quote": "与外侧一样为黑色细长条和亮蓝色粗条相间，条纹沿宝箱长度方向",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱盖内壁也有黑色与亮蓝色相间、沿宝箱长度方向的条纹；内壁全黑、没有条纹或条纹方向不同不满足。条纹颜色和粗细只看是否与盖着时一致。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.1.3",
+            "M2.1.2"
+          ],
+          "source_quote": "靠画面左下方的端面仍然可见",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两个端面都随箱盖一起立起，形状和边的颜色与盖着时一致：画面左下方一端看到外侧，画面右侧一端看到内侧；缺少端面，或端面留在原处不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "画面左下方的端面",
+            "画面右侧的端面"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.1.4"
+          ],
+          "source_quote": "挡住它后方的地面线条和宝箱",
+          "target": "chest.lid.open",
+          "applies_when": "宽屏 1280×900；九个宝箱全部打开后采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "立起的箱盖不透明，挡住它后方的地面线条和宝箱；能看穿，或被后面的宝箱盖住不满足。盖着时已因各面透明判 SR-06.C9 不满足的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "click_all",
+          "required_objects": [
+            "chest.lid.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-04",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "打开后的箱体",
+      "target": "chest.box.open",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.2.1"
+          ],
+          "source_quote": "箱体顶部没有盖板，为长方形开口",
+          "target": "chest.box.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "打开后箱体顶部是敞开的长方形开口；顶部仍被一块面封住，看不到里面不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.box.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.2.1"
+          ],
+          "source_quote": "四边为蓝紫色边框",
+          "target": "chest.box.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "开口的四条边都有与箱体相同的蓝紫色边框；缺边或换了颜色不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.box.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.2.2"
+          ],
+          "source_quote": "能看到箱体的后壁和远端侧壁的内侧，都为黑色、蓝紫色边框",
+          "target": "chest.box.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "从开口能看到两面内壁，都是黑色、带蓝紫色边框；看不到内壁，或内壁没有边框、换了颜色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.box.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "后壁",
+            "远端侧壁"
+          ]
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.2.2"
+          ],
+          "source_quote": "还能看到一部分箱底",
+          "target": "chest.box.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "打开画面右下方最近的宝箱，能看到箱内有一定深度，露出一部分带蓝紫色边框的箱底；看不到箱底，或箱底紧贴开口不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.box.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2.2.2"
+          ],
+          "source_quote": "箱内是空的，没有宝物",
+          "target": "chest.box.open",
+          "applies_when": "宽屏 1280×900；只打开画面右下方最近的宝箱、指针移到黑色背景上采证，重新加载后再只打开左列最近的宝箱采证；给 Judge 附宝箱的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "箱内是空的；出现金币、宝石或其他物品不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "chest.box.open"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-05",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "页面静止",
+      "target": "page",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3.1"
+          ],
+          "source_quote": "页面始终静止",
+          "target": "page",
+          "applies_when": "宽屏 1280×900；全部盖着时，以及打开最近的宝箱后，各间隔 2 秒连续截图。",
+          "check": "不操作时，间隔 2 秒的截图相同，没有自动播放或循环的动画。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "全部盖着",
+            "有宝箱打开"
+          ]
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3.1"
+          ],
+          "source_quote": "鼠标移入宝箱没有变化",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态；指针从黑色背景移到最近的宝箱上，前后各采证一次。",
+          "check": "指针移到宝箱上时画面没有变化；变色、放大、箱盖抬起等不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ]
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3.1"
+          ],
+          "source_quote": "点击空地和黑色背景没有反应",
+          "target": "page",
+          "applies_when": "宽屏 1280×900 默认状态；分别点击地面上没有宝箱的空地和场景外的黑色背景，前后各采证一次。",
+          "check": "点击地面空地或黑色背景，画面没有变化。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "地面空地",
+            "黑色背景"
+          ]
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动点击、悬停或连续采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求、同一取值作用在多个成员上时合为一条，只判一次、定一档；取值不同的拆开（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）。成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开。",
+    "consequences": {
+      "1.3 “俯角约 30 度”、“竖直棱边在画面上往下略微收拢”": "由斜上方俯视（SR-02.C1）和近大远小（SR-02.C2）带来，角度本身不单独判",
+      "1.4 “最远的一个角在上方，被宝箱挡住”": "由地面的朝向（SR-02.C3）和宝箱的位置带来",
+      "1.5 场景的高度约为页面高度的三分之二": "由场景的宽度（SR-03.C3）和视角带来",
+      "1.8 “所有的面都是不透明的纯黑色”": "颜色归 SR-06.C8 和 SR-04.C6，不透明归 SR-06.C9",
+      "2.1 “正方形”": "由三行三列（SR-04.C2）和每格都是正方形（SR-04.C3）带来",
+      "2.4 “远处的线比近处的细”": "由近大远小（SR-02.C2）带来",
+      "3.3 “正面都朝向画面右下方”": "盖着时前后看不出区别，由箱盖翻开的方向判（DR-02.C1）",
+      "3.4 “列与列之间的空隙约为宝箱前后厚度的一倍半”、3.5 “列与列之间互不遮挡”": "由每格居中（SR-05.C3）、宝箱的长厚比（SR-06.C4）和前后空隙（SR-05.C6）带来",
+      "4.1.3、4.2.1 能看到哪些面、各面是长方形或正方形": "由视角、朝向和箱体比例（SR-06.C4、C5）带来",
+      "4.2.3 “同一个面的边框粗细一致”": "透视下粗细本来就有变化，只在 SR-07.C3 里判大致粗细",
+      "4.3.1 “六块”、4.3.3 “半个十二边形”": "静止画面里只能看到五块，由 SR-08.C2 判；半圆拱的高度由 SR-06.C6 判",
+      "M2.1.1 “立起的高度与箱体高度接近”": "由箱盖的厚度与箱体相同（SR-06.C3、C5）和翻开的角度（DR-02.C3）带来",
+      "M2.1.3 “顶部能看到一小部分弧面外侧”": "由箱盖的形状和视角带来"
+    }
+  },
+  "score_modules": {
+    "status": "建议值，待用户定。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "页面背景",
+        "cap": 0.5,
+        "requirements": [
+          "SR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "地面与宝箱排布",
+        "cap": 2.0,
+        "requirements": [
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "宝箱（盖着、开关和打开后）",
+        "cap": 7.5,
+        "requirements": [
+          "SR-06",
+          "SR-07",
+          "SR-08",
+          "DR-01",
+          "DR-02",
+          "DR-03",
+          "DR-04",
+          "DR-05"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "prerequisite": "SR-04.C1",
+        "blocked": [
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-05.C2",
+          "SR-05.C3"
+        ],
+        "when": "确认没有地面；宝箱的数量、朝向和间距仍能看的照常判"
+      },
+      {
+        "prerequisite": "SR-05.C1",
+        "blocked": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-06.C6",
+          "SR-06.C7",
+          "SR-06.C8",
+          "SR-06.C9",
+          "SR-06.C10",
+          "SR-06.C11",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "DR-01.C1",
+          "DR-01.C2",
+          "DR-01.C3",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-02.C4",
+          "DR-03.C1",
+          "DR-03.C2",
+          "DR-03.C3",
+          "DR-03.C4",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5",
+          "DR-05.C2"
+        ],
+        "when": "只在确认一个宝箱都没有时阻断；只是数量不同时按在场的宝箱照常判"
+      },
+      {
+        "prerequisite": "SR-06.C1",
+        "blocked": [
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "DR-02.C4",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5"
+        ],
+        "when": "确认没有箱体"
+      },
+      {
+        "prerequisite": "SR-06.C2",
+        "blocked": [
+          "SR-06.C3",
+          "SR-06.C6",
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-03.C1",
+          "DR-03.C2",
+          "DR-03.C3",
+          "DR-03.C4"
+        ],
+        "when": "确认没有箱盖；平盖、尖顶等只阻断确实无法观察的条件"
+      },
+      {
+        "prerequisite": "SR-08.C4",
+        "blocked": [
+          "SR-08.C5"
+        ],
+        "when": "确认拱面上没有任何带颜色的边框"
+      },
+      {
+        "prerequisite": "SR-08.C6",
+        "blocked": [
+          "SR-08.C7",
+          "SR-08.C8"
+        ],
+        "when": "确认箱盖没有端面"
+      },
+      {
+        "prerequisite": "DR-01.C1",
+        "blocked": [
+          "DR-01.C2",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C6",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-02.C4",
+          "DR-03.C1",
+          "DR-03.C2",
+          "DR-03.C3",
+          "DR-03.C4",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5"
+        ],
+        "when": "只在确认九个宝箱都点不开时阻断；有的能打开时，用能打开的宝箱照常判"
+      },
+      {
+        "prerequisite": "DR-03.C1",
+        "blocked": [
+          "DR-03.C2"
+        ],
+        "when": "确认看不到箱盖内壁"
+      },
+      {
+        "prerequisite": "DR-04.C1",
+        "blocked": [
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5"
+        ],
+        "when": "确认箱体顶部仍被封住"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "面透明能看穿": "由 SR-06.C9 判；前后遮挡（SR-05.C7）和翻开的箱盖遮挡（DR-03.C4）不重复扣分。",
+      "边框颜色": "盖着时由 SR-07.C2、SR-08.C5、C7 判颜色准不准；打开后只看与盖着时是否一致。",
+      "拱形": "SR-06.C2 判有没有拱起的箱盖，C6 判拱起的高度，SR-08.C1 判是折面还是曲面，C2 判块数。",
+      "宝箱点不开": "由 DR-01.C1 和依赖规则处理；点击位置、立即变化不重复扣分。",
+      "宝箱压在格线上": "由 SR-05.C2 判，居中（C3）不重复扣分。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "scene.view",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "scene.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "scene.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "scene.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "scene.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "scene.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "ground",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "ground",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "ground",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "ground",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "ground",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "ground",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "chests.layout",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C6",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C7",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C8",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C9",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C10",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C11",
+        "target": "chest",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "chest.box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "chest.box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "chest.box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C4",
+        "target": "chest.box",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C6",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C7",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C8",
+        "target": "chest.lid",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "chest.toggle",
+        "state": "click"
+      },
+      {
+        "evidence_id": "DR-01.C2",
+        "target": "chest.toggle",
+        "state": "click"
+      },
+      {
+        "evidence_id": "DR-01.C3",
+        "target": "chest.toggle",
+        "state": "click_sequence"
+      },
+      {
+        "evidence_id": "DR-01.C4",
+        "target": "chest.toggle",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-01.C5",
+        "target": "chest.toggle",
+        "state": "click_twice"
+      },
+      {
+        "evidence_id": "DR-01.C6",
+        "target": "chest.toggle",
+        "state": "click_all"
+      },
+      {
+        "evidence_id": "DR-02.C1",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C2",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C3",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C4",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C1",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C2",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C3",
+        "target": "chest.lid.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C4",
+        "target": "chest.lid.open",
+        "state": "click_all"
+      },
+      {
+        "evidence_id": "DR-04.C1",
+        "target": "chest.box.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C2",
+        "target": "chest.box.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C3",
+        "target": "chest.box.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C4",
+        "target": "chest.box.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C5",
+        "target": "chest.box.open",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C1",
+        "target": "page",
+        "state": "idle"
+      },
+      {
+        "evidence_id": "DR-05.C2",
+        "target": "page",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-05.C3",
+        "target": "page",
+        "state": "click"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-28",
+    "checked": [
+      "source quotes are literal substrings of input_full.json items",
+      "every input_full item is referenced by at least one condition",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "independent review",
+      "GT self-test",
+      "Judge run",
+      "freeze",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 48,
+    "dynamic": 22,
+    "total": 70
+  }
+}
