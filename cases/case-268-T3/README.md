@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/rc1140/pen/eYmPNbr>（作者 rc1140，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`rules_draft`（第二步规则已写，待用户审核和定模块上限），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`input_draft`（第三步 `input.json` 已写，待用户审核），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C069；档位：T3（按 GT 判定：GT 没有动画和脚本；点击信封后保持打开，再点合上，按难度模型 v2.1 为 T3）。
 - 特色：丝带信封、纸边叠压
@@ -14,12 +14,13 @@
 | `source_original.html` | 修改前的来源副本；入库时与 `source.html` 相同，GT 改动后二者会不同，**不要因为相同而删除** |
 | `ground_truth.html` | 准静态参考答案（GT） |
 | `input_full.json` | 第一步：由当前 GT 写的完整版需求，用户 2026-12-27 通过 |
-| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md`（审核稿）和生成脚本 |
+| `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md`（审核稿）和生成脚本，用户 2026-12-28 通过；`final_sources.py` 是每条规则在 input.json 里的来源 |
+| `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，待用户审核 |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户审核第二步的规则和模块上限；通过后做第三步，精简成 `input.json`。
+下一步：用户审核 `input.json`；通过后做第四步，三方一致性检查（先只列问题）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
