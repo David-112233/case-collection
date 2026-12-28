@@ -1,7 +1,8 @@
-"""Build eval_rules.json and the listing part of review.md for case-271 (step 2 of case-construction).
-Every condition cites input_full.json: source_refs are its item numbers, source_quote is a literal piece of the first item.
+"""Build eval_rules.json and the listing part of review.md for case-271.
+Conditions were derived from input_full.json (input_full_refs); since step 4 source_refs and source_quote point to the final
+input.json, taken from final_sources.py.
 Run from the repo root: python cases/case-271-T1/rules_drafts/manual_v1/build_rules.py"""
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 CASE = Path(__file__).resolve().parents[2]
@@ -22,7 +23,7 @@ NOT_SEPARATE = {
     '1.7 左右、前后的方位说明': '写法说明，不是画面要求',
     '2.2 “从斜上方俯看”': '由露出箱内（SR-02.C2）、底边向下斜（SR-03.C1）和箱口的扁菱形（SR-04.C1）带来',
     '2.4 箱体宽度约为整个纸箱的三分之二': '与前面两片箱盖每侧伸出约四分之一（SR-07.C2）是同一件事',
-    '2.5 箱内是棕色到近黑的深色': '由两面内壁各自的颜色（SR-04.C5、C7）带来',
+    '2.5 箱内整体比外侧暗': '由两面内壁各自的颜色（SR-04.C5、C7）带来',
     '3.3 竖棱处黄橙相接的清楚分界': '由两个外侧面的渐变方向（SR-03.C5）带来',
     '4.1 箱口左右两角高度接近、4.2 分界线略偏左': '由箱体的朝向带来，已由右前面略窄（SR-03.C2）判过',
     '5.5 后面两片是整个纸箱最高的部分': '由后面两片向上翻起（SR-06.C1）带来',
@@ -64,7 +65,7 @@ def ev(ref, quote, check, decider, vp='wide', members=None, note=None, key=None,
          'check': check + (MERGE if members else ''),
          'kind': 'dom_interaction' if r['dimension'] == 'dynamic' else KIND[decider],
          'decider': decider, 'viewport': samples[0], 'state': state,
-         'required_objects': [target], 'sample_viewports': samples}
+         'required_objects': [target], 'sample_viewports': samples, 'input_full_refs': refs}
     if members:
         e['member_scoring'] = 'one_evidence_multiple_members'
         e['members'] = members
@@ -98,7 +99,7 @@ ev('1.5', '页面窄到手机宽度时，纸箱等比缩小，左右两侧仍留
 ev('2.2', '箱体的一条竖棱正对观看者', '箱体的一条竖棱正对观看者，左右两个外侧面都斜着露出来；只看到一个正面，或一面正对、另一面只剩窄边不满足。', J, key='edge')
 ev('2.3', '箱体左右两条外侧竖边向下略微收拢', '箱体有轻微的近大远小：左右两条外侧竖边越往下越靠拢，下面比上面稍窄；两条竖边完全平行、向下张开，或收拢得像漏斗不满足。', PJ, 'zoom')
 ev('2.4', '正对观看者的竖棱，高度略多于箱体宽度的一半', '箱体偏矮偏宽：正对观看者的竖棱，高度略多于箱体宽度的一半；高度接近或超过箱体宽度，或不到宽度的三分之一不满足。', P)
-ev('2.6', '箱子上没有胶带、文字、标签和印刷图案', '箱子上没有胶带、文字、标签、图标这类印刷内容。', J, 'zoom')
+ev('2.6', '箱子上没有胶带、文字、标签和印刷图案', '箱子上没有胶带、文字和标签。', J, 'zoom')
 ev('2.6', '箱子下面没有投影', '箱子下面和旁边没有投影。', PJ)
 
 req('SR-03', '箱体外侧的左前面和右前面', 'box.body', 'element')
@@ -109,20 +110,20 @@ ev('2.5+3.1+3.2', '柠檬黄和橙黄', '面上只有柠檬黄和橙黄两种颜
 ev('3.1+3.2', '左侧为橙黄色，向右渐变为柠檬黄', '面的左侧是橙黄色，向右平滑过渡到柠檬黄；整面一种颜色，或方向相反不满足。', PJ, members=['左前面', '右前面'], key='body_dir')
 
 req('SR-04', '箱口和箱内', 'box.inside', 'element')
-ev('4.1', '左右长、上下扁的菱形', '箱口是左右长、上下扁的菱形；上下高度超过左右宽度的一半，或扁到几乎看不见箱内不满足。', P, key='mouth')
+ev('4.1', '左右长、上下扁的菱形', '箱口是左右长、上下扁的菱形；上下和左右差不多长，或扁到几乎看不见箱内不满足。', P, key='mouth')
 ev('4.1', '前面的角正好在竖棱的顶端', '箱口与箱体接在一起：箱口前面的角正好落在竖棱的顶端；明显错开或中间有缝不满足。', PJ, 'zoom')
 ev('4.2+2.2', '后面的角向下有一条竖线，把箱内分成左后内壁和右后内壁两部分', '从箱口后面的角向下有一条竖直的分界，箱内分成左右两面内壁；箱内是一整块颜色，看不出两面不满足。', J, 'zoom', key='inner')
 ev('4.2', '线很细，接近黑色', '两面内壁之间是一条很细的近黑色竖线；没有这条深色线，或线很粗不满足。', PJ, 'zoom', key='seam')
-ev('4.3', '左上端为暗金黄色，向右下逐渐变深，经过棕色，到右下角为接近黑色的深褐色', '左后内壁左上端是暗金黄色，向右下逐渐变深，到右下角接近黑色；整面一种颜色、与箱外一样亮，或方向相反不满足。', PJ, 'zoom', key='in_l')
-ev('4.4', '从箱口后角斜向左下有一条清楚的明暗分界', '左后内壁上有一条从箱口后角斜向左下的明暗分界，右下方比左上方深一档；只有平滑渐变、看不出分界，或分界方向不同不满足。', J, 'zoom', key='diag')
-ev('4.5+2.5', '靠内壁分界线的一侧为深棕色，向右逐渐变浅，到最右端为橙黄色', '右后内壁靠分界线的一侧是深棕色，向右逐渐变浅，到最右端是橙黄色；整面一种颜色、与箱外一样亮，或方向相反不满足。', PJ, 'zoom', key='in_r')
-ev('2.2', '看不到箱底', '箱内只看到两面内壁，看不到箱底。', J, 'zoom', key='floor')
+ev('4.3', '左上端为金黄色，向右下逐渐变深，经过棕色，到右下角为很深的褐色', '左后内壁左上端是金黄色，向右下逐渐变深，到右下角是很深的褐色，画成近黑也算满足；整面一种颜色、整面都与箱外一样亮，或方向相反不满足。', PJ, 'zoom', key='in_l')
+ev('4.4', '从箱口后角斜向左下有一条看得出来的明暗分界', '左后内壁上看得出一条从箱口后角斜向左下的明暗分界，右下方比左上方更深，不要求对比强烈；只有平滑渐变、看不出分界，或分界方向不同不满足。', J, 'zoom', key='diag')
+ev('4.5+2.5', '靠内壁分界线的一侧为深棕色，向右逐渐变浅，到最右端为橙黄色', '右后内壁靠分界线的一侧是深棕色，向右逐渐变浅，到最右端是橙黄色；整面一种颜色、整面都与箱外一样亮，或方向相反不满足。', PJ, 'zoom', key='in_r')
+ev('2.2', '看不到箱底', '箱内只看到两面内壁，看不到箱底。只因俯看角度太高而露出箱底，并且箱口已经因为不够扁判不满足（SR-04.C1）的，本条不再判不满足。', J, 'zoom', key='floor')
 
 # ================================================================ flaps
 req('SR-05', '四片箱盖：数量、连接、形状与颜色', 'flaps', 'element')
 ev('5.1+2.1', '四片，左前、右前、左后、右后各一片，分别从箱口的四条边向外翻开', '箱口的四条边上各有一片向外翻开的箱盖，共四片；没有箱盖、数量不是四片，或有的盖在箱口上不满足。', PJ, key='flaps')
 ev('5.1', '根部与箱口的边完全贴合，没有缝隙', '箱盖的根部与箱口的边贴合，中间没有露出背景的缝，也没有错位。', PJ, 'zoom', members=['左前', '右前', '左后', '右后'], key='fl_join')
-ev('5.2', '平整的四边形，没有弯曲', '箱盖是平整的四边形；弯曲、带圆角，或是三角形不满足。', J, 'zoom', members=['左前', '右前', '左后', '右后'], key='fl_quad')
+ev('5.2', '平整的四边形，没有弯曲', '箱盖是平整的四边形；弯曲，或明显不是四边形不满足。', J, 'zoom', members=['左前', '右前', '左后', '右后'], key='fl_quad')
 ev('5.2', '连着箱口的边与箱口这条边一样长', '箱盖的根部与它所在的箱口边一样长；明显短一截或伸出两端不满足。', PJ, 'zoom', members=['左前', '右前', '左后', '右后'], key='fl_root')
 ev('5.3', '每片箱盖的四条边都有一圈很细的灰色线', '箱盖四周有一圈很细的灰色线；没有这圈线，或是粗的、黑色的描边不满足。', PJ, 'zoom', members=['左前', '右前', '左后', '右后'], key='fl_line')
 ev('5.4', '后面两片之间、左侧两片之间、右侧两片之间的空隙里是玫红色背景', '相邻两片箱盖互不相连，中间是尖端对着箱口角的 V 形空隙，空隙里露出玫红色背景；两片连在一起或互相重叠不满足。', PJ, 'zoom', members=['左后与右后之间', '左前与左后之间', '右前与右后之间'], key='fl_gap')
@@ -154,6 +155,24 @@ assert not missing, missing
 STAT = [r for r in R if r['dimension'] == 'static']
 DYN = [r for r in R if r['dimension'] == 'dynamic']
 EV = {f"{r['id']}.{e['id']}": e for r in R for e in r['mandatory_evidence']}
+
+
+# ---------------------------------------------------------------- sources in the final input.json (step 4)
+FINAL = CASE / 'input.json'
+sys.path.insert(0, str(OUTDIR))
+sys.dont_write_bytecode = True
+from final_sources import FS, paragraphs  # noqa: E402
+PARA = paragraphs(CASE)
+assert set(FS) == set(EV), set(FS) ^ set(EV)
+for k, e in EV.items():
+    paras, quote, basis = FS[k]
+    paras, parts = paras.split('+'), quote.split('；；')
+    assert all(any(q in PARA[x] for x in paras) for q in parts), k
+    e['source_refs'], e['source_quote'] = paras, '；'.join(parts)
+    e['source_fields'] = sorted({MC if x.startswith('M') else FR for x in paras})
+    e['source_basis'] = '推断：' + basis if basis else '明确写出'
+for r in R:
+    r['source_fields'] = sorted({f for e in r['mandatory_evidence'] for f in e['source_fields']})
 
 
 def ids(rid, *skip):
@@ -188,7 +207,7 @@ SECTION = {'M1': {'1', 'M1'}, 'M2': {'1', '2', '3', '4'}, 'M3': {'2', '5'}}
 for m in MODULES:
     for q in R:
         if q['id'] in m['requirements']:
-            assert all(e['source_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
+            assert all(e['input_full_refs'][0].split('.')[0] in SECTION[m['id']] for e in q['mandatory_evidence']), q['id']
 assert sum(m['cap'] for m in MODULES) == 10
 assert sorted(x for m in MODULES for x in m['requirements']) == sorted(r['id'] for r in R)
 
@@ -196,16 +215,16 @@ rules = {
     'schema_version': 'semantic-eval-rules/3.0',
     'case_id': 'case-271',
     'tier': 'T1',
-    'rule_status': 'DRAFT_PENDING_CONSISTENCY_REVIEW',
-    'input_sha256': hashlib.sha256(INPUT.read_bytes()).hexdigest(),
-    'input_source': {'path': 'input_full.json', 'status': 'step_2_full_version',
-                     'note': '用户 2026-12-27 通过第一步（“通过，两处都修”，两处指 GT 的来源瑕疵，已修）。第四步后来源改为最终 input.json。'},
+    'rule_status': 'DRAFT_STEP4_APPLIED',
+    'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
+    'input_source': {'path': 'input.json', 'status': 'final_input',
+                     'note': '条件最初由完整版 input_full.json 推出（各条 input_full_refs）；第四步一致性检查后（用户 2026-12-28“都按清单改”），来源改为最终 input.json 的段落（F1–F8、M1）。'},
     'output_contract_ref': 'scripts/eval_rules_generation/preparation/output_contract_v2.json',
     'scoring_policy_ref': 'scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy',
     'severity_anchor_ref': 'scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json',
     'source_policy': {
-        'requirements': 'input_full.json 的全部需求，每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
-        'gt': 'ground_truth.html 只用于第四步自测，不作要求来源。',
+        'requirements': 'input.json 的全部需求（逐条由 input_full.json 展开），每个能独立失败的事实一条；不加常识条件。forbidden 为空，没有题目专属门禁。',
+        'gt': 'ground_truth.html 不作要求来源；第四步已用于核对。',
         'model_outputs': '尚无本案模型输出。',
     },
     'render_baseline': {
@@ -258,6 +277,7 @@ rules = {
             '颜色与方向': '用错颜色由 SR-03.C4、SR-05.C7 判；渐变有无和方向由各自的方向条件判。颜色错但深浅走向对的，方向条件不再判不满足。',
             '箱盖长度': '后面两片由 SR-06.C4 判，前面两片由 SR-07.C2 判。',
             '前后遮挡': '前箱盖盖在箱体前面由 SR-07.C1 判；竖棱露出由 SR-07.C3 判。',
+            '俯看角度': '俯看太高时箱口不扁由 SR-04.C1 判；同一原因露出箱底，SR-04.C8 不再判不满足。',
             '投影与多余内容': '箱子下面的投影由 SR-02.C13 判，箱子上的印刷内容由 SR-02.C12 判，箱子以外的内容由 SR-01.C3 判。',
         },
         'owner_index': [{'evidence_id': k, 'target': e['target'], 'state': e['state']} for k, e in EV.items()],
@@ -267,8 +287,8 @@ rules = {
     'multi_member_verdict_policy': {
         'PASS': '所有适用成员均通过。', 'FAIL': '任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。',
         'UNRESOLVED': '无确认 FAIL 且有成员未判定。', 'mixed_fail_unresolved': '保留 FAIL 与独立未决；未决阻止正式发布。'},
-    'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-27',
-                     'checked': ['source quotes are literal substrings of input_full.json items', 'every input_full item is referenced by at least one condition',
+    'draft_review': {'reviewer': 'duet (Claude) implementer self-review', 'independent_review': False, 'date': '2026-12-28',
+                     'checked': ['source quotes are literal substrings of final input.json paragraphs', 'consistency review (step 4) applied', 'every input_full item is referenced by at least one condition',
                                  'module and dependency IDs resolve', 'check_rules.py structural check'],
                      'not_performed': ['independent review', 'GT self-test', 'Judge run', 'freeze', 'API calls']},
     'evidence_count': {'static': n_s, 'dynamic': n_d, 'total': n_s + n_d},
@@ -283,7 +303,7 @@ for m in MODULES:
     for r in (r for r in R if r['id'] in m['requirements']):
         lines.append(f"\n### {r['id']} {r['description']}\n\n| ID | input_full 条目 | 判定内容 | 方式 |\n|---|---|---|---|")
         for e in r['mandatory_evidence']:
-            lines.append(f"| {e['id']} | {'、'.join(e['source_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
+            lines.append(f"| {e['id']} | {'、'.join(e['input_full_refs'])} | {e['check'].replace(MERGE, '【并列合一】')} | {DN[e['decider']]} |")
 lines.append('\n## 合并清单\n\n| 条件 | 判定内容 | 合并的对象 |\n|---|---|---|')
 for k, e in EV.items():
     if 'members' in e:

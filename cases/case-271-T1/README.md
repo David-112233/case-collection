@@ -17,11 +17,11 @@
 | `input_full.json` | 第一步：由 GT 写的完整版需求，用户 2026-12-27 已通过（“通过，两处都修”） |
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md` 和生成脚本，用户 2026-12-28 已通过（“通过，上限按建议”） |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-28 已通过（“通过，不补，开始第四步”） |
-| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查的问题清单，待用户确认 |
+| `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查；用户 2026-12-28 “都按清单改”，input 一段、规则 7 条已改 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。下一步：用户确认 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md) 的问题清单，确认后修改，再由用户冻结。
+用户 2026-12-27 要求开始构建（原话：“请你新开10个对话，继续按顺序进行案例构建。四步走”）。四步已完成。下一步：用户冻结 input、GT 和规则，之后按用户指示评测（顺序见 [AGENTS.md](../../AGENTS.md) 4.5）。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 
