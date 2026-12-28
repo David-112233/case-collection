@@ -20,7 +20,7 @@
 
 - `environment_check.json`、GT 目标绑定（`gt_reference.json`、`target_registry.json`、`target_binding_check.json`）和截图计划是这样生成的。
 - GT 的程序判定跑过：37 条里 35 条判通过，另外 2 条是只判不满足的，照设计留给 Judge。
-- 变体测试：30 个页面（含 GT）跑完 26 个。对照结果后改了四处判定（纯色背景、单个视口偏离居中、窄屏被切、按钮颜色本来就不变时重复扣分），并把 4 条测试预期由“不满足”改为“交给 Judge”，因为程序在这些页面上量不准。用已有的测量数据离线重判，26 个全部符合。**没跑的 4 个：** `click_turns`、`sways`、`follows_pointer`、`real_button_ok`。`case_page_facts.py` 随后多记了一项点击瞬间的按钮颜色，还没有实际跑过。
+- 变体测试：30 个页面（含 GT）跑完 26 个。对照结果后改了四处判定（纯色背景、单个视口偏离居中、窄屏被切、按钮颜色本来就不变时重复扣分），并把 3 条测试预期由“不满足”改为“交给 Judge”，因为程序在这些页面上量不准。用已有的测量数据离线重判，26 个全部符合。**没跑的 4 个：** `click_turns`、`sways`、`follows_pointer`、`real_button_ok`。`case_page_facts.py` 随后多记了一项点击瞬间的按钮颜色，还没有实际跑过。
 - 试拍过一次 GT 的全部状态，没有提交，不作为自检依据。
 
 ## 继续时
