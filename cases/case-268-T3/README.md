@@ -2,7 +2,7 @@
 
 来源：<https://codepen.io/rc1140/pen/eYmPNbr>（作者 rc1140，CodePen 公开作品，默认 MIT 许可）
 
-当前阶段：`consistency_review`（第四步已按清单改完，待用户决定是否冻结），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
+当前阶段：`frozen`（用户 2026-12-28 原话：“冻结，做到 GT 自检停”），归属 duet。阶段以 [registry.csv](../registry.csv) 为准。
 
 - 审核编号：C069；档位：T3（按 GT 判定：GT 没有动画和脚本；点击信封后保持打开，再点合上，按难度模型 v2.1 为 T3）。
 - 特色：丝带信封、纸边叠压
@@ -21,7 +21,7 @@
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
 
-下一步：用户决定是否冻结；冻结后做评测准备和 GT 自检，停在生成之前。
+四步已全部完成，GT、`input.json` 和规则已冻结。下一步：评测准备、发布包和 GT 自检，做到获取被测模型输出之前停下。
 
 ## GT 相对来源的改动（2026-12-27，duet）
 

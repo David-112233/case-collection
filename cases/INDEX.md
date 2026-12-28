@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 179，input_draft 2，consistency_review 8，frozen 9，reported 19
+阶段分布：gt_ready 179，input_draft 2，consistency_review 7，frozen 10，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@
 | [case-265-T1](case-265-T1/) | T1 | [LiaTsernant__RwJrzBg](https://codepen.io/LiaTsernant/pen/RwJrzBg) | 冬夜纸雕、树枝遮月 | consistency_review | duet | 2026-12-28 | pending | 第四步已按清单改（16 条规则改说法，来源换到 input.json；用户原话：都按清单改），待用户冻结 / 用户通过 input_draft：通过，开始第四步 |
 | [case-266-T3](case-266-T3/) | T3 | [hernandack__qEEMoxm](https://codepen.io/hernandack/pen/qEEMoxm) | 分层汉堡、切换配料 | consistency_review | duet | 2026-12-28 | pending | 第四步已按用户“都按清单改”修改（input 2 句、规则 28 条说法，133→132 条，来源换到 input.json），待用户冻结 |
 | [case-267-T2](case-267-T2/) | T2 | [rafaelavlucas__WBWxwv](https://codepen.io/rafaelavlucas/pen/WBWxwv) | 三明治拆层、镂空奶酪 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 与删句对照已写，待用户审核；模块上限 0.5/4.5/5 / 用户通过 rules_draft：通过，按建议分值 |
-| [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | consistency_review | duet | 2026-12-28 | pending | 第四步已按用户“都按清单改”（2026-12-28）修改（GT 1 处、input 1 处、规则 16 条，来源换到 input.json），待用户冻结 |
+| [case-268-T3](case-268-T3/) | T3 | [rc1140__eYmPNbr](https://codepen.io/rc1140/pen/eYmPNbr) | 丝带信封、纸边叠压 | frozen | duet | 2026-12-28 | pending | 用户冻结（2026-12-28 原话：冻结，做到 GT 自检停）；评测做到 GT 自检停，生成等用户有额度 |
 | [case-269-T1](case-269-T1/) | T1 | [red-tyger-the-looper__KKNgMyK](https://codepen.io/red-tyger-the-looper/pen/KKNgMyK) | 海浪夹船、近浪遮船底 | consistency_review | duet | 2026-12-28 | pending | 第四步问题清单已写（input 1 处、规则 11 条，GT 不改），待用户确认后再改 / 用户通过 input_draft：通过，开始第四步 |
 | [case-270-T3](case-270-T3/) | T3 | [vinnywoo__pQLxRJ](https://codepen.io/vinnywoo/pen/pQLxRJ) | 体素心形、色块层叠 | input_draft | duet | 2026-12-28 | pending | 第三步 input.json 已写，待用户审核 / 用户通过 rules_draft：通过，上限按建议 |
 | [case-271-T1](case-271-T1/) | T1 | [eminqasimov__QoJOKY](https://codepen.io/eminqasimov/pen/QoJOKY) | 闭合纸箱、顶盖接缝 | consistency_review | duet | 2026-12-28 | pending | 第四步问题清单已写（input 一段、规则 7 条），待用户确认 / 用户通过 input_draft：通过，不补，开始第四步 |
