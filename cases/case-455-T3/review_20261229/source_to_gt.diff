@@ -1,0 +1,88 @@
+--- source.html
++++ ground_truth.html
+@@ -128,7 +128,6 @@
+   border-top: calc(1 * var(--u)) dashed rgb(236 238 251 / 0.6);
+   pointer-events: none;
+   transform: translateY(calc((1 - var(--e)) * calc(100 * var(--u))));
+-  transition: transform 0.8s cubic-bezier(0.3, 1.25, 0.5, 1) calc(var(--i) * 60ms);
+ }
+ 
+ .step:last-of-type::after {
+@@ -150,8 +149,6 @@
+     0 0 calc(10 * var(--u)) color-mix(in srgb, var(--c) 22%, transparent);
+   pointer-events: none; /* the faces move: only the still column is hovered */
+   transform-origin: bottom center;
+-  /* past 1: overshoot and settle; each step 60ms after the one before */
+-  transition: transform 0.8s cubic-bezier(0.3, 1.25, 0.5, 1) calc(var(--i) * 60ms);
+ }
+ 
+ /* the pointed-at step fills in and glows (.is-active, set with the tooltip) */
+@@ -162,7 +159,6 @@
+   background: color-mix(in srgb, var(--c) 50%, transparent);
+   box-shadow: 0 0 calc(20 * var(--u)) color-mix(in srgb, var(--c) 60%, transparent);
+   opacity: 0;
+-  transition: opacity 0.25s;
+ }
+ 
+ .step.is-active i::after {
+@@ -202,7 +198,7 @@
+ }
+ 
+ /* ONE tooltip for the chart: JS sets --tx / --ty (the top of the pointed-at box, as plain
+-   numbers in the chart's own units that CSS multiplies by --u) and it glides there, 6 units over
++   numbers in the chart's own units that CSS multiplies by --u) and it stands there, 6 units over
+    the box: close, so the room it needs above the tallest step is small and the chart at rest can
+    sit centred with its caption. --ax is the share of its width that hangs left of the step (JS: from
+    0.2 at the first step to 0.8 at the last), so a long tip never hangs off a side. 40 units
+@@ -227,9 +223,6 @@
+   opacity: 0;
+   pointer-events: none;
+   transform: translate(calc((var(--tx, 0) + 18) * var(--u)), calc((var(--ty, 0) - 6) * var(--u))) translate(calc(var(--ax, 0.5) * -100%), -100%) translateZ(calc(40 * var(--u)));
+-  transition:
+-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+-    opacity 0.2s;
+ }
+ 
+ .tip.is-on {
+@@ -272,7 +265,6 @@
+   color: inherit;
+   font: 600 4vmin Inter, system-ui, sans-serif;
+   cursor: pointer;
+-  transition: background-color 0.35s;
+ }
+ 
+ .controls button:hover,
+@@ -370,7 +362,7 @@
+ let hideTimer = 0;
+ 
+ // Show one month: walk the steps with a running total, then give each step three fractions of the
+-// scale. CSS turns them into a lift, a height and a connector, and animates the change.
++// scale. CSS turns them into a lift, a height and a connector.
+ function show(month) {
+   let run = 0;
+   rows = CASHFLOW.months[month].map((s) => {
+@@ -407,12 +399,10 @@
+   return r.kind === 'total' ? `${r.label} · ${money(r.to)}` : `${r.label} · ${money(r.value, true)}, to ${money(r.to)}`;
+ }
+ 
+-// One tooltip: JS gives it the top of the step's box, CSS glides it there
++// One tooltip: JS gives it the top of the step's box, CSS puts it there
+ function place(i) {
+   clearTimeout(hideTimer);
+   const r = rows[i];
+-  const wasOn = tipEl.classList.contains('is-on');
+-  if (!wasOn) tipEl.style.transition = 'none'; // from hidden: appear in place, don't fly in
+   tipEl.textContent = tipText(r);
+   tipEl.style.setProperty('--tx', i * PITCH + W / 2); // plain numbers: CSS multiplies them by --u
+   // which share of its own width hangs left of its step: the first steps' tips open to the right
+@@ -420,10 +410,6 @@
+   tipEl.style.setProperty('--ax', (0.2 + (0.6 * i) / Math.max(1, rows.length - 1)).toFixed(3));
+   tipEl.style.setProperty('--ty', (1 - Math.max(r.from, r.to) / scaleTop) * H);
+   tipEl.className = 'tip is-on is-' + r.kind;
+-  if (!wasOn) {
+-    void tipEl.offsetWidth; // apply the new place before the transition comes back
+-    tipEl.style.transition = '';
+-  }
+   steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+   active = i;
+ }

@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 185，frozen 19，reported 19
+阶段分布：gt_ready 190，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -223,6 +223,11 @@
 | [case-450-T1](case-450-T1/) | T1 | [travisw__JjoaadE](https://codepen.io/travisw/pen/JjoaadE) | 浅色深色两张新拟物天气界面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-451-T1](case-451-T1/) | T1 | [cassidoo__QMZmNV](https://codepen.io/cassidoo/pen/QMZmNV) | 白色旁轴相机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-452-T1](case-452-T1/) | T1 | [hylobates-lar__WNwRjbQ](https://codepen.io/hylobates-lar/pen/WNwRjbQ) | 高脚杯开胃酒，里面三块立体冰块 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-453-T3](case-453-T3/) | T3 | [Evirtual__lever](https://css3dlab.edgarasneverdauskas.com/models/lever/) | 墙面拉杆开关，粉色球头和指示灯 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，GT 文件未在浏览器打开核对，待用户查看 |
+| [case-454-T3](case-454-T3/) | T3 | [Evirtual__padlock](https://css3dlab.edgarasneverdauskas.com/models/padlock/) | 三位密码挂锁，数字转轮和可打开的锁梁 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，GT 文件未在浏览器打开核对，待用户查看 |
+| [case-455-T3](case-455-T3/) | T3 | [Evirtual__waterfall](https://css3dlab.edgarasneverdauskas.com/models/waterfall/) | 半透明立体瀑布图，按月切换数据 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，GT 文件未在浏览器打开核对，待用户查看 |
+| [case-456-T2](case-456-T2/) | T2 | [Evirtual__stickynotes](https://css3dlab.edgarasneverdauskas.com/models/stickynotes/) | 斜看的软木板和六张便签，便签下沿翘起 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，GT 文件未在浏览器打开核对，待用户查看 |
+| [case-457-T3](case-457-T3/) | T3 | [Evirtual__controller](https://css3dlab.edgarasneverdauskas.com/models/controller/) | 复古灰白手柄，十字键和四色按键 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，GT 文件未在浏览器打开核对，待用户查看 |
 | [case-458-T1](case-458-T1/) | T1 | [ivorjetski__yLjeqgb](https://codepen.io/ivorjetski/pen/yLjeqgb) | 日落草原 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C317）；GT 已做好，未渲染核对，待用户查看 |
 | [case-459-T3](case-459-T3/) | T3 | [amit_sheen__GRByvQe](https://codepen.io/amit_sheen/pen/GRByvQe) | 三维棋盘盒 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C685）；GT 已做好，未渲染核对，待用户查看 |
 | [case-460-T3](case-460-T3/) | T3 | [ivorjetski__gOPOvdB](https://codepen.io/ivorjetski/pen/gOPOvdB) | 第一视角画廊 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
