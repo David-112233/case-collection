@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 193，frozen 19，reported 19
+阶段分布：gt_ready 194，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -237,3 +237,4 @@
 | [case-464-T1](case-464-T1/) | T1 | [walickialbert__eYBqbPa](https://codepen.io/walickialbert/pen/eYBqbPa) | 遮阳棚咖啡店 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C440）；GT 已做好，未渲染核对，待用户查看 |
 | [case-465-T1](case-465-T1/) | T1 | [cbdinu__wKpebb](https://codepen.io/cbdinu/pen/wKpebb) | 扁平厨房 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C674）；GT 已做好，未渲染核对，待用户查看 |
 | [case-467-T1](case-467-T1/) | T1 | [raaghavmehta17__JjNGwXP](https://codepen.io/raaghavmehta17/pen/JjNGwXP) | 办公室房间 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
+| [case-468-T1](case-468-T1/) | T1 | [baumannzone__OJWddaa](https://codepen.io/baumannzone/pen/OJWddaa) | 吃豆人街机 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C464）；GT 已做好，未渲染核对，待用户查看 |
