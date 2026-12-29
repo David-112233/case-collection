@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 191，frozen 19，reported 19
+阶段分布：gt_ready 192，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -234,4 +234,5 @@
 | [case-461-T1](case-461-T1/) | T1 | [khr2003__MxyyMN](https://codepen.io/khr2003/pen/MxyyMN) | PS4 手柄 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
 | [case-462-T1](case-462-T1/) | T1 | [kassandrasanch__WNxJZyz](https://codepen.io/kassandrasanch/pen/WNxJZyz) | 宝丽来相机 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C316）；GT 已做好，未渲染核对，待用户查看 |
 | [case-463-T3](case-463-T3/) | T3 | [tannerdolby__ZEWKEvR](https://codepen.io/tannerdolby/pen/ZEWKEvR) | 拱窗和绿植 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C560）；GT 已做好，未渲染核对，待用户查看 |
+| [case-464-T1](case-464-T1/) | T1 | [walickialbert__eYBqbPa](https://codepen.io/walickialbert/pen/eYBqbPa) | 遮阳棚咖啡店 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C440）；GT 已做好，未渲染核对，待用户查看 |
 | [case-467-T1](case-467-T1/) | T1 | [raaghavmehta17__JjNGwXP](https://codepen.io/raaghavmehta17/pen/JjNGwXP) | 办公室房间 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
