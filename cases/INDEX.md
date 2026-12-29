@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 181，frozen 19，reported 19
+阶段分布：gt_ready 182，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -223,5 +223,6 @@
 | [case-450-T1](case-450-T1/) | T1 | [travisw__JjoaadE](https://codepen.io/travisw/pen/JjoaadE) | 浅色深色两张新拟物天气界面 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-451-T1](case-451-T1/) | T1 | [cassidoo__QMZmNV](https://codepen.io/cassidoo/pen/QMZmNV) | 白色旁轴相机 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
 | [case-452-T1](case-452-T1/) | T1 | [hylobates-lar__WNwRjbQ](https://codepen.io/hylobates-lar/pen/WNwRjbQ) | 高脚杯开胃酒，里面三块立体冰块 | gt_ready | duet | 2026-12-27 | pending | 50 个新案例第五组，duet 按用户授权筛选入库；GT 已做好，待用户查看 |
+| [case-460-T3](case-460-T3/) | T3 | [ivorjetski__gOPOvdB](https://codepen.io/ivorjetski/pen/gOPOvdB) | 第一视角画廊 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
 | [case-461-T1](case-461-T1/) | T1 | [khr2003__MxyyMN](https://codepen.io/khr2003/pen/MxyyMN) | PS4 手柄 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
 | [case-462-T1](case-462-T1/) | T1 | [kassandrasanch__WNxJZyz](https://codepen.io/kassandrasanch/pen/WNxJZyz) | 宝丽来相机 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C316）；GT 已做好，未渲染核对，待用户查看 |
