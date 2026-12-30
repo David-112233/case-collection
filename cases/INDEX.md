@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 213，frozen 19，reported 19
+阶段分布：gt_ready 214，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -255,5 +255,6 @@
 | [case-482-T1](case-482-T1/) | T1 | [raivaibhav__WNjaqOw](https://codepen.io/raivaibhav/pen/WNjaqOw) | 斜视角展厅透视／隔墙遮挡／六格长墙递进 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C268）；GT 已做好，未渲染核对，待用户查看 |
 | [case-483-T3](case-483-T3/) | T3 | [manz__MWoRMja](https://codepen.io/manz/pen/MWoRMja) | 红色复古电视 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C655）；GT 已做好，未渲染核对，待用户查看 |
 | [case-484-T1](case-484-T1/) | T1 | [swordys__rMygjR](https://codepen.io/swordys/pen/rMygjR) | 木壳与网布材质／旋钮和面板的高光阴影／刻度盘小字排布 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C387）；GT 已做好，未渲染核对，待用户查看 |
+| [case-485-T3](case-485-T3/) | T3 | [Sam_sh__QWMGyJj](https://codepen.io/Sam_sh/pen/QWMGyJj) | 合成波夜景 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C630）；GT 已做好，未渲染核对，待用户查看 |
 | [case-486-T1](case-486-T1/) | T1 | [anthesema__LaYBPa](https://codepen.io/anthesema/pen/LaYBPa) | 彩色玻璃窗 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C408）；GT 已做好，未渲染核对，待用户查看 |
 | [case-487-T2](case-487-T2/) | T2 | [FilipVitas__ddLVZx](https://codepen.io/FilipVitas/pen/ddLVZx) | 珊瑚色银行卡 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C591）；GT 已做好，未渲染核对，待用户查看 |
