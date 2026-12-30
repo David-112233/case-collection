@@ -332,7 +332,9 @@ def click_rows(eid, c):
         if "heart_box" not in p or "heart_box" not in q or not p["ok"]:
             return None
         move = max(abs(x - y) for x, y in zip(p["heart_box"], q["heart_box"])); d = {"before": p["heart_box"], "after": q["heart_box"], "moved_px": move, "wire": w}
-        if p["heart_share"] >= 0.98 and q["heart_share"] >= 0.98 and move >= 20:
+        x, y = p["heart_box"], q["heart_box"]
+        around = y[0] <= x[0] + 3 and y[1] <= x[1] + 3 and y[2] >= x[2] - 3 and y[3] >= x[3] - 3      # coloured lines around the heart, not a moved heart
+        if p["heart_share"] >= 0.98 and q["heart_share"] >= 0.98 and move >= 20 and not around:
             return "FAIL", "the heart moves or changes size", d
         lower = p["box"][3] == q["box"][3] and p["box"][0] == q["box"][0] and p["box"][2] == q["box"][2]      # base and shadow
         same = all((x is None) == (y is None) and (x is None or max(abs(i - j) for i, j in zip(x, y)) <= 1) for x, y in zip(p["background"].values(), q["background"].values()))
