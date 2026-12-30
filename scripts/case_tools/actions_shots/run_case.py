@@ -2,7 +2,7 @@
 
     python scripts/case_tools/actions_shots/run_case.py <case number or folder name> <shots|selfcheck> <outdir>
 
-shots      cases/<case>/review_*/shot_gt.py (the case's own sizes and states) and compare_shots.py when there is one, then
+shots      cases/<case>/review_*/shot_gt.py (the case's own sizes and states) and compare_shots.py and extra_shots.py when there are, then
            probe.py: GT and source side by side, fonts, pictures, failed requests, errors, a check that nothing moves.
 selfcheck  the case's own one-command capture script in evaluations/R02_.../cases/<case>/evaluation/preparation.
 A failed step is written down and does not stop the others. <outdir> gets the files to keep, laid out like the
@@ -70,6 +70,8 @@ def shots(case, out):
                 shutil.copyfile(script.parent / name, target / name)
     else:
         steps.append({"step": "shot_gt.py", "exit": "MISSING", "seconds": 0})
+    for script in sorted(case.glob("review_*/extra_shots.py"))[-1:]:
+        call("extra_shots.py", [sys.executable, script, target], 900)
     call("probe.py", [sys.executable, HERE / "probe.py", case, target], 900)
 
 

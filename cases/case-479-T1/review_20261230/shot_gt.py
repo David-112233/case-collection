@@ -49,7 +49,7 @@ def main() -> None:
                 src.wait_for_function("document.querySelector('.scene').style.getPropertyValue('--path') !== ''", timeout=TIMEOUT)
                 src.evaluate("t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; })", FROZEN_AT_MS)
                 for part, hidden in (("truck", ".snow"), ("snow", ".truck")):
-                    css = hidden + " { display: none !important; }"
+                    css = hidden + " { visibility: hidden !important; }"      # display: none would restart the animations
                     pair = {}
                     for name, pg in (("gt", page), ("source", src)):
                         extra = " .scene__wrapper { " + ENLARGE + " }" if name == "source" and part == "truck" else ""
