@@ -216,8 +216,8 @@ RUNTIME_KEYS = {
     "light_document_context_only": True, "light_severity_single_reason": True,
     # Neutral page label (the page has no text to take a default label from).
     "light_target_labels": {"page": "整页（黑色背景上的方格地面和九个宝箱）"},
-    # Interaction states have viewport images only: send the body crop (the whole viewport) once per state,
-    # not the viewport and its crop twice.
+    # Interaction states send one image each. The shared code would send a cut to the page body; light_content_zoom.py
+    # puts the whole viewport in its place, because a body around an absolutely positioned scene has no height.
     "light_multistate_crop_only": True,
     # Rules render_baseline.detail_crops: enlarged chests, closed and open (detail_render.py). "views" are cut out of one
     # replay per state; skip_evidence: conditions about staying, coming back or every single click, for which the page
@@ -238,7 +238,7 @@ RUNTIME_KEYS = {
                         " scroll views; enlarged images of two chests per closed and opened state and of the scene with all nine open (case_detail_render); raw"
                         " html/body capture facts not attached (include_capture_pseudo=false); a severity request whose failure fact"
                         " repeats the Judge reason sends that text once (light_severity_single_reason); interaction states have no"
-                        " full-page image and send one viewport crop each (light_multistate_crop_only)."),
+                        " full-page image and send the whole viewport once each (light_content_zoom.whole_viewports)."),
 }
 
 

@@ -11,6 +11,7 @@ nothing. Steps, in order, each stopping the run when it fails (start again at a 
   gt       the GT run: gates, all page and enlarged screenshots, program verdicts. The Judge cap of GT is 0, so every
            request is refused before it is sent
   texts    the condition texts that would be sent equal the frozen rules (judge_notes.py)
+  images   every state of every prepared request comes with a whole page picture, none with a mere strip of it
 Screenshots afterwards: evaluation/paid_runs/GT (collection-01: page screenshots per state; detail-*.png: enlarged
 chests). Next: the conditions left UNRESOLVED there are judged by the agent from these pictures (agent_judge_gt/).
 The environment policy follows the machine: the cloud copy in the cloud container, the round's own one elsewhere.
@@ -68,11 +69,27 @@ def gt():
         raise SystemExit("the GT run must not send any request")
 
 
+def images():
+    """The first GT run cut the interaction pictures to the page body, which is 0 px high in GT (light_content_zoom.py)."""
+    small, requests = [], sorted((RUNS / "GT/judge").glob("*/request.json"))
+    for path in requests:
+        request = json.loads(path.read_text(encoding="utf-8"))
+        by_id = {a["asset_id"]: a for a in request["assets"]}
+        for sample in request["samples"]:
+            whole = [a for a in (by_id[i] for i in sample["asset_ids"]) if a["kind"] in ("viewport", "document_context") and a["height"] >= 600]
+            if not whole:
+                small.append(path.parent.name + " " + ",".join(sample["state_templates"]))
+    print(json.dumps({"requests": len(requests), "states_without_a_whole_picture": small}))
+    if small or not requests:
+        raise SystemExit("a request lacks a whole page picture")
+
+
 STEPS = {
     "offline": lambda: python(HERE / "test_offline.py"),
     "tests": lambda: python(HERE / "test_program_proofs.py"),
     "prepare": prepare, "release": release, "gt": gt,
     "texts": lambda: python("scripts/case_tools/evaluation_common/judge_notes.py", RUNS / "GT", CASE / "rules_drafts/manual_v1/eval_rules.json"),
+    "images": images,
 }
 
 if __name__ == "__main__":
