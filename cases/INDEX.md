@@ -247,7 +247,7 @@
 | [case-474-T3](case-474-T3/) | T3 | [Manoj-EU__MYeoZvb](https://codepen.io/Manoj-EU/pen/MYeoZvb) | 科幻汽车仪表 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C419）；GT 已做好，2026-12-30 渲染核对：通过，窄屏整页截图要注意，待用户查看 |
 | [case-475-T3](case-475-T3/) | T3 | [austinkregel__nqJVaW](https://codepen.io/austinkregel/pen/nqJVaW) | 三维书本展示页 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C448）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-476-T3](case-476-T3/) | T3 | [extrachrisb__Rdvxoy](https://codepen.io/extrachrisb/pen/Rdvxoy) | 三颗行星时间线 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C434）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
-| [case-477-T3](case-477-T3/) | T3 | [dulnan__QvbGYN](https://codepen.io/dulnan/pen/QvbGYN) | 立体字母A／可拆侧壁／内孔板厚 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C245）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
+| [case-477-T3](case-477-T3/) | T3 | [dulnan__QvbGYN](https://codepen.io/dulnan/pen/QvbGYN) | 立体字母A／可拆侧壁／内孔板厚 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C245）；GT 已按用户“都按建议做”禁止滚动，2026-12-30 渲染核对通过，待用户查看 |
 | [case-478-T3](case-478-T3/) | T3 | [joegaffey__YLKVXg](https://codepen.io/joegaffey/pen/YLKVXg) | 坡屋沿路递进／彼此遮挡 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C192）；GT 已按用户确认改好并渲染核对：门用 CSS 重画、每扇都能点开，待用户查看 |
 | [case-479-T1](case-479-T1/) | T1 | [jh3y__MWjyoLY](https://codepen.io/jh3y/pen/MWjyoLY) | 圣诞卡车 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C338）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-480-T1](case-480-T1/) | T1 | [mo-ro__oNjEQoo](https://codepen.io/mo-ro/pen/oNjEQoo) | 火箭座舱 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C420）；GT 已按用户确认改成窄屏等比缩小，2026-12-30 渲染核对：通过，待用户查看 |
