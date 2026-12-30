@@ -1,0 +1,143 @@
+# Screenshots and GT self-check captures for any case, started by hand (user 2026-12-30). How to use it:
+# scripts/case_tools/actions_shots/README.md. Standard machine only. The capture job runs page code from the web, so it can
+# only read; the save job can write, runs no page code, and only adds files to the branch case-shots.
+# scripts/.env* is never checked out. No API is called.
+name: case-shots
+run-name: "${{ inputs.mode }}: ${{ inputs.cases }}"
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Case numbers, separated by spaces or commas, for example: 453 454 or 453-457"
+        required: true
+      mode:
+        description: "shots = pictures of GT and source; selfcheck = the case's own GT self-check capture script"
+        type: choice
+        options: [shots, selfcheck]
+        default: shots
+permissions: {}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - id: list
+        env:
+          CASES: ${{ inputs.cases }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          out = []
+          for part in re.split(r"[\s,]+", os.environ["CASES"].strip()):
+              m = re.fullmatch(r"(?:case-)?(\d{3})(?:-(?:case-)?(\d{3}))?", part)
+              if not m: raise SystemExit("not a case number or range: " + repr(part))
+              a, b = int(m[1]), int(m[2] or m[1])
+              if not 0 <= b - a < 60: raise SystemExit("range too long or backwards: " + part)
+              out += [str(n) for n in range(a, b + 1) if str(n) not in out]
+          if len(out) > 60: raise SystemExit("at most 60 cases at a time")
+          open(os.environ["GITHUB_OUTPUT"], "a").write("list=" + json.dumps(out) + "\n")
+          PY
+  capture:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.list) }}
+    env:
+      CASE: ${{ matrix.case }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            !/scripts/.env*
+            /reference/
+            /AGENTS.md
+            /cases/case-${{ matrix.case }}-*/
+            /evaluations/R02_20261117_static-v3/*.*
+            /evaluations/R02_20261117_static-v3/config/
+            /evaluations/R02_20261117_static-v3/generation/*/budget.json
+            /evaluations/R02_20261117_static-v3/cases/*/evaluation/paid_runs/judge_budget_summary.json
+            /evaluations/R02_20261117_static-v3/cases/case-${{ matrix.case }}-*/
+      - name: Python and Chromium
+        run: |
+          test -z "$(ls scripts/.env* 2>/dev/null)"
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install -q playwright==1.62.0 "pillow>=10,<13" "numpy<3" "jsonschema>=4.18,<5" "tinycss2>=1.2,<2" "httpx>=0.27,<1" openai==3.0.0 "ijson>=3.5,<4"
+          "$RUNNER_TEMP/v/bin/playwright" install --with-deps chromium
+          echo "$RUNNER_TEMP/v/bin" >> "$GITHUB_PATH"
+      - name: Capture
+        run: python scripts/case_tools/actions_shots/run_case.py "$CASE" "$MODE" "$RUNNER_TEMP/out"
+      - name: Pack
+        if: always()
+        run: mkdir -p "$RUNNER_TEMP/out" && tar -czf "$RUNNER_TEMP/result.tgz" -C "$RUNNER_TEMP/out" .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.case }}
+          path: ${{ runner.temp }}/result.tgz
+          retention-days: 7
+  save:
+    needs: capture
+    if: ${{ !cancelled() && needs.capture.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+      - name: Add the results to the branch case-shots
+        env:
+          TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          # Unpack only ordinary files under the expected folders; the newest run of a case replaces the one before.
+          import re, shutil, tarfile
+          from pathlib import Path, PurePosixPath
+          allowed = re.compile(r"shots/case-\d{3}-T\d/|evaluations/R02_20261117_static-v3/cases/case-\d{3}-T\d/|logs/case-\d{3}-T\d_(shots|selfcheck)\.(json|txt)$")
+          new = Path("new")
+          for pack in sorted(Path("results").glob("result-*/result.tgz")):
+              with tarfile.open(pack) as tar:
+                  for m in tar:
+                      name = PurePosixPath(m.name).as_posix()
+                      if not m.isfile(): continue
+                      if ".." in PurePosixPath(name).parts or not allowed.match(name) or "/.env" in name:
+                          print("left out:", name[:200]); continue
+                      target = new / name
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(tar.extractfile(m).read())
+          PY
+          test -d new || { echo "nothing to save"; exit 0; }
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for try in 1 2 3 4 5 6; do
+            rm -rf branch
+            if git clone -q --depth 1 --single-branch --branch case-shots "$url" branch 2>/dev/null; then :; else
+              git init -q -b case-shots branch
+              printf '%s\n' "# case-shots" "" "Results of the workflow case-shots, one folder per case, newest run only. Not for editing. See scripts/case_tools/actions_shots/README.md on main." > branch/README.md
+            fi
+            (cd new && find shots evaluations/R02_20261117_static-v3/cases -mindepth 1 -maxdepth 1 -type d 2>/dev/null) | while read -r d; do rm -rf "branch/$d"; done
+            cp -r new/. branch/
+            cd branch
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A -f
+            git diff --cached --quiet && { echo "no change"; exit 0; }
+            git commit -qm "${MODE}: run ${GITHUB_RUN_ID}"
+            if git push -q "$url" HEAD:refs/heads/case-shots; then exit 0; fi
+            cd .. ; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
