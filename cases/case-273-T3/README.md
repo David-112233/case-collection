@@ -56,4 +56,4 @@
 
 ## 冻结与评测准备（2026-12-28）
 
-用户原话“冻结，做到 GT 自检停”，GT、`input.json` 和规则已冻结。评测准备见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-273-T3/evaluation/EVALUATION_NOTES.md)：不用浏览器的部分已写好；改错测试、发布包和 GT 自检等截图办法定下来再做。没有调用付费接口。
+用户原话“冻结，做到 GT 自检停”，GT、`input.json` 和规则已冻结。评测准备见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-273-T3/evaluation/EVALUATION_NOTES.md)：准备、发布包和 GT 自检已在 2026-12-30 完成，70 条全过，规则没有改，没有调用付费接口。停在生成模型输出之前。
