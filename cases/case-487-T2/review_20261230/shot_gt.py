@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (500, 800), (375, 667)]
+VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (500, 800), (441, 800), (440, 800), (390, 844), (375, 667), (320, 568)]
 FACTS = """() => { const r = document.querySelector('.card').getBoundingClientRect(), t = document.querySelector('.terms');
     return {card: [r.x, r.y, r.width, r.height], scroll: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
             running_animations: document.getAnimations().length, scripts: document.scripts.length,
