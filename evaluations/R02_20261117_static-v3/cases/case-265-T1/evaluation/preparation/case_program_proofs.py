@@ -98,7 +98,14 @@ def page_row(eid, vs):
 
 def size_row(eid, vs):
     use = {"SR-02.C2": ("wide", "xwide", "narrow"), "SR-02.C5": ("wide", "xwide"), "SR-02.C6": ("wide", "narrow", "short"), "SR-02.C7": ("wide", "narrow", "short"), "SR-02.C8": ("narrow",)}.get(eid, ("wide",))
-    if not all(whole(vs[k]["picture"]) for k in use):
+    if eid == "SR-02.C2":            # clearly off centre at one size is enough, also when another size shows no whole papercut
+        seen = [k for k in use if whole(vs[k]["picture"])]
+    elif not all(whole(vs[k]["picture"]) for k in use):
+        return None
+    else:
+        seen = list(use)
+    every, use = seen == list(use), seen
+    if not use:
         return None
     box = {k: css_box(vs[k]) for k in use}
     size = {k: (b[2] - b[0], b[3] - b[1]) for k, b in box.items()}
@@ -106,7 +113,7 @@ def size_row(eid, vs):
     if eid == "SR-02.C2":
         off = {k: [round(abs((b[i] + b[i + 2]) / 2 - page[k][i] / 2) / page[k][i], 4) for i in (0, 1)] for k, b in box.items()}
         worst = max(max(v) for v in off.values())
-        return either(worst <= .012, worst >= .07, "the papercut is centred at all three sizes", "the papercut is clearly not centred", **off)
+        return either(every and worst <= .012, worst >= .07, "the papercut is centred at all three sizes", "the papercut is clearly not centred", **off)
     if eid == "SR-02.C3":
         return band({"SR-02.C3": (size["wide"][0] / size["wide"][1], "width to height")})
     if eid == "SR-02.C4":
@@ -166,7 +173,7 @@ def layer_row(eid, pic):
         if f["upper_right"] is None or f["upper_left"] is None or f["right"] is None:
             return None
         wide = [f[k] for k in ("upper_left", "right", "lower_right") if f[k] is not None]
-        return sure(min(wide) >= 1.5 * f["upper_right"], "the first rim is wide at the upper left and right and narrow at the upper right", **f)
+        return sure(min(wide) >= 2 * f["upper_right"], "the first rim is wide at the upper left and right and narrow at the upper right", **f)
     drop, reach = lay["shadow_drop"], lay["shadow_reach"]
     if eid == "SR-03.C14":
         return sure(min(drop) >= 5, "right inside its border every layer is darker than further in", darker_by=[round(v, 1) for v in drop])

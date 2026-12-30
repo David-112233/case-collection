@@ -84,12 +84,15 @@ def shapes(mask, least):
     return sorted(out, key=lambda s: -s["area"])
 
 
-def paper(a):
-    """Page colour from the left and right edge, and the box of the one large thing on the page."""
+def paper(a, small=False):
+    """Page colour from the left and right edge, and the box of the one large thing on the page. On a small page the papercut may be cut off
+    by two opposite edges; then the other two edges give the page colour."""
     h, w = a.shape[:2]
     m = max(2, w // 120)
     edge = np.concatenate([a[:, :m].reshape(-1, 3), a[:, -m:].reshape(-1, 3)])
     page, share = common(edge)
+    if share < .9 and small:
+        page, share = common(np.concatenate([a[:m].reshape(-1, 3), a[-m:].reshape(-1, 3)]))
     if share < .9:
         return None
     found = shapes(~near(a, page, 9), h * w // 4000)
@@ -331,9 +334,9 @@ def light_of(px):
     return px @ np.array([.299, .587, .114])
 
 
-def read(rgb, full=True):
+def read(rgb, full=True, small=False):
     a = rgb.astype(int)
-    p = paper(a)
+    p = paper(a, small)
     out = {"size": [a.shape[1], a.shape[0]], "paper": p, "layers": None, "white": None, "dark": None, "snow": None}
     if not p or not p["box"] or p["fill"] < .5:
         return out

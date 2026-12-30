@@ -83,7 +83,7 @@ def main(request_path, response_path):
             shots = {name: pixels(page.screenshot()) for name, page in pages.items()}
             if request.get("keep"):           # tests only: the pictures behind an unexpected result
                 [Image.fromarray(shot).save(Path(request["keep"]) / (name + ".png")) for name, shot in shots.items()]
-            read = {name: papercut_picture.read(shot, name == "wide") for name, shot in shots.items()}
+            read = {name: papercut_picture.read(shot, name == "wide", name in ("narrow", "short")) for name, shot in shots.items()}
             for name, page in pages.items():
                 vp = page.viewport_size
                 entry = facts["viewports"][name] = {"viewport": vp, "scale": SCALES[name], "picture": read[name]}
