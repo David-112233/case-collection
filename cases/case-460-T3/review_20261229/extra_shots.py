@@ -33,7 +33,7 @@ def run(browser, result):
         page.goto(url, wait_until="networkidle")
         # the camera of the source keeps moving, so its switch is not always where a click can reach it
         page.evaluate("document.getElementById('lightswitch').click()")
-        page.mouse.move(1, 1)
+        page.mouse.move(640, 450)             # the source turns towards the pointer: the middle faces the door
         page.wait_for_timeout(2500)
         page.screenshot(path=str(OUT / f"extra_{name}_off.png"))
         result[name] = {"off": page.evaluate("document.getElementById('lightswitch').checked")}
