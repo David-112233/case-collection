@@ -83,25 +83,34 @@ def main(request_path, response_path):
             shots = {name: pixels(page.screenshot()) for name, page in pages.items()}
             if request.get("keep"):           # tests only: the pictures behind an unexpected result
                 [Image.fromarray(shot).save(Path(request["keep"]) / (name + ".png")) for name, shot in shots.items()]
-            # The 3x picture is used only when its papercut has the size it has at 1x; a renderer that has not finished gives another one.
-            plain = opened(request["viewports"]["wide"], 1)
-            plain.wait_for_timeout(1000)
-            small = papercut_picture.paper(pixels(plain.screenshot()).astype(int))
-            plain.close()
-            for retry in range(3):
-                large = papercut_picture.paper(shots["wide"].astype(int))
-                boxes = [q["box"] if q else None for q in (small, large)]
-                agree = boxes[0] == boxes[1] if None in boxes else max(abs(s * SCALES["wide"] - b) for s, b in zip(*boxes)) <= 9
-                if agree:
-                    break
-                facts.setdefault("wide_disagrees_with_1x", []).append(boxes)
-                again = opened(request["viewports"]["wide"], SCALES["wide"])
-                again.wait_for_timeout(2000)
-                shots["wide"] = pixels(again.screenshot())
-                again.close()
+            # An enlarged picture is used only when it shows the papercut like the 1x picture does: without a GPU, a page with SVG filters
+            # sometimes comes out with black areas that were never painted.
+            def like(name):
+                small, large = [papercut_picture.paper(q[name].astype(int), name != "wide") for q in (plain, shots)]
+                if not small or not large or not small["box"] or not large["box"]:
+                    return bool(small and small["box"]) == bool(large and large["box"])
+                s, area = SCALES[name], shots[name].shape[0] * shots[name].shape[1]
+                return max(abs(a * s - b) for a, b in zip(small["box"], large["box"])) <= 3 * s and abs(small["others"] * s * s - large["others"]) <= .001 * area
+            plain, unlike = {}, []
+            for name in ("wide", "narrow", "short"):
+                page = opened(request["viewports"][name], 1)
+                page.wait_for_timeout(500)
+                plain[name] = pixels(page.screenshot())
+                page.close()
+                for retry in range(3):
+                    if like(name):
+                        break
+                    facts.setdefault("shot_again", []).append(name)
+                    page = opened(request["viewports"][name], SCALES[name])
+                    page.wait_for_timeout(1500)
+                    shots[name] = pixels(page.screenshot())
+                    page.close()
+                if not like(name):
+                    unlike.append(name)
             read = {name: papercut_picture.read(shot, name == "wide", name in ("narrow", "short")) for name, shot in shots.items()}
-            if not agree:
-                read["wide"] = {**read["wide"], "paper": None}
+            for name in unlike:                    # no picture to rely on: the Judge decides
+                facts.setdefault("not_used", []).append(name)
+                read[name] = {**read[name], "paper": None}
             for name, page in pages.items():
                 vp = page.viewport_size
                 entry = facts["viewports"][name] = {"viewport": vp, "scale": SCALES[name], "picture": read[name]}

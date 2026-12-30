@@ -188,19 +188,24 @@ def layers(a, p):
     spread = [any(lo <= d < lo + 45 for d in full) for lo in range(0, 360, 45)]
     if len(pts) >= 20 and sum(spread) >= 4:
         x, y = (pts[:, 0] - x0) / W - .5, (pts[:, 1] - y0) / H - .5
-        keep = np.ones(len(x), bool)
-        for last in (False, False, True):       # the shadow of a dark tree can look like the border on a few rays: leave those out
-            A, B, C, D = np.linalg.lstsq(np.c_[x * x, y * y, x, y][keep], np.ones(keep.sum()), rcond=None)[0]
+        def ellipse(use):
+            A, B, C, D = np.linalg.lstsq(np.c_[x * x, y * y, x, y][use], np.ones(len(x))[use], rcond=None)[0]
             if A <= 0 or B <= 0:
-                break
+                return None
             mx, my = -C / 2 / A, -D / 2 / B
             f = 1 + A * mx * mx + B * my * my
             rx, ry = (f / A) ** .5, (f / B) ** .5
-            off = np.abs(np.hypot((x - mx) / rx, (y - my) / ry) - 1)
-            if not last:
-                keep = off <= max(.012, 3 * float(np.median(off)))
-        if A > 0 and B > 0 and keep.mean() >= .8:
-            off, x = off[keep], x[keep]
+            return mx, my, rx, ry, np.abs(np.hypot((x - mx) / rx, (y - my) / ry) - 1)
+        # On some rays the shadow of a dark tree looks like the border: take the ellipse that most points agree on.
+        draw, best = np.random.default_rng(265), None
+        for _ in range(300):
+            e = ellipse(draw.choice(len(x), 6, replace=False))
+            if e and (best is None or (e[4] <= .01).sum() > best.sum()):
+                best = e[4] <= .01
+        e = ellipse(best) if best is not None and best.mean() >= .8 else None
+        if e:
+            mx, my, rx, ry, off = e
+            off, x = off[best], x[best]
             inner = {"middle": [float(mx) + .5, float(my) + .5], "width": float(2 * rx), "height": float(2 * ry), "off": float(np.percentile(off, 95)), "points": len(x), "eighths_seen": sum(spread)}
     out.update(flat=[ints(c) for c in flat], shadow_drop=dark, shadow_reach=[None if r is None else r / H for r in reach], top_rims=rims, first_rim=first, inner=inner,
                nested=len(full) / len(all_rays), full_rays=sorted(full))
@@ -237,7 +242,7 @@ def white_shapes(a, p):
     rest = []
     for s in found:
         c = round_shape(s)
-        if c and c["off"] <= .03 and .6 <= c["filled"] <= 1.04 and c["sticks_out"] <= .06 and c["height_fit"] >= .93:
+        if c and c["off"] <= .03 and .6 <= c["filled"] <= 1.08 and c["sticks_out"] <= .06 and c["height_fit"] >= .93:
             out["rounds"] += 1
             if out["moon"] is None:
                 out["moon"] = {**c, "box": s["box"], "colour": ints(np.median(a_colours(crop, s), axis=0))}

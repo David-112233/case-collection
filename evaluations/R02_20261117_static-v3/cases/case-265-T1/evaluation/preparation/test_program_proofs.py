@@ -84,7 +84,7 @@ SMALL = "@media (max-width:731px),(max-height:499px){#container{transform:%s!imp
 EVEN = "box-shadow:none!important;-webkit-box-shadow:none!important"
 cases = {
     "gt": (gt, ALL), "redrawn": (redrawn(), ALL),
-    "redrawn_with_filters": (redrawn(True), ALL),
+    "redrawn_with_filters": (redrawn(True), dict.fromkeys(IDS, "PASS|JUDGE")),      # the renderer may leave parts of it black: never a FAIL
     "hidden_overflow": (css("html{overflow:hidden}", '<div style="position:absolute;left:0;top:0;width:1900px;height:1700px"></div>'), ALL),
     # page
     "white_page": (css(":root{--main-background:#fff}"), {"SR-01.C1": "FAIL"}),
@@ -107,7 +107,7 @@ cases = {
     "plain_ellipses": (css(".layer{border-radius:50%!important}"), {"SR-03.C1": "PASS", "SR-03.C3": "JUDGE", "SR-03.C7": "PASS", "SR-03.C13": "JUDGE"}),
     "leans_other_way": (css("#layer-1{border-radius:49% 51% 66% 34% / 66% 39% 61% 34%}"), {"SR-03.C3": "FAIL"}),
     "inner_blob": (css("#layer-4{border-radius:68% 32% 40% 60% / 62% 40% 60% 38%}"), {"SR-03.C7": "JUDGE"}),
-    "inner_small": (css("#layer-4{width:200px;height:150px}"), {"SR-03.C8": "JUDGE"}),
+    "inner_small": (css("#layer-4{width:200px;height:150px}"), {"SR-03.C8": "FAIL"}),
     "green_layer": (css(":root{--layer-1-background:#3a9d5b}"), {"SR-03.C9": "FAIL"}),
     "order_reversed": (css(":root{--layer-1-background:rgb(28,55,122);--layer-3-background:rgb(64,110,226)}"), {"SR-03.C10": "JUDGE", "SR-03.C9": "JUDGE"}),
     "two_alike": (css(":root{--layer-3-background:rgb(40,71,149)}"), {"SR-03.C10": "JUDGE"}),
@@ -156,7 +156,8 @@ cases = {
 def keep(name, work):
     """The 3x picture of an unexpected result, next to this script; not part of the record on main."""
     (HERE / "test_mismatch").mkdir(exist_ok=True)
-    shutil.copyfile(work / "wide.png", HERE / "test_mismatch" / (name + "_wide.png"))
+    for size in ("wide", "narrow", "short"):
+        shutil.copyfile(work / (size + ".png"), HERE / "test_mismatch" / (name + "_" + size + ".png"))
 
 
 def probe(name):
@@ -168,8 +169,8 @@ def probe(name):
     subprocess.run([sys.executable, "-I", str(HERE / "case_page_facts.py"), str(work / "req.json"), str(work / "f.json")], check=True, timeout=240)
     facts = json.loads((work / "f.json").read_text(encoding="utf-8"))
     decided = {eid: proofs.decide_row(eid, facts) for eid in IDS}
-    ok = all((decided[k][0] if decided[k] else "JUDGE") == v for k, v in expected.items())
-    if not ok or "wide_disagrees_with_1x" in facts:
+    ok = all((decided[k][0] if decided[k] else "JUDGE") in v.split("|") for k, v in expected.items())
+    if not ok or "shot_again" in facts:
         keep(name, work)
     shutil.rmtree(work)
     return decided, facts
@@ -181,14 +182,14 @@ with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
     for name, (decided, facts) in zip(picked, pool.map(probe, picked)):
         expected = cases[name][1]
         got = {eid: (r[0] if r else "JUDGE") for eid, r in decided.items()}
-        match = all(got[k] == v for k, v in expected.items())
+        match = all(got[k] in v.split("|") for k, v in expected.items())
         ok &= match
         skipped = [k for k in IDS if (k == "SR-01.C4" or k.startswith("DR")) and k not in expected]
         report[name] = {"match": match, "expected": expected, "got": got, "not_measured": skipped,
-                        "failed_with": {k: decided[k][1:] for k in IDS if got[k] == "FAIL"}, "picture": facts["viewports"]["wide"]["picture"], "wide_disagrees_with_1x": facts.get("wide_disagrees_with_1x")}
-        if facts.get("wide_disagrees_with_1x"):
-            print("reshot  ", name, facts["wide_disagrees_with_1x"])
-        print("ok      " if match else "MISMATCH", name, {k: (got[k], v) for k, v in expected.items() if got[k] != v},
+                        "failed_with": {k: decided[k][1:] for k in IDS if got[k] == "FAIL"}, "picture": facts["viewports"]["wide"]["picture"], "shot_again": facts.get("shot_again"), "not_used": facts.get("not_used")}
+        if facts.get("shot_again"):
+            print("shot again", name, facts["shot_again"], "not used", facts.get("not_used"))
+        print("ok      " if match else "MISMATCH", name, {k: (got[k], v) for k, v in expected.items() if got[k] not in v.split("|")},
               "| also FAIL:", [k for k in IDS if got[k] == "FAIL" and expected.get(k) != "FAIL"], "| also JUDGE:", [k for k in IDS if got[k] == "JUDGE" and k not in expected and k not in skipped], flush=True)
 if len(picked) < len(cases):
     sys.exit(0 if ok else 1)
