@@ -36,6 +36,9 @@ def main() -> None:
             page.mouse.click(w / 2, h / 2)  # the box is always at the viewport centre
             page.wait_for_timeout(200)
             page.screenshot(path=str(outdir / f"gt_{w}x{h}_open.png"), full_page=True)
+            page.locator(".piece.slot12.pos5").click()  # one of the 8 liftable pieces
+            page.wait_for_timeout(200)
+            page.screenshot(path=str(outdir / f"gt_{w}x{h}_piece_up.png"), full_page=True)
             page.get_by_text("Close", exact=True).click()
             page.wait_for_timeout(200)
             page.screenshot(path=str(outdir / f"gt_{w}x{h}_closed_again.png"), full_page=True)
