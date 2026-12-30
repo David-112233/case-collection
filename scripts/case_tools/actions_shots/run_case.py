@@ -125,8 +125,10 @@ def selfcheck(case, out):
         if usual_steps(True) and (folder / "evaluation/agent_judge_gt/gt_measure.py").is_file():
             call("measurements", [*py, folder / "evaluation/agent_judge_gt/gt_measure.py"], 600)
     else:
+        begun = time.time()                        # the checkout may hold pictures of an earlier run: those do not count
         done = call(entry.name, ["bash", entry] if entry.suffix == ".sh" else [*py, entry], 4800)
-        if not done and not (runs / "GT/evidence_verdicts.json").is_file():
+        verdicts = runs / "GT/evidence_verdicts.json"
+        if not done and not (verdicts.is_file() and verdicts.stat().st_mtime > begun):
             # most commands stop at the first test page that does not match; the pictures of GT are useful all the same
             usual_steps(False)
     for cache in folder.rglob("__pycache__"):
