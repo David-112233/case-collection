@@ -152,7 +152,7 @@ def scene(a, texts, names):
             # closed: seen from each side, almost every line meets the outline near that side
             rim = max(6, int(0.06 * min(w, h)))
             top, bottom, left, right = outline[:rim].any(0).mean(), outline[-rim:].any(0).mean(), outline[:, :rim].any(1).mean(), outline[:, -rim:].any(1).mean()
-            if x2 >= W and min(top, bottom, left) >= 0.8 > right:
+            if x2 >= W - 20 and min(top, bottom, left) >= 0.8 > right:
                 facts["cut_card"] = [x1, y1, x2, y2]        # runs out of the picture on the right; not used as the card
             if min(top, bottom, left, right) >= 0.8:
                 best = (w * h, k, [x1, y1, x2, y2])

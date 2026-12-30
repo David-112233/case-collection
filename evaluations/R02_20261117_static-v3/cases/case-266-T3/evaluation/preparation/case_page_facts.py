@@ -23,6 +23,11 @@ RUNNING = """()=>document.getAnimations().filter(a=>a.playState==='running'||a.p
   return {duration:Number(t.duration)||0,infinite:t.iterations===Infinity};})"""
 
 
+# Stops every finite animation halfway; the picture then shows the middle of the change, however slow the machine is.
+HALFWAY = """()=>{let n=0;for(const a of document.getAnimations()){const t=a.effect&&a.effect.getComputedTiming?a.effect.getComputedTiming():{};
+  if(t.iterations===Infinity||!(Number(t.duration)>50))continue;a.pause();a.currentTime=(Number(t.delay)||0)+Number(t.duration)/2;n++;}return n;}"""
+
+
 def main(request_path, response_path):
     here = Path(__file__).resolve().parent
     sys.path[:0] = [str(here), str(here.parents[5] / "scripts/case_tools/evaluation_common")]
@@ -109,7 +114,16 @@ def main(request_path, response_path):
             final, box = taken[-1][1], facts_["list_box"]
             # the list and the rest separately: a sliding knob is tiny beside the change of the burger
             whole, first, last = split(start, final, box), [split(im, start, box) for _, im in taken], [split(im, final, box) for _, im in taken]
-            return {"running": running, "parts": {part: {"changed": whole[i], "frames": [[t, first[j][i], last[j][i]] for j, (t, _) in enumerate(taken)]}
+            half = None
+            if running:
+                reload(page)
+                page.mouse.move(*point); page.wait_for_timeout(500); start = act.shot(page)
+                page.mouse.click(*point)
+                if page.evaluate(HALFWAY):
+                    middle = act.shot(page)
+                    half = [split(middle, start, box), split(middle, final, box)]
+            return {"running": running, "parts": {part: {"changed": whole[i], "halfway": [h[i] for h in half] if half else None,
+                                                         "frames": [[t, first[j][i], last[j][i]] for j, (t, _) in enumerate(taken)]}
                                                   for i, part in enumerate(("list", "beside"))}}
 
         def timing(page):

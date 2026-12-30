@@ -392,13 +392,17 @@ def immediate(parts, d):
     for name, f in parts:
         if f is None:
             return None
-        d[name] = {"changed": f["changed"], "running_animations": f["running"], "frames_ms_start_final": f["frames"]}      # one switch, one part of the page
+        d[name] = {"changed": f["changed"], "running_animations": f["running"], "halfway_start_final": f.get("halfway"), "frames_ms_start_final": f["frames"]}      # one switch, one part of the page
         if f["changed"] < 30:
             result.append(True)          # no change at all: charged where the change is judged, not here
             continue
         limit = max(30, 0.02 * f["changed"])
         between = [t for t, start, final in f["frames"][:-1] if start > limit and final > limit]
-        eased = [r for r in f["running"] if r["duration"] > 50 and not r["infinite"]]
+        half = f.get("halfway")
+        if half and min(half) > limit:
+            result.append(False)         # stopped halfway, the picture is neither the old nor the new one
+            continue
+        eased = [] if half else [r for r in f["running"] if r["duration"] > 50 and not r["infinite"]]
         late = [t for t, start, final in f["frames"] if t >= 60 and final > limit]
         result.append(False if len(between) >= 2 or (between and eased) else True if not between and not eased and not late else None)
     return False if False in result else None if None in result else True
@@ -475,7 +479,9 @@ def decide_row(eid, facts):
         if eid == "DR-02.C1" or eid.startswith("DR-08."):
             aligned = card_rows("SR-06.C3", views)
             return state_rows(eid, dyn["states"], bool(aligned and aligned[0] == "PASS"))
-        return None if moving else click_rows(eid, dyn["clicks"])
+        # a page that goes back by itself (DR-01.C5) may be back before the picture is taken: no verdict on its clicks
+        kept = decide_row("DR-01.C5", facts)
+        return None if moving or (kept and kept[0] == "FAIL") else click_rows(eid, dyn["clicks"])
     except Exception:
         return None   # probe shape surprise or a group that could not run -> keep Judge route
 

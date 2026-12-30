@@ -226,7 +226,8 @@ RUNTIME_KEYS = {
                            "states": {"wide": [], "dr_st_on": ["all_on"], "dr_st_off": ["all_off"], "dr_click_default": [], "dr_combo_default": [],
                                       **{"dr_click_" + n.lower(): ["click_" + n] for n in NAMES},
                                       "dr_combo_1": ["click_Cheese"], "dr_combo_2": ["click_Cheese", "click_Cheese", "click_Onion"],
-                                      "dr_combo_3": ["click_Cheese", "click_Cheese", "click_Onion", "click_Mustard", "click_Tomato"], "dr_combo_4": ["all_off"]},
+                                      "dr_combo_3": ["click_Cheese", "click_Cheese", "click_Onion", "click_Mustard"],
+                                      "dr_combo_4": ["click_Cheese", "click_Cheese", "click_Onion", "click_Mustard", "click_Tomato"], "dr_combo_5": ["all_off"]},
                            "regions": {**{"SR-%02d" % i: "switches" for i in (2, 3, 4)}, **{"SR-%02d" % i: "card" for i in (5, 7, 8, 9, 10, 11, 12, 13)},
                                        **{"DR-%02d" % i: "card" for i in (3, 4, 5, 6, 7)}, **{"DR-08.C%d" % i: "card" for i in (1, 2, 3)}}},
     # Shared code (evaluation_common/visible_page.py): cut overflow that the page hides from the page image.
