@@ -61,7 +61,7 @@ CASES = {
                             {"SR-05.C3": ANY, "SR-05.C5": J, **any_of("SR-05", 6, 9, 10), **any_of("SR-06", 1, 2, 3, 4, 5, 6, 7), **any_of("DR-08", 4, 5, 6), "SR-02.C1": ANY, "SR-01.C1": ANY}),
     "card_light": (css(".burger::before{background:#777 !important}"), {"SR-05.C3": F}),
     "card_border_thick": (css(".burger::before{outline-width:12px !important}"), {"SR-05.C6": F}),
-    "burger_off_centre": (css(".burger::before{inset:-10px -110px -90px -10px !important}"), {"SR-05.C9": F, **any_of("SR-05", 10), **any_of("SR-06", 3)}),
+    "burger_off_centre": (css(".burger::before{inset:-10px -110px -90px -10px !important}"), {"SR-05.C9": F, "SR-06.C7": F, **any_of("SR-05", 10), **any_of("SR-06", 3)}),   # at 375x667 this card reaches x = 382
     "card_tight": (css(".burger::before{inset:-3px !important}"), {"SR-05.C10": F, "SR-05.C9": ANY}),
     "card_far_right": (css(".order{grid-template-columns:62vw 1fr !important}"), {"SR-06.C2": F, "SR-06.C7": ANY}),
     "card_on_top": (css(".burger{align-self:start;margin-top:40px}"), {"SR-06.C3": F, "DR-08.C6": J}),
