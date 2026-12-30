@@ -123,7 +123,7 @@ verdicts = [{"evidence_id": r["evidence_id"], "verdict": "PASS" if r["evidence_i
              "decided_by": "claude_agent" if r["evidence_id"] in PASS else "program",
              "reason": PASS.get(r["evidence_id"], r["reason"])} for r in rows]
 out = {"case_id": "case-265", "subject": "GT", "date": "2026-12-30",
-       "user_words": ["GT自检不需要调用接口，而是直接由你来评分即可", "冻结，做到 GT 自检停", "现在你让现有任务中受限于截图方法而没有做的工作全部补做一下"],
+       "user_words": ["GT自检不需要调用接口，而是直接由你来评分即可", "冻结，做到 GT 自检停", "现在你让现有任务中受限于截图方法而没有做的工作全部补做一下", "都按建议做"],
        "run": "paid_runs/GT (release_candidate_01), GitHub Actions captures, 0 API requests, 0 CNY",
        "judge_text_check": {"requests": requests, "with_note": with_note, "differ_from_rules": wrong},
        "measured_on_saved_views": measured,

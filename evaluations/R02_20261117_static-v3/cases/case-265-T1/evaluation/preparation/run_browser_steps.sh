@@ -9,6 +9,8 @@ CASE=evaluations/R02_20261117_static-v3/cases/case-265-T1
 PREP=$CASE/evaluation/preparation; RUN=$CASE/evaluation/runtime
 python3 cases/case-265-T1/rules_drafts/manual_v1/final_sources.py >/dev/null
 python3 "$PREP/test_program_proofs.py"
+# results of an earlier GT version would stop the light plan and the release
+rm -rf "${PREP:?}/light_plan" "${RUN:?}/release_candidate_01.json" "${CASE:?}/evaluation/paid_runs/GT" "${CASE:?}/evaluation/paid_runs/GT_preflight.json"
 for stage in ab c d; do python3 "$PREP/build_case.py" "$stage"; done
 python3 "$PREP/build_light_plan.py" --runtime "$RUN"
 python3 -m scripts.eval_rules_generation.runtime.release --case "$CASE" --preparation "$PREP" --runtime "$RUN" --out "$RUN/release_candidate_01.json"
