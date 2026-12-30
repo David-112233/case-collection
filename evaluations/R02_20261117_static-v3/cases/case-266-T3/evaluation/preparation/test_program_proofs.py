@@ -3,7 +3,9 @@
 Runs the probe on GT and on synthetic mutations of GT in a temporary directory; never reads model outputs. Every rule
 the program decides must PASS on GT; each mutation must flip the rows it targets, and no other row may become FAIL.
 "ANY" marks rows a mutation may also touch. Mutations edit GT text only to build the pages; the probe uses pixels, the
-names' text and real input. The expectations were written before the first run.
+names' text and real input. The expectations were written before the first run; that run showed two faults
+of the program (a list on the right was taken for a dead click, a sliding knob was lost beside the burger's change), four
+limits that were too cautious, and one mutation that did more than it should (list_moves).
 """
 import json
 import subprocess
@@ -74,8 +76,10 @@ CASES = {
     "second_click_leaves": (js(ALL + ".forEach(c=>c.addEventListener('change',()=>{document.querySelector('.burger__bun--top').style.background='#a63'}))"), {"DR-01.C6": F}),
     "one_at_a_time": (js(ALL + ".forEach(c=>c.addEventListener('change',()=>{if(c.checked)" + ALL + ".forEach(o=>{if(o!==c)o.checked=false})}))"),
                       {"DR-01.C7": F, "DR-01.C6": F, **any_of("DR-08", 4, 6)}),
-    "list_moves": (css(".order{grid-template-rows:none !important;grid-auto-rows:1fr;align-items:start}label{align-self:end}.burger{margin:60px 0}"),
-                   {"DR-02.C1": F, **any_of("SR-02", 3, 4, 6, 7), **any_of("SR-06", 3), **any_of("DR-08", 4, 5, 6)}),
+    "list_moves": (css("#onion:checked ~ label{transform:translateY(20px)}"), {"DR-02.C1": F}),
+    "list_right_and_dead": (js(ALL + ".forEach(c=>c.disabled=true)").replace("</style>", "label{position:relative;left:620px}</style>", 1),
+                            {"SR-02.C5": F, "SR-06.C1": F, "DR-01.C1": F, "DR-01.C2": J, "DR-01.C3": J, "DR-01.C5": J, "DR-01.C6": J, "DR-03.C1": F, "DR-03.C2": F, "DR-08.C4": J}),
+    "burger_fades": (css("#onion:checked ~ .burger .burger__onion{animation:f .6s linear}@keyframes f{from{opacity:0}}"), {"DR-01.C4": F}),
     "moves_alone": (css("@keyframes m{to{transform:translateX(12px)}}.burger__patty{animation:m .7s infinite alternate}"),
                     {"DR-02.C2": F, "DR-02.C3": J, "SR-07.C4": ANY, "SR-05.C9": ANY, "SR-05.C10": ANY, "SR-06.C5": ANY, "SR-01.C3": ANY, **any_of("DR-01", 1, 2, 3, 4, 5, 6, 7), **any_of("DR-08", 4, 5, 6)}),
     "hover_glow": (css("label:hover{filter:brightness(.6)}"), {"DR-02.C3": F}),
