@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1920, 1080), (1280, 900), (768, 1024), (375, 667)]
+VIEWPORTS = [(1920, 1080), (1280, 900), (820, 900), (819, 900), (768, 1024), (375, 667), (375, 812), (320, 568)]
 
 
 def main() -> None:
@@ -41,12 +41,16 @@ def main() -> None:
                 images_loaded: [...document.images].map(i => i.naturalWidth > 0)})""")
             out[f"{w}x{h}"]["requests"] = [u for u in reqs if not u.startswith(("file:", "data:"))]
             for i, name in enumerate(("top", "middle", "bottom")):
-                # dispatch 而不是真实点击：窄屏下 Shelf 3 被裁掉，点不到
-                page.locator(f"#view-{name}-shelf").dispatch_event("click")
+                page.locator(f"#view-{name}-shelf").click(timeout=5000)
+                page.mouse.move(w - 1, h - 1)
                 shot(f"_shelf{i + 1}")
+                out[f"{w}x{h}"][f"shelf{i + 1}"] = page.evaluate("""() => ({body: document.body.className,
+                    boards: [...document.querySelectorAll(".shelf .left")].map(e => { const b = e.getBoundingClientRect();
+                        return [b.left, b.right, b.top, b.bottom].map(v => Math.round(v * 10) / 10); }),
+                    wall_bottom: Math.round(document.querySelector(".wallpaper").getBoundingClientRect().bottom)})""")
             page.close()
         browser.close()
-    (HERE / "measurements.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (outdir / "measurements.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
