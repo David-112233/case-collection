@@ -253,7 +253,7 @@
 | [case-480-T1](case-480-T1/) | T1 | [mo-ro__oNjEQoo](https://codepen.io/mo-ro/pen/oNjEQoo) | 火箭座舱 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C420）；GT 已按用户确认改成窄屏等比缩小，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-481-T3](case-481-T3/) | T3 | [peterwestendorp__nLGVXP](https://codepen.io/peterwestendorp/pen/nLGVXP) | 三层照片架／板面厚度／镜头切换 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C223）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
 | [case-482-T1](case-482-T1/) | T1 | [raivaibhav__WNjaqOw](https://codepen.io/raivaibhav/pen/WNjaqOw) | 斜视角展厅透视／隔墙遮挡／六格长墙递进 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C268）；GT 已做好，2026-12-30 渲染核对：通过，宽屏和窄屏待定，待用户查看 |
-| [case-483-T3](case-483-T3/) | T3 | [manz__MWoRMja](https://codepen.io/manz/pen/MWoRMja) | 红色复古电视 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C655）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
+| [case-483-T3](case-483-T3/) | T3 | [manz__MWoRMja](https://codepen.io/manz/pen/MWoRMja) | 红色复古电视 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C655）；GT 已做好，窄屏已改为等比缩小，2026-12-30 截图核对通过，待用户查看 |
 | [case-484-T1](case-484-T1/) | T1 | [swordys__rMygjR](https://codepen.io/swordys/pen/rMygjR) | 木壳与网布材质／旋钮和面板的高光阴影／刻度盘小字排布 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C387）；GT 已做好，2026-12-30 渲染核对：通过，金属贴图已失效，窄屏待定，待用户查看 |
 | [case-485-T1](case-485-T1/) | T1 | [Sam_sh__QWMGyJj](https://codepen.io/Sam_sh/pen/QWMGyJj) | 合成波夜景 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C630）；GT 已做好，2026-12-30 渲染核对：通过，标题字体能加载，待用户查看 / 档位由 T3 改为 T1（按 GT 重新判定） |
 | [case-486-T1](case-486-T1/) | T1 | [anthesema__LaYBPa](https://codepen.io/anthesema/pen/LaYBPa) | 彩色玻璃窗 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C408）；GT 已做好，窄屏等比缩小已改，2026-12-30 截图核对通过，待用户查看 |
