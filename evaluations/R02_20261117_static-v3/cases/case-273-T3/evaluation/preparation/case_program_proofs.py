@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import copy
 
-VERSION = "case273-program-proofs/1.0"
+VERSION = "case273-program-proofs/1.1"
 CASE_ID = "case-273"
 VIEWPORTS = {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080},
              "narrow": {"width": 375, "height": 667}, "short": {"width": 1280, "height": 640}}
@@ -263,12 +263,13 @@ def clicking(eid, ok, dyn):
     n = dyn["near"]
     if eid == "DR-01.C4":
         d = {k: n[k] for k in ("changed", "changed_later", "drift")}
-        return verdict(True if n["changed_later"] >= OPENED_PX and n["drift"] <= STILL_PX else False if n["changed"] >= OPENED_PX and n["changed_later"] <= STILL_PX else None,
+        d["changed_right_after_the_click"] = at_once = n["clicks"][0][3]       # a chest may be closed again before `changed` is taken
+        return verdict(True if n["changed_later"] >= OPENED_PX and n["drift"] <= STILL_PX else False if max(at_once, n["changed"]) >= OPENED_PX and n["changed_later"] <= STILL_PX else None,
                        "still open 2 s after the pointer left", "it closes by itself", d)
     if eid == "DR-01.C5":
         d = {k: n[k] for k in ("changed_later", "closed_changed", "restored_diff")}
-        if n["changed_later"] < OPENED_PX:
-            return None
+        if n["changed_later"] < OPENED_PX or max(dyn["idle"]["closed"], dyn["idle"]["open"]) > STILL_PX:
+            return None                 # did not stay open, or moves by itself (DR-05.C1's fact)
         return verdict(True if n["restored_diff"] <= STILL_PX else False if n["restored_diff"] >= MOVED_PX else None, "the second click brings back the first picture", "the second click does not bring back the first picture", d)
     d = {}                                                     # DR-02.C4
     for name in ("near", "left"):
