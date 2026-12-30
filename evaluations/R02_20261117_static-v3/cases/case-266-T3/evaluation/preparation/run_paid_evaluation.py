@@ -42,7 +42,7 @@ TOTAL_CAP = None   # user 2026-12-22 08:55Z: "现在开始没有总额，只有G
 GENERATION = None   # no quota for generation yet (user 2026-12-27)
 GENERATION_BY_SUBJECT = {}
 RULES_WRITTEN_UTC = "2026-12-28T03:41:35+00:00"   # freeze commit 456b71f9 (rules manual_v1 frozen by the user's words)
-CLARIFIED_UTC = None                               # no Judge-visible wording clarified so far
+CLARIFIED_UTC = "2026-12-30T09:27:33+00:00"   # DR-03.C3 and DR-08.C3 each got one clarifying sentence at the GT self-check; no model output existed
 # Chronology: rules never enter the generation prompt; the check below requires generation dispatch after the rules were written.
 
 

@@ -96,7 +96,7 @@ SEQUENCES = {
     'dr_twice': each(START + [shot('dr_twice_default', 'loaded, nothing clicked')], 'dr_twice_', ['click_%s', 'click_%s'], 'a freshly loaded page after two clicks on the %s switch'),
     'dr_combo': START + [shot('dr_combo_default', 'loaded: Patty, Lettuce, Cheese, Tomato, Pickles on'), op('click_Cheese'), shot('dr_combo_1', 'Cheese switched off'),
                          op('click_Cheese'), op('click_Onion'), shot('dr_combo_2', 'Cheese on again, Onion switched on'),
-                         op('click_Mustard'), op('click_Tomato'), shot('dr_combo_3', 'Mustard switched on, Tomato switched off'), op('all_off'), shot('dr_combo_4', 'all eight switched off')],
+                         op('click_Mustard'), shot('dr_combo_3', 'Mustard switched on'), op('click_Tomato'), shot('dr_combo_4', 'Tomato switched off'), op('all_off'), shot('dr_combo_5', 'all eight switched off')],
     'dr_states': START + [shot('dr_st_default', 'loaded, nothing clicked'), op('all_on'), shot('dr_st_on', 'all eight switched on'), op('all_off'), shot('dr_st_off', 'all eight switched off')],
     'dr_idle': START + [shot('dr_i_0', 'loaded, pointer away'), wait(2000), shot('dr_i_2', '2 s later'), op('all_on'), shot('dr_i_on_0', 'all eight switched on, pointer away'),
                         wait(2000), shot('dr_i_on_2', '2 s later')],
