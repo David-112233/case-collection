@@ -3,9 +3,8 @@
 User 2026-12-27 (case-255 thread): "GT自检不需要调用接口，而是直接由你来评分即可"; for this case, 2026-12-28: "冻结，做到 GT 自检停".
 The GT run (paid_runs/GT, release_candidate_01, Judge cap 0, 0 requests sent) gives the captures, the gates and the
 program verdicts; the conditions it leaves open are judged here one by one against the frozen check text.
-The reasons were written on 2026-12-28 from the enlarged views in preliminary/. BEFORE running this file, look at the
-pictures of the GT run again (collection-01 and the views in its judge folder) and correct any reason that no longer
-holds; then set LOOKED_AT_RUN to the date.
+Pictures: the GT run that GitHub Actions made on 2026-12-30 (collection-01, and the enlarged views in
+preparation/light_plan/future_crops). After a new GT run look at its pictures again and set LOOKED_AT_RUN.
   python agent_judge_gt/gt_self_check.py   -> agent_judge_gt/gt_self_check.json
 """
 import json
@@ -16,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RUN, CASE, ROOT = HERE.parent / "paid_runs/GT", HERE.parents[1], HERE.parents[5]
-LOOKED_AT_RUN = None
+LOOKED_AT_RUN = "2026-12-30"
 PASS = {
  "SR-02.C8": "小尖角在气泡右下边缘，朝着三明治那一侧。",
  "SR-03.C1": "放大图上写着“hover!”，全小写，带叹号，只有一行。",
@@ -26,7 +25,7 @@ PASS = {
  "SR-06.C5": "从上到下是上层面包、黄色奶酪、红色番茄、绿色生菜、下层面包。",
  "SR-06.C6": "奶酪、番茄、生菜只在上层面包下面露出边缘，看不到任何一层的大半个面。",
  "SR-07.C1": "两片面包都宽约 295 像素、厚约 30 像素，轮廓相同，只差约 5 度的转角。",
- "SR-07.C2": "两片面包朝上的一面都是方形斜看成的菱形，四条边长度相近。",
+ "SR-07.C2": "两片面包朝上的一面都是一个圆角方形斜看的样子，不是圆形、三角形或长条形。",
  "SR-07.C3": "几个角都是圆角。",
  "SR-07.C6": "朝上的一面外缘有完整一圈更深的面包边，两片都有。",
  "SR-07.C7": "面包边在 4 倍放大图上只有几到十几像素宽，朝上的一面几乎都是面包心。",
@@ -77,9 +76,12 @@ def main():
     open_ids = {r["evidence_id"] for r in rows if r["verdict"] == "UNRESOLVED"}
     assert open_ids == set(PASS), open_ids ^ set(PASS)
     assert not budget["attempts"]
-    # The text prepared for the Judge: rule text word for word, plus the notes of build_light_plan.ARTIFACT_NOTES.
+    # The text prepared for the Judge must be the rule text word for word; only the conditions that carry a note of
+    # build_light_plan.ARTIFACT_NOTES may differ from it.
     sent = subprocess.run([sys.executable, str(ROOT / "scripts/case_tools/evaluation_common/judge_notes.py"), str(RUN), str(CASE / "rules_drafts/manual_v1/eval_rules.json")],
                           cwd=ROOT, capture_output=True, text=True, check=False)
+    text = json.loads(sent.stdout)
+    assert set(text["differ_from_rules"]) <= {"SR-07.C3", "SR-07.C13", "SR-04.C3"}, text
     verdicts = [{"evidence_id": r["evidence_id"], "verdict": "PASS" if r["evidence_id"] in PASS else r["verdict"],
                  "decided_by": "claude_agent" if r["evidence_id"] in PASS else "program", "reason": PASS.get(r["evidence_id"], r["reason"])} for r in rows]
     out = {"case_id": "case-267", "subject": "GT", "date": LOOKED_AT_RUN, "user_words": "冻结，做到 GT 自检停",
@@ -87,7 +89,7 @@ def main():
            "counts": {f"{who} {verdict}": n for (who, verdict), n in Counter((v["decided_by"], v["verdict"]) for v in verdicts).items()},
            "verdicts": verdicts}
     (HERE / "gt_self_check.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(out["counts"], out["gates"]); print(sent.stdout[-3000:], sent.stderr[-500:])
+    print(out["counts"], out["gates"]); print(text)
 
 
 if __name__ == "__main__":
