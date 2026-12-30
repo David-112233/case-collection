@@ -17,7 +17,7 @@
 | `rules_drafts/manual_v1/` | 第二步：`eval_rules.json`、`review.md`（审核稿）和生成脚本，用户 2026-12-28 通过；`final_sources.py` 是每条规则在 input.json 里的来源 |
 | `input.json`、`input_condense.md` | 第三步：精简后的需求和删句对照，用户 2026-12-28 通过 |
 | `rules_drafts/manual_v1/consistency_review.md` | 第四步：三方一致性检查的问题清单和修改结果，用户 2026-12-28 确认（“都按清单改”） |
-| `evaluations/R02_20261117_static-v3/cases/case-268-T3/` | 评测准备（截图计划、程序检查、发布包），GT 运行还没做；进度见其中 `evaluation/EVALUATION_NOTES.md` |
+| `evaluations/R02_20261117_static-v3/cases/case-268-T3/` | 评测准备和 GT 自检（104 条全过；门禁 G4 因 GT 有两层 `<body>` 没过，待用户定）；进度见其中 `evaluation/EVALUATION_NOTES.md` |
 | `review_20261227/` | GT 与来源的差异、自检脚本和记录 |
 | `metadata.json` | 来源、哈希、采集记录 |
 | `classification.json` | 档位与入库依据 |
