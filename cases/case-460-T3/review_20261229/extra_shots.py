@@ -31,7 +31,8 @@ def run(browser, result):
     for name, url in (("source", source_page()), ("gt", gt)):
         page = browser.new_page(viewport={"width": 1280, "height": 900})
         page.goto(url, wait_until="networkidle")
-        page.locator("wall4 label").first.click(force=True)
+        # the camera of the source keeps moving, so its switch is not always where a click can reach it
+        page.evaluate("document.getElementById('lightswitch').click()")
         page.mouse.move(1, 1)
         page.wait_for_timeout(2500)
         page.screenshot(path=str(OUT / f"extra_{name}_off.png"))
