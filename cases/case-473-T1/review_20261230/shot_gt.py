@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 SOURCE = HERE.parent / "source.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (500, 800), (375, 667)]
+VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (640, 900), (600, 900), (500, 800), (375, 667)]
 FROZEN_AT_MS = 2000
 TIMEOUT = 240000
 
