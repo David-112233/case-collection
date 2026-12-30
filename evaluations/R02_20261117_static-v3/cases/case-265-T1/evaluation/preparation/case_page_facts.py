@@ -83,7 +83,25 @@ def main(request_path, response_path):
             shots = {name: pixels(page.screenshot()) for name, page in pages.items()}
             if request.get("keep"):           # tests only: the pictures behind an unexpected result
                 [Image.fromarray(shot).save(Path(request["keep"]) / (name + ".png")) for name, shot in shots.items()]
+            # The 3x picture is used only when its papercut has the size it has at 1x; a renderer that has not finished gives another one.
+            plain = opened(request["viewports"]["wide"], 1)
+            plain.wait_for_timeout(1000)
+            small = papercut_picture.paper(pixels(plain.screenshot()).astype(int))
+            plain.close()
+            for retry in range(3):
+                large = papercut_picture.paper(shots["wide"].astype(int))
+                boxes = [q["box"] if q else None for q in (small, large)]
+                agree = boxes[0] == boxes[1] if None in boxes else max(abs(s * SCALES["wide"] - b) for s, b in zip(*boxes)) <= 9
+                if agree:
+                    break
+                facts.setdefault("wide_disagrees_with_1x", []).append(boxes)
+                again = opened(request["viewports"]["wide"], SCALES["wide"])
+                again.wait_for_timeout(2000)
+                shots["wide"] = pixels(again.screenshot())
+                again.close()
             read = {name: papercut_picture.read(shot, name == "wide", name in ("narrow", "short")) for name, shot in shots.items()}
+            if not agree:
+                read["wide"] = {**read["wide"], "paper": None}
             for name, page in pages.items():
                 vp = page.viewport_size
                 entry = facts["viewports"][name] = {"viewport": vp, "scale": SCALES[name], "picture": read[name]}
