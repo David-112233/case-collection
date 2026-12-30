@@ -112,10 +112,12 @@ def masks_of(a, s=1):
     empty = np.zeros(a.shape[:2], bool)
     found = bodies(grow(m["food"], 1), 150 * s * s)
     if found:
-        main = found[0][1]; x0, _, x1, _ = box_of(main)
+        most, main = found[0]; x0, _, x1, _ = box_of(main)
         whole = main.copy()
         for n, body in found[1:]:
             u0, _, u1, _ = box_of(body)
+            if n < .015 * most or u1 - u0 < .25 * (x1 - x0):          # coloured writing or a small mark, not a layer
+                continue
             if min(x1, u1) - max(x0, u0) >= .5 * (u1 - u0):
                 whole |= body
         m["sandwich"] = whole & m["food"]
@@ -177,7 +179,8 @@ def bubble_facts(a, m, s):
     rim = mask & ~shrink(mask, 3 * s)
     writing = np.zeros_like(mask)
     for _, stroke in bodies(inner & (off > 24), 2 * s * s):
-        if not (stroke & grow(rim, 1)).any():            # an outline or a drop shadow reaches the rim, writing does not
+        # An outline or a drop shadow lies along the rim; large letters may touch the rim but lie mostly inside.
+        if not (stroke & grow(rim, 1)).any() or (oval[stroke] < .85).mean() >= .5:
             writing |= stroke
     writing &= oval < .9
     facts = {"box": box_of(m["bubble"], s), "body": [round(w / s, 1), round(h / s, 1)],
@@ -299,11 +302,14 @@ def holes(a, m, s):
 
 def shadow_facts(a, m, s, bottom):
     """How far the grey reaches beyond the lower slice on each side, and how it fades below the slice."""
-    b = box_of(bottom); seen = m["shadow"]
+    b = box_of(bottom); seen = m["shadow"].copy()
+    if b:
+        seen[:int(b[1] + .45 * (b[3] - b[1]))] = False          # higher up it may be the shadow of the upper slice
     if not b or seen.sum() < 100 * s * s:
         return {"px": int(seen.sum())}
     q = box_of(seen); W = b[2] - b[0]
     facts = {"px": round(float(seen.sum()) / s / s), "right": round((q[2] - b[2]) / W, 3), "left": round((b[0] - q[0]) / W, 3), "below": round((q[3] - b[3]) / W, 3)}
+    facts["cut_by_the_page"] = bool(q[2] >= a.shape[1] - 1 or q[0] <= 1 or b[2] >= a.shape[1] - 12 * s or b[0] <= 12 * s)
     dark = np.percentile(a[seen].mean(1), 1)
     facts.update(darkest=round(float(dark), 1), colour_sat=int(np.percentile(hsv(a[seen])[1], 98)))
     touching, fades = [], []
@@ -364,13 +370,25 @@ def sandwich_point(facts, m, share=.5):
 
 
 # ---- tomato, lettuce, cheese ------------------------------------------------------------------------------------
+def covered(layer, food, s):
+    """How much of the layer's upper outline lies right under other food: [left end, right end, whole width]."""
+    b = box_of(layer); W = b[2] - b[0]; under = []
+    for x in range(int(b[0]), int(b[2])):
+        ys = np.flatnonzero(layer[:, x])
+        if len(ys):
+            above = food[max(0, ys[0] - 4 * s):ys[0], x] & ~layer[max(0, ys[0] - 4 * s):ys[0], x]
+            under.append((x, bool(above[:2 * s + 1].any())))
+    part = lambda lo, hi: round(float(np.mean([u for x, u in under if lo <= (x - b[0]) / W <= hi] or [1])), 3)
+    return [part(0, .06), part(.94, 1), part(0, 1)]
+
+
 def tomato_facts(a, m, s):
     """Tilt, ring colour, colour of the middle and of the band between, from the red body of a spread sandwich."""
     found = bodies(grow(m["red"], 1), 800 * s * s)
     if not found:
         return None
     red = found[0][1] & m["red"]; b = box_of(red); W = b[2] - b[0]
-    facts = {"tilt": tilt(red), "width": round(W / s, 1)}
+    facts = {"tilt": tilt(red), "width": round(W / s, 1), "covered": covered(red, m["sandwich"], s)}
 
     def patch(x, y):
         x, y = int(x), int(y); q = np.s_[y - s:y + s + 1, x - s:x + s + 1]
@@ -406,7 +424,7 @@ def lettuce_facts(a, m, s):
         return None
     green = found[0][1] & m["green"]; b = box_of(green); W = b[2] - b[0]
     end = lambda x0, x1: np.nonzero(green[:, int(x0):int(x1)])[0].mean()
-    return {"colour": colour(a, green), "tilt": tilt(green), "rise": round(float(end(b[0], b[0] + .06 * W) - end(b[2] - .06 * W, b[2])) / W, 3)}
+    return {"colour": colour(a, green), "tilt": tilt(green), "covered": covered(green, m["sandwich"], s), "rise": round(float(end(b[0], b[0] + .06 * W) - end(b[2] - .06 * W, b[2])) / W, 3)}
 
 
 def cheese_tones(a, m):

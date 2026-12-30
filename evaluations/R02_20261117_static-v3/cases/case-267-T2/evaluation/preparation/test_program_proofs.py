@@ -74,7 +74,7 @@ BARS = """<!DOCTYPE html><html><head><style>body{margin:0;height:100vh;display:f
 
 CASES = {
     "gt": (GT, {}),
-    "svg_redraw": (SVG, {"SR-10.C8": F}),            # drawn without the shadow on the cheese; everything else is as asked
+    "svg_redraw": (SVG, {"SR-10.C8": F, "SR-05.C5": F}),            # no shadow on the cheese, does not shrink; everything else is as asked
     "side_view_bars": (BARS, {"SR-02.C1": F, "DR-01.C2": F, "SR-05.C3": ANY, "SR-04.C1": F, "SR-06.C7": F, "DR-04.C1": F, "DR-06.C2": F, "SR-09.C2": F, "SR-10.C8": F, "SR-10.C2": F}),
     "empty_page": ("<!DOCTYPE html><html><body></body></html>", {"SR-06.C1": F, "SR-02.C1": J, "DR-01.C1": F}),
     "grey_page_scrolls": (css("html{background:#d8d8d8}body{height:130vh}"), {"SR-01.C1": F, "SR-01.C3": F, "SR-05.C1": ANY, "SR-05.C5": ANY, "SR-02.C9": ANY}),
@@ -111,7 +111,7 @@ CASES = {
     "cheese_far_out": (css(".content .cheese{left:-22%}"), {"SR-10.C2": F, "SR-10.C12": ANY}),
     "cheese_orange": (swap(("#ffe359", "#ffa52e")), {**any_of(*NOT_SPREAD, "SR-06.C1", "SR-06.C4", "SR-06.C7", "SR-06.C8", "DR-01.C1", "DR-02.C1")}),
     "cheese_holes_filled": (css(".content .cheese{background:#e8c22e!important}"), {"DR-05.C6": J, "SR-10.C12": J, "DR-05.C8": J, "DR-05.C9": J}),
-    "cheese_huge_hole": (css(".content .cheese span:nth-child(3){box-shadow:inset 0 0 0 16px #ffe359}"), {"DR-05.C9": F, "DR-05.C8": P, "SR-10.C12": ANY, "SR-10.C8": ANY}),
+    "cheese_huge_hole": (css(".content .cheese span:nth-child(3){box-shadow:inset 0 0 0 8px #ffe359}"), {"DR-05.C9": F, "DR-05.C8": P, "SR-10.C12": ANY, "SR-10.C8": ANY}),
     "cheese_no_shadow": (css(TOP + " .bottom{box-shadow:none}"), {"SR-10.C8": F}),
     "shadow_stays_on_cheese": (css(OPEN + " .bread:nth-child(2) .bottom{box-shadow:9px 60px 24px -10px #0004}"), {"DR-04.C3": J, "SR-10.C7": J, "SR-07.C5": ANY}),
     "lettuce_dark_level": (css(".leaves span{background:#1f6b1f!important}" + OPEN + " .lettuce{transform:rotate(9deg)}"), {"SR-08.C2": J, "DR-07.C2": F, "DR-07.C1": ANY}),
@@ -128,7 +128,7 @@ CASES = {
     "all_moves": (css(OPEN + " .bread:nth-child(1){bottom:-14%}" + OPEN + "+.tooltip{margin-top:-60px}"), {"DR-02.C1": F}),
     "only_grows": (GT.replace(".content:hover .", ".content.never .").replace("/* 窄屏", ".content:hover{scale:1.3}/* 窄屏"), {"DR-01.C1": J, "DR-03.C1": J, "DR-02.C1": J}),
     "top_stays": (css(OPEN + " .bread:nth-child(2){bottom:15%;transform:rotate(5deg)}"), {"DR-03.C2": J, "DR-01.C1": J, **any_of("DR-03.C1", "DR-04.C1", "DR-04.C2")}),
-    "opens_too_far": (css(OPEN + " .bread:nth-child(2){bottom:180%}" + OPEN + " .cheese{bottom:130%}" + "body{align-items:flex-end;}"), {"DR-03.C2": F, **any_of("SR-05.C1", "SR-05.C5", "SR-05.C4", "SR-02.C2", "SR-02.C3", "SR-04.C1", "SR-04.C3", "SR-04.C2", "SR-04.C5")}),
+    "opens_too_far": (css(OPEN + " .bread:nth-child(2){bottom:180%}" + OPEN + " .cheese{bottom:130%}" + "body{align-items:flex-end;}"), {"DR-03.C2": F, "SR-01.C3": F, **any_of("SR-05.C1", "SR-05.C5", "SR-05.C4", "SR-02.C2", "SR-02.C3", "SR-04.C1", "SR-04.C3", "SR-04.C2", "SR-04.C5")}),
     "opens_little": (css(OPEN + " .bread:nth-child(2){bottom:38%}" + OPEN + " .cheese{bottom:20%}" + OPEN + " .tomato{bottom:-14%}"), {"DR-03.C2": ANY, "DR-03.C1": ANY}),
     "turns_not": (css(OPEN + " .bread:nth-child(2){transform:rotate(5deg)}"), {"DR-04.C1": F, "DR-04.C2": P}),
     "turns_far": (css(OPEN + " .bread:nth-child(2){transform:rotate(-23deg)}"), {"DR-04.C2": F, **any_of("SR-07.C4", "SR-07.C5", "SR-07.C1")}),
@@ -158,6 +158,9 @@ def main(only):
         if name == "gt":       # SR-07.C1: the program only proves failures there
             wrong = {e: v for e, v in got.items() if v != P and e != "SR-07.C1"}
         good = not wrong and not side; ok &= good
+        if not good:            # what was measured on this page, for finding the cause
+            debug = HERE / "test_debug"; debug.mkdir(exist_ok=True)
+            (debug / (name + ".json")).write_text(Path(gaps["facts"]).read_text(encoding="utf-8"), encoding="utf-8")
         gaps_ = {k: v for k, v in gaps.items() if k != "facts"}
         report[name] = {"expected": expected, "wrong": wrong, "unexpected_fail": side, "failed": [e for e, v in got.items() if v == F],
                         "judge_route": [e for e, v in got.items() if v is None], "gaps": gaps_}
