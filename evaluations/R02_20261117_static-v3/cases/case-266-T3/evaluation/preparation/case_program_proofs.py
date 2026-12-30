@@ -16,7 +16,7 @@ from __future__ import annotations
 import copy
 import re
 
-VERSION = "case266-program-proofs/1.0"
+VERSION = "case266-program-proofs/1.1"
 CASE_ID = "case-266"
 VIEWPORTS = {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080}, "narrow": {"width": 375, "height": 667}}
 NAMES = ["Patty", "Onion", "Ketchup", "Lettuce", "Cheese", "Mustard", "Tomato", "Pickles"]
@@ -236,7 +236,8 @@ def switch_rows(eid, s):
         return ("PASS", "about two thirds of the track's height", d) if 0.53 <= min(q) and max(q) <= 0.82 else ("FAIL", "under half, or as high as the track", d) if max(q) < 0.46 or min(q) >= 0.95 else None
     if eid == "SR-04.C7":
         off = max(abs((x["box"][1] + x["box"][3] - y["box"][1] - y["box"][3]) / 2) / h for x, y, (_, h) in zip(k, t, size)); d["offset"] = round(off, 3)
-        return ("PASS", "vertically centred", d) if off <= 0.07 else ("FAIL", "clearly too high or too low", d) if off >= 0.2 else None
+        room = max((1 - w_h(x["box"])[1] / h) / 2 for x, (_, h) in zip(k, size)); d["free_space_above_and_below"] = round(room, 3)
+        return ("PASS", "vertically centred", d) if off <= 0.07 else ("FAIL", "clearly too high or too low", d) if off >= 0.13 and off >= 0.7 * room else None
     if eid == "SR-04.C8":
         rim = [min(x["box"][0] - y["box"][0], y["box"][2] - x["box"][2]) for x, y in zip(k, t)]; d["rim"] = rim
         return ("PASS", "a rim stays beside the knob", d) if min(rim) >= 2 else None
@@ -271,14 +272,16 @@ def card_rows(eid, views):
     W, H = w["size"]; card, burger = w.get("card"), w.get("burger")
     if eid == "SR-06.C6" or eid == "SR-06.C7":
         n = s["narrow"]; lst = n["list_box"]
-        if not lst or not n.get("card") or not tracks(n):
+        if eid == "SR-06.C7" and not n.get("card") and n.get("cut_card") and lst and card and n["cut_card"][0] >= lst[2] - 2:
+            return "FAIL", "the card runs out of the page at 375x667", {"list": lst, "cut_card": n["cut_card"]}
+        if not lst or not n.get("card") or not texts(n):
             return None
         c = n["card"]; d = {"list": lst, "card": c}
         if eid == "SR-06.C6":
             if c[0] >= lst[2] - 2 and min(c[3], lst[3]) > max(c[1], lst[1]):
                 return "PASS", "side by side at 375x667", d
             return ("FAIL", "stacked at 375x667", d) if c[1] >= lst[3] - 2 or c[3] <= lst[1] + 2 else None
-        if not card or not tracks(w) or not texts(n) or not texts(w):
+        if not card or not tracks(w) or not tracks(n) or not texts(w):
             return None
         q = [w_h(c)[0] / w_h(card)[0], w_h(c)[1] / w_h(card)[1]]
         q += [w_h(tracks(n)[0]["box"])[i] / w_h(tracks(w)[0]["box"])[i] for i in (0, 1)] + [w_h(texts(n)[2]["box"])[0] / w_h(texts(w)[2]["box"])[0]]
@@ -340,7 +343,7 @@ def card_rows(eid, views):
 
 # ---- clicks --------------------------------------------------------------------------------------------------------
 def click_rows(eid, c):
-    d = {n: {k: v[k] for k in ("point", "name_point", "changed", "changed_right", "second_changed", "restored_diff", "name_changed", "name_vs_switch")} for n, v in c.items()}
+    d = {n: {k: v[k] for k in ("point", "name_point", "changed", "changed_beside", "second_changed", "restored_diff", "name_changed", "name_vs_switch")} for n, v in c.items()}
     sure = {n: v for n, v in c.items() if v["point"] == "track"}
     side = lambda v, when, n: ((v[when]["rows"].get(n) or {}) or {}).get("on")
     if eid == "DR-01.C1":
@@ -378,7 +381,7 @@ def click_rows(eid, c):
         return verdict(not moved, "the other seven switches stay as they are", "a click also moves another switch", {"moved": moved})
     if eid in FAIL_ONLY:
         members = TWO_LAYERS if eid == "DR-03.C1" else [n for n in NAMES if n not in TWO_LAYERS]
-        dead = [n for n in members if n in sure and c[n]["changed_right"] <= STILL_PX]
+        dead = [n for n in members if n in sure and c[n]["changed_beside"] <= STILL_PX]
         return ("FAIL", "clicking changes nothing in the burger", {"without_effect": dead}) if dead else None
     return None
 
@@ -389,7 +392,7 @@ def immediate(parts, d):
     for name, f in parts:
         if f is None:
             return None
-        d[name] = {"changed": f["changed"], "running_animations": f["running"], "frames_ms_start_final": f["frames"]}
+        d[name] = {"changed": f["changed"], "running_animations": f["running"], "frames_ms_start_final": f["frames"]}      # one switch, one part of the page
         if f["changed"] < 30:
             result.append(True)          # no change at all: charged where the change is judged, not here
             continue
@@ -459,12 +462,16 @@ def decide_row(eid, facts):
             return verdict(True if worst <= STILL_PX else False if worst >= MOVED_PX else None, "pointing changes nothing", "pointing changes the picture", d)
         if eid == "DR-01.C4":
             d = {}
-            return None if moving else verdict(immediate(sorted(dyn["timing"].items()), d), "every early picture already equals the final one", "pictures in between: it changes gradually", d)
+            if moving or not all(dyn["timing"].values()):
+                return None
+            parts = [(n + " " + p, dict(v, running=t["running"])) for n, t in sorted(dyn["timing"].items()) for p, v in t["parts"].items()]
+            return verdict(immediate(parts, d), "every early picture already equals the final one", "pictures in between: it changes gradually", d)
         if eid == "DR-01.C5":
             k = dyn["keep"]
-            if moving or k["changed"] < MOVED_PX:
+            if moving or any(v["at_once"] < MOVED_PX for v in k.values()):
                 return None
-            return verdict(True if k["drift"] <= STILL_PX else False if k["changed_later"] <= STILL_PX else None, "the clicked state stays", "it goes back by itself", k)
+            stays = all(v["changed"] >= MOVED_PX and v["drift"] <= STILL_PX for v in k.values())
+            return verdict(True if stays else False if any(v["changed_later"] <= STILL_PX for v in k.values()) else None, "the clicked state stays", "it goes back by itself", k)
         if eid == "DR-02.C1" or eid.startswith("DR-08."):
             aligned = card_rows("SR-06.C3", views)
             return state_rows(eid, dyn["states"], bool(aligned and aligned[0] == "PASS"))

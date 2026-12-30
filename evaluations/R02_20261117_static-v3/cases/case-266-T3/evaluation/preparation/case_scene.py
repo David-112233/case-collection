@@ -14,7 +14,7 @@ import io
 import numpy as np
 from PIL import Image
 
-VERSION = "case266-scene/1.0"
+VERSION = "case266-scene/1.1"
 CONTENT, CHANGE = 22, 12          # channel difference from the background / between two screenshots
 
 
@@ -104,6 +104,10 @@ def find_track(a, content, text, taken):
         if area >= 0.06 * bw * bh:
             tone, _ = commonest(region[lab2 == k2])
             centre = (u1 + u2) / 2 + left
+            # `inner` leaves out the outermost line of the track: a knob that reaches it is measured to the track's edge
+            mid, edge = (u1 + u2) // 2, lambda y: far(region[y, mid], tone) < far(region[y, mid], colour)
+            v1 = box[1] - top if v1 <= box[1] - top + 1 and edge(box[1] - top) else v1
+            v2 = box[3] - top if v2 >= box[3] - top - 1 and edge(box[3] - top - 1) else v2
             knob = {"box": [u1 + left, v1 + top, u2 + left, v2 + top], "colour": tone, "fill": round(area / ((u2 - u1) * (v2 - v1)), 3)}
             shift = (centre - (box[0] + box[2]) / 2) / bw
             track["knob"] = knob
@@ -129,8 +133,8 @@ def scene(a, texts, names):
     if rows:
         boxes = [r["text"]["box"] for r in rows.values()] + [r["track"]["box"] for r in rows.values() if r["track"]]
         facts["list_box"] = [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
-        x = facts["list_box"][2]
-        facts["right_part"] = [min(W - 40, x + 8), 0, W, H]
+        x0, x = facts["list_box"][0], facts["list_box"][2]          # the wider side beside the list
+        facts["right_part"] = [min(W - 40, x + 8), 0, W, H] if W - x >= x0 else [0, 0, x0 - 8, H]
     else:
         facts["list_box"], facts["right_part"] = None, [W // 4, 0, W, H]
     best = None
@@ -147,8 +151,10 @@ def scene(a, texts, names):
             outline = lab[y1:y2, x1:x2] == k
             # closed: seen from each side, almost every line meets the outline near that side
             rim = max(6, int(0.06 * min(w, h)))
-            closed = min(outline[:rim].any(0).mean(), outline[-rim:].any(0).mean(), outline[:, :rim].any(1).mean(), outline[:, -rim:].any(1).mean())
-            if closed >= 0.8:
+            top, bottom, left, right = outline[:rim].any(0).mean(), outline[-rim:].any(0).mean(), outline[:, :rim].any(1).mean(), outline[:, -rim:].any(1).mean()
+            if x2 >= W and min(top, bottom, left) >= 0.8 > right:
+                facts["cut_card"] = [x1, y1, x2, y2]        # runs out of the picture on the right; not used as the card
+            if min(top, bottom, left, right) >= 0.8:
                 best = (w * h, k, [x1, y1, x2, y2])
         if best:
             break

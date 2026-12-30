@@ -70,7 +70,7 @@ def name_point(facts, name):
 
 def burger_point(facts):
     box = facts.get("burger") or facts.get("card") or facts["right_part"]
-    return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], "burger" if facts.get("burger") else "right_part"
+    return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], "burger" if facts.get("burger") else "beside_list"
 
 
 def press(page, name, on="switch", wait=500, leave=True):

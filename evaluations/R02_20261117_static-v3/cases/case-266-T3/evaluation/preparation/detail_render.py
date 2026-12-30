@@ -58,7 +58,7 @@ def main(request_path, response_path):
             else:
                 box, source = facts.get("card"), "card_outline"
                 if not box and facts["list_box"]:
-                    box, source = content_box(a, facts, facts["right_part"]), "right_of_list"
+                    box, source = content_box(a, facts, facts["right_part"]), "beside_list"
             if not box or box[2] - box[0] < 20 or box[3] - box[1] < 20:
                 box, source = content_box(a, facts, [0, 0, vp["width"], vp["height"]]), "whole_content"
             if not box:

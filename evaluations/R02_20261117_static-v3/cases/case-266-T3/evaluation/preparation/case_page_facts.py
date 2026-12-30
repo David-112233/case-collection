@@ -7,7 +7,7 @@ style, real pointer, wheel and key input, plus the list of running animations ri
 - Four independent parts run side by side, each in its own browser.
 - Each viewport of the rules: case_scene.scene() of the default view, and how far wheel, End and arrow keys move it.
 - At 1280x900: for every switch, on a fresh page, one click on the switch, then a second click; for every name one
-  click; the first 1.5 s after clicking Patty and Onion; 2.5 s after a click; everything on; everything off; 2 s of
+  click; the first 1.5 s after clicking Patty and Onion; a click left alone for 3 s; everything on; everything off; 2 s of
   stillness by default and with everything on; the pointer resting on a switch, a name and the burger.
 Written 2026-12-28 before any case-266 model output existed; GT was used only to check the probe.
 """
@@ -17,7 +17,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-VERSION = "case266-page-facts/1.0"
+VERSION = "case266-page-facts/1.1"
 RUNNING = """()=>document.getAnimations().filter(a=>a.playState==='running'||a.pending).map(a=>{
   const t=a.effect&&a.effect.getComputedTiming?a.effect.getComputedTiming():{};
   return {duration:Number(t.duration)||0,infinite:t.iterations===Infinity};})"""
@@ -69,9 +69,14 @@ def main(request_path, response_path):
         def brief(scene):
             return {"rows": {n: r["track"] for n, r in scene["rows"].items()}, "card": scene.get("card"), "burger": scene.get("burger")}
 
-        def in_part(a, b, box):
+        def split(a, b, box):
+            """Changed pixels [in the list, everywhere else]."""
+            mask = cs.changed(a, b)
+            if not box:
+                return [0, int(mask.sum())]
             x1, y1, x2, y2 = (int(v) for v in box)
-            return cs.changed_px(a[y1:y2, x1:x2], b[y1:y2, x1:x2])
+            inside = int(mask[max(0, y1 - 4):y2 + 5, max(0, x1 - 4):x2 + 5].sum())
+            return [inside, int(mask.sum()) - inside]
 
         def clicks(page, names):
             out = {}
@@ -84,13 +89,13 @@ def main(request_path, response_path):
                 reload(page); d = act.shot(page)
                 name_source = act.press(page, name, "name", wait=500); e = act.shot(page)
                 out[name] = {"before": brief(before), "after": brief(after), "point": source, "changed": cs.changed_px(a, b),
-                             "changed_right": in_part(a, b, before["right_part"]), "second_changed": cs.changed_px(b, c), "restored_diff": cs.changed_px(a, c),
+                             "changed_beside": split(a, b, before["list_box"])[1], "second_changed": cs.changed_px(b, c), "restored_diff": cs.changed_px(a, c),
                              "reload_diff": cs.changed_px(a, d), "name_point": name_source, "name_changed": cs.changed_px(d, e), "name_vs_switch": cs.changed_px(b, e)}
             return out
 
         def follow(page, name):
             """Screenshots taken as fast as possible after a click, compared with the start and the final picture."""
-            point, _ = act.switch_point(act.look(page), name)
+            facts_ = act.look(page); point, _ = act.switch_point(facts_, name)
             if not point:
                 return None
             page.mouse.move(*point); page.wait_for_timeout(500); start = act.shot(page)
@@ -101,9 +106,11 @@ def main(request_path, response_path):
                 if now > 1500:
                     break
                 page.wait_for_timeout(20 if now < 500 else 200)
-            final = taken[-1][1]
-            return {"changed": cs.changed_px(start, final), "running": running,
-                    "frames": [[t, cs.changed_px(im, start), cs.changed_px(im, final)] for t, im in taken]}
+            final, box = taken[-1][1], facts_["list_box"]
+            # the list and the rest separately: a sliding knob is tiny beside the change of the burger
+            whole, first, last = split(start, final, box), [split(im, start, box) for _, im in taken], [split(im, final, box) for _, im in taken]
+            return {"running": running, "parts": {part: {"changed": whole[i], "frames": [[t, first[j][i], last[j][i]] for j, (t, _) in enumerate(taken)]}
+                                                  for i, part in enumerate(("list", "beside"))}}
 
         def timing(page):
             out = {"Patty": follow(page, "Patty")}
@@ -112,9 +119,16 @@ def main(request_path, response_path):
             return out
 
         def keep(page):
-            a = act.shot(page); act.press(page, "Patty", wait=300); act.press(page, "Onion", wait=300); b = act.shot(page)
-            page.wait_for_timeout(2500); c = act.shot(page)
-            return {"changed": cs.changed_px(a, b), "changed_later": cs.changed_px(a, c), "drift": cs.changed_px(b, c)}
+            """Straight after the click, 0.8 s after the pointer left, and 2.5 s after that."""
+            out = {}
+            for i, name in enumerate(("Patty", "Onion")):
+                if i:
+                    reload(page)
+                a = act.shot(page); act.press(page, name, wait=0, leave=False); b = act.shot(page)
+                act.outside(page); page.wait_for_timeout(800); c = act.shot(page)
+                page.wait_for_timeout(2500); d = act.shot(page)
+                out[name] = {"at_once": cs.changed_px(a, b), "changed": cs.changed_px(a, c), "changed_later": cs.changed_px(a, d), "drift": cs.changed_px(c, d)}
+            return out
 
         def states(page):
             out = {"default": brief(act.look(page))}
