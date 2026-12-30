@@ -75,7 +75,7 @@ def read_brand(a, s):
         # An "E" has a full-height stem on the left and open space between its bars on the right.
         rows = glyph[:, int(ew * .55):int(ew * .85)].mean(1) > .5
         bars = _runs(rows)
-        looks_e = eh > 10 * s and .35 < ew / eh < 1.0 and glyph[:, :max(1, int(ew * .12))].mean() > .9 and len(bars) == 3
+        looks_e = eh > 10 * s and .35 < ew / eh < 1.0 and glyph[:, :max(1, int(ew * .12))].mean(0).max() > .9 and len(bars) == 3
         if looks_e:
             stems = []
             for i in range(2):
@@ -296,7 +296,8 @@ def read_papers(a, s, brand):
             lo = (radius[k - 1, i] if k else 0)
             if k and not seen[k - 1, i]:
                 continue
-            hi = radius[k, i] if k < count and seen[k, i] else (reach[i] if k == count or np.isnan(radius[k, i]) else None)
+            # an outer edge that is not seen on this ray (under text, too faint) says nothing about where the layer ends: leave the ray out
+            hi = radius[k, i] if k < count and seen[k, i] else (reach[i] if k == count or off[k, i] else None)
             if hi is None or hi - lo < 3 * d:
                 continue
             part = slice(int(lo + d), int(hi - d))

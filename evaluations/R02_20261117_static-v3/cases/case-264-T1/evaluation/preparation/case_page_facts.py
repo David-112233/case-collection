@@ -64,7 +64,10 @@ def main(request_path, response_path):
                 page.goto(url, wait_until="load", timeout=30000)
                 page.evaluate("async()=>{await document.fonts.ready;}")
                 page.wait_for_timeout(1000)
-                entry = {"viewport": vp, "scale": SCALES[name], "picture": paper_picture.read(pixels(page.screenshot()), SCALES[name])}
+                shot = page.screenshot()
+                if request.get("keep_pictures"):          # only the variant tests ask for it
+                    (Path(request["keep_pictures"]) / (name + ".png")).write_bytes(shot)
+                entry = {"viewport": vp, "scale": SCALES[name], "picture": paper_picture.read(pixels(shot), SCALES[name])}
                 entry["text"] = page.evaluate("()=>document.body?document.body.innerText+'\\n'+[...document.querySelectorAll('svg text')].map(t=>t.textContent).join('\\n'):''")
                 entry["gutter"] = page.evaluate("()=>[innerWidth-document.documentElement.clientWidth,innerHeight-document.documentElement.clientHeight]")
                 extent = [vp["width"], vp["height"]] if "scroll" in skip else visible_page.reach(page)
