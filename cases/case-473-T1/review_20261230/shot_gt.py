@@ -6,7 +6,6 @@
 --compare also opens source.html, pauses every animation at 2 s and writes gt/source pairs plus the size of the difference to compare.json.
 The source textures are gone (404), so its wall, floor and table are white there; those areas differ from the GT by design.
 Needs Playwright chromium and Pillow.
-Not run yet: the cloud session that wrote it could not start a browser.
 """
 import json
 import sys
