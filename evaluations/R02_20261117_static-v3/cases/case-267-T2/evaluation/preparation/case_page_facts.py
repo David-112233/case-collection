@@ -97,11 +97,12 @@ def main(request_path, response_path):
         a = shot(page); x, y = act.point(page); page.mouse.move(x, y); act.settle(page); b = shot(page)
         middle = []
         for i in range(18):
-            page.mouse.move(x + i % 2, y); page.wait_for_timeout(110); middle.append(pic.changed_px(b, shot(page)))
+            page.mouse.move(x + i % 2, y); page.wait_for_timeout(110); now = shot(page); middle.append(pic.changed_px(b, now))
+        closed_again = pic.changed_px(a, now)
         act.op_hover_top(page); tx, ty = act.USED[-1][1]; c = shot(page); top = [pic.changed_px(b, c)]
         for i in range(12):
             page.mouse.move(tx + i % 2, ty); page.wait_for_timeout(110); top.append(pic.changed_px(b, shot(page)))
-        return {"spread_px": pic.changed_px(a, b), "middle": middle, "top": top, "top_point": [tx, ty]}
+        return {"spread_px": pic.changed_px(a, b), "middle": middle, "last_against_closed": closed_again, "top": top, "top_point": [tx, ty]}
 
     def idle(page):
         out = {}

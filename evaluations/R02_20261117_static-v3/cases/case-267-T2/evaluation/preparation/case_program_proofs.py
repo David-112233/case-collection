@@ -451,6 +451,8 @@ def pointer_rows(eid, dyn):
             open_ = [v >= SPREAD_PX for v in dyn["hold"]["middle"]]
             if sum(p != q for p, q in zip(open_, open_[1:])) >= 2:
                 return "FAIL", "jumps between two pictures while the pointer stays in the middle", dyn["hold"]
+            if dyn["hold"]["spread_px"] >= SPREAD_PX and all(open_[-3:]) and dyn["hold"]["last_against_closed"] <= STILL_PX:
+                return "FAIL", "closes by itself while the pointer stays on it", dyn["hold"]
         if idle["closed"] > STILL_PX or min(r["on"][0], look["changed"]) < SPREAD_PX:
             return None                          # moving by itself, or never spreading: other conditions' facts
         if eid == "DR-01.C4":
