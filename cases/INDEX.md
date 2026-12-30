@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 214，frozen 19，reported 19
+阶段分布：gt_ready 218，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -226,7 +226,7 @@
 | [case-453-T3](case-453-T3/) | T3 | [Evirtual__lever](https://css3dlab.edgarasneverdauskas.com/models/lever/) | 墙面拉杆开关，粉色球头和指示灯 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 渲染核对：通过，与来源逐像素相同，待用户查看 |
 | [case-454-T3](case-454-T3/) | T3 | [Evirtual__padlock](https://css3dlab.edgarasneverdauskas.com/models/padlock/) | 三位密码挂锁，数字转轮和可打开的锁梁 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 渲染核对：通过，与来源逐像素相同，待用户查看 |
 | [case-455-T3](case-455-T3/) | T3 | [Evirtual__waterfall](https://css3dlab.edgarasneverdauskas.com/models/waterfall/) | 半透明立体瀑布图，按月切换数据 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 渲染核对：通过，与来源逐像素相同，待用户查看 |
-| [case-456-T2](case-456-T2/) | T2 | [Evirtual__stickynotes](https://css3dlab.edgarasneverdauskas.com/models/stickynotes/) | 斜看的软木板和六张便签，便签下沿翘起 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 渲染核对：有一处依赖字体的问题，其余通过，待用户查看 |
+| [case-456-T2](case-456-T2/) | T2 | [Evirtual__stickynotes](https://css3dlab.edgarasneverdauskas.com/models/stickynotes/) | 斜看的软木板和六张便签，便签下沿翘起 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 按用户“都按建议做”内嵌 Inter 字体，渲染核对通过，待用户查看 |
 | [case-457-T3](case-457-T3/) | T3 | [Evirtual__controller](https://css3dlab.edgarasneverdauskas.com/models/controller/) | 复古灰白手柄，十字键和四色按键 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-458-T1](case-458-T1/) | T1 | [ivorjetski__yLjeqgb](https://codepen.io/ivorjetski/pen/yLjeqgb) | 日落草原 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C317）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-459-T3](case-459-T3/) | T3 | [amit_sheen__GRByvQe](https://codepen.io/amit_sheen/pen/GRByvQe) | 三维棋盘盒 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C685）；GT 已做好，2026-12-30 按用户“两处都改”修了棋子点击和窄屏；2026-12-30 渲染核对：通过，待用户查看 |
@@ -238,6 +238,10 @@
 | [case-465-T1](case-465-T1/) | T1 | [cbdinu__wKpebb](https://codepen.io/cbdinu/pen/wKpebb) | 扁平厨房 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C674）；GT 已做好，2026-12-30 渲染核对：通过，窄屏和断口待定，待用户查看 |
 | [case-467-T1](case-467-T1/) | T1 | [raaghavmehta17__JjNGwXP](https://codepen.io/raaghavmehta17/pen/JjNGwXP) | 办公室房间 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回；GT 已按用户确认改成随窗口宽度等比缩放，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-466-T1](case-466-T1/) | T1 | [fox_hover__bLeGME](https://codepen.io/fox_hover/pen/bLeGME) | 红色面包店 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回；GT 已做好，窄屏已改成等比缩小并渲染核对，待用户查看 |
+| [case-464-T1](case-464-T1/) | T1 | [walickialbert__eYBqbPa](https://codepen.io/walickialbert/pen/eYBqbPa) | 遮阳棚咖啡店 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C440）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
+| [case-465-T1](case-465-T1/) | T1 | [cbdinu__wKpebb](https://codepen.io/cbdinu/pen/wKpebb) | 扁平厨房 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C674）；GT 已做好，2026-12-30 按用户“都按建议做”改了窄屏、抽油烟机描边、锅的间距，改后截图核对通过，待用户查看 |
+| [case-466-T1](case-466-T1/) | T1 | [fox_hover__bLeGME](https://codepen.io/fox_hover/pen/bLeGME) | 红色面包店 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
+| [case-467-T1](case-467-T1/) | T1 | [raaghavmehta17__JjNGwXP](https://codepen.io/raaghavmehta17/pen/JjNGwXP) | 办公室房间 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，2026-12-30 渲染核对：通过，宽屏断口和窄屏待定，待用户查看 |
 | [case-468-T1](case-468-T1/) | T1 | [baumannzone__OJWddaa](https://codepen.io/baumannzone/pen/OJWddaa) | 吃豆人街机 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C464）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
 | [case-469-T1](case-469-T1/) | T1 | [rjmr__gQqaYr](https://codepen.io/rjmr/pen/gQqaYr) | 寿司店回转台 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C698）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
 | [case-470-T1](case-470-T1/) | T1 | [sowmyaseshadri__KBeEZd](https://codepen.io/sowmyaseshadri/pen/KBeEZd) | 带塔楼的房子 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C442）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
