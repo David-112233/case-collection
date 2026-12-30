@@ -241,7 +241,7 @@
 | [case-468-T1](case-468-T1/) | T1 | [baumannzone__OJWddaa](https://codepen.io/baumannzone/pen/OJWddaa) | 吃豆人街机 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C464）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
 | [case-469-T1](case-469-T1/) | T1 | [rjmr__gQqaYr](https://codepen.io/rjmr/pen/gQqaYr) | 寿司店回转台 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C698）；GT 已做好，2026-12-30 按用户“都按建议做”把窄屏改成等比缩小；2026-12-30 渲染核对：通过，待用户查看 |
 | [case-470-T1](case-470-T1/) | T1 | [sowmyaseshadri__KBeEZd](https://codepen.io/sowmyaseshadri/pen/KBeEZd) | 带塔楼的房子 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C442）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
-| [case-471-T1](case-471-T1/) | T1 | [wendee__ybpPar](https://codepen.io/wendee/pen/ybpPar) | 赖特风格彩色玻璃窗 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C411）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
+| [case-471-T1](case-471-T1/) | T1 | [wendee__ybpPar](https://codepen.io/wendee/pen/ybpPar) | 赖特风格彩色玻璃窗 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C411）；GT 已做好，2026-12-30 按用户“都按建议做”加了小窗口等比缩小；2026-12-30 渲染核对：通过，待用户查看 |
 | [case-472-T1](case-472-T1/) | T1 | [kunal7216__OJaNavY](https://codepen.io/kunal7216/pen/OJaNavY) | 霓虹三维客厅 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C455）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-473-T1](case-473-T1/) | T1 | [carlneubert__QWWopoK](https://codepen.io/carlneubert/pen/QWWopoK) | 房间里的老电视 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C658）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
 | [case-474-T3](case-474-T3/) | T3 | [Manoj-EU__MYeoZvb](https://codepen.io/Manoj-EU/pen/MYeoZvb) | 科幻汽车仪表 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C419）；GT 已做好，2026-12-30 渲染核对：通过，窄屏整页截图要注意，待用户查看 |
