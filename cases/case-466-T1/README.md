@@ -54,4 +54,4 @@
   - 烟囱帽和烟囱之间有一道约 6px 的白缝。
   - 标题里写着 “animated”，GT 已是静态。
   - 源码注释写明，画面参考了 Shutterstock 上的一张插画。
-- **自检：** 见 [review_20261229/static_check.md](review_20261229/static_check.md)。GT 还没有在浏览器里打开核对过。
+- **自检：** 见 [review_20261229/static_check.md](review_20261229/static_check.md)。2026-12-30 已渲染核对：通过，窄屏待定。

@@ -51,4 +51,4 @@
   1. Regional Rollout 的日期顺序是乱的：May 1, 2019 之后是 May 14, 2018，June 1, 2019 之后是 June 10, 2018，像是年份写错。
   2. 窗口正好 768px 宽时，单列时间线里奇数卡片的小三角在右边，没有指向左边的竖线；其他宽度没有这个问题。
   3. Public Engagement 第一条的文字 “…Technology-Based Solutions National Association…” 中间缺标点；第八条没有日期。
-- **自检：** 见 [review_20261230/static_check.md](review_20261230/static_check.md)。GT 还没有在浏览器里打开核对过。
+- **自检：** 见 [review_20261230/static_check.md](review_20261230/static_check.md)。2026-12-30 已渲染核对：通过。

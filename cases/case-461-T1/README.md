@@ -36,4 +36,4 @@
   - 十字键旁的四个浅色小三角是文字符号 ⯅（U+2BC5），没有指定能保证显示它的字体；电脑上没有这个字形时会变成方框或换样子。
   - SHARE、OPTIONS 两处文字约 8px 高，又被压扁，灰底白字，很难看清。
   - `.bevel` 样式、空的 `.body-bottom`、没有写 `content` 的 `.top-buttons::before` 都不产生画面。
-- **自检：** 见 [review_20261229/static_check.md](review_20261229/static_check.md)。
+- **自检：** 见 [review_20261229/static_check.md](review_20261229/static_check.md)。2026-12-30 已渲染核对：通过。

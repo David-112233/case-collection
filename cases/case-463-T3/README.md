@@ -43,4 +43,4 @@
   2. 光束也盖住了灯口黑边的下半部分，夜晚黑边比白天细。
   3. 台灯下面有一小块看不见的区域也能点，因为台灯其实是一个完整椭圆，下半部透明。
   4. 有两个没有样式的空元素（`plant-shadow`、`moon-crater`）和两条没用到的样式（`star-five`、`star-six`），不影响画面。
-- **自检：** 见 [review_20261229/static_check.md](review_20261229/static_check.md)。GT 还没有在浏览器里打开核对过。
+- **自检：** 见 [review_20261229/static_check.md](review_20261229/static_check.md)。2026-12-30 已渲染核对：通过。
