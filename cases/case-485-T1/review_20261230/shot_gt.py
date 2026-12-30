@@ -1,12 +1,12 @@
-"""GT check for case-485-T3 (2026-12-30): screenshots, measurements.json and a comparison with the source.
+"""GT check for case-485-T1 (2026-12-30): screenshots, measurements.json and a comparison with the source.
 
-    python cases/case-485-T3/review_20261230/shot_gt.py [outdir]
-    python cases/case-485-T3/review_20261230/shot_gt.py [outdir] --compare
+    python cases/case-485-T1/review_20261230/shot_gt.py [outdir]
+    python cases/case-485-T1/review_20261230/shot_gt.py [outdir] --compare
 
 --compare opens source.html with its protocol-relative font addresses changed to https, pauses every animation at 1.94 s and
-compares it with the GT; the stars are hidden in both because the source places them at random.
+compares it with the GT; the stars are hidden in both because the source places them at random, and so is the source's Full Screen button, which the GT leaves out.
 Needs network (the title font is on db.onlinewebfonts.com), Playwright chromium and Pillow.
-Not run yet: the cloud session that wrote it could not start a browser.
+Run by the case-shots workflow, see scripts/case_tools/actions_shots/README.md.
 """
 import json
 import sys
@@ -56,7 +56,7 @@ def main() -> None:
                 src.evaluate("t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; })", FROZEN_AT_MS)
                 pair = {}
                 for name, pg in (("gt", page), ("source", src)):
-                    pg.add_style_tag(content=".stars { display: none !important; }")
+                    pg.add_style_tag(content=".stars, #fscreen { display: none !important; }")
                     path = outdir / f"{name}_nostars_{size}.png"
                     pg.screenshot(path=str(path), timeout=TIMEOUT)
                     pair[name] = Image.open(path).convert("RGB")
