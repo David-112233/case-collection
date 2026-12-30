@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 201，frozen 19，reported 19
+阶段分布：gt_ready 202，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -244,4 +244,5 @@
 | [case-471-T1](case-471-T1/) | T1 | [wendee__ybpPar](https://codepen.io/wendee/pen/ybpPar) | 赖特风格彩色玻璃窗 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C411）；GT 已做好，未渲染核对，待用户查看 |
 | [case-472-T1](case-472-T1/) | T1 | [kunal7216__OJaNavY](https://codepen.io/kunal7216/pen/OJaNavY) | 霓虹三维客厅 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C455）；GT 已做好，未渲染核对，待用户查看 |
 | [case-473-T1](case-473-T1/) | T1 | [carlneubert__QWWopoK](https://codepen.io/carlneubert/pen/QWWopoK) | 房间里的老电视 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C658）；GT 已做好，未渲染核对，待用户查看 |
+| [case-474-T3](case-474-T3/) | T3 | [Manoj-EU__MYeoZvb](https://codepen.io/Manoj-EU/pen/MYeoZvb) | 科幻汽车仪表 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C419）；GT 已做好，未渲染核对，待用户查看 |
 | [case-476-T3](case-476-T3/) | T3 | [extrachrisb__Rdvxoy](https://codepen.io/extrachrisb/pen/Rdvxoy) | 三颗行星时间线 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C434）；GT 已做好，未在浏览器核对，待用户查看 |
