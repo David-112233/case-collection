@@ -1,4 +1,4 @@
-"""Case-264 enlarged views for the Judge, rendered natively at 3x (rules render_baseline.detail_crops: a stretch of the hole edges, the icon,
+"""Case-264 enlarged views for the Judge, rendered natively at 3x and checked against 1x by whole_picture.py (rules render_baseline.detail_crops: a stretch of the hole edges, the icon,
 the name and the tagline).
 
 Usage: python -I detail_views.py <request.json> <response.json>
@@ -9,7 +9,6 @@ Usage: python -I detail_views.py <request.json> <response.json>
   is deep, so outlines, texture and the softness of the shadow can be seen.
 The same for GT and every output. Written 2026-12-27 before any case-264 model output existed.
 """
-import io
 import json
 import sys
 from pathlib import Path
@@ -46,26 +45,24 @@ def main(request_path, response_path):
     sys.path[:0] = [str(here.parent), str(here.parents[6] / "scripts/case_tools/evaluation_common")]
     import swiftshader_launch
     swiftshader_launch.install()
-    import numpy as np
+    import whole_picture
     from PIL import Image
     from playwright.sync_api import sync_playwright
     request = json.loads(Path(request_path).read_text(encoding="utf-8"))
     url, out = Path(request["html"]).resolve().as_uri(), Path(request["out"])
     result = {"version": VERSION, "views": {}}
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chromium", headless=True)
+        browser = pw.chromium.launch(channel="chromium", headless=True, args=whole_picture.FLAGS)
         try:
-            shots = {}
-            for scale in (1, SCALE):
-                page = browser.new_page(viewport=VIEWPORT, device_scale_factor=scale, locale="zh-CN", timezone_id="America/New_York")
-                page.goto(url, wait_until="load", timeout=30000)
-                page.evaluate("async()=>{await document.fonts.ready;}")
-                page.wait_for_timeout(1000)
-                shots[scale] = Image.open(io.BytesIO(page.screenshot(scale="device"))).convert("RGB")
-                page.close()
-            boxes, result["found_by"] = regions(np.asarray(shots[1]))
+            env = {"locale": "zh-CN", "timezone_id": "America/New_York"}
+            small = whole_picture.shot(browser, url, VIEWPORT, 1, env)[1]
+            _, large, taken, result["lost_at_scale"] = whole_picture.shot(browser, url, VIEWPORT, SCALE, env)
+            large, result["taken_at_scale"] = Image.fromarray(large), taken
+            boxes, result["found_by"] = regions(small)
             for name, (x0, y0, x1, y1) in boxes.items():
-                image = shots[SCALE].crop((x0 * SCALE, y0 * SCALE, x1 * SCALE, y1 * SCALE))
+                image = large.crop((x0 * taken, y0 * taken, x1 * taken, y1 * taken))
+                if taken != SCALE:                                   # layers were lost at 3x: the same part, enlarged from the smaller picture
+                    image = image.resize(((x1 - x0) * SCALE, (y1 - y0) * SCALE), Image.LANCZOS)
                 if image.width * image.height > MAX_PIXELS:          # much larger text: keep the request small
                     k = (MAX_PIXELS / (image.width * image.height)) ** .5
                     image = image.resize((round(image.width * k), round(image.height * k)), Image.LANCZOS)

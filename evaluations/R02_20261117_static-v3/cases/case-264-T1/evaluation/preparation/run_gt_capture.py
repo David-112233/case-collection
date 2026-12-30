@@ -16,7 +16,7 @@ Steps, in order; a failed step is recorded and stops the ones that build on it:
 7. judge_text   what the Judge would be sent, compared with the rules
 Result: agent_judge_gt/capture_summary.json. Afterwards commit the whole case folder; the remaining conditions are judged from these files.
 Everything it writes lies in this case's evaluation folder. Earlier results of the same steps are replaced.
-Status 2026-12-28: written and tried offline with a stand-in for the browser, NOT YET RUN with a real one.
+Run on 2026-12-30 by the workflow case-shots (scripts/case_tools/actions_shots/README.md).
 """
 import argparse
 import json

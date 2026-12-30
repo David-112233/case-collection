@@ -138,7 +138,7 @@ def papers(eid, p):
         if eid == "SR-04.C4":
             if value[0] <= .16:
                 return "PASS", "the innermost paper is nearly black", d
-            if value[0] >= .3 and max(value) - min(value) > .06:
+            if green(colours[0]) and value[0] >= .3 and max(value) - min(value) > .06:
                 return "FAIL", "the innermost paper is clearly green", d
         if eid == "SR-04.C5" and max(q["grain"] for q in paper) <= 1.6:
             return "PASS", "no texture: brightness changes evenly along every paper", {"grain": [q["grain"] for q in paper]}

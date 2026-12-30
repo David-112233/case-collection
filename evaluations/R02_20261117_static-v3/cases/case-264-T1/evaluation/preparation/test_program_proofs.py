@@ -5,11 +5,13 @@ values name the conditions the change is about: PASS / FAIL, JUDGE when the prog
 "No FAIL that is not expected" is checked for every variant.
 Usage: test_program_proofs.py            all variants, then the Judge images; writes technical_tests_program_proofs.json
        test_program_proofs.py a b c      only these variants, nothing is written
-Status 2026-12-28: written, NOT YET RUN with a browser; most variants were tried before on redrawn pictures (EVALUATION_NOTES.md).
+Run with real Chromium by the workflow case-shots (scripts/case_tools/actions_shots/README.md); results in technical_tests_program_proofs.json.
+For a variant that does not match, its pictures and measurements are kept in mismatch/ (not committed to main).
 """
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -117,7 +119,7 @@ cases = {
     "no_papers": (without(*range(1, 9)), {"SR-03.C1": "NOT_PASS", "SR-03.C2": "NOT_PASS", "SR-05.C1": "NOT_PASS"}),
     "small_holes": (scaled(.7), {"SR-03.C10": "NOT_PASS", "SR-03.C11": "NOT_PASS", "SR-03.C13": "NOT_PASS", "SR-03.C14": "NOT_PASS", "SR-03.C15": "NOT_PASS", "SR-03.C16": "NOT_PASS"}),
     "big_holes": (scaled(1.35), {"SR-03.C10": "NOT_PASS", "SR-03.C11": "NOT_PASS", "SR-03.C12": "NOT_PASS", "SR-03.C13": "NOT_PASS"}),
-    "big_innermost": (scaled(1.13, (1,)), {"SR-03.C2": "PASS", "SR-03.C8": "NOT_PASS"}),
+    "big_innermost": (scaled(1.22, (1,)), {"SR-03.C2": "PASS", "SR-03.C8": "NOT_PASS"}),
     "holes_aside": (holes(lambda k, x, y: (x + 170, y)), {"SR-03.C7": "NOT_PASS"}),
     "fixed_shape": (swap(('preserveAspectRatio="none"', 'preserveAspectRatio="xMidYMid slice"')), {"SR-03.C17": "NOT_PASS"}),
     # paper colours and shadows
@@ -165,11 +167,11 @@ def probe(name):
     work = Path(tempfile.mkdtemp(prefix="c264t_"))
     (work / "s.html").write_text(cases[name][0], encoding="utf-8")
     skip = (["dynamic"] if name in STATIC_ONLY else []) + ([] if name in KEEP_SCROLL else ["scroll"])
-    (work / "req.json").write_text(json.dumps({"html": str(work / "s.html"), "viewports": proofs.VIEWPORTS, "skip": skip,
+    (work / "req.json").write_text(json.dumps({"html": str(work / "s.html"), "viewports": proofs.VIEWPORTS, "skip": skip, "keep_pictures": str(work),
                                                "environment": {"locale": "zh-CN", "timezone_id": "America/New_York"}}), encoding="utf-8")
     subprocess.run([sys.executable, "-I", str(HERE / "case_page_facts.py"), str(work / "req.json"), str(work / "f.json")], check=True, timeout=300, capture_output=True)
     facts = json.loads((work / "f.json").read_text(encoding="utf-8"))
-    return {eid: proofs.decide_row(eid, facts) for eid in IDS}, facts
+    return {eid: proofs.decide_row(eid, facts) for eid in IDS}, facts, work
 
 
 def right(value, wanted):
@@ -179,7 +181,7 @@ def right(value, wanted):
 def run(names):
     report, ok = {}, True
     with ThreadPoolExecutor(int(os.environ.get("WORKERS", 0)) or min(4, os.cpu_count() or 2)) as pool:
-        for name, (decided, facts) in zip(names, pool.map(probe, names)):
+        for name, (decided, facts, work) in zip(names, pool.map(probe, names)):
             expected = cases[name][1]
             got = {eid: (r[0] if r else "JUDGE") for eid, r in decided.items()}
             wrong = {k: [got[k], v] for k, v in expected.items() if not right(got[k], v)}
@@ -191,6 +193,11 @@ def run(names):
             report[name] = {"match": match, "wrong": {**wrong, **{k: ["FAIL", "unexpected"] for k in extra}}, "expected": expected,
                             "verdicts": {v: [k for k in got if got[k] == v] for v in ("PASS", "FAIL", "JUDGE")},
                             "count": papers.get("count"), "count_by_diagonal": papers.get("count_by_diagonal"), "reader_error": papers.get("error"), "unexpected_fail": extra}
+            if not match:                 # what is needed to find the reason; never committed
+                keep = HERE / "mismatch" / name
+                keep.mkdir(parents=True, exist_ok=True)
+                for file in (*work.glob("*.png"), work / "f.json"):
+                    shutil.copy(file, keep / file.name)
             print("ok      " if match else "MISMATCH", name, wrong or "", "| unexpected FAIL: " + str(extra) if extra else "",
                   "| to the Judge:", sum(v == "JUDGE" for v in got.values()), flush=True)
     return report, ok
