@@ -52,6 +52,12 @@ div.header ul.nav li a {
   color: #E5E5E5;
 }
 
+@media (max-width: 819px) {
+  div.header ul.nav li:first-child {
+    margin-left: calc(10px + (100vw - 320px) * 0.23);
+  }
+}
+
 /* 3D scene */
 .scene {
   overflow: hidden;
@@ -316,12 +322,20 @@ body.view-bottom-shelf .roll-camera .move-camera {
   <script>
 (function () {
   var body = document.body,
+  scene = document.querySelector('.scene'),
+  wallpaper = document.querySelector('.wallpaper'),
   topShelf = document.querySelector('.shelf.top'),
   middleShelf = document.querySelector('.shelf.middle'),
   bottomShelf = document.querySelector('.shelf.bottom');
 
   function centerShelfs() {
-    var topShelfPosition = body.offsetHeight / 2;
+    // below 820px the whole scene is laid out 820px wide and scaled down to fit
+    var scale = Math.min(1, body.offsetWidth / 820),
+    sceneHeight = body.offsetHeight / scale,
+    topShelfPosition = sceneHeight / 2;
+
+    scene.style.cssText = scale < 1 ? 'width:820px;height:' + sceneHeight + 'px;transform-origin:0 0;transform:scale(' + scale + ')' : '';
+    wallpaper.style.height = scale < 1 ? sceneHeight + 1400 + 'px' : '';
 
     topShelf.style.top = topShelfPosition + 'px';
     middleShelf.style.top = topShelfPosition + 200 + 'px';
