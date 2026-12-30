@@ -1,0 +1,4385 @@
+{
+  "schema_version": "semantic-eval-rules/3.0",
+  "case_id": "case-268",
+  "tier": "T3",
+  "rule_status": "FROZEN_BY_USER_INSTRUCTION",
+  "freeze": {
+    "status": "FROZEN_BY_USER_INSTRUCTION",
+    "date": "2026-12-28",
+    "by": "user",
+    "user_words": "冻结，做到 GT 自检停",
+    "before_outputs": true,
+    "ground_truth_sha256": "7862ccacd1e36ddb17f31724b2b9729231d41b0936d796cc5f5c8d7c4c922e4c",
+    "note": "用户 2026-12-28 确认冻结 GT、input.json、规则和模块上限；冻结时没有任何模型输出。GT 自检发现规则有错时可以改并记录（用户 2026-12-27），生成模型输出之后不再改。"
+  },
+  "input_sha256": "de5e006da40c69ed539e33428057ed63341ec03ffa83efd701df4aa5523865bc",
+  "input_source": {
+    "path": "input.json",
+    "status": "final_input_after_consistency_review",
+    "note": "用户 2026-12-27 通过第一步（“通过，五处都改”）。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-28：“都按清单改”）后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。"
+  },
+  "output_contract_ref": "scripts/eval_rules_generation/preparation/output_contract_v2.json",
+  "scoring_policy_ref": "scripts/eval_rules_generation/preparation/evaluation_policy_v2.json#/scoring_policy",
+  "severity_anchor_ref": "scripts/eval_rules_generation/preparation/severity_anchors_v1_1.json",
+  "source_policy": {
+    "requirements": "每条条件来自最终 input.json：明确写出，或由保留的句子推断（source_basis 写明依据）；没有另加常识条件。forbidden 为空，没有题目专属门禁。",
+    "gt": "ground_truth.html 只用于第四步核对和评测前的自检，不作要求来源。",
+    "model_outputs": "尚无本案模型输出。"
+  },
+  "render_baseline": {
+    "status": "DRAFT",
+    "viewports": {
+      "wide": {
+        "width": 1280,
+        "height": 900
+      },
+      "xwide": {
+        "width": 1920,
+        "height": 1080
+      },
+      "narrow": {
+        "width": 375,
+        "height": 667
+      },
+      "note": "1920×1080 和 375×667 只用于大小不变、居中、完整和不滚动；其余在 1280×900 核对。"
+    },
+    "browser_args": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "detail_crops": "信封约占页面宽度的四分之一，折边线、细绳、信封口和信纸文字给 Judge 附 3 倍放大截图。",
+    "resources": "手写花体可以用外部字体。字体因评测环境联网失败没有加载的，字体条件记 UNRESOLVED，不判 FAIL。"
+  },
+  "measure_policy": {
+    "left_right": "上下左右一律按画面方向；打开后信封倾斜，信封的上边缘、左右两边随信封一起算。",
+    "approximate": "input 中的“约”和比例按清楚可辨的差别判，不设硬阈值；条件里只用大致说法排除明显不符。",
+    "program_first": "尺寸、位置、角度、颜色、滚动和画面对比由程序先判；程序不确定时交 Judge，不判 FAIL。",
+    "drawing": "用样式、矢量图形、画布或图片画都可以，只看画面。",
+    "pointer": "点击信封时点在信封面、封口或信纸上；判断画面前先把指针移到空白处。",
+    "members": "同一要求作用在左右两侧、多片折边、细绳的几个部分、两种状态或多个视口上时合为一条，任一成员不满足即不满足，按出错的成员数在档内取值。",
+    "runtime_status": "Semantic draft only; selectors, bindings and the executable plan are produced in the preparation stage."
+  },
+  "quality_gate": [
+    {
+      "id": "G1",
+      "description": "HTML 能形成可评测的 DOM；仅解析器或环境失败不算模型致命失败。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G2",
+      "description": "按通用 v2 允许 JS；不因含脚本或事件属性判违规。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G3",
+      "description": "允许外部字体、字体样式表、图片和普通链接；资源可用性单独检查。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G4",
+      "description": "单个完整 HTML；页面 CSS 内嵌在 head/style 或元素 style 属性；JS 内嵌，不依赖外部脚本文件。",
+      "source": "project_output_contract"
+    },
+    {
+      "id": "G5",
+      "description": "input.forbidden 为空；不另造案例禁令。",
+      "source": "input.forbidden"
+    }
+  ],
+  "static_requirements": [
+    {
+      "id": "SR-01",
+      "dimension": "static",
+      "type": "region",
+      "description": "背景与页面",
+      "target": "page",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "整个页面是均匀的浅青色",
+          "target": "page",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "整页背景是均匀的浅青色；白色、明显的深色、别的色相，或带渐变、纹理不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "上面只有一个用细绳系着的信封，和信封下面的一行提示文字",
+          "target": "page",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "页面上没有明显多余的内容，如标题、说明文字、按钮或另外的物体。信封上的小装饰不影响本条；信封的投影由 SR-04.C7 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "推断：页面上只有这些，没有标题、按钮和别的物体；只判明显多余的内容"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "不出现滚动条，打开信封以后也一样",
+          "target": "page",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 三个视口，合着和打开两种状态，用真实的鼠标滚轮和键盘（End、方向键）试着滚动，不用脚本滚动。",
+          "check": "三个视口下，合着和打开时都没有滚动条，也不能滚动。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default_and_open",
+          "required_objects": [
+            "page"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "1280×900 合着",
+            "1280×900 打开",
+            "1920×1080 合着",
+            "1920×1080 打开",
+            "375×667 合着",
+            "375×667 打开"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-02",
+      "dimension": "static",
+      "type": "relation",
+      "description": "信封和提示文字的位置与大小",
+      "target": "envelope.placement",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "信封和文字都左右居中",
+          "target": "envelope.placement",
+          "applies_when": "宽屏 1280×900、1920×1080 与窄屏 375×667 三个视口合着的状态。",
+          "check": "信封和提示文字都在页面的水平正中；明显偏左或偏右不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "信封（1280×900）",
+            "提示文字（1280×900）",
+            "信封（1920×1080）",
+            "提示文字（1920×1080）",
+            "信封（375×667）",
+            "提示文字（375×667）"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "上下也大致在页面中间，信封比正中略高一点",
+          "target": "envelope.placement",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "信封在竖直方向上大致位于页面中部，正中或略偏上都可以；贴近页面顶部或底部不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "和信封隔开大约五分之一个信封的高度",
+          "target": "envelope.placement",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "提示文字离信封不远也不贴着，间距约为信封高度的五分之一；挨在一起、重叠，或超过信封高度的一半不满足。文字放在信封上方的，只看间距。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "信封的宽度是页面的四分之一",
+          "target": "envelope.placement",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "1280×900 下，信封宽度约为页面宽度的四分之一；超过五分之二或不到七分之一不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope.placement"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "页面变宽或变窄时，信封和文字的大小都不变",
+          "target": "envelope.placement",
+          "applies_when": "宽屏 1280×900 与 1920×1080、375×667 的合着状态，对比尺寸。",
+          "check": "三个视口下，信封和提示文字的大小都一样；跟着页面放大或缩小不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope.placement"
+          ],
+          "sample_viewports": [
+            "wide",
+            "xwide",
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "信封",
+            "提示文字"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F2"
+          ],
+          "source_quote": "在 375 宽的手机上，合着的信封左右还留有窄边",
+          "target": "envelope.placement",
+          "applies_when": "窄屏 375×667 合着的状态。",
+          "check": "375×667 下，信封左右两边都留有窄边，没有被裁掉或贴到屏幕边上。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "narrow",
+          "state": "default",
+          "required_objects": [
+            "envelope.placement"
+          ],
+          "sample_viewports": [
+            "narrow"
+          ],
+          "input_full_refs": [
+            "1.4"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-03",
+      "dimension": "static",
+      "type": "element",
+      "description": "提示文字",
+      "target": "hint",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "提示文字是“Click the envelope to open”",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "页面上有提示文字“Click the envelope to open”，拼写和大小写一致；缺少、多字或改写不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1",
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1"
+          ],
+          "source_quote": "信封下面的一行提示文字",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "提示文字在信封下方；在上方、旁边或压在信封上不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "排成一行",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "提示文字排成一行；折成两行以上不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "比信封略窄，大约是它的九成宽",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "提示文字的宽度比信封略窄；超过信封宽度，或不到信封宽度的六成不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "字母连写的英文手写花体",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "提示文字是字母相连的手写花体；印刷体、等宽体或字母互不相连的字体不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "笔画很细",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "提示文字的笔画很细，像细笔尖写的；粗重的字不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F3"
+          ],
+          "source_quote": "近黑的深灰色",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "提示文字是近黑的深灰色，纯黑也可以；浅灰、白色或有别的色彩不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "2.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-04",
+      "dimension": "static",
+      "type": "element",
+      "description": "信封整体",
+      "target": "envelope",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F1",
+            "F4"
+          ],
+          "source_quote": "一个用细绳系着的信封；朝外的是有封口的那一面，封口在上方",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "页面上有一个合着的信封，看到的是有封口的一面；没有信封、只是一张普通卡片，或看到的是没有封口的正面不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1",
+            "1.2",
+            "3.1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "信封是正方形",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "信封的外形是正方形；明显是横的或竖的长方形不满足。",
+          "kind": "computed_or_geometry",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "端端正正地正对着我们",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "信封端正地正对观看者，四条边横平竖直；歪斜或有透视变形不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "四个角都是直角",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "信封的四角是直角，很小的圆角也可以；一眼能看出的圆角不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "淡珊瑚粉色",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处。",
+          "check": "信封是淡珊瑚粉色；大红、橙色、玫红或接近白色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "没有渐变，也没有任何阴影",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "信封面是平涂的，没有渐变，封口和折边也没有投下阴影；有一处看得见就不满足。信封整体在背景上的投影由 C7 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.1.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F4"
+          ],
+          "source_quote": "没有任何阴影",
+          "target": "envelope",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "信封在背景上没有投影；四周或下方有看得见的阴影不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "1.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-05",
+      "dimension": "static",
+      "type": "element",
+      "description": "封口与内芯",
+      "target": "flap",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "封口是一个尖端朝下的大三角形",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "信封上方有一片尖端朝下的三角形封口，从信封上边缘盖下来；没有封口，或封口是长方形、半圆形等别的形状不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.1",
+            "3.1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "垂到信封中间略偏下",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口的尖端大约到信封正中，略偏下；不到信封高度的四成，或超过三分之二不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "尖端在左右正中",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口左右对称，尖端在信封的左右正中；明显偏向一边不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "垂到信封中间略偏下，是圆的；下端也是圆的",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口的尖端和内芯的下端都是圆的；有一处是尖角不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.1",
+            "3.2.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "封口的尖端",
+            "内芯的下端"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "两条斜边从信封左右两边靠近顶端的地方斜下来",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口上端与信封同宽，两条斜边一直伸到信封左右两边、靠近上边缘的位置；封口明显比信封窄，或斜边从信封中部才开始不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "封口和信封同色",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口外圈的颜色与信封相同；明显更深、更浅或换了颜色不满足。只比较封口和信封是否一致，信封颜色本身由 SR-04.C5 判。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "靠一条很细的、颜色略深的珊瑚色边线分出来",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口的边缘看得见一条线，能把封口和下面的信封分开；没有线不满足。线很淡、放大后看得见也算。线的粗细和颜色由 SR-06.C5、C6 判。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "封口里面还有一块灰绿色的倒三角形",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口里面另有一块颜色不同的倒三角形内芯；没有内芯不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "一块灰绿色的倒三角形",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "内芯是灰绿色；鲜绿、蓝色、白色或与信封同色不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "上边和信封的上边缘重合，几乎占满信封的宽度",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "内芯的上边与信封上边缘重合，几乎占满信封的宽度；与上边缘之间留出一条边，或明显没有占满信封的宽度不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "垂到信封高度的五分之二左右",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "内芯的下端约到信封高度的五分之二；不到四分之一，或超过一半不满足。内芯整体偏小、宽度也没占满的，由 C10 判，不在本条重复扣分。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5"
+          ],
+          "source_quote": "和封口的边线之间留出一圈一样宽的粉边",
+          "target": "flap",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "内芯的两条斜边与封口的斜边平行，中间留出一圈宽度均匀的边；贴在一起没有留边，或一头宽一头窄不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.2.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-06",
+      "dimension": "static",
+      "type": "element",
+      "description": "折边线",
+      "target": "folds",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "信封下方那片折边露出的两条边线，左右对称",
+          "target": "folds",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口下方有两条左右对称的斜线，各从信封左右两边向内往上走；没有、只有一条，或走向相反（越往里越低）不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "folds"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1",
+            "3.1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "从信封左右两边、从上往下大约五分之四的高度开始",
+          "target": "folds",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两条折边线的外端在信封左右两边、从上往下约五分之四的高度；在信封上半部分，或从底角出发不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "folds"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "倾斜 45 度",
+          "target": "folds",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两条折边线都倾斜约 45 度；接近水平或接近竖直不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "folds"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F6"
+          ],
+          "source_quote": "碰到封口就被压在下面",
+          "target": "folds",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "折边线往上走到封口的斜边为止，像被封口压住；画到封口上面，或离封口还有一段就断了不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "folds"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5",
+            "F6"
+          ],
+          "source_quote": "一条很细的、颜色略深的珊瑚色边线；和封口的边线一样细、一样的颜色",
+          "target": "folds",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口边缘和折边的线都很细；像粗描边一样明显不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "folds"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.2",
+            "3.2.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "封口边缘的线",
+            "两条折边线"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F5",
+            "F6"
+          ],
+          "source_quote": "颜色略深的珊瑚色边线；和封口的边线一样细、一样的颜色",
+          "target": "folds",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "封口边缘和折边的线都是比信封略深一点的珊瑚色；黑色、灰色、白色或对比强烈的颜色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "folds"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.3.2",
+            "3.2.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "封口边缘的线",
+            "两条折边线"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-07",
+      "dimension": "static",
+      "type": "element",
+      "description": "细绳：横绳与整体",
+      "target": "string",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "横过信封正中，两端正好到信封的左右边缘",
+          "target": "string",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "有一根横绳横过整个信封，两端正好到信封左右边缘；没有、只有一段，或伸出信封外不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.3",
+            "3.4.1",
+            "3.1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "水平地横过",
+          "target": "string",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "横绳是水平的；明显倾斜、下垂或弯成弧线不满足。绳结附近的微弯不影响本条。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "横过信封正中",
+          "target": "string",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "横绳在信封高度的正中附近；在上三分之一或下三分之一不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7",
+            "F8"
+          ],
+          "source_quote": "一根白色细绳；绳子上打着一个蝴蝶结",
+          "target": "string",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "横绳、绳圈和绳尾都是白色；有别的颜色不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "横绳",
+            "绳圈",
+            "绳尾"
+          ],
+          "source_basis": "推断：蝴蝶结是用这根绳子打的，绳圈和绳尾也就是白色"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "整根绳子粗细均匀，大约是信封宽度的百分之一",
+          "target": "string",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "横绳、绳圈和绳尾粗细一致，都是细线，约为信封宽度的百分之一；像丝带一样宽、一头粗一头细，或细到看不清不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "横绳",
+            "绳圈",
+            "绳尾"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F7"
+          ],
+          "source_quote": "压在封口和折边线的前面",
+          "target": "string",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "细绳画在封口、内芯和折边线的前面，没有被它们盖住。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.7",
+            "3.4.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "SR-08",
+      "dimension": "static",
+      "type": "element",
+      "description": "蝴蝶结",
+      "target": "bow",
+      "source_fields": [
+        "functional_requirements"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "绳子上打着一个蝴蝶结",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "横绳上有一个用同一根细绳打成的蝴蝶结；没有，或不止一个不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "两个绳圈",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "蝴蝶结有两个绳圈；数量不同不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.1",
+            "3.4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "两根绳尾",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "蝴蝶结有两根绳尾；没有或数量不同不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.1",
+            "3.4.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "两个绳圈和两根绳尾都从绳结伸出来",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "绳圈和绳尾都从横绳上的同一个绳结伸出；与横绳脱开，或各从不同的地方伸出不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "绳结偏右，大约在信封宽度从左数的十分之七处",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "绳结偏右，约在信封宽度从左数的十分之七处；在左右正中、偏左或紧挨右边缘不满足。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "空心的水滴形，在绳结处收尖，外端是圆的",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两个绳圈都是水滴形，在绳结处收尖，外端圆；是正圆、菱形或两端一样宽不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边绳圈",
+            "右边绳圈"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "绳圈是空心的",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "绳圈是空心的，透过它能看到后面的信封；填成实心色块不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边绳圈",
+            "右边绳圈"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "一个伸向左上方",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "左边的绳圈伸向左上方；水平、朝下或接近竖直不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "一个伸向右上方",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "右边的绳圈伸向右上方；水平、朝下或接近竖直不满足。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "长度都大约是信封宽度的四分之一",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两个绳圈的长度都约为信封宽度的四分之一；不到八分之一，或超过四成不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.5"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边绳圈",
+            "右边绳圈"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "绳尾略带弧度",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "两根绳尾都略带弧度；是笔直的线，或卷成一圈不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "screenshot_visual",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左边绳尾",
+            "右边绳尾"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "一根伸向左下方，末端大约到信封的左右正中",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "左边的绳尾伸向左下方，末端大约在信封的左右正中；朝别的方向、只有很短一截，或伸到信封左边缘附近不满足。只因绳结位置偏了造成的，由 C5 判，不在本条重复扣分。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "functional_requirements"
+          ],
+          "source_refs": [
+            "F8"
+          ],
+          "source_quote": "另一根伸向右下方，末端快到信封的右边缘",
+          "target": "bow",
+          "applies_when": "宽屏 1280×900合着的状态，指针停在页面空白处；给 Judge 附信封的 3 倍放大截图（device_scale_factor 3）。",
+          "check": "右边的绳尾伸向右下方，末端接近信封右边缘；朝别的方向、只有很短一截，或伸出信封外不满足。只因绳结位置偏了造成的，由 C5 判，不在本条重复扣分。",
+          "kind": "geometry_or_color_with_visual",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "default",
+          "required_objects": [
+            "bow"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "3.4.6"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dynamic_requirements": [
+    {
+      "id": "DR-01",
+      "dimension": "dynamic",
+      "type": "interaction",
+      "description": "点击打开与合上",
+      "target": "toggle",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "点击信封的任何地方，信封立即打开",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；从合着的状态点击信封下部一次，指针移到页面空白处采证；重新加载后改为点击封口上的灰绿色部分，再采证一次。",
+          "check": "点击信封的任何一处都能打开它；点击后没有变化，或只有某一处能点不满足。打开后的样子由 DR-02 至 DR-05 判。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "click",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1",
+            "M1.2"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "点击信封下部",
+            "点击封口"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "点击提示文字或空白处没有反应",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；从合着的状态先点击提示文字，再点击信封外的空白处，每次点击后各采证一次；然后点击信封打开，再点击信封和信纸旁边的空白处（左右两侧和信封上方各一次），每次点击后各采证一次。",
+          "check": "合着时点击提示文字或信封外的空白处，信封不打开；打开后点击信封和信纸旁边的空白处，信封不合上。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_outside",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "合着时点提示文字",
+            "合着时点空白处",
+            "打开后点空白处"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "信封立即打开，没有翻开或抽出的过程；立即回到最初的画面",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；点击信封打开后，以及再次点击合上后，动作后约 0.1 秒与 1.5 秒各采证一次。",
+          "check": "打开和合上都是立即的，看不到翻开、抽出、旋转或渐变的过程。点击后本就没有变化的，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_sequence",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.2",
+            "M1.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "打开",
+            "合上"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "打开以后一直保持",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；点击信封一次，指针移到空白处，等待 2 秒后采证。",
+          "check": "打开后把指针移开，信封仍然开着；自己合上不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "再点一次信封或信纸，立即回到最初的画面",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；打开后再点击信封下部一次，指针移到页面空白处采证；重新打开后改为点击信纸一次，再采证，都与最初合着的画面对比。",
+          "check": "再次点击信封或信纸，信封合上，画面与最初相同；合不上，或留下看得出的差别不满足。边缘上肉眼看不出的渲染细差不计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "click_twice",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M1.4",
+            "M1.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "点击信封",
+            "点击信纸"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "画面平时也一直是静止的",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；合着和打开两种状态下，指针停在空白处，各间隔 2 秒连续截图。",
+          "check": "指针不动时，间隔 2 秒的截图相同，没有自动播放或循环的动画。边缘上肉眼看不出的渲染细差不计。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "idle",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M7.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "合着",
+            "打开"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M1"
+          ],
+          "source_quote": "鼠标移到信封上没有变化",
+          "target": "toggle",
+          "applies_when": "宽屏 1280×900；合着的状态下，指针先停在空白处，再移到信封上，各采证一次。",
+          "check": "指针移到信封上时，画面没有变化；放大、变色或出现阴影不满足。指针样式不计。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "hover",
+          "required_objects": [
+            "toggle"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M7.1"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-02",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "打开后信封的位置与倾斜",
+      "target": "open_envelope",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "往下移大约五分之二个信封的高度",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "打开后，信封比合着时低约信封高度的五分之二；几乎没有下移，或下移超过信封高度的七成不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "左右还在页面正中附近",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "打开后，信封仍在页面的左右正中附近；明显移到一边不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "顺时针歪了",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "打开后，信封向右倒，顺时针倾斜；没有倾斜或逆时针倾斜不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "大约 7 度",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "信封倾斜的角度不大，约 7 度；小到几乎看不出来，或超过 15 度不满足。没有倾斜的，由 C3 判，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "信纸、信纸上的字和翻开的封口都跟着一起歪",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "信纸、信纸上的文字和翻开的封口与信封倾斜的角度一致；有一样仍是正的不满足。只看是否一致。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.3",
+            "M5.4"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "信纸",
+            "信纸上的文字",
+            "翻开的封口"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "信封的大小不变",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "打开后，信封的大小与合着时基本相同；明显放大或缩小不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "页面背景不变",
+          "target": "open_envelope",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "打开后，页面背景与合着时相同；变色、变暗或多出遮罩不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_envelope"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "细绳、蝴蝶结和提示文字全部消失",
+          "target": "string",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "打开后，横绳和蝴蝶结都看不到；留下一部分不满足。确认合着时就没有细绳的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "string"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M6.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M2"
+          ],
+          "source_quote": "细绳、蝴蝶结和提示文字全部消失",
+          "target": "hint",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证。",
+          "check": "打开后，提示文字看不到；仍显示，或从信封边上露出一部分不满足。确认合着时就没有提示文字的，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "hint"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M6.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-03",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "信封口与折边",
+      "target": "open_pocket",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "露出信封口；在信纸左右两侧各能看到一块",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信封口露出里面的内壁，在信纸左右两侧各能看到一块；看不到内壁，或直接露出页面背景不满足。因信纸太宽挡住的，由 DR-05.C5 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "信纸左侧",
+            "信纸右侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "颜色比信封外面更深的珊瑚色内壁",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "内壁是珊瑚色，比信封面深，能分清里外；与信封面分不出深浅，或换成别的色相不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "从信封两边靠近顶端的地方斜向中间的下方，合成一个“V”形的开口",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信封口左右各有一片折边，从信封两边靠近上端的位置斜向中间的下方，合成“V”形的开口；信封口是平的，或只有一侧有折边不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "被三片折边挡在后面",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "左右折边和下方折边都在信纸前面，挡住信纸的下部；信纸盖在其中一片上面不满足。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.2",
+            "M5.2",
+            "M3.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左侧折边",
+            "右侧折边",
+            "下方折边"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "三片折边都还是信封原来的淡珊瑚粉色",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "左右折边和下方折边都是与合着时信封面相同的淡珊瑚粉色；有一片换了颜色不满足。只比较打开前后是否一致。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.2",
+            "M3.3"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左侧折边",
+            "右侧折边",
+            "下方折边"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "上端是居中的圆尖端",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "下方有一片折边，上端是左右居中的圆尖端；没有这片折边，或上端是平的、尖角的不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "大约在信封从上往下五分之二的高度",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "下方折边的圆尖端约到信封高度的五分之二处（从上往下算）；高到接近信封上边缘，或低到六成以下不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3",
+            "M5"
+          ],
+          "source_quote": "压在左右两片折边的前面；被三片折边挡在后面",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "下方折边在左右折边的前面；被它们盖住不满足。与信纸的前后由 C4 判。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "合着时看到的那两条折边线就是它的边缘，样子不变",
+          "target": "open_pocket",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "下方折边的边缘有细线，与合着时的两条折边线在信封上的位置、颜色和粗细一致；消失、移位或变样不满足。只比较打开前后是否一致。折边高低不对由 C7 判；合着时就没有折边线的由 SR-06.C1 判，都不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_pocket"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M3.3"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-04",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "翻开的封口",
+      "target": "open_flap",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M3"
+          ],
+          "source_quote": "封口从信封的上边缘向上翻开",
+          "target": "open_flap",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "封口从信封的上边缘向上翻开，不再盖在信封前面；仍盖着、整个消失，或与信封脱开不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "翻开的封口在信纸后面；只在信纸左右两侧各露出一小块",
+          "target": "open_flap",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "翻开的封口在信纸后面，左右两侧各露出一小块；封口盖在信纸上，或有一侧看不到不满足。因信纸太宽挡住的，由 DR-05.C5 判，不在本条重复扣分。合为一条，只判一次、定一档：先按评分细则 §6 的轻中重定义定档，出错成员数只决定档内低/中/高段。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M4.1"
+          ],
+          "member_scoring": "one_evidence_multiple_members",
+          "members": [
+            "左侧",
+            "右侧"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "中间和尖端都被信纸挡住",
+          "target": "open_flap",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "封口的尖端被信纸挡住，看不到；尖端从信纸上方露出来不满足。因信纸伸出得太短造成的，由 DR-05.C4 判，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M4.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "外圈和内壁一样，是深一些的珊瑚色",
+          "target": "open_flap",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "翻开的封口外圈是比信封面深的珊瑚色，与内壁相同；仍是淡珊瑚粉色，或换成别的颜色不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M4.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M4"
+          ],
+          "source_quote": "靠里的一小块是灰绿色",
+          "target": "open_flap",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "翻开的封口上，靠内的一小块是灰绿色；整片同一种颜色，或换成别的颜色不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "open_flap"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M4.2"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    },
+    {
+      "id": "DR-05",
+      "dimension": "dynamic",
+      "type": "element",
+      "description": "信纸",
+      "target": "letter",
+      "source_fields": [
+        "motion_constraints"
+      ],
+      "mandatory_evidence": [
+        {
+          "id": "C1",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "从信封口向上伸出来",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "打开后，有一张信纸从信封口向上伸出；没有信纸，或信纸在信封旁边、下方不满足。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.1",
+            "M2.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C2",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "信纸是一张白色的长方形",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸是白色；米黄、粉色等看得出的颜色不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C3",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "长方形，四个角都是直角",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸是四角为直角的长方形；上面两角是圆角、卷角，或边缘是波浪形不满足。倾斜带来的轻微变形不影响本条。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C4",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "高出信封上边缘大约半个信封的高度",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸高出信封上边缘的部分约为信封高度的一半；不到四分之一，或超过八成不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C5",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "宽度大约是信封的八成",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸比信封窄，宽度约为信封的八成；不到六成，或与信封一样宽甚至更宽不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.1"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C6",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M5"
+          ],
+          "source_quote": "信纸的下端还插在信封里；看不到下边缘",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸的下端插在信封里，看不到它的下边缘；下边缘悬在信封口上方，或从信封下面露出来不满足。信纸盖在折边上面的，由 DR-03.C4 判，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.2"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C7",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "大小写和标点照原样",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸上的文字与 input 逐字一致，包括“its”没有撇号、“i”小写；缺字、改写或改正不满足。换行位置不计。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.3"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C8",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "文字左对齐",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸上的文字左对齐；居中、右对齐或两端对齐不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C9",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "自动换行成五行",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸上的文字排成五行，多一行或少一行也可以；差得更多，或伸出信纸不满足。只因字号不对造成的，由 C14 判，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C10",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "和信纸的上边、左右两边都留有白边",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "文字与信纸的上边和左右两边之间都留有白边；贴着边不满足。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C11",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "写在信纸的上部；下面空出较多的地方",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "文字在信纸的上部，下方留出较多空白；放在正中或靠下，或把露出的信纸占满不满足。只因字号不对造成的，由 C14 判，不在本条重复扣分。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.4"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C12",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "字体和颜色跟提示文字一样",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸上的文字与提示文字是同一种字体；两处字体不同不满足。只看是否相同，字体本身由 SR-03.C5 判。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C13",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "字体和颜色跟提示文字一样",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸上的文字与提示文字颜色相同；两处颜色看得出不同不满足。只看是否相同，颜色本身由 SR-03.C7 判。",
+          "kind": "dom_interaction",
+          "decider": "program+judge",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.5"
+          ],
+          "source_basis": "明确写出"
+        },
+        {
+          "id": "C14",
+          "mandatory": true,
+          "source": "input",
+          "source_fields": [
+            "motion_constraints"
+          ],
+          "source_refs": [
+            "M6"
+          ],
+          "source_quote": "字号大约是它的三分之二",
+          "target": "letter",
+          "applies_when": "宽屏 1280×900；点击信封打开后，指针移到页面空白处采证；给 Judge 附信封和信纸的 3 倍放大截图。",
+          "check": "信纸上的文字比提示文字小，约为它的三分之二；一样大或更大，或不到它的四成不满足。",
+          "kind": "dom_interaction",
+          "decider": "program",
+          "viewport": "wide",
+          "state": "clicked",
+          "required_objects": [
+            "letter"
+          ],
+          "sample_viewports": [
+            "wide"
+          ],
+          "input_full_refs": [
+            "M5.5"
+          ],
+          "source_basis": "明确写出"
+        }
+      ]
+    }
+  ],
+  "dimension_policy": {
+    "dimensions": [
+      "D"
+    ],
+    "reason": "DEC-053：只算一个总分。dimension: dynamic 只表示这些条件要驱动点击、悬停或连续采证。"
+  },
+  "granularity_policy": {
+    "parallel": "同一要求、同一取值作用在多个成员上时合为一条，只判一次、定一档；取值不同的拆开（用户 2026-12-22：“如果取值不同，那就不是并列，要拆开”）。成员见各条 members。",
+    "facts": "能独立失败的事实各写一条：有无、位置、大小、形状、颜色、状态分开。",
+    "consequences": {
+      "3.2.1 封口“左右两条斜边各倾斜 45 度”": "由封口与信封同宽、上端靠近上边缘、尖端到正中略偏下（SR-05.C2、C5）带来",
+      "3.3.1 折边线“接近封口时略微变平”": "合着时几乎看不出来；打开后就是下方折边的圆尖端，由 DR-03.C6 判",
+      "3.4.2 细绳“比折边线粗”": "由细绳和折边线各自的粗细（SR-07.C5、SR-06.C5）带来",
+      "3.4.2 “绳尾末端为圆头”": "绳子只有两三个像素粗，看不清，第三步已从 input 里删掉",
+      "3.4.5 右边绳圈“比左边的略高、更陡”，3.4.6 左边绳尾“更长，末端也更低”": "两边只差信封高度的百分之二到四，看不准，第三步已从 input 里删掉",
+      "3.4.5 “左边绳圈的圆头叠在灰绿色内芯上”": "由绳结位置、绳圈方向和长度、内芯大小带来",
+      "M2.3 “轻微的近大远小，右边缘比左边缘略长”": "左右只差约百分之五，看不准，第三步已从 input 里删掉",
+      "M4.1 封口“左边露出的比右边多”，M5.1 信纸“略微偏右”": "同一件事，偏移只有信封宽度的百分之三，看不准，第三步已从 input 里删掉",
+      "3.1.3 组成，1.2 组成里的提示文字和信封，M2.1 组成": "由各部件自己的条件判",
+      "M1.2 “变成下面第 2 至 6 节的打开状态”": "由 DR-02 至 DR-05 逐项判"
+    }
+  },
+  "score_modules": {
+    "status": "用户 2026-12-28 定：“通过，上限按建议”。",
+    "formula": "D = Σ_模块 max(0, 上限 − 模块内失败 Evidence 扣分之和)；上限合计 10。Final = max(0, D − 2 × 独立普通门禁违规数)；致命门禁计 0（DEC-050、DEC-053）。",
+    "assignment": "模块由整条 Requirement 组成，每条恰好属于一个模块；依赖失败（DEC-029）记在下游条件所在模块。",
+    "modules": [
+      {
+        "id": "M1",
+        "name": "背景",
+        "cap": 0.5,
+        "requirements": [
+          "SR-01"
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "合着的信封和提示文字",
+        "cap": 5.0,
+        "requirements": [
+          "SR-02",
+          "SR-03",
+          "SR-04",
+          "SR-05",
+          "SR-06",
+          "SR-07",
+          "SR-08"
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "打开的信封和信纸",
+        "cap": 4.5,
+        "requirements": [
+          "DR-01",
+          "DR-02",
+          "DR-03",
+          "DR-04",
+          "DR-05"
+        ]
+      }
+    ]
+  },
+  "dependency_policy": {
+    "version": "model-dependency-fail/1.0",
+    "rule": "Confirmed missing model prerequisite that actually blocks another independent mandatory condition: both FAIL (DEC-029). Locator, network or collection failure: UNRESOLVED. Unblocked members/conditions still evaluated.",
+    "prerequisites": [
+      {
+        "prerequisite": "SR-04.C1",
+        "blocked": [
+          "SR-02.C2",
+          "SR-02.C3",
+          "SR-02.C4",
+          "SR-02.C5",
+          "SR-02.C6",
+          "SR-03.C2",
+          "SR-03.C4",
+          "SR-04.C2",
+          "SR-04.C3",
+          "SR-04.C4",
+          "SR-04.C5",
+          "SR-04.C6",
+          "SR-04.C7",
+          "SR-05.C1",
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-05.C10",
+          "SR-05.C11",
+          "SR-05.C12",
+          "SR-06.C1",
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4",
+          "SR-06.C5",
+          "SR-06.C6",
+          "SR-07.C1",
+          "SR-07.C2",
+          "SR-07.C3",
+          "SR-07.C4",
+          "SR-07.C5",
+          "SR-07.C6",
+          "SR-08.C1",
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "SR-08.C9",
+          "SR-08.C10",
+          "SR-08.C11",
+          "SR-08.C12",
+          "SR-08.C13",
+          "DR-01.C1",
+          "DR-01.C2",
+          "DR-01.C3",
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-01.C7",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-02.C4",
+          "DR-02.C5",
+          "DR-02.C6",
+          "DR-02.C7",
+          "DR-02.C8",
+          "DR-02.C9",
+          "DR-03.C1",
+          "DR-03.C2",
+          "DR-03.C3",
+          "DR-03.C4",
+          "DR-03.C5",
+          "DR-03.C6",
+          "DR-03.C7",
+          "DR-03.C8",
+          "DR-03.C9",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5",
+          "DR-05.C1",
+          "DR-05.C2",
+          "DR-05.C3",
+          "DR-05.C4",
+          "DR-05.C5",
+          "DR-05.C6",
+          "DR-05.C7",
+          "DR-05.C8",
+          "DR-05.C9",
+          "DR-05.C10",
+          "DR-05.C11",
+          "DR-05.C12",
+          "DR-05.C13",
+          "DR-05.C14"
+        ],
+        "when": "确认没有信封；只阻断确实无法观察的条件，样子不对但仍能看的照常判"
+      },
+      {
+        "prerequisite": "SR-03.C1",
+        "blocked": [
+          "SR-03.C2",
+          "SR-03.C3",
+          "SR-03.C4",
+          "SR-03.C5",
+          "SR-03.C6",
+          "SR-03.C7",
+          "SR-02.C3",
+          "DR-05.C12",
+          "DR-05.C14"
+        ],
+        "when": "确认没有提示文字；文字有错但仍在的照常判。SR-02.C1、C5 只阻断提示文字这一个成员"
+      },
+      {
+        "prerequisite": "SR-05.C1",
+        "blocked": [
+          "SR-05.C2",
+          "SR-05.C3",
+          "SR-05.C4",
+          "SR-05.C5",
+          "SR-05.C6",
+          "SR-05.C7",
+          "SR-05.C8",
+          "SR-05.C9",
+          "SR-05.C10",
+          "SR-05.C11",
+          "SR-05.C12",
+          "SR-06.C4",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5"
+        ],
+        "when": "确认没有封口"
+      },
+      {
+        "prerequisite": "SR-05.C8",
+        "blocked": [
+          "SR-05.C9",
+          "SR-05.C10",
+          "SR-05.C11",
+          "SR-05.C12"
+        ],
+        "when": "确认没有内芯；SR-05.C4 只阻断内芯这一个成员"
+      },
+      {
+        "prerequisite": "SR-06.C1",
+        "blocked": [
+          "SR-06.C2",
+          "SR-06.C3",
+          "SR-06.C4"
+        ],
+        "when": "确认没有折边线；SR-06.C5、C6 只阻断折边线这一个成员"
+      },
+      {
+        "prerequisite": "SR-07.C1",
+        "blocked": [
+          "SR-07.C2",
+          "SR-07.C3"
+        ],
+        "when": "确认没有横绳；SR-07 其余条件只阻断横绳这一个成员"
+      },
+      {
+        "prerequisite": "SR-08.C1",
+        "blocked": [
+          "SR-08.C2",
+          "SR-08.C3",
+          "SR-08.C4",
+          "SR-08.C5",
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "SR-08.C9",
+          "SR-08.C10",
+          "SR-08.C11",
+          "SR-08.C12",
+          "SR-08.C13"
+        ],
+        "when": "确认没有蝴蝶结"
+      },
+      {
+        "prerequisite": "SR-08.C2",
+        "blocked": [
+          "SR-08.C6",
+          "SR-08.C7",
+          "SR-08.C8",
+          "SR-08.C9",
+          "SR-08.C10"
+        ],
+        "when": "确认没有绳圈；只是数量不同时照常判"
+      },
+      {
+        "prerequisite": "SR-08.C3",
+        "blocked": [
+          "SR-08.C11",
+          "SR-08.C12",
+          "SR-08.C13"
+        ],
+        "when": "确认没有绳尾；只是数量不同时照常判"
+      },
+      {
+        "prerequisite": "DR-01.C1",
+        "blocked": [
+          "DR-01.C4",
+          "DR-01.C5",
+          "DR-02.C1",
+          "DR-02.C2",
+          "DR-02.C3",
+          "DR-02.C4",
+          "DR-02.C5",
+          "DR-02.C6",
+          "DR-02.C7",
+          "DR-02.C8",
+          "DR-02.C9",
+          "DR-03.C1",
+          "DR-03.C2",
+          "DR-03.C3",
+          "DR-03.C4",
+          "DR-03.C5",
+          "DR-03.C6",
+          "DR-03.C7",
+          "DR-03.C8",
+          "DR-03.C9",
+          "DR-04.C1",
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5",
+          "DR-05.C1",
+          "DR-05.C2",
+          "DR-05.C3",
+          "DR-05.C4",
+          "DR-05.C5",
+          "DR-05.C6",
+          "DR-05.C7",
+          "DR-05.C8",
+          "DR-05.C9",
+          "DR-05.C10",
+          "DR-05.C11",
+          "DR-05.C12",
+          "DR-05.C13",
+          "DR-05.C14"
+        ],
+        "when": "确认点击后信封没有打开"
+      },
+      {
+        "prerequisite": "DR-03.C1",
+        "blocked": [
+          "DR-03.C2"
+        ],
+        "when": "确认看不到内壁"
+      },
+      {
+        "prerequisite": "DR-03.C3",
+        "blocked": [
+          "DR-03.C8"
+        ],
+        "when": "确认没有左右折边；DR-03.C4、C5 只阻断左右折边这两个成员"
+      },
+      {
+        "prerequisite": "DR-03.C6",
+        "blocked": [
+          "DR-03.C7",
+          "DR-03.C8",
+          "DR-03.C9"
+        ],
+        "when": "确认没有下方折边；只是上端形状不对时照常判。DR-03.C4、C5 只阻断下方折边这一个成员"
+      },
+      {
+        "prerequisite": "DR-04.C1",
+        "blocked": [
+          "DR-04.C2",
+          "DR-04.C3",
+          "DR-04.C4",
+          "DR-04.C5"
+        ],
+        "when": "确认封口没有翻开或整个消失"
+      },
+      {
+        "prerequisite": "DR-05.C1",
+        "blocked": [
+          "DR-05.C2",
+          "DR-05.C3",
+          "DR-05.C4",
+          "DR-05.C5",
+          "DR-05.C6",
+          "DR-05.C7",
+          "DR-05.C8",
+          "DR-05.C9",
+          "DR-05.C10",
+          "DR-05.C11",
+          "DR-05.C12",
+          "DR-05.C13",
+          "DR-05.C14",
+          "DR-03.C4",
+          "DR-04.C2",
+          "DR-04.C3"
+        ],
+        "when": "确认没有信纸；DR-02.C5 只阻断信纸和文字这两个成员"
+      },
+      {
+        "prerequisite": "DR-05.C7",
+        "blocked": [
+          "DR-05.C8",
+          "DR-05.C9",
+          "DR-05.C10",
+          "DR-05.C11",
+          "DR-05.C12",
+          "DR-05.C13",
+          "DR-05.C14"
+        ],
+        "when": "确认信纸上没有文字；文字有错但仍在的照常判"
+      }
+    ]
+  },
+  "attribution_policy": {
+    "direct_duplicates": "同一事实只扣一次；门禁与 Evidence 不重复。",
+    "shared": {
+      "打开后沿用合着时的错误": "信封颜色、折边线、字体在合着时已经错的，只在 SR 条件里扣；打开后的条件只看前后是否一致。",
+      "封口边缘的线": "有没有由 SR-05.C7 判；粗细和颜色与折边线合在 SR-06.C5、C6 判。",
+      "信纸的大小": "信纸太宽或伸出太短，只由 DR-05.C4、C5 判；因此看不到内壁、封口两侧或露出封口尖端的，不再重复扣分。",
+      "信纸与折边的前后": "信纸盖在任何一片折边上面都由 DR-03.C4 判；信纸下边缘悬空由 DR-05.C6 判。",
+      "细绳、提示文字缺失": "由 SR-07、SR-08、SR-03 和依赖规则处理；打开后消失（DR-02.C8、C9）不再重复扣分。"
+    },
+    "owner_index": [
+      {
+        "evidence_id": "SR-01.C1",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C2",
+        "target": "page",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-01.C3",
+        "target": "page",
+        "state": "default_and_open"
+      },
+      {
+        "evidence_id": "SR-02.C1",
+        "target": "envelope.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C2",
+        "target": "envelope.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C3",
+        "target": "envelope.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C4",
+        "target": "envelope.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C5",
+        "target": "envelope.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-02.C6",
+        "target": "envelope.placement",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C1",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C2",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C3",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C4",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C5",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C6",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-03.C7",
+        "target": "hint",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C1",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C2",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C3",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C4",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C5",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C6",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-04.C7",
+        "target": "envelope",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C1",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C2",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C3",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C4",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C5",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C6",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C7",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C8",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C9",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C10",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C11",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-05.C12",
+        "target": "flap",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C1",
+        "target": "folds",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C2",
+        "target": "folds",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C3",
+        "target": "folds",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C4",
+        "target": "folds",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C5",
+        "target": "folds",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-06.C6",
+        "target": "folds",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C1",
+        "target": "string",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C2",
+        "target": "string",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C3",
+        "target": "string",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C4",
+        "target": "string",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C5",
+        "target": "string",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-07.C6",
+        "target": "string",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C1",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C2",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C3",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C4",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C5",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C6",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C7",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C8",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C9",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C10",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C11",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C12",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "SR-08.C13",
+        "target": "bow",
+        "state": "default"
+      },
+      {
+        "evidence_id": "DR-01.C1",
+        "target": "toggle",
+        "state": "click"
+      },
+      {
+        "evidence_id": "DR-01.C2",
+        "target": "toggle",
+        "state": "click_outside"
+      },
+      {
+        "evidence_id": "DR-01.C3",
+        "target": "toggle",
+        "state": "click_sequence"
+      },
+      {
+        "evidence_id": "DR-01.C4",
+        "target": "toggle",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-01.C5",
+        "target": "toggle",
+        "state": "click_twice"
+      },
+      {
+        "evidence_id": "DR-01.C6",
+        "target": "toggle",
+        "state": "idle"
+      },
+      {
+        "evidence_id": "DR-01.C7",
+        "target": "toggle",
+        "state": "hover"
+      },
+      {
+        "evidence_id": "DR-02.C1",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C2",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C3",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C4",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C5",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C6",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C7",
+        "target": "open_envelope",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C8",
+        "target": "string",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-02.C9",
+        "target": "hint",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C1",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C2",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C3",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C4",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C5",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C6",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C7",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C8",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-03.C9",
+        "target": "open_pocket",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C1",
+        "target": "open_flap",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C2",
+        "target": "open_flap",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C3",
+        "target": "open_flap",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C4",
+        "target": "open_flap",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-04.C5",
+        "target": "open_flap",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C1",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C2",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C3",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C4",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C5",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C6",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C7",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C8",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C9",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C10",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C11",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C12",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C13",
+        "target": "letter",
+        "state": "clicked"
+      },
+      {
+        "evidence_id": "DR-05.C14",
+        "target": "letter",
+        "state": "clicked"
+      }
+    ]
+  },
+  "scoring": {
+    "note": "只列门禁路由；扣分来自通用 scoring policy。",
+    "gates": {
+      "fatal": {
+        "gate_ids": [
+          "G1"
+        ]
+      },
+      "ordinary": {
+        "gate_ids": [
+          "G2",
+          "G3",
+          "G4",
+          "G5"
+        ]
+      }
+    }
+  },
+  "multi_member_verdict_policy": {
+    "PASS": "所有适用成员均通过。",
+    "FAIL": "任一成员确认失败即 FAIL，只判一档、扣一次；先按 §6 定档，失败成员数决定档内低/中/高段。",
+    "UNRESOLVED": "无确认 FAIL 且有成员未判定。",
+    "mixed_fail_unresolved": "保留 FAIL 与独立未决；未决阻止正式发布。"
+  },
+  "draft_review": {
+    "reviewer": "duet (Claude) implementer self-review",
+    "independent_review": false,
+    "date": "2026-12-27",
+    "checked": [
+      "source quotes are literal substrings of the final input.json paragraphs",
+      "step-4 consistency review against GT renders (user: 都按清单改)",
+      "every input_full item is referenced by at least one condition",
+      "module and dependency IDs resolve",
+      "check_rules.py structural check"
+    ],
+    "not_performed": [
+      "independent review",
+      "GT self-test",
+      "Judge run",
+      "API calls"
+    ]
+  },
+  "evidence_count": {
+    "static": 60,
+    "dynamic": 44,
+    "total": 104
+  }
+}
