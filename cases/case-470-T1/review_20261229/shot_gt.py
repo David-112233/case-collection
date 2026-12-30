@@ -5,7 +5,7 @@
 
 --compare also opens source.html, pauses every animation at its first frame and writes gt/source pairs plus the size of the difference to compare.json.
 Needs Playwright chromium and Pillow.
-Not run yet: the cloud session that wrote it could not start a browser.
+Run through the shared GitHub Actions workflow, see scripts/case_tools/actions_shots/README.md.
 """
 import json
 import sys
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 SOURCE = HERE.parent / "source.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1920, 1080), (1280, 900), (768, 1024), (500, 800), (375, 667)]
+VIEWPORTS = [(1920, 1080), (1280, 900), (768, 1024), (750, 900), (749, 900), (500, 800), (375, 667)]
 FROZEN_AT_MS = 0
 TIMEOUT = 240000
 
