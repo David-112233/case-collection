@@ -188,13 +188,19 @@ def layers(a, p):
     spread = [any(lo <= d < lo + 45 for d in full) for lo in range(0, 360, 45)]
     if len(pts) >= 20 and sum(spread) >= 4:
         x, y = (pts[:, 0] - x0) / W - .5, (pts[:, 1] - y0) / H - .5
-        sol, *_ = np.linalg.lstsq(np.c_[x * x, y * y, x, y], np.ones(len(x)), rcond=None)
-        A, B, C, D = sol
-        if A > 0 and B > 0:
+        keep = np.ones(len(x), bool)
+        for last in (False, False, True):       # the shadow of a dark tree can look like the border on a few rays: leave those out
+            A, B, C, D = np.linalg.lstsq(np.c_[x * x, y * y, x, y][keep], np.ones(keep.sum()), rcond=None)[0]
+            if A <= 0 or B <= 0:
+                break
             mx, my = -C / 2 / A, -D / 2 / B
             f = 1 + A * mx * mx + B * my * my
             rx, ry = (f / A) ** .5, (f / B) ** .5
             off = np.abs(np.hypot((x - mx) / rx, (y - my) / ry) - 1)
+            if not last:
+                keep = off <= max(.012, 3 * float(np.median(off)))
+        if A > 0 and B > 0 and keep.mean() >= .8:
+            off, x = off[keep], x[keep]
             inner = {"middle": [float(mx) + .5, float(my) + .5], "width": float(2 * rx), "height": float(2 * ry), "off": float(np.percentile(off, 95)), "points": len(x), "eighths_seen": sum(spread)}
     out.update(flat=[ints(c) for c in flat], shadow_drop=dark, shadow_reach=[None if r is None else r / H for r in reach], top_rims=rims, first_rim=first, inner=inner,
                nested=len(full) / len(all_rays), full_rays=sorted(full))

@@ -230,7 +230,7 @@
 | [case-457-T3](case-457-T3/) | T3 | [Evirtual__controller](https://css3dlab.edgarasneverdauskas.com/models/controller/) | 复古灰白手柄，十字键和四色按键 | gt_ready | duet | 2026-12-29 | pending | 2026-12-29 新收集 5 个，duet 按用户授权筛选入库；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-458-T1](case-458-T1/) | T1 | [ivorjetski__yLjeqgb](https://codepen.io/ivorjetski/pen/yLjeqgb) | 日落草原 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C317）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-459-T3](case-459-T3/) | T3 | [amit_sheen__GRByvQe](https://codepen.io/amit_sheen/pen/GRByvQe) | 三维棋盘盒 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C685）；GT 已做好，2026-12-30 按用户“两处都改”修了棋子点击和窄屏；2026-12-30 渲染核对：通过，待用户查看 |
-| [case-460-T3](case-460-T3/) | T3 | [ivorjetski__gOPOvdB](https://codepen.io/ivorjetski/pen/gOPOvdB) | 第一视角画廊 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，未渲染核对，待用户查看 |
+| [case-460-T3](case-460-T3/) | T3 | [ivorjetski__gOPOvdB](https://codepen.io/ivorjetski/pen/gOPOvdB) | 第一视角画廊 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回；GT 已做好，2026-12-30 渲染核对：关灯后门框发亮紫色，等用户定，其余通过，待用户查看 |
 | [case-461-T1](case-461-T1/) | T1 | [khr2003__MxyyMN](https://codepen.io/khr2003/pen/MxyyMN) | PS4 手柄 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回；GT 已做好，2026-12-30 按用户“等比缩小”改了窄屏；2026-12-30 渲染核对：通过，待用户查看 |
 | [case-462-T1](case-462-T1/) | T1 | [kassandrasanch__WNxJZyz](https://codepen.io/kassandrasanch/pen/WNxJZyz) | 宝丽来相机 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C316）；GT 已做好，2026-12-30 渲染核对与来源逐像素相同，待用户查看 |
 | [case-463-T3](case-463-T3/) | T3 | [tannerdolby__ZEWKEvR](https://codepen.io/tannerdolby/pen/ZEWKEvR) | 拱窗和绿植 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C560）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |

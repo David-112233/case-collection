@@ -84,7 +84,7 @@ SMALL = "@media (max-width:731px),(max-height:499px){#container{transform:%s!imp
 EVEN = "box-shadow:none!important;-webkit-box-shadow:none!important"
 cases = {
     "gt": (gt, ALL), "redrawn": (redrawn(), ALL),
-    "redrawn_with_filters": (redrawn(True), {}),      # drawn wrongly at 3x by the software renderer (black areas); shown, not judged
+    "redrawn_with_filters": (redrawn(True), ALL),
     "hidden_overflow": (css("html{overflow:hidden}", '<div style="position:absolute;left:0;top:0;width:1900px;height:1700px"></div>'), ALL),
     # page
     "white_page": (css(":root{--main-background:#fff}"), {"SR-01.C1": "FAIL"}),
@@ -118,7 +118,7 @@ cases = {
     "second_layer_lower": (css("#layer-2{margin-top:36px}"), {"SR-03.C12": "JUDGE"}),
     # moon and snow
     "moon_right": (css("#moon{left:330px;top:40px}"), {"SR-04.C2": "FAIL"}),
-    "moon_small": (css("#moon{width:34px;height:34px;left:155px}"), {"SR-04.C4": "FAIL"}),
+    "moon_small": (css("#moon{width:34px;height:34px;left:183px;top:73px}"), {"SR-04.C4": "FAIL"}),
     "crescent": (css("#moon{clip-path:path('M50 0A50 50 0 1 1 50 100A70 70 0 0 0 50 0Z')}"), {"SR-04.C1": "JUDGE", "SR-04.C3": "JUDGE"}),
     "oval_moon": (css("#moon{height:76px}"), {"SR-04.C3": "JUDGE"}),
     "cream_moon": (css("#moon{background:#fff0e2}"), {**ALL, "SR-04.C5": "FAIL"}),
@@ -154,11 +154,9 @@ cases = {
 
 
 def keep(name, work):
-    """Pictures of an unexpected result, half size, next to this script; not part of the record on main."""
+    """The 3x picture of an unexpected result, next to this script; not part of the record on main."""
     (HERE / "test_mismatch").mkdir(exist_ok=True)
-    for shot in sorted(work.glob("*.png")):
-        with Image.open(shot) as im:
-            im.reduce(2).save(HERE / "test_mismatch" / (name + "_" + shot.name))
+    shutil.copyfile(work / "wide.png", HERE / "test_mismatch" / (name + "_wide.png"))
 
 
 def probe(name):
@@ -171,7 +169,7 @@ def probe(name):
     facts = json.loads((work / "f.json").read_text(encoding="utf-8"))
     decided = {eid: proofs.decide_row(eid, facts) for eid in IDS}
     ok = all((decided[k][0] if decided[k] else "JUDGE") == v for k, v in expected.items())
-    if not ok or name == "redrawn_with_filters":
+    if not ok or "wide_disagrees_with_1x" in facts:
         keep(name, work)
     shutil.rmtree(work)
     return decided, facts
@@ -187,7 +185,9 @@ with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
         ok &= match
         skipped = [k for k in IDS if (k == "SR-01.C4" or k.startswith("DR")) and k not in expected]
         report[name] = {"match": match, "expected": expected, "got": got, "not_measured": skipped,
-                        "failed_with": {k: decided[k][1:] for k in IDS if got[k] == "FAIL"}, "picture": facts["viewports"]["wide"]["picture"]}
+                        "failed_with": {k: decided[k][1:] for k in IDS if got[k] == "FAIL"}, "picture": facts["viewports"]["wide"]["picture"], "wide_disagrees_with_1x": facts.get("wide_disagrees_with_1x")}
+        if facts.get("wide_disagrees_with_1x"):
+            print("reshot  ", name, facts["wide_disagrees_with_1x"])
         print("ok      " if match else "MISMATCH", name, {k: (got[k], v) for k, v in expected.items() if got[k] != v},
               "| also FAIL:", [k for k in IDS if got[k] == "FAIL" and expected.get(k) != "FAIL"], "| also JUDGE:", [k for k in IDS if got[k] == "JUDGE" and k not in expected and k not in skipped], flush=True)
 if len(picked) < len(cases):
