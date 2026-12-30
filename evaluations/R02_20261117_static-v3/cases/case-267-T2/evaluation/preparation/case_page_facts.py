@@ -94,9 +94,9 @@ def main(request_path, response_path):
 
     def hold(page):
         """Stay in the middle, with one-pixel moves as a real hand makes them; then on the raised top."""
-        a = shot(page); x, y = act.point(page); page.mouse.move(x, y); page.wait_for_timeout(500); b = shot(page)
+        a = shot(page); x, y = act.point(page); page.mouse.move(x, y); act.settle(page); b = shot(page)
         middle = []
-        for i in range(12):
+        for i in range(18):
             page.mouse.move(x + i % 2, y); page.wait_for_timeout(110); middle.append(pic.changed_px(b, shot(page)))
         act.op_hover_top(page); tx, ty = act.USED[-1][1]; c = shot(page); top = [pic.changed_px(b, c)]
         for i in range(12):
