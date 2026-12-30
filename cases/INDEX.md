@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 205，frozen 19，reported 19
+阶段分布：gt_ready 206，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -248,4 +248,5 @@
 | [case-475-T3](case-475-T3/) | T3 | [austinkregel__nqJVaW](https://codepen.io/austinkregel/pen/nqJVaW) | 三维书本展示页 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C448）；GT 已做好，未渲染核对，待用户查看 |
 | [case-476-T3](case-476-T3/) | T3 | [extrachrisb__Rdvxoy](https://codepen.io/extrachrisb/pen/Rdvxoy) | 三颗行星时间线 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C434）；GT 已做好，未在浏览器核对，待用户查看 |
 | [case-477-T3](case-477-T3/) | T3 | [dulnan__QvbGYN](https://codepen.io/dulnan/pen/QvbGYN) | 立体字母A／可拆侧壁／内孔板厚 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C245）；GT 已做好，未渲染核对，待用户查看 |
+| [case-478-T3](case-478-T3/) | T3 | [joegaffey__YLKVXg](https://codepen.io/joegaffey/pen/YLKVXg) | 坡屋沿路递进／彼此遮挡 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C192）；GT 已做好，未渲染核对，待用户查看 |
 | [case-481-T3](case-481-T3/) | T3 | [peterwestendorp__nLGVXP](https://codepen.io/peterwestendorp/pen/nLGVXP) | 三层照片架／板面厚度／镜头切换 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C223）；GT 已做好，未渲染核对，待用户查看 |
