@@ -1017,6 +1017,8 @@ def places(o):
     for n in ("door", "right", "high"):
         if o.get("lights"):
             out[n] = mid(o["lights"][n]["box"])
+    if o.get("round_window"):
+        out["round"] = mid(o["round_window"]["box"])
     if (o.get("balcony") or {}).get("upper"):
         b = o["balcony"]
         out["balcony"] = [(b["box"][0] + b["box"][2]) / 2, b["upper"]["y"]]
@@ -1033,6 +1035,16 @@ def places(o):
         if (st.get(n) or {}).get("boards"):
             b = st[n]["boards"][0]
             out[n] = [b["x"], st[n]["ground"] - .05 * o["page"][1]]
+    return out
+
+
+def areas(o):
+    """The page area of each of those parts, to try more than one point of it (CSS px)."""
+    out = {n: o["lights"][n]["box"] for n in ("door", "right", "high") if o.get("lights")}
+    for n, b in (("round", (o.get("round_window") or {}).get("box")), ("balcony", (o.get("balcony") or {}).get("box")), ("pumpkin", (o.get("pumpkin") or {}).get("box")),
+                 ("tomb", ((o.get("standing") or {}).get("tomb") or {}).get("box")), ("monster", (((o.get("small") or {}).get("monster") or {}).get("mouth") or {}).get("box"))):
+        if b:
+            out[n] = b
     return out
 
 
@@ -1072,6 +1084,7 @@ def read(pixels, scale):
     part("extras", lambda: extras(p, out["house"]), "house")
     part("small", lambda: small_lights(p, out["house"]), "house")
     part("places", lambda: places(out))
+    part("areas", lambda: areas(out))
     return out
 
 

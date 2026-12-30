@@ -12,7 +12,7 @@ from __future__ import annotations
 import colorsys
 import copy
 
-VERSION = "case272-program-proofs/1.0"
+VERSION = "case272-program-proofs/1.1"
 CASE_ID = "case-272"
 VIEWPORTS = {"wide": {"width": 1280, "height": 900}, "xwide": {"width": 1920, "height": 1080}, "narrow": {"width": 500, "height": 800}}
 # value: (PASS from, PASS to, FAIL below, FAIL above); None = never FAIL on that side
@@ -150,6 +150,8 @@ def sky_row(c, p, H, W):
 def moon_row(c, p, H, W):
     m = p["moon"]
     b, col = m["box"], m["colour"]
+    if c in ("C1", "C5") and (b[0] <= 1 or b[1] <= 1 or b[2] >= W - 1 or b[3] >= H - 1):
+        return None                                                          # cut by the page edge: its shape and left rim are not all visible
     if c == "C1":
         r = width(b) / height(b)
         return judge(.97 <= r <= 1.03 and .97 <= m["round"] <= 1.03, r < .85 or r > 1.18 or m["round"] < .8, "a full round disc", "the moon is not a full round disc", ratio=round(r, 3), filled=m["round"])
@@ -588,8 +590,8 @@ def dynamic_row(eid, facts):
         return judge(still <= QUIET, still >= CHANGED, "all screenshots within 2 s are the same", "the page moves by itself", changed_px=d["idle"])
     if still > QUIET:
         return None
-    worst = max([*d["hover"].values(), *d["click"].values()], default=0)
-    return judge(worst <= QUIET and len(d["places"]) >= 9, worst >= CHANGED, "pointing at and clicking on every part changes nothing", "the picture changes when pointed at or clicked", **{k: d[k] for k in ("places", "hover", "click")})
+    worst = max([*d["hover"].values(), *d["more"].values(), *d["click"].values()], default=0)
+    return judge(worst <= QUIET and len(d["places"]) >= 10, worst >= CHANGED, "pointing at and clicking on every part changes nothing", "the picture changes when pointed at or clicked", **{k: d[k] for k in ("places", "hover", "more", "click", "rules")})
 
 
 ROWS = {"SR-01": sky_row, "SR-02": moon_row, "SR-03": ground_row, "SR-05": pole_row, "SR-06": fence_row, "SR-07": pumpkin_row, "SR-09": house_row, "SR-10": front_row,
