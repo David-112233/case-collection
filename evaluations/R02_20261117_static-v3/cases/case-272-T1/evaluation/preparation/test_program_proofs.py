@@ -44,6 +44,7 @@ DRAWN = {
     # moon
     "yellow_moon": (dict(moon_colour=(248, 214, 120)), {"SR-02.C4": F}),
     "flat_moon": (dict(moon_squash=.7), {"SR-02.C1": F}),
+    "moon_cut_by_the_page_edge": (dict(moon=(-3., 20., 10.)), {"SR-02.C1": J, "SR-02.C5": J}),
     "small_moon": (dict(moon=(25., 20., 5.5)), {"SR-02.C3": F}),
     "large_moon": (dict(moon=(2., 6., 17.5)), {"SR-02.C3": F}),
     "moon_right": (dict(moon_side="right", clouds=None), {"SR-02.C2": F}),
@@ -202,13 +203,16 @@ def css(extra, body=""):
 
 PAGES = {
     "gt": (gt, {e: P for e in IDS}),
-    "scrolls": (css("html,body{overflow:auto!important;height:1500px!important}"), {"SR-01.C15": F}),
+    "scrolls": (css("html{overflow:auto!important}html::after{content:'';position:absolute;left:0;top:100vh;width:1px;height:600px}"), {"SR-01.C15": F}),
     "stars_drift": (css("@keyframes q{to{transform:translateX(40px)}}.moon{animation:q 3s linear infinite alternate}"), {"DR-01.C1": F}),
     "short_loop": (css("@keyframes q{0%,40%{opacity:1}50%,90%{opacity:0}}.tomb{animation:q 1s infinite}"), {"DR-01.C1": F}),
     "door_reacts_to_the_pointer": (css(".door:hover{filter:brightness(1.6)}"), {"DR-01.C2": F}),
+    "windows_react_to_the_pointer": (css(".window:hover{opacity:.3}"), {"DR-01.C2": F}),
+    "drawing_reacts_to_the_pointer": (css(".content:hover{opacity:.5}"), {"DR-01.C2": F}),
     "click_changes_the_window": (gt.replace("</body>", "<script>document.body.addEventListener('click',()=>{document.querySelector('.moon').style.opacity=.3})</script></body>"), {"DR-01.C2": F}),
     "other_word_on_the_tomb": (gt.replace(">RIP<", ">BOO<"), {"SR-04.C7": J}),
-    "house_off_the_middle": (css("body{justify-content:flex-start!important}"), {"SR-09.C5": F}),
+    # the house and its hill move to the right on the large page only; the other sizes stay as in GT
+    "house_off_the_middle": (css("@media(min-width:1900px){.content,body:after{left:16vw!important}}"), {"SR-09.C5": F, "SR-09.C9": J, "SR-09.C10": J}),
 }
 
 
@@ -218,6 +222,8 @@ def page(name):
     (work / "q.json").write_text(json.dumps({"html": str(work / "page.html"), "viewports": proofs.VIEWPORTS, "environment": {"locale": "zh-CN", "timezone_id": "America/New_York"}}), encoding="utf-8")
     subprocess.run([sys.executable, "-I", str(HERE / "case_page_facts.py"), str(work / "q.json"), str(work / "r.json")], check=True, timeout=300, capture_output=True)
     facts = json.loads((work / "r.json").read_text(encoding="utf-8"))
+    if "pointer" in name:
+        print("  ", name, json.dumps({k: facts["dynamic"][k] for k in ("under", "hover", "more", "rules")}), flush=True)
     return name, {e: proofs.decide_row(e, facts) for e in IDS}, facts["viewports"]["wide"]["picture"]["errors"]
 
 
