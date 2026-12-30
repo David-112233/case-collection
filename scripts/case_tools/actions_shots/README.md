@@ -12,7 +12,7 @@ gh api -X POST repos/david-112233/case-collection/actions/workflows/case-shots.y
 - `cases`：案例编号，可以写多个：`453 454`、`453,455`、`453-487`（一次最多 60 个，同时跑 10 个）。用的是 `ref` 那个分支上的文件，所以先把改动推上去。
 - `mode`：
   - `shots`：运行案例自己的 `cases/<案例>/review_<日期>/shot_gt.py`（有 `compare_shots.py` 也一起跑），再运行 `probe.py`：GT 与来源的对照图、2 倍图、实际用到的字体、打不开的图片和请求、页面报错、静置两秒画面变不变。
-  - `selfcheck`：运行案例自己的一条命令取证脚本（`run_gt_capture.py`、`run_browser_steps.py`、`run_browser_steps.sh`、`capture_all.py` 或 `capture_gt.py`），得到 GT 自检要用的截图、程序判定和发布包。运行前把 `evaluation_policy_cloud.json` 里的系统、Playwright 和浏览器版本改成这台机器的。
+  - `selfcheck`：运行案例自己的一条命令取证脚本（`run_gt_capture.py`、`run_browser_steps.py`、`run_browser_steps.sh`、`capture_all.py` 或 `capture_gt.py`），得到 GT 自检要用的截图、程序判定和发布包。运行前把 `evaluation_policy_cloud.json` 里的系统、Playwright 和浏览器版本改成这台机器的。案例的脚本如果在改错测试那一步停下，会接着只跑建计划、发布包和 GT 运行，这样截图和程序判定照样有；日志里 `step` 会写明哪一步没过，要由案例自己修好再跑一次。
 
 ## 看进度
 

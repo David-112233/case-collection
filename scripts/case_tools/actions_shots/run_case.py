@@ -104,22 +104,29 @@ def selfcheck(case, out):
     record_environment(prep)
     entry = next((prep / name for name in ENTRY if (prep / name).is_file()), None)
     py = [sys.executable, "-B"]
-    if entry is None:                              # case-269 has no single command: same order as the other cases
-        runtime, runs = folder / "evaluation/runtime", folder / "evaluation/paid_runs"
-        release = runtime / "release_candidate_01.json"
+    runtime, runs = folder / "evaluation/runtime", folder / "evaluation/paid_runs"
+    release = runtime / "release_candidate_01.json"
+
+    def usual_steps(tests):
+        """The order every case uses, for a case without its own command and after a command that stopped early."""
         for old in (runs / "GT", runs / "GT_preflight.json", runs / "judge_budget_summary.json", prep / "light_plan", release):
             shutil.rmtree(old) if old.is_dir() else old.unlink(missing_ok=True)
-        call("tests", [*py, prep / "test_program_proofs.py"], 2400)
+        if tests:
+            call("tests", [*py, prep / "test_program_proofs.py"], 2400)
         ok = all(call("build " + s, [*py, prep / "build_case.py", s], 900) for s in ("ab", "c", "d"))
         ok = ok and call("light plan", [*py, prep / "build_light_plan.py", "--runtime", runtime], 900)
         ok = ok and call("release", [*py, "-m", "scripts.eval_rules_generation.runtime.release", "--case", folder, "--preparation", prep, "--runtime", runtime, "--out", release], 900)
         ok = ok and call("GT run", [*py, prep / "run_paid_evaluation.py", "--release", release, "--subject", "GT", "--execute"], 1800)
-        if ok:
-            call("Judge text", [*py, ROOT / "scripts/case_tools/evaluation_common/judge_notes.py", runs / "GT", folder / "rules_drafts/manual_v1/eval_rules.json"], 300)
-        if (folder / "evaluation/agent_judge_gt/gt_measure.py").is_file():
+        return ok
+
+    if entry is None:                              # case-269 has no single command
+        if usual_steps(True) and (folder / "evaluation/agent_judge_gt/gt_measure.py").is_file():
             call("measurements", [*py, folder / "evaluation/agent_judge_gt/gt_measure.py"], 600)
     else:
-        call(entry.name, ["bash", entry] if entry.suffix == ".sh" else [*py, entry], 4800)
+        done = call(entry.name, ["bash", entry] if entry.suffix == ".sh" else [*py, entry], 4800)
+        if not done and not (runs / "GT/evidence_verdicts.json").is_file():
+            # most commands stop at the first test page that does not match; the pictures of GT are useful all the same
+            usual_steps(False)
     for cache in folder.rglob("__pycache__"):
         shutil.rmtree(cache, ignore_errors=True)
     shutil.copytree(folder, out / folder.relative_to(ROOT))
