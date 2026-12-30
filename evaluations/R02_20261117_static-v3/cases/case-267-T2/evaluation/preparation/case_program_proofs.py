@@ -441,11 +441,16 @@ def pointer_rows(eid, dyn):
         return say(True if max(idle.values()) <= STILL_PX else False if idle["closed"] >= MOVED_PX else None, "nothing moves while the pointer rests", "the page moves by itself", {"changed_px": idle})
     if eid == "DR-01.C1":
         d = {"changed_px": look["changed"], "closed": look["closed"]["sandwich"], "spread": look["spread"]["sandwich"]}
-        if look["changed"] <= STILL_PX:
+        d["changed_at_any_time_px"] = max([dyn["hold"]["spread_px"], *dyn["hold"]["middle"], *dyn["rounds"]["on"]] + [start for _, start, _ in dyn["timing"]["on"]["frames"]])
+        if max(look["changed"], d["changed_at_any_time_px"]) <= STILL_PX:
             return "FAIL", "pointing at the sandwich changes nothing", d
         return ("PASS", "the layers move apart", d) if spread_ok(look) and look["closed"]["pieces"] == 1 and size(d["spread"])[1] >= 1.4 * size(d["closed"])[1] and .85 <= size(d["spread"])[0] / size(d["closed"])[0] <= 1.2 else None
     if eid in ("DR-01.C2", "DR-01.C3", "DR-01.C4", "DR-01.C5"):
         r = dyn["rounds"]
+        if eid == "DR-01.C3" and idle["closed"] <= STILL_PX:
+            open_ = [v >= SPREAD_PX for v in dyn["hold"]["middle"]]
+            if sum(p != q for p, q in zip(open_, open_[1:])) >= 2:
+                return "FAIL", "jumps between two pictures while the pointer stays in the middle", dyn["hold"]
         if idle["closed"] > STILL_PX or min(r["on"][0], look["changed"]) < SPREAD_PX:
             return None                          # moving by itself, or never spreading: other conditions' facts
         if eid == "DR-01.C4":
