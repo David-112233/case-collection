@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 198，frozen 19，reported 19
+阶段分布：gt_ready 199，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -242,3 +242,4 @@
 | [case-469-T1](case-469-T1/) | T1 | [rjmr__gQqaYr](https://codepen.io/rjmr/pen/gQqaYr) | 寿司店回转台 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C698）；GT 已做好，未渲染核对，待用户查看 |
 | [case-470-T1](case-470-T1/) | T1 | [sowmyaseshadri__KBeEZd](https://codepen.io/sowmyaseshadri/pen/KBeEZd) | 带塔楼的房子 | gt_ready | duet | 2026-12-29 | pending | 复查淘汰案例时用户捞回（原候选 C442）；GT 已做好，未渲染核对，待用户查看 |
 | [case-471-T1](case-471-T1/) | T1 | [wendee__ybpPar](https://codepen.io/wendee/pen/ybpPar) | 赖特风格彩色玻璃窗 | gt_ready | duet | 2026-12-29 | pending | 用户从淘汰记录里选回（原候选 C411）；GT 已做好，未渲染核对，待用户查看 |
+| [case-472-T1](case-472-T1/) | T1 | [kunal7216__OJaNavY](https://codepen.io/kunal7216/pen/OJaNavY) | 霓虹三维客厅 | gt_ready | duet | 2026-12-30 | pending | 用户从淘汰记录里选回（原候选 C455）；GT 已做好，未渲染核对，待用户查看 |
