@@ -4,6 +4,7 @@
     python cases/case-473-T1/review_20261230/shot_gt.py [outdir] --compare
 
 --compare also opens source.html, pauses every animation at 2 s and writes gt/source pairs plus the size of the difference to compare.json.
+The source textures are gone (404), so its wall, floor and table are white there; those areas differ from the GT by design.
 Needs Playwright chromium and Pillow.
 Not run yet: the cloud session that wrote it could not start a browser.
 """
@@ -17,7 +18,6 @@ HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 SOURCE = HERE.parent / "source.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-TEXTURES = "https://levelhard1.websiteseguro.com/"  # five background pictures, used by both files
 VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (500, 800), (375, 667)]
 FROZEN_AT_MS = 2000
 TIMEOUT = 240000
@@ -48,7 +48,7 @@ def main() -> None:
             if "--compare" in sys.argv:
                 from PIL import Image, ImageChops
                 page = browser.new_page(viewport={"width": w, "height": h})
-                page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("file:", TEXTURES)) else r.abort())
+                page.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
                 page.goto(SOURCE.as_uri(), wait_until="load", timeout=TIMEOUT)
                 page.evaluate("t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; })", FROZEN_AT_MS)
                 shoot(page, outdir / f"source_{w}x{h}.png")
