@@ -2,7 +2,7 @@
 
 由 `data_intake/tools/registry.py render-index` 生成，**不要手写**。状态来源是 [registry.csv](registry.csv)。
 
-阶段分布：gt_ready 208，frozen 19，reported 19
+阶段分布：gt_ready 209，frozen 19，reported 19
 
 | 案例 | 档位 | 来源 | 特色 | 阶段 | 处理者 | 更新 | 用户审核 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -252,3 +252,4 @@
 | [case-479-T1](case-479-T1/) | T1 | [jh3y__MWjyoLY](https://codepen.io/jh3y/pen/MWjyoLY) | 圣诞卡车 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C338）；GT 已做好，未渲染核对，待用户查看 |
 | [case-480-T1](case-480-T1/) | T1 | [mo-ro__oNjEQoo](https://codepen.io/mo-ro/pen/oNjEQoo) | 火箭座舱 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C420）；GT 已做好，未渲染核对，待用户查看 |
 | [case-481-T3](case-481-T3/) | T3 | [peterwestendorp__nLGVXP](https://codepen.io/peterwestendorp/pen/nLGVXP) | 三层照片架／板面厚度／镜头切换 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C223）；GT 已做好，未渲染核对，待用户查看 |
+| [case-482-T1](case-482-T1/) | T1 | [raivaibhav__WNjaqOw](https://codepen.io/raivaibhav/pen/WNjaqOw) | 斜视角展厅透视／隔墙遮挡／六格长墙递进 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C268）；GT 已做好，未渲染核对，待用户查看 |

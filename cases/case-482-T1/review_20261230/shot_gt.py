@@ -1,0 +1,40 @@
+"""GT check for case-482-T1 (2026-12-30): one screenshot per viewport plus measurements.json.
+
+    python cases/case-482-T1/review_20261230/shot_gt.py [outdir]
+
+Needs Playwright chromium and access to picsum.photos. Software-rendering flags keep 3D layers correct without a GPU.
+"""
+import json
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+GT = HERE.parent / "ground_truth.html"
+GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+VIEWPORTS = [(1920, 1080), (1280, 900), (1024, 768), (768, 1024), (500, 900), (375, 667)]
+
+
+def main() -> None:
+    outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
+    outdir.mkdir(parents=True, exist_ok=True)
+    out = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=GL_ARGS)
+        for w, h in VIEWPORTS:
+            page = browser.new_page(viewport={"width": w, "height": h})
+            page.goto(GT.as_uri(), wait_until="networkidle")
+            page.screenshot(path=str(outdir / f"gt_{w}x{h}.png"))
+            out[f"{w}x{h}"] = page.evaluate("""() => ({
+                scroll_w: document.documentElement.scrollWidth, scroll_h: document.documentElement.scrollHeight,
+                running_animations: document.getAnimations().length,
+                images: [...document.images].map(i => { const r = i.getBoundingClientRect();
+                    return {src: i.src, loaded: i.naturalWidth > 0, box: [r.x, r.y, r.width, r.height].map(Math.round)}; })})""")
+            page.close()
+        browser.close()
+    (HERE / "measurements.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
