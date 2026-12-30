@@ -1,0 +1,140 @@
+{
+  "case_id": "case-272",
+  "state_templates": {
+    "wide": {
+      "scenario": "initial_wide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "xwide": {
+      "scenario": "initial_xwide",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "narrow": {
+      "scenario": "initial_narrow",
+      "phase": "initial",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_0": {
+      "scenario": "dr_still",
+      "phase": "dr_still_0",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    },
+    "dr_still_2s": {
+      "scenario": "dr_still",
+      "phase": "dr_still_2s",
+      "iterate": "none",
+      "allow_supplemental_views": false
+    }
+  },
+  "scenarios": {
+    "initial_wide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_xwide": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "initial_narrow": {
+      "driver": "capture_initial",
+      "phases": [
+        "initial"
+      ],
+      "viewport": {
+        "width": 500,
+        "height": 800
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "restore": "isolated page; scroll top, pointer outside, blur before capture; dispose afterwards"
+    },
+    "dr_still": {
+      "driver": "action_sequence",
+      "phases": [
+        "dr_still_0",
+        "dr_still_2s"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "targets": "all_logical_targets",
+      "capture_targets": [
+        "page"
+      ],
+      "steps": [
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_0"
+          ],
+          "observation_label": "loaded, pointer outside"
+        },
+        {
+          "action": "wait",
+          "ms": 2000
+        },
+        {
+          "action": "capture",
+          "capture_states": [
+            "dr_still_2s"
+          ],
+          "observation_label": "after 2 s idle"
+        }
+      ],
+      "restore": "isolated page; pointer outside; disposed afterwards"
+    }
+  },
+  "sampling": {
+    "layout_stability": {
+      "consecutive_equal_samples": 3,
+      "sample_spacing_ms": 50,
+      "timeout_ms": 5000
+    },
+    "context_margin_px": 16,
+    "auxiliary_context_targets_by_evidence": {},
+    "sampling_gaps": [
+      "Static states 1280x900, 1920x1080 and 500x800 (rules render_baseline); each condition uses exactly its sample_viewports.",
+      "Each static state adds one full-document image; the wide conditions of SR-02 to SR-16 also get the native enlarged views their requirement needs (detail_views.py, rules render_baseline.detail_crops).",
+      "Positions, sizes, colours, counts and scrolling are measured by the program probe; DR-01: collector captures on load and after 2 s, hovering and clicking are measured by the program probe.",
+      "Every Chromium launch adds the SwiftShader software-rendering flags (swiftshader_launch.py)."
+    ]
+  },
+  "runtime_adapters": {
+    "collector": "policy-aware v2; JS and permitted external resources enabled",
+    "no_model_selectors": true
+  },
+  "contract_version": "acquisition-spec/1.0",
+  "compiled_sha256": "ee87aa363d105399b25e8d8d4e49b93a8738e177f8473d8f5202f06d86993267",
+  "auxiliary_states": []
+}

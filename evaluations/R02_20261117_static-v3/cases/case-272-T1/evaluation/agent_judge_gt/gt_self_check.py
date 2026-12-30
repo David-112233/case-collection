@@ -6,8 +6,8 @@ The program decides the measurable conditions; the other 100 were judged by look
     python agent_judge_gt/gt_self_check.py --preliminary    from preliminary/page_facts.json -> preliminary/gt_preliminary.json
     python agent_judge_gt/gt_self_check.py                  after capture_all.py: from paid_runs/GT -> gt_self_check.json
 
-The reasons were written from GT screenshots at 1x, 2x and 4x taken on 2026-12-28 while this case was being prepared. Before the second form is run
-they have to be compared with the pictures in views/.
+The reasons were first written from earlier GT screenshots (2026-12-28). On 2026-12-30 every one was judged again on the pictures in views/, taken by
+the shared GitHub Actions workflow together with paid_runs/GT.
 """
 import json
 import sys
@@ -57,7 +57,7 @@ SEEN = {
  "SR-09.C2": "三面墙的顶边和侧边角度都不同，屋顶、窗框、窗棂略斜，没有一处是规整的横平竖直。",
  "SR-09.C4": "前屋屋顶完整，高塔的下部被它的两条斜边切掉。",
  "SR-09.C16": "三个屋顶和三面墙的左边都有一条向右渐隐的灰色微光。",
- "SR-09.C17": "右边缘没有看得见的微光；高塔右墙边在 4 倍图上量得最亮只有 11，几乎就是黑色。",
+ "SR-09.C17": "右边缘没有看得见的微光；整栋房屋的放大图上，右边缘直接从黑色过渡到夜空；高塔右墙边最亮只有 13，几乎就是黑色。",
  "SR-10.C6": "圆窗被一竖一横两根黑条分成四格。",
  "SR-10.C9": "圆窗里两只幽灵左右相邻，中间约三分之一重叠。",
  "SR-10.C10": "两只都是很淡的灰白色，透得出玻璃的青蓝色，重叠处更亮一些。",

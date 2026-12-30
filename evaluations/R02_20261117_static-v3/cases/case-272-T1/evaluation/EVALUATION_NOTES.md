@@ -2,22 +2,14 @@
 
 执行：Claude（云端容器，无 GPU）。规则 `rules_drafts/manual_v1/eval_rules.json`，219 条（静态 217、动态 2）；模块上限：夜空背景 0.5、月亮、山丘和屋外布景 3、鬼屋和屋上的角色 6.5。用户 2026-12-28 03:40Z 原话“冻结，做到 GT 自检停”，规则随即冻结（main 2dc46def）。
 
-**现状：评测准备的代码写完，不用浏览器的测试全部通过；发布包、GT 运行和正式自检还没有做，等取截图的办法。初步核对 219 条都满足，改了两条规则。没有调用付费接口，花费 0 元，没有生成模型输出。**
+**现状：准备、发布包和正式 GT 自检已完成（219 条全部满足，门禁 G1–G5 全过），停在生成模型输出之前，等用户说有生成额度。没有调用付费接口，花费 0 元，没有生成模型输出。**
 
-## 为什么停在这里
+## 截图来源
 
-运行规则不允许在云端命令行里启动浏览器，2026-12-28 03:57Z 得知后就不再启动。在那之前本案已经在云端用浏览器跑过下面几项，写明以便取舍：
+- **正式截图：** 用户 2026-12-30 08:30Z 同意所有案例用 GitHub Actions 截图（原话：“让现有任务中受限于截图方法而没有做的工作全部补做一下，做完再重新汇报”）。用共用工作流 `scripts/case_tools/actions_shots/` 的 `selfcheck` 模式运行本案的 `capture_all.py`，运行编号 52720104400，main 提交 9eecfcae，机器 ubuntu-24.04、Chromium 151、软件渲染。截图、程序判定、发布包都出自这一次运行。
+- **旧截图不算正式结果：** 2026-12-28 03:57Z 之前在云端命令行里开浏览器取过 GT 截图和一次页面测量（`agent_judge_gt/preliminary/`），得知不允许后就没有再开。新旧截图三种页面大小只差 18 到 37 个边缘像素。
 
-- 冻结之前核对 GT 时的截图；
-- GT 三种页面大小的截图、一张 4 倍截图，以及一次完整的页面测量（滚动、2 秒静止、逐一悬停和点击），结果在 `agent_judge_gt/preliminary/page_facts.json`。
-
-**取齐截图的一条命令**（在能运行浏览器的机器上）：
-
-```
-python evaluations/R02_20261117_static-v3/cases/case-272-T1/evaluation/preparation/capture_all.py
-```
-
-它依次重建准备文件、跑两部分测试、打发布包、做 GT 运行、把 GT 的截图和十张放大图存到 `agent_judge_gt/views/`，不发任何接口请求。在评测轮次自己的电脑上加 `--round`。这个入口本身还没有实际跑过。
+重跑：先移走 `paid_runs/GT`（已存在时脚本会停下），改动推到 main，再按该目录的 README 触发 `selfcheck`。
 
 ## GT 自检时改的两条规则（都在任何模型输出之前）
 
@@ -38,15 +30,23 @@ python evaluations/R02_20261117_static-v3/cases/case-272-T1/evaluation/preparati
   - `detail_views.py`、`judge_images.py`：十张放大图（月亮、房屋左右两侧屋外、整栋房屋、大门、右塔窗、高塔窗、圆窗、阳台、弯管），2 到 9 倍，每条只附用得上的一到四张。
   - `build_light_plan.py` 的 7 条说明，来自规则的 `known_artifacts`：斜边锯齿、门左下的小黑点、几乎全黑的灰边不算。原来不会发给 Judge。
 - **测试（`test_program_proofs.py`）：**
-  - 第一部分不用浏览器：`drawn_scenes.py` 按 input 从头画一幅形状、颜色、比例都略有不同的鬼屋，再画 113 种每次改错一处的版本和 4 种页面大小的情形，共 118 种，全部符合预期（`technical_tests_program_proofs.json` 的 `drawn`）。
+  - 第一部分不用浏览器：`drawn_scenes.py` 按 input 从头画一幅形状、颜色、比例都略有不同的鬼屋，再画 114 种每次改错一处的版本和 4 种页面大小的情形，共 119 种，全部符合预期（`technical_tests_program_proofs.json` 的 `drawn`）。
   - 测试查出并修好的问题主要有：纯色夜空会被判成渐变；上部夜空近黑时屋顶和天空连成一片；黄色月亮会被当成窗；没有墓碑时把山坡当成墓碑；蝙蝠会被当成弯管。
-  - 第二部分要浏览器：GT 和 7 种改过的真实页面（能滚动、会动、悬停或点击有反应、墓碑上换字、房屋偏到一边），写好了，还没有跑。
+  - 第二部分用真实浏览器：GT 和 9 种改过的真实页面（能滚动、会动、悬停或点击有反应、墓碑上换字、房屋偏到一边），全部符合预期。
+  - 第二部分第一次运行（52715907409）有三页不符，查明后改好：
+    - `door_reacts_to_the_pointer`：**程序的漏洞**。原来每个部位只把指针放在正中一点，而大门正中被看不见的墙体元素盖住，大门悬停变亮时程序仍判“没有变化”。现在每个部位多试四点，并对样式里写了悬停反应的元素找出指针真正碰得到的点。同时补上原来漏掉的圆窗（规则写的是三扇窗）。
+    - `scrolls`、`house_off_the_middle`：**测试页改得过头**。前者把整页撑高，房屋掉出首屏；后者把月亮也推出页面。改为只加滚动范围、只在 1920×1080 上移动房屋。
+    - 顺带改得更谨慎一处：月亮被页面边缘切掉时，程序不再判 SR-02.C1、C5，交给 Judge；画的场景里加了这一种。
 - `light_output_token_multiplier` 为 1.3；占用用 `held_reserved_cny`；GT 上限为 0，并禁止发送请求；模型输出每份 Judge 上限 3 元。`GENERATION` 等用户同意生成时再补。
 
-## GT 自检（初步）
+## GT 自检（不调接口）
 
-- `agent_judge_gt/gt_self_check.py --preliminary`：219 条都满足，程序判 119 条，Claude 对着 1 倍、2 倍、4 倍截图逐条判 100 条，依据见 `agent_judge_gt/preliminary/gt_preliminary.json`。
-- 这不是正式自检：门禁 G1–G5、流水线采集和真正发给 Judge 的文本都要等 GT 运行。
+- 运行：`paid_runs/GT`，发布包 `runtime/release_candidate_01.json`，发出的 API 请求 0 次，花费 0 元。
+- 门禁 G1–G5 全部通过。
+- 219 条全部满足：程序判 119 条；Claude 对着 `agent_judge_gt/views/` 的三种页面大小截图和十张放大图逐条判 100 条，依据见 `agent_judge_gt/gt_self_check.json`。
+- 离线核对真正发给 Judge 的文本：100 条里 3 条带 `build_light_plan.py` 的说明，其余与规则一字不差。
+- 正式自检没有再改规则；上面两条是 2026-12-28 初步核对时改的。规则、input、GT 与 `cases/case-272-T1/` 一致。
+- 流水线自己的 `score_result.json` 显示 PARTIAL，是因为 100 条没有交给接口，不代表没通过。
 
 ## 费用估计
 
@@ -60,7 +60,6 @@ python evaluations/R02_20261117_static-v3/cases/case-272-T1/evaluation/preparati
 
 ## 继续时
 
-0. 跑 `capture_all.py`；对照 `agent_judge_gt/views/` 核对 `gt_self_check.py` 里的 100 条理由，运行它生成 `gt_self_check.json`；更新本文件。
 1. 用户说有额度后，先跑 `python scripts/check_api_config.py`。
 2. 生成三个模型的输出，每份上限 2 元，在 `run_paid_evaluation.py` 填 `GENERATION`，重新打包，台账改为 `generated`。
 3. 对每个模型跑 `run_paid_evaluation.py --release runtime/release_candidate_01.json --subject <模型> --execute`，每份上限 3 元。
