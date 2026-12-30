@@ -1,5 +1,5 @@
 """case-486 近似画面：用 Pillow 按样式计算（不是浏览器截图）。
-用法: python sim.py <照片文件> <输出.png> <宽> <高> [fit]    fit = 边长取 min(80vh, 80vw)"""
+用法: python sim.py <照片文件> <输出.png> <宽> <高> [fit]    fit = 边长取 min(80vh, 80vw)，即 GT 的做法"""
 import re,sys,math
 from pathlib import Path
 import numpy as np
