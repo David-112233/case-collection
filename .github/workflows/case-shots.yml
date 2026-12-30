@@ -129,6 +129,18 @@ jobs:
               git init -q -b case-shots branch
               printf '%s\n' "# case-shots" "" "Results of the workflow case-shots, one folder per case, newest run only. Not for editing. See scripts/case_tools/actions_shots/README.md on main." > branch/README.md
             fi
+            # a run that started earlier but ends later must not replace newer results
+            python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          for log in Path("new/logs").glob("*.json"):
+              kept = Path("branch/logs") / log.name
+              if kept.is_file() and int(json.loads(kept.read_text(encoding="utf-8"))["run_id"]) > int(json.loads(log.read_text(encoding="utf-8"))["run_id"]):
+                  case, mode = log.stem.rsplit("_", 1)
+                  print("kept the newer results of", case)
+                  shutil.rmtree(Path("new") / ("shots" if mode == "shots" else "evaluations/R02_20261117_static-v3/cases") / case, ignore_errors=True)
+                  log.unlink(); log.with_suffix(".txt").unlink(missing_ok=True)
+          PY
             (cd new && find shots evaluations/R02_20261117_static-v3/cases -mindepth 1 -maxdepth 1 -type d 2>/dev/null) | while read -r d; do rm -rf "branch/$d"; done
             cp -r new/. branch/
             cd branch
