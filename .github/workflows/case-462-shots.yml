@@ -1,0 +1,31 @@
+# Trial (user, 2026-12-30: "用 GitHub Actions 试一次"): render case-462 in Chromium and keep the pictures as an artifact.
+# Runs only on this branch, reads the repository only, never touches scripts/.env*.
+name: case-462 shots
+on:
+  push:
+    branches: [claude/project-thread-ji4tze]
+    paths: [.github/workflows/case-462-shots.yml, cases/case-462-T1/review_20261229/compare_shots.py]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: cases/case-462-T1
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright==1.62.0 "pillow>=10,<13"
+      - run: /tmp/v/bin/playwright install --with-deps chromium
+      - run: |
+          /tmp/v/bin/python cases/case-462-T1/review_20261229/shot_gt.py out
+          /tmp/v/bin/python cases/case-462-T1/review_20261229/compare_shots.py out
+          cp cases/case-462-T1/review_20261229/measurements.json out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: case-462-shots
+          path: out
+          retention-days: 14
