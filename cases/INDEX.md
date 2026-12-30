@@ -251,7 +251,7 @@
 | [case-478-T3](case-478-T3/) | T3 | [joegaffey__YLKVXg](https://codepen.io/joegaffey/pen/YLKVXg) | 坡屋沿路递进／彼此遮挡 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C192）；GT 已按用户确认改好并渲染核对：门用 CSS 重画、每扇都能点开，待用户查看 |
 | [case-479-T1](case-479-T1/) | T1 | [jh3y__MWjyoLY](https://codepen.io/jh3y/pen/MWjyoLY) | 圣诞卡车 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C338）；GT 已做好，2026-12-30 渲染核对：通过，待用户查看 |
 | [case-480-T1](case-480-T1/) | T1 | [mo-ro__oNjEQoo](https://codepen.io/mo-ro/pen/oNjEQoo) | 火箭座舱 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C420）；GT 已按用户确认改成窄屏等比缩小，2026-12-30 渲染核对：通过，待用户查看 |
-| [case-481-T3](case-481-T3/) | T3 | [peterwestendorp__nLGVXP](https://codepen.io/peterwestendorp/pen/nLGVXP) | 三层照片架／板面厚度／镜头切换 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C223）；GT 已做好，2026-12-30 渲染核对：通过，窄屏待定，待用户查看 |
+| [case-481-T3](case-481-T3/) | T3 | [peterwestendorp__nLGVXP](https://codepen.io/peterwestendorp/pen/nLGVXP) | 三层照片架／板面厚度／镜头切换 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C223）；窄屏已改等比缩小，截图核对通过，待用户查看 |
 | [case-482-T1](case-482-T1/) | T1 | [raivaibhav__WNjaqOw](https://codepen.io/raivaibhav/pen/WNjaqOw) | 斜视角展厅透视／隔墙遮挡／六格长墙递进 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C268）；GT 已做好，2026-12-30 按用户“都按建议做”加了窄屏等比缩小；2026-12-30 渲染核对：通过，待用户查看 |
 | [case-483-T3](case-483-T3/) | T3 | [manz__MWoRMja](https://codepen.io/manz/pen/MWoRMja) | 红色复古电视 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C655）；GT 已做好，窄屏已改为等比缩小，2026-12-30 截图核对通过，待用户查看 |
 | [case-484-T1](case-484-T1/) | T1 | [swordys__rMygjR](https://codepen.io/swordys/pen/rMygjR) | 木壳与网布材质／旋钮和面板的高光阴影／刻度盘小字排布 | gt_ready | duet | 2026-12-30 | pending | 复查淘汰案例时用户捞回（原候选 C387）；GT 已做好，2026-12-30 渲染核对：通过，金属贴图已失效，窄屏待定，待用户查看 |
