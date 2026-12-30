@@ -51,6 +51,10 @@ def main() -> None:
             m.update(page.evaluate("""() => ({
                 scroll_w: document.documentElement.scrollWidth, scroll_h: document.documentElement.scrollHeight,
                 running_animations: document.getAnimations().length, scripts: document.scripts.length})"""))
+            m["note_text"] = page.evaluate("""() => ({
+                inter_loaded: [...document.fonts].map(f => `${f.family} ${f.weight} ${f.status}`),
+                lines: [...document.querySelectorAll('.flap p')].map(p => Math.round(p.offsetHeight / parseFloat(getComputedStyle(p).lineHeight))),
+                fits_width: [...document.querySelectorAll('.flap p')].every(p => p.scrollWidth <= p.clientWidth)})""")
             m["requests"] = [u for u in reqs if not u.startswith("file:")]
             out[f"{w}x{h}"] = m
             page.close()
