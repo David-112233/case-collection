@@ -16,7 +16,7 @@ Written 2026-12-28 before any case-273 model output existed.
 """
 import case_scene as cs
 
-VERSION = "case273-actions/1.0"
+VERSION = "case273-actions/1.1"
 CORNER = (3, 3)
 SETTLE, AWAY = 700, 1300             # ms after a click / after the pointer left: a fade of up to 2 s is over
 REACT_PX = 40
@@ -83,12 +83,19 @@ def open_chest(page, chest, wait=SETTLE):
 
 
 def _again(page, chest, wait=SETTLE):
-    """Click an opened chest once more at the point that opened it."""
+    """Click an opened chest once more: where it was opened, then its raised lid and body, until something changes.
+
+    A place that does not answer is the matter of `spots` (DR-01.C2), not of closing as such (DR-01.C5)."""
     replayed = _next_replayed("again")
     if replayed:
         page.mouse.click(*replayed); page.wait_for_timeout(wait); outside(page)
         return
-    _click(page, "again", chest, _STATE["body"][chest], wait)
+    tries = [_STATE["body"][chest], _STATE["raised"].get(chest), *scene(page).points(chest, "body")[:2]]
+    for point in [p for p in tries if p]:
+        if _click(page, "again", chest, point, wait)[2] >= REACT_PX:
+            return
+        USED.pop()                               # only the click that counts is replayed and logged
+    USED.append(["again", "c%d%d" % chest, [round(v, 1) for v in tries[0]], 0])
 
 
 def op_leave(page):

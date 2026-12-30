@@ -123,13 +123,15 @@ EDITS = {
     "raised lid dead": (lambda f: f["dynamic"]["spots"].update(to_closed=[0, 17948, 17948, 0, 17948], to_open=[17948, 0, 0, 17948, 0]), {"DR-01.C2": J}),
     "slow lid": (edit(["dynamic", "times", "open", "frames"], SLOW), {"DR-01.C3": F}),
     "closes by itself": (lambda f: f["dynamic"]["near"].update(changed_later=0, drift=17948), {"DR-01.C4": F, "DR-01.C5": J}),
+    "closed again at once": (lambda f: f["dynamic"]["near"].update(changed=0, changed_later=0), {"DR-01.C4": F, "DR-01.C5": J, "DR-02.C4": J}),
+    "never opened": (lambda f: f["dynamic"]["near"].update(changed=0, changed_later=0, clicks=[["open", "c20", [800, 562], 0]]), {"DR-01.C4": J, "DR-01.C5": J, "DR-02.C4": J}),
     "not restored": (edit(["dynamic", "near", "restored_diff"], 900), {"DR-01.C5": F}),
     "body moves": (edit(["dynamic", "near", "body_changed"], 1500), {"DR-02.C4": J}),
-    "moves by itself": (lambda f: f["dynamic"]["idle"].update(closed=4000, open=4000), {"DR-05.C1": F, "DR-05.C2": J, "DR-05.C3": J, "DR-01.C3": J}),
+    "moves by itself": (lambda f: f["dynamic"]["idle"].update(closed=4000, open=4000), {"DR-05.C1": F, "DR-05.C2": J, "DR-05.C3": J, "DR-01.C3": J, "DR-01.C5": J}),
     "hover effect": (edit(["dynamic", "pointing", "lid"], 3000), {"DR-05.C2": F}),
     "ground opens": (edit(["dynamic", "blank", "ground"], 17948), {"DR-05.C3": F}),
     "no ground found": (lambda f: [v["scene"].update(ok=False) for v in f["viewports"].values()], {e: J for e in proofs.PROGRAM_IDS if e[:4] == "SR-0" and e[:5] != "SR-01"} | {"DR-01.C1": J, "DR-01.C6": J, "DR-02.C4": J, "DR-05.C3": J}),
-    "a group did not run": (lambda f: f["dynamic"].pop("idle"), {"DR-01.C3": J, "DR-05.C1": J, "DR-05.C2": J, "DR-05.C3": J}),
+    "a group did not run": (lambda f: f["dynamic"].pop("idle"), {"DR-01.C3": J, "DR-01.C5": J, "DR-05.C1": J, "DR-05.C2": J, "DR-05.C3": J}),
 }
 for name, (change, expected) in EDITS.items():
     facts = copy.deepcopy(GT)
