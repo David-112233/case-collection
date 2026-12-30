@@ -98,7 +98,7 @@ def papers(eid, p):
         v, inner = hsv(floor["colour"])[2], [hsv(q["colour"])[2] for q in paper[:3]]
         if v >= max(inner) + .12 and v >= 1.8 * max(inner[:2]):
             return "PASS", "the floor is clearly lighter than the three inner papers", {"floor_value": round(v, 3), "paper_values": [round(x, 3) for x in inner]}
-        if v <= min(inner):
+        if v <= min(inner) and eight:          # with another count the middle of the page may lie on a paper and not on the floor
             return "FAIL", "the floor is darker than all three inner papers", {"floor_value": round(v, 3), "paper_values": [round(x, 3) for x in inner]}
     elif eid == "SR-02.C4" and floor and count >= 3:
         v = hsv(floor["colour"])[2]
@@ -400,7 +400,7 @@ def movement(eid, dyn):
     return None
 
 
-def decide_row(eid, facts):
+def _decide(eid, facts):
     try:
         if eid in DYNAMIC:
             return movement(eid, facts["dynamic"]) if facts.get("dynamic") else None
@@ -422,6 +422,14 @@ def decide_row(eid, facts):
     except Exception:
         return None   # facts in an unexpected shape -> keep the Judge route
     return None
+
+
+def decide_row(eid, facts):
+    """_decide(), but in a page that scrolls (SR-01.C2) the window shows only a part: a place or size measured in it never becomes FAIL here."""
+    outcome = _decide(eid, facts)
+    if outcome and outcome[0] == "FAIL" and eid != "SR-01.C2" and eid not in DYNAMIC and any(max(v["max_scroll"]) > 2 for v in facts["viewports"].values()):
+        return None
+    return outcome
 
 
 def _replace(row, verdict, reason, details, refs):

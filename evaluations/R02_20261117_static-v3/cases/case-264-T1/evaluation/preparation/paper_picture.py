@@ -206,6 +206,11 @@ def _join(found, starts, count, hidden, reach, s):
         order = np.where(np.isfinite(radius[:, i]))[0]
         if len(order) > 1 and (np.diff(radius[order, i]) <= 0).any():
             radius[:, i] = np.nan
+    # one false step shifts the outer edges of that ray by one place: a ray that jumps away from the rays around it is dropped
+    around = np.stack([np.roll(radius, d, 1) for d in range(-4, 5) if d])
+    known = np.isfinite(around).sum(0) >= 4
+    usual = np.where(known, np.nanmedian(np.where(known, around, 0), 0), np.nan)
+    radius[:, (np.abs(radius / usual - 1) > .08).any(0)] = np.nan
     return radius, off1 & off2 & np.isnan(radius)
 
 
@@ -240,7 +245,11 @@ def read_papers(a, s, brand):
         around = [first[j % RAYS] for j in range(i - 12, i + 13) if j % RAYS in first and first[j % RAYS]]
         if not first[i] or abs(first[i] / np.median(around) - 1) > .12:
             del starts[i], counted[i]
-    count = max(counted.values())
+    # A number of edges that only one ray shows comes from a false step on that ray.
+    often = [v for v in set(counted.values()) if sum(c == v for c in counted.values()) >= 2]
+    count = max(often or counted.values())
+    for i in [i for i, c in counted.items() if c > count]:
+        del starts[i], counted[i]
     radius, off = _join(found, starts, count, hidden, reach, s)
     seen = np.isfinite(radius)
     deg = np.arange(RAYS) * 360 / RAYS
