@@ -71,7 +71,7 @@ CASES = {
     "closes_itself": (body("<script>document.querySelector('.label').addEventListener('mouseleave',()=>{%s.checked=false})</script>" % CHECK),
                       {"DR-02.C5": F, "DR-02.C2": F, "DR-02.C3": F, "DR-02.C1": J, "DR-02.C6": "ANY"}),
     "wire_white_filled": (swap("border: 1px solid rgba(255, 255, 255, 0.1);", "border: 1px solid #fff; background-color:rgba(255,255,255,.02) !important;"), {"DR-03.C10": J, "DR-03.C11": J, "DR-04.C3": "ANY"}),
-    "wire_blue": (swap("border: 1px solid rgba(255, 255, 255, 0.1);", "border: 1px solid rgba(40, 120, 255, 0.35);"), {"DR-03.C10": J, "DR-04.C3": "ANY"}),
+    "wire_blue": (swap("border: 1px solid rgba(255, 255, 255, 0.1);", "border: 1px solid rgba(40, 120, 255, 0.35);"), {"DR-03.C10": J, "DR-04.C3": J}),
     "click_turns": (css(".input.wireframe:checked ~ .diorama .diorama_z{transform:rotateZ(60deg) translateX(40px)}"), {"DR-04.C3": F, "DR-03.C10": "ANY", "DR-03.C11": "ANY"}),
     "sways": (css("@keyframes s{50%{transform:rotateZ(38deg)}}.diorama_z{animation:s 3s linear infinite}"), {"DR-04.C1": F, "DR-04.C2": J, "DR-02.C6": J, "DR-01.C3": J, "DR-01.C4": J, "DR-02.C4": J, "DR-02.C5": J,
                                                                                                               "SR-02.C4": "ANY", "SR-02.C7": "ANY", "SR-01.C4": J}),
