@@ -3,7 +3,7 @@
 Usage: python -I case_page_facts.py <request.json> <response.json>
 
 Measures only; verdicts are made in case_program_proofs.py. No selector, class name or page code is read.
-- 1280x900 and 500x800 at 2x, 1920x1080 at 1x: hole edges, papers, shadows, page border and brand text from the screenshot (paper_picture.read).
+- 1280x900 and 500x800 at 2x (1x if the 2x picture has lost layers, whole_picture.py), 1920x1080 at 1x: hole edges, papers, shadows, page border and brand text from the screenshot (paper_picture.read).
 - All three sizes: space taken by scrollbars, and how far real wheel and key input moves the page; the visible text of the page.
 - 1280x900: screenshots at uneven steps over 2 s; then the pointer goes to the four corners, to papers on every side and to the brand text,
   rests there and clicks each place once, with a screenshot after every step.
@@ -50,6 +50,7 @@ def main(request_path, response_path):
     from playwright.sync_api import sync_playwright
     import paper_picture
     import visible_page
+    import whole_picture
     request = json.loads(Path(request_path).read_text(encoding="utf-8"))
     url = Path(request["html"]).resolve().as_uri()
     facts = {"version": VERSION, "viewports": {}, "dynamic": None}
@@ -57,17 +58,13 @@ def main(request_path, response_path):
     skip = request.get("skip", [])          # only the variant tests leave parts out
     pixels = lambda png: np.asarray(Image.open(io.BytesIO(png)).convert("RGB"))
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chromium", headless=True)
+        browser = pw.chromium.launch(channel="chromium", headless=True, args=whole_picture.FLAGS)
         try:
             for name, vp in request["viewports"].items():
-                page = browser.new_page(viewport=vp, device_scale_factor=SCALES[name], **env)
-                page.goto(url, wait_until="load", timeout=30000)
-                page.evaluate("async()=>{await document.fonts.ready;}")
-                page.wait_for_timeout(1000)
-                shot = page.screenshot()
+                page, picture, scale, lost = whole_picture.shot(browser, url, vp, SCALES[name], env)
                 if request.get("keep_pictures"):          # only the variant tests ask for it
-                    (Path(request["keep_pictures"]) / (name + ".png")).write_bytes(shot)
-                entry = {"viewport": vp, "scale": SCALES[name], "picture": paper_picture.read(pixels(shot), SCALES[name])}
+                    Image.fromarray(picture).save(Path(request["keep_pictures"]) / (name + ".png"))
+                entry = {"viewport": vp, "scale": scale, "lost_at_scale": lost, "picture": paper_picture.read(picture, scale)}
                 entry["text"] = page.evaluate("()=>document.body?document.body.innerText+'\\n'+[...document.querySelectorAll('svg text')].map(t=>t.textContent).join('\\n'):''")
                 entry["gutter"] = page.evaluate("()=>[innerWidth-document.documentElement.clientWidth,innerHeight-document.documentElement.clientHeight]")
                 extent = [vp["width"], vp["height"]] if "scroll" in skip else visible_page.reach(page)

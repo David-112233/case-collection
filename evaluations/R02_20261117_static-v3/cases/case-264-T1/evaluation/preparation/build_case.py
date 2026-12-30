@@ -135,7 +135,7 @@ def ab():
         'document_context': DOCUMENT_CONTEXT,
         'condition_transform_path': (OUT / 'case_program_proofs.py').relative_to(ROOT).as_posix(),
         'execution_support_paths': [(OUT / name).relative_to(ROOT).as_posix() for name in
-                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'paper_picture.py', 'detail_views.py', 'judge_images.py')] +
+                                    ('run_paid_evaluation.py', 'case_page_facts.py', 'whole_picture.py', 'paper_picture.py', 'detail_views.py', 'judge_images.py')] +
                                    ['scripts/case_tools/evaluation_common/' + name for name in
                                     ('swiftshader_launch.py', 'judge_notes.py', 'visible_page.py')] +
                                    [(ROUND / 'config/evaluation_policy.json').relative_to(ROOT).as_posix(),
