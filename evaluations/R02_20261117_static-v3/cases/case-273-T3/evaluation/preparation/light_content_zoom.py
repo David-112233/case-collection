@@ -72,13 +72,49 @@ def wanted(states, evidence_id, settings):
     return [s for s in states if s in settings["states"]]
 
 
+def whole_viewports(request, viewports):
+    """Interaction states: the whole viewport picture instead of the shared code's cut to the page body.
+
+    A scene that is positioned absolutely gives the body no height (the GT's is 0 px), so that cut can be a black strip
+    of a few pixels. Found in the first GT run, 2026-12-30. The same for every subject, whatever its body measures."""
+    kept = {}
+    for sample in request["samples"]:
+        if not any(s.startswith("dr_") for s in sample.get("state_templates", [])):
+            continue
+        whole = viewports.get(sample["sample_id"])
+        if whole is None:
+            continue                 # nothing better at hand: keep what the shared code chose
+        sample["asset_ids"] = [whole["asset_id"]]
+        kept[whole["asset_id"]] = whole
+    used = {a for sample in request["samples"] for a in sample["asset_ids"]}
+    request["assets"] = [a for a in request["assets"] if a["asset_id"] in used and a["asset_id"] not in kept] + list(kept.values())
+
+
+def viewport_pictures(request, directory):
+    """{sample_id: its viewport asset with width and height}, taken before the shared selection."""
+    from PIL import Image
+    from scripts.eval_rules_generation.runtime.light_judge import _source_path
+    by_id = {a["asset_id"]: a for a in request["assets"]}
+    found = {}
+    for sample in request["samples"]:
+        asset = next((by_id[a] for a in sample["asset_ids"] if a in by_id and by_id[a]["kind"] == "viewport"), None)
+        if asset:
+            asset = dict(asset)
+            with Image.open(_source_path(asset, directory)) as image:
+                asset.update(width=image.width, height=image.height)
+            found[sample["sample_id"]] = asset
+    return found
+
+
 def image_sources(request, directory, config):
     settings = config.get("case_detail_render")
     if not settings:
         return _ORIGINAL(request, directory, config)
     if SUBJECT_HTML is None:
         raise ValueError("case_detail_render requires the subject HTML path")
+    viewports = viewport_pictures(request, directory)
     _ORIGINAL(request, directory, config)
+    whole_viewports(request, viewports)
     visible_page.cut_hidden_overflow(request, directory, config, SUBJECT_HTML)
     crop_directory = config.get("light_asset_directory")
     if not crop_directory:
