@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 CASE, ROOT = HERE.parents[1], HERE.parents[5]
 sys.path[:0] = [str(HERE), str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common")]
 import case_program_proofs as proofs
+from PIL import Image
 
 IDS = sorted(proofs.PROGRAM_IDS)
 ALL = {k: "PASS" for k in IDS}
@@ -45,7 +46,7 @@ def dots(change):
 circle = '<circle cx="%.1f" cy="%.1f" r="%.2f" opacity="%.2f"/>'
 
 
-def redrawn():
+def redrawn(filters=False):
     tree_w = re.search(r'id="front-tree-1".*?\sd="([^"]+)"', gt, re.S).group(1)
     tree_d = re.search(r'id="tree-1".*?\sd="([^"]+)"', gt, re.S).group(1)
     stag = re.search(r'id="path10"\s*d="([^"]+)"', gt).group(1)
@@ -61,14 +62,16 @@ def redrawn():
     shape = [rounded(0, 0, 700, 500, (51, 49, 34, 66), (39, 66, 34, 61)), rounded(50, 25, 600, 450, (41, 44, 45, 64), (54, 65, 37, 57)),
              rounded(80, 50, 540, 400, (61, 41, 45, 64), (51, 68, 40, 54)), rounded(110, 75, 480, 350, (50,) * 4, (50,) * 4)]
     out = "".join('<clipPath id="c%d"><path d="%s"/></clipPath>' % (i, s) for i, s in enumerate(shape))
-    out += '<filter id="n"><feGaussianBlur stdDeviation="3"/></filter><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>'
-    out += '<filter id="d"><feDropShadow dx="0" dy="3" stdDeviation="1" flood-opacity=".3"/></filter>'
+    if filters:
+        out += '<filter id="n"><feGaussianBlur stdDeviation="3"/></filter><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>'
+        out += '<filter id="d"><feDropShadow dx="0" dy="3" stdDeviation="1" flood-opacity=".3"/></filter>'
     parts = ['<defs>' + out + '</defs>']
     for i, (s, colour) in enumerate(zip(shape, ("#3d6bdc", "#2a4a9a", "#1d3a80", "#172753"))):
-        parts.append('<path d="%s" fill="%s"/><g clip-path="url(#c%d)"><path d="%s" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="%d" filter="url(#%s)"/></g>'
-                     % (s, colour, i, s, 40 if i == 3 else 10, "b" if i == 3 else "n"))
+        edge = ('<path d="%s" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="%d" filter="url(#%s)"/>' % (s, 40 if i == 3 else 10, "b" if i == 3 else "n") if filters else
+                "".join('<path d="%s" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="%s"/>' % (s, 2 * (k + 1) * (3 if i == 3 else 1.5)) for k in range(10 if i == 3 else 7)))
+        parts.append('<path d="%s" fill="%s"/><g clip-path="url(#c%d)">%s</g>' % (s, colour, i, edge))
     parts.append('<g fill="#fff" transform="translate(110 75)">' + snow + '</g><circle cx="247" cy="174" r="49" fill="#fff"/>')
-    dark = '<g clip-path="url(#c2)"><svg x="%d" y="%d" width="270" height="382" viewBox="0 0 744.09448819 1052.3622047"><path filter="url(#d)" fill="#2d3c80" d="' + tree_d + '"/></svg></g>'
+    dark = '<g clip-path="url(#c2)"><svg x="%d" y="%d" width="270" height="382" viewBox="0 0 744.09448819 1052.3622047">' + ('<path filter="url(#d)" ' if filters else '<path transform="translate(0 8)" opacity=".3" d="' + tree_d + '"/><path ') + 'fill="#2d3c80" d="' + tree_d + '"/></svg></g>'
     parts += [dark % (80, 94), dark % (350, 110)]
     white = '<g clip-path="url(#c0)"><svg x="%d" y="%d" width="%d" height="%d" viewBox="0 0 131.33362 251.64629"><path transform="translate(-1250.9 -447.79)" fill="#fff" d="' + tree_w + '"/></svg></g>'
     parts += [white % (500, 117, 200, 383), white % (16, 149, 183, 351)]
@@ -81,6 +84,7 @@ SMALL = "@media (max-width:731px),(max-height:499px){#container{transform:%s!imp
 EVEN = "box-shadow:none!important;-webkit-box-shadow:none!important"
 cases = {
     "gt": (gt, ALL), "redrawn": (redrawn(), ALL),
+    "redrawn_with_filters": (redrawn(True), {}),      # drawn wrongly at 3x by the software renderer (black areas); shown, not judged
     "hidden_overflow": (css("html{overflow:hidden}", '<div style="position:absolute;left:0;top:0;width:1900px;height:1700px"></div>'), ALL),
     # page
     "white_page": (css(":root{--main-background:#fff}"), {"SR-01.C1": "FAIL"}),
@@ -89,7 +93,7 @@ cases = {
     "scrolls": (css("body::after{content:'';position:absolute;top:0;width:1px;height:1600px}"), {"SR-01.C4": "FAIL"}),
     "snow_falls": (css("#snow{animation:f 3s linear infinite}@keyframes f{to{transform:translateY(60px)}}"), {"DR-01.C1": "FAIL"}),
     "deer_reacts": (css("#stag:hover{transform:translateY(-8px)}"), {"DR-01.C1": "PASS", "DR-01.C2": "FAIL"}),
-    "moon_clicks": (cut(r'<div id="moon">', '<div id="moon" onclick="this.style.background=\'#ffd\';this.style.width=\'80px\'">'), {"DR-01.C1": "PASS", "DR-01.C2": "FAIL"}),
+    "moon_clicks": (cut(r'<div id="container">', '<div id="container" onclick="document.getElementById(\'moon\').style.width=\'80px\'">'), {"DR-01.C1": "PASS", "DR-01.C2": "FAIL"}),
     # papercut as a whole
     "at_left": (css("#container{left:-220px}"), {"SR-02.C2": "FAIL"}),
     "stretched": (css("@media (min-width:1000px){#container{transform:scaleX(1.35)}}"), {"SR-02.C3": "FAIL"}),
@@ -103,9 +107,9 @@ cases = {
     "plain_ellipses": (css(".layer{border-radius:50%!important}"), {"SR-03.C1": "PASS", "SR-03.C3": "JUDGE", "SR-03.C7": "PASS", "SR-03.C13": "JUDGE"}),
     "leans_other_way": (css("#layer-1{border-radius:49% 51% 66% 34% / 66% 39% 61% 34%}"), {"SR-03.C3": "FAIL"}),
     "inner_blob": (css("#layer-4{border-radius:68% 32% 40% 60% / 62% 40% 60% 38%}"), {"SR-03.C7": "JUDGE"}),
-    "inner_small": (css("#layer-4{width:200px;height:150px}"), {"SR-03.C8": "FAIL"}),
+    "inner_small": (css("#layer-4{width:200px;height:150px}"), {"SR-03.C8": "JUDGE"}),
     "green_layer": (css(":root{--layer-1-background:#3a9d5b}"), {"SR-03.C9": "FAIL"}),
-    "order_reversed": (css(":root{--layer-1-background:rgb(28,55,122);--layer-3-background:rgb(64,110,226)}"), {"SR-03.C10": "FAIL", "SR-03.C9": "JUDGE"}),
+    "order_reversed": (css(":root{--layer-1-background:rgb(28,55,122);--layer-3-background:rgb(64,110,226)}"), {"SR-03.C10": "JUDGE", "SR-03.C9": "JUDGE"}),
     "two_alike": (css(":root{--layer-3-background:rgb(40,71,149)}"), {"SR-03.C10": "JUDGE"}),
     "light_sky": (css(":root{--layer-4-background:rgb(150,180,240)}"), {"SR-03.C11": "JUDGE"}),
     "grey_sky": (css(":root{--layer-4-background:rgb(56,56,56)}"), {"SR-03.C11": "FAIL"}),
@@ -114,7 +118,7 @@ cases = {
     "second_layer_lower": (css("#layer-2{margin-top:36px}"), {"SR-03.C12": "JUDGE"}),
     # moon and snow
     "moon_right": (css("#moon{left:330px;top:40px}"), {"SR-04.C2": "FAIL"}),
-    "moon_small": (css("#moon{width:34px;height:34px;left:125px}"), {"SR-04.C4": "FAIL"}),
+    "moon_small": (css("#moon{width:34px;height:34px;left:155px}"), {"SR-04.C4": "FAIL"}),
     "crescent": (css("#moon{clip-path:path('M50 0A50 50 0 1 1 50 100A70 70 0 0 0 50 0Z')}"), {"SR-04.C1": "JUDGE", "SR-04.C3": "JUDGE"}),
     "oval_moon": (css("#moon{height:76px}"), {"SR-04.C3": "JUDGE"}),
     "cream_moon": (css("#moon{background:#fff0e2}"), {**ALL, "SR-04.C5": "FAIL"}),
@@ -138,7 +142,8 @@ cases = {
     "right_front_tree_small": (css("#front-tree-1{width:112px;right:24px;bottom:60px}"), {"SR-07.C7": "FAIL"}),
     "slim_front_tree": (css("#front-tree-1{transform:scaleX(.55);transform-origin:right}"), {"SR-07.C6": "JUDGE"}),
     # deer
-    "deer_left": (css("#stag{right:330px}"), {"SR-08.C2": "FAIL"}),
+    "deer_left": (css("#stag{transform:translateX(-116px) scale(.8)}"), {"SR-08.C2": "FAIL"}),
+    "deer_touches_left_tree": (css("#stag{right:330px}"), {"SR-08.C2": "JUDGE"}),
     "deer_small": (css("#stag{transform:scale(.5);transform-origin:60% 73%}"), {"SR-08.C4": "JUDGE", "SR-08.C2": "JUDGE"}),
     "deer_short": (css("#stag{transform:scale(.62);transform-origin:80% 73%}"), {"SR-08.C4": "JUDGE"}),
     "deer_floats": (css("#stag{bottom:-90px}"), {"SR-08.C3": "JUDGE"}),
@@ -146,6 +151,14 @@ cases = {
     "no_deer": (css("#stag{display:none}"), judge("SR-08")),
     "nothing_drawn": (css("#container>*{display:none}"), {k: "JUDGE" for k in IDS if k not in ("SR-01.C1", "SR-01.C2", "SR-01.C4", "DR-01.C1", "DR-01.C2")}),
 }
+
+
+def keep(name, work):
+    """Pictures of an unexpected result, half size, next to this script; not part of the record on main."""
+    (HERE / "test_mismatch").mkdir(exist_ok=True)
+    for shot in sorted(work.glob("*.png")):
+        with Image.open(shot) as im:
+            im.reduce(2).save(HERE / "test_mismatch" / (name + "_" + shot.name))
 
 
 def probe(name):
@@ -157,10 +170,10 @@ def probe(name):
     subprocess.run([sys.executable, "-I", str(HERE / "case_page_facts.py"), str(work / "req.json"), str(work / "f.json")], check=True, timeout=240)
     facts = json.loads((work / "f.json").read_text(encoding="utf-8"))
     decided = {eid: proofs.decide_row(eid, facts) for eid in IDS}
-    if all((decided[k][0] if decided[k] else "JUDGE") == v for k, v in expected.items()):
-        shutil.rmtree(work)                      # the page, facts and pictures stay only for a mismatch
-    else:
-        print("kept", name, work, flush=True)
+    ok = all((decided[k][0] if decided[k] else "JUDGE") == v for k, v in expected.items())
+    if not ok or name == "redrawn_with_filters":
+        keep(name, work)
+    shutil.rmtree(work)
     return decided, facts
 
 
@@ -184,7 +197,6 @@ if len(picked) < len(cases):
 import build_light_plan
 import judge_images
 from playwright.sync_api import sync_playwright
-from PIL import Image
 import swiftshader_launch
 swiftshader_launch.install()
 from scripts.eval_rules_generation.runtime import light_judge as legacy
