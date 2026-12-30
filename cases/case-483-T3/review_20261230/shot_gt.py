@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (500, 800), (375, 667)]
+VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (768, 1024), (500, 800), (430, 932), (429, 932), (375, 667), (320, 568)]
 
 
 def main() -> None:
@@ -51,6 +51,7 @@ def main() -> None:
                 "screen_cover_opacity": {"default": before, "power_once": off, "power_twice": again},
                 "dials_after_left_and_right_click": page.evaluate(values),
                 "running_animations": page.evaluate("document.getAnimations().length"),
+                "tv": page.locator(".tv").bounding_box(),
                 "television": page.locator(".television").bounding_box(),
                 "screen": page.locator(".television-screen").bounding_box(),
                 "scroll": page.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"),
