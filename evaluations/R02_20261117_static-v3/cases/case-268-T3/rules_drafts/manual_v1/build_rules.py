@@ -298,7 +298,7 @@ rules = {
     'rule_status': 'FROZEN_BY_USER_INSTRUCTION',
     'freeze': {'status': 'FROZEN_BY_USER_INSTRUCTION', 'date': '2026-12-28', 'by': 'user', 'user_words': '冻结，做到 GT 自检停',
                'before_outputs': True, 'ground_truth_sha256': hashlib.sha256((CASE / 'ground_truth.html').read_bytes()).hexdigest(),
-               'note': '用户 2026-12-28 确认冻结 GT、input.json、规则和模块上限；冻结时没有任何模型输出。GT 自检发现规则有错时可以改并记录（用户 2026-12-27），生成模型输出之后不再改。'},
+               'note': '用户 2026-12-28 确认冻结 GT、input.json、规则和模块上限；冻结时没有任何模型输出。GT 自检发现规则有错时可以改并记录（用户 2026-12-27），生成模型输出之后不再改。2026-12-30 用户原话“都按建议做”：删掉 GT 里多余的一层 body 标签（格式检查 G4），GT 哈希随之更新，规则条件和分值不变。'},
     'input_sha256': hashlib.sha256(FINAL.read_bytes()).hexdigest(),
     'input_source': {'path': 'input.json', 'status': 'final_input_after_consistency_review',
                      'note': '用户 2026-12-27 通过第一步（“通过，五处都改”）。条件最初由 input_full.json 推出（各条 input_full_refs）；第四步一致性检查（用户 2026-12-28：“都按清单改”）后，来源改为最终 input.json 的段落（F=功能，M=动效），推断的写明依据（source_basis）。'},
