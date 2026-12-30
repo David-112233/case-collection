@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="no-touch">
+
+<head>
+  <meta charset="UTF-8">
+  <title>3D Bookcase</title>
+<style>
+.bk-list {
+	list-style: none;
+	position: relative;
+}
+
+.bk-list li {
+	position: relative;
+	width: 300px;
+	float: left;
+	z-index: 1;
+	margin: 0px 50px 40px 0;
+	-webkit-perspective: 1800px;
+	-moz-perspective: 1800px;
+	perspective: 1800px;
+}
+
+.bk-list li:last-child {
+	margin-right: 0;
+}
+
+.bk-info {
+	position: relative;
+	margin-top: 440px;
+}
+
+.bk-info h3 {
+	padding: 25px 0 10px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid rgba(0,0,0,0.3);
+	font-size: 26px;
+}
+
+.bk-info h3 span:first-child {
+	font-size: 14px;
+	font-weight: 400;
+	text-transform: uppercase;
+	padding-bottom: 5px;
+	display: block;
+	color: #777;
+}
+
+.bk-info p {
+	line-height: 24px;
+	color: #444;
+	min-height: 160px;
+}
+
+.bk-info button {
+	background: #FC756F;
+	border: none;
+	color: #fff;
+	display: inline-block;
+	padding: 3px 15px;
+	font-weight: 700;
+	font-size: 14px;
+	text-transform: uppercase;
+	cursor: pointer;
+	margin-right: 4px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,0.15);
+}
+
+.bk-info button.bk-active,
+.bk-info button:active {
+	box-shadow: 
+		0 1px 0 rgba(255, 255, 255, 0.8), 
+		inset 0 -1px 1px rgba(0,0,0,0.2);
+}
+
+.no-touch .bk-info button:hover,
+.bk-info button.bk-active {
+	background: #d0544e;
+}
+
+.bk-list li .bk-book {
+	position: absolute;
+	width: 100%;
+	height: 400px;
+	-webkit-transform-style: preserve-3d;
+	-moz-transform-style: preserve-3d;
+	transform-style: preserve-3d;
+}
+
+.bk-list li .bk-book.bk-bookdefault:hover {
+	-webkit-transform: rotate3d(0,1,0,35deg);
+	-moz-transform: rotate3d(0,1,0,35deg);
+	transform: rotate3d(0,1,0,35deg);
+}
+
+.bk-list li .bk-book > div,
+.bk-list li .bk-front > div {
+	display: block;
+	position: absolute;
+}
+
+.bk-list li .bk-front {
+	-webkit-transform-style: preserve-3d;
+	-moz-transform-style: preserve-3d;
+	transform-style: preserve-3d;
+	-webkit-transform-origin: 0% 50%;
+	-moz-transform-origin: 0% 50%;
+	transform-origin: 0% 50%;
+	-webkit-transform: translate3d(0,0,20px);
+	-moz-transform: translate3d(0,0,20px);
+	transform: translate3d(0,0,20px);
+	z-index: 10;
+}
+
+.bk-list li .bk-front > div {
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	backface-visibility: hidden;
+	-webkit-transform-style: preserve-3d;
+	-moz-transform-style: preserve-3d;
+	transform-style: preserve-3d;
+}
+
+.bk-list li .bk-page {
+	-webkit-transform: translate3d(0,0,19px);
+	-moz-transform: translate3d(0,0,19px);
+	transform: translate3d(0,0,19px);
+	display: none;
+	width: 295px;
+	height: 390px;
+	top: 5px;
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	backface-visibility: hidden;
+	z-index: 9;
+}
+
+.bk-list li .bk-front,
+.bk-list li .bk-back,
+.bk-list li .bk-front > div {
+	width: 300px;
+	height: 400px;
+}
+
+.bk-list li .bk-left,
+.bk-list li .bk-right {
+	width: 40px;
+	left: -20px;
+}
+
+.bk-list li .bk-top,
+.bk-list li .bk-bottom {
+	width: 295px;
+	height: 40px;
+	top: -15px;
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.bk-list li .bk-back {
+	-webkit-transform: rotate3d(0,1,0,-180deg) translate3d(0,0,20px);
+	-moz-transform: rotate3d(0,1,0,-180deg) translate3d(0,0,20px);
+	transform: rotate3d(0,1,0,-180deg) translate3d(0,0,20px);
+	box-shadow: 10px 10px 30px rgba(0,0,0,0.3);
+	border-radius: 3px 0 0 3px;
+}
+
+.bk-list li .bk-cover-back {
+	background-color: #000;
+	-webkit-transform: rotate3d(0,1,0,-180deg);
+	-moz-transform: rotate3d(0,1,0,-180deg);
+	transform: rotate3d(0,1,0,-180deg);
+}
+
+.bk-list li .bk-right {
+	height: 390px;
+	top: 5px;
+	-webkit-transform: rotate3d(0,1,0,90deg) translate3d(0,0,295px);
+	-moz-transform: rotate3d(0,1,0,90deg) translate3d(0,0,295px);
+	transform: rotate3d(0,1,0,90deg) translate3d(0,0,295px);
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.bk-list li .bk-left {
+	height: 400px;
+	-webkit-transform: rotate3d(0,1,0,-90deg);
+	-moz-transform: rotate3d(0,1,0,-90deg);
+	transform: rotate3d(0,1,0,-90deg);
+}
+
+.bk-list li .bk-top {
+	-webkit-transform: rotate3d(1,0,0,90deg);
+	-moz-transform: rotate3d(1,0,0,90deg);
+	transform: rotate3d(1,0,0,90deg);
+}
+
+.bk-list li .bk-bottom {
+	-webkit-transform: rotate3d(1,0,0,-90deg) translate3d(0,0,390px);
+	-moz-transform: rotate3d(1,0,0,-90deg) translate3d(0,0,390px);
+	transform: rotate3d(1,0,0,-90deg) translate3d(0,0,390px);
+}
+
+/* Transform classes */
+
+.bk-list li .bk-viewinside .bk-front {
+	-webkit-transform: translate3d(0,0,20px) rotate3d(0,1,0,-160deg);
+	-moz-transform: translate3d(0,0,20px) rotate3d(0,1,0,-160deg);
+	transform: translate3d(0,0,20px) rotate3d(0,1,0,-160deg);
+}
+
+.bk-list li .bk-book.bk-viewinside {
+	-webkit-transform: translate3d(0,0,150px) rotate3d(0,1,0,0deg);
+	-moz-transform: translate3d(0,0,150px) rotate3d(0,1,0,0deg);
+	transform: translate3d(0,0,150px) rotate3d(0,1,0,0deg);
+}
+
+.bk-list li .bk-book.bk-viewback {
+	-webkit-transform: translate3d(0,0,0px) rotate3d(0,1,0,180deg);
+	-moz-transform: translate3d(0,0,0px) rotate3d(0,1,0,180deg);
+	transform: translate3d(0,0,0px) rotate3d(0,1,0,180deg);
+}
+
+.bk-list li .bk-viewback .bk-back {
+	z-index: 10;
+}
+
+/* Main colors and content */
+
+.bk-list li .bk-page,
+.bk-list li .bk-right,
+.bk-list li .bk-top,
+.bk-list li .bk-bottom {
+	background-color: #fff;
+}
+
+.bk-list li .bk-front > div {
+	border-radius: 0 3px 3px 0;
+	box-shadow: 
+		inset 4px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.bk-list li .bk-front:after {
+	content: '';
+	position: absolute;
+	top: 1px;
+	bottom: 1px;
+	left: -1px;
+	width: 1px;
+}
+
+.bk-list li .bk-cover:after,
+.bk-list li .bk-back:after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 10px;
+	bottom: 0;
+	width: 3px;
+	background: rgba(0,0,0,0.06);
+	box-shadow: 1px 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.bk-list li .bk-back:after {
+	left: auto;
+	right: 10px;
+}
+
+.bk-left h2 {
+	width: 400px;
+	height: 40px;
+	-webkit-transform-origin: 0 0;
+	-moz-transform-origin: 0 0;
+	transform-origin: 0 0;
+	-webkit-transform: rotate(90deg) translateY(-40px);
+	-moz-transform: rotate(90deg) translateY(-40px);
+	transform: rotate(90deg) translateY(-40px);
+}
+
+.bk-content {
+	position: absolute;
+	top: 30px;
+	left: 20px;
+	bottom: 20px;
+	right: 20px;
+	padding: 30px;
+	overflow: hidden;
+	background: #fff;
+	opacity: 0;
+	pointer-events: none;
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	backface-visibility: hidden;
+	cursor: default;
+}
+
+.bk-content-current {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.bk-content p {
+	padding: 0 0 10px;
+	-webkit-font-smoothing: antialiased;
+	color: #000;
+	font-size: 13px;
+	line-height: 20px;
+	text-align: justify;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+.bk-page nav {
+	display: block;
+	text-align: center;
+	margin-top: 20px;
+	position: relative;
+	z-index: 100;
+	cursor: pointer;
+}
+
+.bk-page nav span {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	color: #aaa;
+	background: #f0f0f0;
+	border-radius: 50%;
+}
+
+/* Individual style & artwork */
+
+/* Book 1 */
+.book-1 .bk-front > div,
+.book-1 .bk-back,
+.book-1 .bk-left,
+.book-1 .bk-front:after {
+	background-color: #ff924a;
+}
+
+.book-1 .bk-cover {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22261%22 viewBox=%220 0 280 261%22%3E%3Cpath d=%22M52 118 60 22 132 62zM228 118 220 22 148 62z%22 fill=%22%23e8641b%22/%3E%3Cpath d=%22M66 92 71 44 106 66zM214 92 209 44 174 66z%22 fill=%22%23ffd9b0%22/%3E%3Ccircle cx=%22140%22 cy=%22153%22 r=%22104%22 fill=%22%23e8641b%22/%3E%3Ccircle cx=%22140%22 cy=%22153%22 r=%2294%22 fill=%22%23fff3df%22/%3E%3Cg fill=%22%23ffa62b%22%3E%3Cpath d=%22M151.1 157.6L225.8 159.0A86 86 0 0 1 204.9 209.4z%22/%3E%3Cpath d=%22M144.6 164.1L196.4 217.9A86 86 0 0 1 146.0 238.8z%22/%3E%3Cpath d=%22M135.4 164.1L134.0 238.8A86 86 0 0 1 83.6 217.9z%22/%3E%3Cpath d=%22M128.9 157.6L75.1 209.4A86 86 0 0 1 54.2 159.0z%22/%3E%3Cpath d=%22M128.9 148.4L54.2 147.0A86 86 0 0 1 75.1 96.6z%22/%3E%3Cpath d=%22M135.4 141.9L83.6 88.1A86 86 0 0 1 134.0 67.2z%22/%3E%3Cpath d=%22M144.6 141.9L146.0 67.2A86 86 0 0 1 196.4 88.1z%22/%3E%3Cpath d=%22M151.1 148.4L204.9 96.6A86 86 0 0 1 225.8 147.0z%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%22104%22 cy=%22136%22 rx=%2220%22 ry=%2224%22/%3E%3Cellipse cx=%22176%22 cy=%22136%22 rx=%2220%22 ry=%2224%22/%3E%3C/g%3E%3Cg fill=%22%232b2b2b%22%3E%3Cellipse cx=%22104%22 cy=%22138%22 rx=%227%22 ry=%2219%22/%3E%3Cellipse cx=%22176%22 cy=%22138%22 rx=%227%22 ry=%2219%22/%3E%3C/g%3E%3Cpath d=%22M128 170h24l-12 14z%22 fill=%22%232b2b2b%22/%3E%3Cg fill=%22none%22 stroke=%22%232b2b2b%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M140 184v8M140 192q-10 14-24 6M140 192q10 14 24 6%22/%3E%3Cpath d=%22M84 178 26 168M84 190 26 194M196 178 254 168M196 190 254 194%22 stroke-width=%223%22/%3E%3C/g%3E%3C/svg%3E");	
+	background-repeat: no-repeat;
+	background-position: 10px 40px;
+}
+
+.book-1 .bk-cover h2 {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	left: 0;
+	padding: 30px;
+	background: rgba(255,255,255,0.2);
+	color: #fff;
+	text-shadow: 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+.book-1 .bk-cover h2 span:first-child,
+.book-1 .bk-left h2 span:first-child {
+	text-transform: uppercase;
+	font-weight: 400;
+	font-size: 13px;
+	padding-right: 20px;
+}
+
+.book-1 .bk-cover h2 span:first-child {
+	display: block;
+}
+
+.book-1 .bk-cover h2 span:last-child,
+.book-1 .bk-left h2 span:last-child {
+	font-family: "Big Caslon", "Book Antiqua", "Palatino Linotype", Georgia, serif;
+} 
+
+.book-1 .bk-content p {
+	font-family: Georgia, Times, "Times New Roman", serif;
+}
+
+.book-1 .bk-left h2 {
+	color: #fff;
+	font-size: 15px;
+	line-height: 40px;
+	padding-right: 10px;
+	text-align: right;
+}
+
+.book-1 .bk-back p {
+	color: #fff;
+	font-size: 13px;
+	padding: 40px;
+	text-align: center;
+	font-weight: 700;
+}
+
+/* Book 2 */
+
+.book-2 .bk-front > div,
+.book-2 .bk-back,
+.book-2 .bk-left,
+.book-2 .bk-front:after {
+	background-color: #222;
+}
+
+.book-2 .bk-cover {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22128%22 viewBox=%220 0 150 128%22%3E%3Cpath d=%22M18 62 14 4 58 28zM132 62 136 4 92 28z%22 fill=%22%238d8d8d%22/%3E%3Cpath d=%22M26 46 24 20 44 32zM124 46 126 20 106 32z%22 fill=%22%23e3a6a6%22/%3E%3Cellipse cx=%2275%22 cy=%2258%22 rx=%2260%22 ry=%2244%22 fill=%22%23a9a9a9%22/%3E%3Cellipse cx=%2275%22 cy=%2276%22 rx=%2226%22 ry=%2219%22 fill=%22%23ececec%22/%3E%3Cg fill=%22%23f9ed65%22%3E%3Cpath d=%22M32 52h30a15 15 0 0 1-30 0zM88 52h30a15 15 0 0 1-30 0z%22/%3E%3C/g%3E%3Cg fill=%22%23222%22%3E%3Cpath d=%22M43 52h8v13q-4 4-8 0zM99 52h8v13q-4 4-8 0z%22/%3E%3Cpath d=%22M67 66h16l-8 9z%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23222%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M30 52h34M86 52h34M75 75v5M75 80q-6 8-14 4M75 80q6 8 14 4%22/%3E%3C/g%3E%3Cpath d=%22M75 112 42 98v28zM75 112l33-14v28z%22 fill=%22%23d11a1a%22/%3E%3Ccircle cx=%2275%22 cy=%22112%22 r=%228%22 fill=%22%238f0f0f%22/%3E%3C/svg%3E");	
+	background-repeat: no-repeat;
+	background-position: 98% 0%;
+}
+
+.book-2 .bk-cover h2, 
+.book-2 .bk-left h2 {
+	color: #fff;
+	font-family: 'Cover Condensed', Georgia, serif;
+	font-weight: 400;
+}
+
+.book-2 .bk-cover h2 {
+	font-size: 100px;
+	line-height: 102px;
+	padding: 30px;
+}
+
+.book-2 .bk-cover h2 span:first-child {
+	position: relative;
+	display: block;
+}
+
+.book-2 .bk-cover h2 span:first-child:before {
+	content: 'A novel';
+	font-family: "Big Caslon", "Book Antiqua", "Palatino Linotype", Georgia, serif;
+	text-transform: uppercase;
+	position: absolute;
+	color: red;
+	font-size: 20px;
+	right: -15px;
+	bottom: -60px;
+}
+
+.book-2 .bk-cover h2 span:last-child {
+	font-size: 100px;
+	line-height: 80px;
+	display: block;
+	position: relative;
+}
+
+.book-2 .bk-cover h2 span:last-child:before {
+	content: 'by';
+	font-size: 16px;
+	color: red;
+	position: absolute;
+	top: -32px;
+	left: 62px;
+	font-family: "Big Caslon", "Book Antiqua", "Palatino Linotype", Georgia, serif;
+}
+
+.book-2 .bk-cover h2 span:last-child:after {
+	content: '';
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #f9ed65;
+	position: absolute;
+	top: 5px;
+	left: 101px;
+}
+
+.book-2 .bk-left h2 {
+	font-size: 20px;
+	line-height: 40px;
+	padding-right: 10px;
+	text-align: right;
+}
+
+.book-2 .bk-back p {
+	color: red;
+	font-size: 13px;
+	font-family: "Big Caslon", "Book Antiqua", "Palatino Linotype", Georgia, serif;
+	padding: 40px;
+	text-align: center;
+}
+
+/* Book 3 */
+
+.book-3 .bk-front > div,
+.book-3 .bk-back,
+.book-3 .bk-left,
+.book-3 .bk-front:after {
+	background-color: #a4c19e;
+}
+
+.book-3 .bk-cover {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22204%22 viewBox=%220 0 240 204%22%3E%3Cg transform=%22rotate%28-6 28 204%29%22%3E%3Cpath d=%22M28 204V80%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%2228%22 cy=%2266%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2221%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 82%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 82%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2221%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 97%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 97%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2221%22 cy=%22112%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 112%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%22112%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 112%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2221%22 cy=%22127%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 127%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%22127%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 127%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%28-3 62 204%29%22%3E%3Cpath d=%22M62 204V54%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%2262%22 cy=%2240%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2255%22 cy=%2256%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 56%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%2256%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 56%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2255%22 cy=%2271%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 71%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%2271%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 71%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2255%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 86%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 86%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2255%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 101%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 101%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%284 186 204%29%22%3E%3Cpath d=%22M186 204V50%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%22186%22 cy=%2236%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22179%22 cy=%2252%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 52%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2252%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 52%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22179%22 cy=%2267%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 67%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2267%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 67%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22179%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 82%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 82%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22179%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 97%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 97%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%287 208 204%29%22%3E%3Cpath d=%22M208 204V84%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%22208%22 cy=%2270%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22201%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 86%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 86%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22201%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 101%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 101%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22201%22 cy=%22116%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 116%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%22116%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 116%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22201%22 cy=%22131%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 131%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%22131%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 131%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cpath d=%22M160 188q42 4 38-34%22 fill=%22none%22 stroke=%22%237a4a2b%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M124 96c-34 0-50 48-50 108h100c0-60-16-108-50-108z%22 fill=%22%238f5a36%22/%3E%3Cpath d=%22M124 122c-18 0-26 36-26 82h52c0-46-8-82-26-82z%22 fill=%22%23f3dfc6%22/%3E%3Cpath d=%22M86 66 84 18 118 38zM162 66 164 18 130 38z%22 fill=%22%237a4a2b%22/%3E%3Cpath d=%22M92 52 91 31 107 41zM156 52 157 31 141 41z%22 fill=%22%23e9b59a%22/%3E%3Cellipse cx=%22124%22 cy=%2274%22 rx=%2244%22 ry=%2238%22 fill=%22%238f5a36%22/%3E%3Cpath d=%22M118 37h12l-3 18h-6zM98 42l10-3 2 15zM150 42l-10-3-2 15z%22 fill=%22%235f3820%22/%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22107%22 cy=%2272%22 r=%2210%22/%3E%3Ccircle cx=%22141%22 cy=%2272%22 r=%2210%22/%3E%3C/g%3E%3Cg fill=%22%23222%22%3E%3Ccircle cx=%22109%22 cy=%2273%22 r=%225%22/%3E%3Ccircle cx=%22139%22 cy=%2273%22 r=%225%22/%3E%3Cpath d=%22M118 86h12l-6 7z%22/%3E%3C/g%3E%3Cpath d=%22M124 93v4M124 97q-5 6-11 3M124 97q5 6 11 3%22 fill=%22none%22 stroke=%22%23222%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22rotate%28-8 88 204%29%22%3E%3Cpath d=%22M88 204V148%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%2288%22 cy=%22134%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2281%22 cy=%22150%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 150%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22150%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 150%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2281%22 cy=%22165%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 165%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22165%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 165%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2281%22 cy=%22180%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 180%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22180%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 180%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2281%22 cy=%22195%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 195%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22195%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 195%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%288 160 204%29%22%3E%3Cpath d=%22M160 204V146%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%22160%22 cy=%22132%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22153%22 cy=%22148%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 148%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22148%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 148%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22153%22 cy=%22163%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 163%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22163%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 163%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22153%22 cy=%22178%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 178%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22178%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 178%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22153%22 cy=%22193%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 193%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22193%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 193%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3C/svg%3E");	
+	background-repeat: no-repeat;
+	background-position: 100% 100%;
+}
+
+.book-3 .bk-cover h2 {
+	position: absolute;
+	top: 40px;
+	right: 40px;
+	left: 40px;
+	padding-top: 15px;
+	color: #fff;
+	text-shadow: 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+.book-3 .bk-cover h2 span:first-child,
+.book-3 .bk-left h2 span:first-child {
+	text-transform: uppercase;
+	font-weight: 400;
+	font-size: 13px;
+	padding-right: 20px;
+}
+
+.book-3 .bk-cover h2 span:first-child {
+	display: block;
+}
+
+.book-3 .bk-cover h2 span:last-child,
+.book-3 .bk-left h2 span:last-child,
+.book-3 .bk-content p  {
+	font-family: Georgia, Times, "Times New Roman", serif;
+} 
+
+.book-3 .bk-left h2 {
+	color: #fff;
+	font-size: 14px;
+	line-height: 40px;
+	text-align: center;
+}
+
+.book-3 .bk-back img {
+	width: 200px;
+	display: block;
+	margin: 30px auto 0;
+}
+
+.book-3 .bk-back p {
+	color: #fff;
+	font-size: 13px;
+	font-family: Georgia, Times, "Times New Roman", serif;
+	padding: 40px;
+	text-align: center;
+	text-shadow: 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+/* General Demo Style */
+/* Subset of Stint Ultra Condensed by Astigmatic, SIL Open Font License 1.1, renamed */
+@font-face {
+	font-family: 'Cover Condensed';
+	src: url(data:font/woff2;base64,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) format('woff2');
+	font-weight: normal;
+	font-style: normal;
+}
+
+html { height: 100%; }
+
+*,
+*:after,
+*:before {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+
+/* Clearfix hack by Nicolas Gallagher: http://nicolasgallagher.com/micro-clearfix-hack/ */
+.clearfix:before,
+.clearfix:after {
+    content: " ";
+    display: table;
+}
+
+.clearfix:after {
+    clear: both;
+}
+
+.clearfix {
+    *zoom: 1;
+}
+
+body {
+    font-family: 'Lato', Calibri, Arial, sans-serif;
+    background: #f6f6f6;
+    font-weight: 400;
+    font-size: 15px;
+    color: #333;
+    overflow: scroll;
+    overflow-x: hidden;
+}
+
+a {
+	color: #555;
+	text-decoration: none;
+}
+
+.container {
+	width: 100%;
+	position: relative;
+}
+
+.main,
+.container > header {
+	width: 90%;
+	max-width: 1060px;
+	margin: 0 auto;
+	position: relative;
+	padding: 0 30px 50px 30px;
+}
+
+.container > header {
+	padding: 30px 30px 40px 30px;
+}
+
+.container > header h1 {
+	font-size: 34px;
+	line-height: 38px;
+	margin: 0;
+	font-weight: 700;
+	color: #333;
+	float: left;
+}
+
+/* Header Style */
+.codrops-top {
+	line-height: 24px;
+	font-size: 11px;
+	background: #fff;
+	background: rgba(255, 255, 255, 0.5);
+	text-transform: uppercase;
+	z-index: 9999;
+	position: relative;
+	box-shadow: 1px 0px 2px rgba(0,0,0,0.2);
+}
+
+.codrops-top a {
+	padding: 0px 10px;
+	letter-spacing: 1px;
+	color: #333;
+	display: inline-block;
+}
+
+.codrops-top a:hover {
+	background: rgba(255,255,255,0.8);
+	color: #000;
+}
+
+.codrops-top span.right {
+	float: right;
+}
+
+.codrops-top span.right a {
+	float: left;
+	display: block;
+}
+
+/* Demo Buttons Style */
+.codrops-demos {
+	float: right;
+}
+
+.codrops-demos a {
+    display: inline-block;
+    margin: 10px;
+    color: #666;
+    font-weight: 700;
+    line-height: 30px;
+    border-bottom: 4px solid transparent;
+}
+
+.codrops-demos a:hover {
+	color: #000;
+	border-color: #000;
+}
+
+.codrops-demos a.current-demo,
+.codrops-demos a.current-demo:hover {
+	color: #aaa;
+	border-color: #aaa;
+}
+
+.support-note {
+	color: #d7823e;
+	font-size: 16px;
+	display: block;
+	font-weight: bold;
+	text-align: center;
+	padding: 5px 0;
+	text-align: left;
+	clear: both;
+}
+</style>
+
+  </head>
+
+<body>
+  <div class="container">	
+			<!-- Codrops top bar -->
+			<div class="codrops-top clearfix">
+				<a href="https://tympanus.net/Tutorials/ItemSlider/"><strong>&laquo; Previous Demo: </strong>Simple Item Slider</a>
+				<span class="right"><a href="https://tympanus.net/codrops/?p=13406"><strong>Back to the Codrops Article</strong></a></span>
+			</div><!--/ Codrops top bar -->
+			<header class="clearfix">
+				<h1>3D Book Showcase</h1>
+				<nav class="codrops-demos">
+					<a class="current-demo" href="index.html">Demo 1</a>
+					<a href="index2.html">Demo 2</a>
+				</nav>
+				<span class="support-note">Best viewed in WebKit browsers</span>
+			</header>
+			<div class="main">
+				<ul id="bk-list" class="bk-list clearfix">
+					<li>
+						<div class="bk-book book-1 bk-bookdefault">
+							<div class="bk-front">
+								<div class="bk-cover">
+									<h2>
+										<span>Anthony Burghiss</span>
+										<span>A Catwork Orange</span>
+									</h2>
+								</div>
+								<div class="bk-cover-back"></div>
+							</div>
+							<div class="bk-page">
+								<div class="bk-content bk-content-current">
+									<p>Red snapper Kafue pike fangtooth humums slipmouth, salmon cutlassfish; swallower European perch mola mola sunfish, threadfin bream. Billfish hog sucker trout-perch lenok orbicular velvetfish. Delta smelt striped bass, medusafish dragon goby starry flounder cuchia round whitefish northern anchovy spadefish merluccid hake cat shark Black pickerel. Pacific cod.</p>
+								</div>
+								<div class="bk-content">
+									<p>Whale catfish leatherjacket deep sea anglerfish grenadier sawfish pompano dolphinfish carp large-eye bream, squeaker amago. Sandroller; rough scad, tiger shovelnose catfish snubnose parasitic eel? Black bass soldierfish duckbill--Rattail Atlantic saury Blind shark California halibut; false trevally warty angler!</p>
+								</div>
+								<div class="bk-content">
+									<p>Trahira giant wels cutlassfish snapper koi blackchin mummichog mustard eel rock bass whiff murray cod. Bigmouth buffalo ling cod giant wels, sauger pink salmon. Clingfish luderick treefish flatfish Cherubfish oldwife Indian mul gizzard shad hagfish zebra danio. Butterfly ray lizardfish ponyfish muskellunge Long-finned sand diver mullet swordfish limia ghost carp filefish.</p>
+								</div>
+							</div>
+							<div class="bk-back">
+								<p>In this nightmare vision of cats in revolt, fifteen-year-old Alex and his friends set out on a mischievous spree of stolen fish, broken vases and midnight howling. Alex is grounded for his teenage naughtiness and the State tries to reform him - but at what cost?</p>
+							</div>
+							<div class="bk-right"></div>
+							<div class="bk-left">
+								<h2>
+									<span>Anthony Burghiss</span>
+									<span>A Catwork Orange</span>
+								</h2>
+							</div>
+							<div class="bk-top"></div>
+							<div class="bk-bottom"></div>
+						</div>
+						<div class="bk-info">
+							<button class="bk-bookback">Flip</button>
+							<button class="bk-bookview">View inside</button>
+							<h3>
+								<span>Anthony Burghiss</span>
+								<span>A Catwork Orange</span>
+							</h3>
+							<p>Social prophecy? Black comedy? Study of freewill? A Clockwork Orange is all of these. It is also a dazzling experiment in language, as Burghiss creates a new language - 'meow', the cat slang of a not-too-distant future.</p>
+						</div>
+					</li>
+					<li>
+						<div class="bk-book book-2 bk-bookdefault">
+							<div class="bk-front">
+								<div class="bk-cover">
+									<h2>
+										<span>The Catfather</span>
+										<span>Mario Purrzo</span>
+									</h2>
+								</div>
+								<div class="bk-cover-back"></div>
+							</div>
+							<div class="bk-page">
+								<div class="bk-content">
+									<p>Whale catfish leatherjacket deep sea anglerfish grenadier sawfish pompano dolphinfish carp large-eye bream, squeaker amago. Sandroller; rough scad, tiger shovelnose catfish snubnose parasitic eel? Black bass soldierfish duckbill--Rattail Atlantic saury Blind shark California halibut; false trevally warty angler!</p>
+								</div>
+								<div class="bk-content">
+									<p>Trahira giant wels cutlassfish snapper koi blackchin mummichog mustard eel rock bass whiff murray cod. Bigmouth buffalo ling cod giant wels, sauger pink salmon. Clingfish luderick treefish flatfish Cherubfish oldwife Indian mul gizzard shad hagfish zebra danio. Butterfly ray lizardfish ponyfish muskellunge Long-finned sand diver mullet swordfish limia ghost carp filefish.</p>
+								</div>
+								<div class="bk-content bk-content-current">
+									<p>Red snapper Kafue pike fangtooth humums's slipmouth, salmon cutlassfish; swallower European perch mola mola sunfish, threadfin bream. Billfish hog sucker trout-perch lenok orbicular velvetfish. Delta smelt striped bass, medusafish dragon goby starry flounder cuchia round whitefish northern anchovy spadefish merluccid hake cat shark Black pickerel. Pacific cod.</p>
+								</div>
+							</div>
+							<div class="bk-back">
+								<p>Charmer, dealmaker, schemer, strategist - his influence reaches every level of American society. Meet Cat Corleone, a friendly cat, a just cat, a reasonable cat. The craftiest lord of the Cata Nostra. The Catfather.</p>
+							</div>
+							<div class="bk-right"></div>
+							<div class="bk-left">
+								<h2>
+									<span>The Catfather</span>
+									<span>by Mario Purrzo</span>
+								</h2>
+							</div>
+							<div class="bk-top"></div>
+							<div class="bk-bottom"></div>
+						</div>
+						<div class="bk-info">
+							<button class="bk-bookback">Flip</button>
+							<button class="bk-bookview">View inside</button>
+							<h3>
+								<span>Mario Purrzo</span>
+								<span>The Catfather</span>
+							</h3>
+							<p>A modern masterpiece,The Godfather is a searing portrayal of the 1940s criminal underworld. It is also the intimate story of the Corleone family, at once drawn together and ripped apart by its unique position at the core of the American Mafia. </p>
+						</div>
+					</li>
+					<li>
+						<div class="bk-book book-3 bk-bookdefault">
+							<div class="bk-front">
+								<div class="bk-cover">
+									<h2>
+										<span>J.C. Salinger</span>
+										<span>The Catcher in the Rye</span>
+									</h2>
+								</div>
+								<div class="bk-cover-back"></div>
+							</div>
+							<div class="bk-page">
+								<div class="bk-content bk-content-current">
+									<p>Oceanic flyingfish spotted danio fingerfish leaffish, Billfish halibut Atlantic cod threadsail poacher slender mola. Swallower muskellunge, turbot needlefish yellow perch trout dhufish dwarf gourami false moray southern smelt cod dwarf gourami. Betta blue catfish bottlenose electric ray sablefish.</p>
+								</div>
+								<div class="bk-content">
+									<p>Whale catfish leatherjacket deep sea anglerfish grenadier sawfish pompano dolphinfish carp large-eye bream, squeaker amago. Sandroller; rough scad, tiger shovelnose catfish snubnose parasitic eel? Black bass soldierfish duckbill--Rattail Atlantic saury Blind shark California halibut; false trevally warty angler!</p>
+								</div>
+								<div class="bk-content">
+									<p>Trahira giant wels cutlassfish snapper koi blackchin mummichog mustard eel rock bass whiff murray cod. Bigmouth buffalo ling cod giant wels, sauger pink salmon. Clingfish luderick treefish flatfish Cherubfish oldwife Indian mul gizzard shad hagfish zebra danio. Butterfly ray lizardfish ponyfish muskellunge Long-finned sand diver mullet swordfish limia ghost carp filefish.</p>
+								</div>
+							</div>
+							<div class="bk-back">
+								<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22204%22 viewBox=%220 0 240 204%22%3E%3Cg transform=%22rotate%28-6 28 204%29%22%3E%3Cpath d=%22M28 204V80%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%2228%22 cy=%2266%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2221%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 82%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 82%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2221%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 97%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 97%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2221%22 cy=%22112%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 112%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%22112%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 112%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2221%22 cy=%22127%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 21 127%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2235%22 cy=%22127%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 35 127%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%28-3 62 204%29%22%3E%3Cpath d=%22M62 204V54%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%2262%22 cy=%2240%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2255%22 cy=%2256%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 56%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%2256%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 56%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2255%22 cy=%2271%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 71%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%2271%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 71%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2255%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 86%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 86%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2255%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 55 101%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2269%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 69 101%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%284 186 204%29%22%3E%3Cpath d=%22M186 204V50%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%22186%22 cy=%2236%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22179%22 cy=%2252%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 52%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2252%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 52%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22179%22 cy=%2267%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 67%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2267%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 67%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22179%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 82%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2282%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 82%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22179%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 179 97%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22193%22 cy=%2297%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 193 97%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%287 208 204%29%22%3E%3Cpath d=%22M208 204V84%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%22208%22 cy=%2270%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22201%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 86%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%2286%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 86%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22201%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 101%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%22101%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 101%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22201%22 cy=%22116%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 116%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%22116%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 116%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22201%22 cy=%22131%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 201 131%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22215%22 cy=%22131%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 215 131%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cpath d=%22M160 188q42 4 38-34%22 fill=%22none%22 stroke=%22%237a4a2b%22 stroke-width=%2214%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M124 96c-34 0-50 48-50 108h100c0-60-16-108-50-108z%22 fill=%22%238f5a36%22/%3E%3Cpath d=%22M124 122c-18 0-26 36-26 82h52c0-46-8-82-26-82z%22 fill=%22%23f3dfc6%22/%3E%3Cpath d=%22M86 66 84 18 118 38zM162 66 164 18 130 38z%22 fill=%22%237a4a2b%22/%3E%3Cpath d=%22M92 52 91 31 107 41zM156 52 157 31 141 41z%22 fill=%22%23e9b59a%22/%3E%3Cellipse cx=%22124%22 cy=%2274%22 rx=%2244%22 ry=%2238%22 fill=%22%238f5a36%22/%3E%3Cpath d=%22M118 37h12l-3 18h-6zM98 42l10-3 2 15zM150 42l-10-3-2 15z%22 fill=%22%235f3820%22/%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22107%22 cy=%2272%22 r=%2210%22/%3E%3Ccircle cx=%22141%22 cy=%2272%22 r=%2210%22/%3E%3C/g%3E%3Cg fill=%22%23222%22%3E%3Ccircle cx=%22109%22 cy=%2273%22 r=%225%22/%3E%3Ccircle cx=%22139%22 cy=%2273%22 r=%225%22/%3E%3Cpath d=%22M118 86h12l-6 7z%22/%3E%3C/g%3E%3Cpath d=%22M124 93v4M124 97q-5 6-11 3M124 97q5 6 11 3%22 fill=%22none%22 stroke=%22%23222%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22rotate%28-8 88 204%29%22%3E%3Cpath d=%22M88 204V148%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%2288%22 cy=%22134%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2281%22 cy=%22150%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 150%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22150%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 150%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2281%22 cy=%22165%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 165%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22165%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 165%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2281%22 cy=%22180%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 180%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22180%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 180%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%2281%22 cy=%22195%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 81 195%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%2295%22 cy=%22195%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 95 195%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3Cg transform=%22rotate%288 160 204%29%22%3E%3Cpath d=%22M160 204V146%22 stroke=%22%23c9962f%22 stroke-width=%224%22/%3E%3Cellipse cx=%22160%22 cy=%22132%22 rx=%225%22 ry=%2211%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22153%22 cy=%22148%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 148%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22148%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 148%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22153%22 cy=%22163%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 163%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22163%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 163%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22153%22 cy=%22178%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 178%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22178%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 178%29%22 fill=%22%23e3ae3f%22/%3E%3Cellipse cx=%22153%22 cy=%22193%22 rx=%225%22 ry=%2210%22 transform=%22rotate%28-28 153 193%29%22 fill=%22%23f0c35a%22/%3E%3Cellipse cx=%22167%22 cy=%22193%22 rx=%225%22 ry=%2210%22 transform=%22rotate%2828 167 193%29%22 fill=%22%23e3ae3f%22/%3E%3C/g%3E%3C/svg%3E" alt="cat"/>
+								<p>Holden Catfield is a seventeen-year-old dropout who has just been kicked out of his fourth school. Navigating his way through the challenges of growing up, Holden dissects the 'phony' aspects of society.</p>
+							</div>
+							<div class="bk-right"></div>
+							<div class="bk-left">
+								<h2>
+									<span>J.C. Salinger</span>
+									<span>The Catcher in the Rye</span>
+								</h2>
+							</div>
+							<div class="bk-top"></div>
+							<div class="bk-bottom"></div>
+						</div>
+						<div class="bk-info">
+							<button class="bk-bookback">Flip</button>
+							<button class="bk-bookview">View inside</button>
+							<h3>
+								<span>J.C. Salinger</span>
+								<span>The Catcher in the Rye</span>
+							</h3>
+							<p>Originally published for adults, this novel has since become popular with adolescent readers for its themes of cat confusion, angst, alienation, and rebellion.</p>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+<script>
+(function () {
+  var books = Array.from(document.querySelectorAll('#bk-list > li > div.bk-book'));
+
+  books.forEach(function (book) {
+    var parent = book.parentElement,
+        page = book.querySelector('.bk-page'),
+        contents = Array.from(page.querySelectorAll('.bk-content')),
+        bookview = parent.querySelector('.bk-bookview'),
+        current = 0;
+
+    function show(index) {
+      current = index;
+      contents.forEach(function (content, i) {
+        content.classList.toggle('bk-content-current', i === index);
+      });
+    }
+
+    parent.querySelector('.bk-bookback').addEventListener('click', function () {
+      bookview.classList.remove('bk-active');
+      if (book.classList.contains('bk-viewback')) {
+        book.classList.remove('bk-viewback');
+        book.classList.add('bk-bookdefault');
+      } else {
+        book.classList.remove('bk-viewinside', 'bk-bookdefault');
+        book.classList.add('bk-viewback');
+      }
+    });
+
+    bookview.addEventListener('click', function () {
+      var others = books.filter(function (other) { return other !== book; }),
+          anyFlipped = others.some(function (other) { return other.classList.contains('bk-viewback'); });
+      others.forEach(function (other) {
+        other.classList.remove('bk-viewinside');
+        if (!anyFlipped) other.classList.add('bk-bookdefault');
+        other.parentElement.style.zIndex = 0;
+        other.parentElement.querySelector('.bk-bookview').classList.remove('bk-active');
+      });
+      if (book.classList.contains('bk-viewinside')) {
+        bookview.classList.remove('bk-active');
+        book.classList.remove('bk-viewinside');
+        book.classList.add('bk-bookdefault');
+      } else {
+        bookview.classList.add('bk-active');
+        book.classList.remove('bk-viewback', 'bk-bookdefault');
+        book.classList.add('bk-viewinside');
+        parent.style.zIndex = books.length;
+        show(0);
+      }
+    });
+
+    var nav = document.createElement('nav');
+    nav.innerHTML = '<span class="bk-page-prev">&lt;</span><span class="bk-page-next">&gt;</span>';
+    page.appendChild(nav);
+    nav.firstChild.addEventListener('click', function () {
+      if (current > 0) show(current - 1);
+    });
+    nav.lastChild.addEventListener('click', function () {
+      if (current < contents.length - 1) show(current + 1);
+    });
+  });
+})();
+</script>
+</body>
+
+</html>
