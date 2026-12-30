@@ -1,12 +1,12 @@
-# Trial (user, 2026-12-30: "用 GitHub Actions 试一次"): render case-462 in Chromium and keep the pictures as an artifact.
-# Runs only on this branch, reads the repository only, never touches scripts/.env*.
+# Trial (user, 2026-12-30: "用 GitHub Actions 试一次"): render case-462 in Chromium and commit the pictures to this branch
+# (artifact downloads are not reachable from the agent's machine). Runs only on this branch, never touches scripts/.env*.
 name: case-462 shots
 on:
   push:
     branches: [claude/project-thread-ji4tze]
     paths: [.github/workflows/case-462-shots.yml, cases/case-462-T1/review_20261229/compare_shots.py]
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-24.04
@@ -16,16 +16,17 @@ jobs:
         with:
           sparse-checkout: cases/case-462-T1
           sparse-checkout-cone-mode: false
-          persist-credentials: false
       - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q playwright==1.62.0 "pillow>=10,<13"
       - run: /tmp/v/bin/playwright install --with-deps chromium
       - run: |
           /tmp/v/bin/python cases/case-462-T1/review_20261229/shot_gt.py out
           /tmp/v/bin/python cases/case-462-T1/review_20261229/compare_shots.py out
           cp cases/case-462-T1/review_20261229/measurements.json out/
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: case-462-shots
-          path: out
-          retention-days: 14
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p cases/case-462-T1/review_20261229/actions_shots
+          cp out/* cases/case-462-T1/review_20261229/actions_shots/
+          git add --sparse cases/case-462-T1/review_20261229
+          git commit -qm "case-462: screenshots from GitHub Actions run ${{ github.run_id }}"
+          git push origin HEAD:claude/project-thread-ji4tze
