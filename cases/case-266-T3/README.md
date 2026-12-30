@@ -61,6 +61,6 @@
 
 见 [consistency_review.md](rules_drafts/manual_v1/consistency_review.md)：GT 不用改；用户“都按清单改”后，input 改 2 处说法（input_full 同步），规则改 28 条说法，其中两条合成一条，现为 132 条，来源换到 input.json。
 
-## 第五步：评测准备（2026-12-28，未完成）
+## 第五步：评测准备和 GT 自检（2026-12-30）
 
-规则已冻结。截图计划、程序检查和变体测试的代码已写好；需要开浏览器的步骤（变体测试、GT 截图、发布包、GT 自检）还没有跑，等用户定截图办法。见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-266-T3/evaluation/EVALUATION_NOTES.md)。
+规则已冻结。评测准备、发布包和 GT 自检已完成：132 条全过，花费 0 元；自检时给 DR-03.C3、DR-08.C3 各补了一句说明。停在生成模型输出之前，等用户的额度。见 [EVALUATION_NOTES.md](../../evaluations/R02_20261117_static-v3/cases/case-266-T3/evaluation/EVALUATION_NOTES.md)。
