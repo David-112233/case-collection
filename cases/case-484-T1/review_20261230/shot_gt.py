@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 GT = HERE.parent / "ground_truth.html"
 GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (500, 800), (768, 1024), (375, 667)]
+VIEWPORTS = [(1920, 1080), (1280, 900), (900, 900), (840, 900), (800, 900), (500, 800), (768, 1024), (375, 667)]
 
 
 def main() -> None:
