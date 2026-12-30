@@ -27,8 +27,18 @@ def point(page, share=.5, name="middle"):
     return where
 
 
+def settle(page, least=500, most=3000):
+    """Wait until two pictures 150 ms apart are the same, so that a slow transition is not caught half way."""
+    page.wait_for_timeout(least); before = pic.load(page.screenshot(scale="css"))
+    for _ in range((most - least) // 150):
+        page.wait_for_timeout(150); now = pic.load(page.screenshot(scale="css"))
+        if pic.changed_px(before, now) <= 5:
+            return
+        before = now
+
+
 def op_leave(page):
-    outside(page); page.wait_for_timeout(500)
+    outside(page); settle(page)
 
 
 def op_leave_100ms(page):
@@ -36,7 +46,7 @@ def op_leave_100ms(page):
 
 
 def op_hover(page):
-    page.mouse.move(*point(page)); page.wait_for_timeout(500)
+    page.mouse.move(*point(page)); settle(page)
 
 
 def op_hover_100ms(page):
@@ -44,7 +54,7 @@ def op_hover_100ms(page):
 
 
 def op_hover_top(page):
-    page.mouse.move(*point(page, .1, "top")); page.wait_for_timeout(500)
+    page.mouse.move(*point(page, .1, "top")); settle(page)
 
 
 OPS = {name[3:]: fn for name, fn in list(globals().items()) if name.startswith("op_")}

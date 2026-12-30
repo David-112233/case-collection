@@ -263,6 +263,8 @@ def shadow_rows(eid, s):
     d = {k: q[k] for k in ("right", "left", "below", "darkest", "colour_sat", "touching")}
     if eid == "SR-04.C1":
         return ("PASS", "grey right under the lower outline of the bread", d) if q["touching"] >= .8 and q["below"] >= .02 else None
+    if eid in ("SR-04.C2", "SR-04.C4") and q["cut_by_the_page"]:
+        return None
     if eid == "SR-04.C2":
         return say(True if q["right"] >= 1.8 * max(q["left"], .01) and q["below"] >= .03 else False if q["left"] >= q["right"] + .03 else None, "reaches down and to the right, hardly to the left", "leans to the left", d)
     if eid == "SR-04.C3":
@@ -391,14 +393,16 @@ def filling_rows(eid, look):
         good = all(r["height"] >= 3 and sat(r["colour"]) >= 85 and tone(r["above"]) - tone(r["colour"]) >= 12 for r in rims)
         return ("PASS", "a dark red band below the front edge in both states", {"closed": c["rim"], "spread": s["rim"]}) if good else None
     if eid in ("DR-06.C2", "DR-06.C3"):
-        if not t:
-            return None
+        if not t or max(t["covered"][:2]) > .3 or t["covered"][2] > .7:
+            return None                          # too much of it lies under the cheese to measure its lean
         k = t["tilt"]
         if eid == "DR-06.C2":
             return say(True if 2.5 <= k <= 45 else False if k <= .3 else None, "leans down to the right", "level, or leaning the other way", {"degrees": k})
         return say(True if abs(k) <= 15 else False if abs(k) >= 23 else None, "a small lean", "over about 20 degrees", {"degrees": k})
     if eid == "DR-07.C2":
         k = s["lettuce"]
+        if k and max(k["covered"][:2]) > .3:
+            return None
         return say(True if k["rise"] >= .04 else False if k["rise"] <= -.03 and k["tilt"] >= 2 else None, "the right end lies higher", "the right end lies lower", k) if k else None
     q = s.get("holes") or []
     if not q or not cheese:
@@ -446,17 +450,17 @@ def pointer_rows(eid, dyn):
             return None                          # moving by itself, or never spreading: other conditions' facts
         if eid == "DR-01.C4":
             return say(True if max(r["left"]) <= STILL_PX else False if min(r["left"]) >= MOVED_PX else None, "the closed picture is back after leaving", "not the closed picture after leaving", r)
+        lost = lambda values: sum(v >= SPREAD_PX for v in values)
+        h = dyn["hold"]
         if eid == "DR-01.C5":
-            if max(r["left"]) > STILL_PX:
-                return None
+            if max(r["left"]) > STILL_PX or lost(h["middle"]) >= 2:
+                return None                      # not restored, or jumping while the pointer rests: C4's and C3's facts
             return say(True if max(r["same_as_first"]) <= MOVED_PX else False if min(r["on"][1:]) <= STILL_PX else None, "spreads each of the three times", "does not spread again", r)
         if eid == "DR-01.C2":
             d = {}
             return say(immediate(sorted(dyn["timing"].items()), d), "every early picture already equals the final one", "pictures in between: it slides gradually", d)
-        h = dyn["hold"]
         if idle["spread"] > STILL_PX:
             return None
-        lost = lambda values: sum(v >= SPREAD_PX for v in values)
         if max(h["middle"] + h["top"]) <= STILL_PX:
             return "PASS", "stays spread in the middle and on the raised top", h
         return ("FAIL", "falls back or jumps while the pointer stays on the sandwich", h) if lost(h["middle"]) >= 2 or lost(h["top"]) >= 2 else None
