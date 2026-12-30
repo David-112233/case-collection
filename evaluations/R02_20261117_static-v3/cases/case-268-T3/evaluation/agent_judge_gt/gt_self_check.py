@@ -2,10 +2,12 @@
 
 User 2026-12-27 (case-255 thread): "GT自检不需要调用接口，而是直接由你来评分即可"; for this case: "冻结，做到 GT 自检停";
 2026-12-30, on screenshots by GitHub Actions: "让现有任务中受限于截图方法而没有做的工作全部补做一下，做完再重新汇报".
-The GT run (paid_runs/GT, release_candidate_01, Judge cap 0, 0 requests sent; GitHub Actions run 52714483371, Chromium 151)
+The GT run (paid_runs/GT, release_candidate_01, Judge cap 0, 0 requests sent; GitHub Actions run 52777360786, Chromium 151)
 gave the captures, the gates and the program verdicts. The other conditions are judged here one by one against the
 frozen check text, from its 29 captures (paid_runs/GT/collection-01), the 3x images of the closed and the opened envelope
 (preparation/light_plan/future_crops) and measurements of those pictures.
+The GT lost a duplicate <body> tag on 2026-12-30 (user: "都按建议做"). All 29 captures and the 3x images of this run are
+pixel-identical to those of run 52714483371, on which the reasons below were written.
 Running: python agent_judge_gt/gt_self_check.py  -> agent_judge_gt/gt_self_check.json
 """
 import json
