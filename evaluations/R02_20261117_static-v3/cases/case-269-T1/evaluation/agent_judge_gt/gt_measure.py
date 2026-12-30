@@ -1,4 +1,8 @@
-"""Measures the case-269 GT on a native 10x render (user 2026-12-27: the GT self-check is judged by the agent, no API).
+"""Measures the case-269 GT for the self-check judged by the agent (no API).
+
+measure_view() reads the native 4x view of the picture saved by the GitHub Actions run; it opens no browser. render() takes
+a separate 10x picture and is only for the shared workflow (scripts/case_tools/actions_shots/), which runs this file; its
+output is kept in gt_measurements_actions.json.
 
 All numbers are CSS px inside the 300 px picture (x from its left edge, y from its top edge), read as runs of the flat
 colours along rows and columns. gt_self_check.py quotes them; the ranges asserted here are the ones input.json states.
@@ -10,21 +14,33 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[6]
 sys.path.insert(0, str(ROOT / "scripts/case_tools/evaluation_common"))
 GT = Path(__file__).resolve().parents[2] / "ground_truth.html"
-SCALE = 10
+VIEWS = Path(__file__).resolve().parents[1] / "preparation/light_plan/future_crops"
 NAMES = {(0, 0, 0): "black", (255, 255, 255): "white", (255, 0, 0): "red", (80, 80, 223): "far", (41, 41, 168): "mid", (17, 17, 78): "near"}
 
 
-def measure():
+def render():
     import swiftshader_launch
     swiftshader_launch.install()
     from PIL import Image
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chromium", headless=True)
-        page = browser.new_page(viewport={"width": 316, "height": 316}, device_scale_factor=SCALE)
+        page = browser.new_page(viewport={"width": 316, "height": 316}, device_scale_factor=10)
         page.goto(GT.as_uri())
         image = Image.open(io.BytesIO(page.screenshot(clip={"x": 8, "y": 8, "width": 300, "height": 300}))).convert("RGB")
         browser.close()
+    return image, 10
+
+
+def measure_view():
+    from PIL import Image
+    view, = VIEWS.glob("picture-*.png")
+    image = Image.open(view).convert("RGB")
+    assert image.size == (1296, 1280)              # 4x; the picture starts 48, 32 device px into the view
+    return measure(image.crop((48, 32, 1248, 1232)), 4)
+
+
+def measure(image, SCALE):
     px, size = image.load(), 300 * SCALE
 
     def runs(line, colour):
@@ -35,7 +51,7 @@ def measure():
             if on and start is None:
                 start = i
             if not on and start is not None:
-                if i - start > 3:
+                if i - start > 1:
                     out.append([start / SCALE, i / SCALE])
                 start = None
         return out
@@ -78,4 +94,4 @@ def cabin_top(column):
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(measure(), indent=1))
+    print(json.dumps(measure(*render()), indent=1))

@@ -1,9 +1,12 @@
-"""Agent verdicts for the case-269 GT self-check (2026-12-28), no API.
+"""Agent verdicts for the case-269 GT self-check, judged again on 2026-12-30 from GitHub Actions captures, no API.
+
+This replaces the result of 2026-12-28, whose pictures came from a browser started in the cloud container's shell.
 
 User 2026-12-27: "GT自检不需要调用接口，而是直接由你来评分即可" and, for this case 2026-12-28, "冻结，做到 GT 自检停". The GT run
 (paid_runs/GT, release_candidate_01, Judge cap 0, 0 requests sent) gave the captures, the gates and 12 program verdicts;
 the other 89 conditions are judged here one by one against the frozen check text, from the 1280x900 page capture, the
-native 4x view of the picture that the Judge would get, and the measurements of gt_measure.py (native 10x render).
+native 4x view of the picture that the Judge would get, and measurements: gt_measure.py reads the saved 4x view, and
+gt_measurements_actions.json holds the 10x reading made on the Actions machine. This script opens no browser.
 Running: python agent_judge_gt/gt_self_check.py  -> agent_judge_gt/gt_self_check.json
 """
 import json
@@ -79,7 +82,7 @@ PASS = {
  "SR-08.C10": "三个都是实心黑色。",
  "SR-09.C1": "船舱靠船头一端有一个驾驶室窗。",
  "SR-09.C2": "窗在 158 到 164 之间，船舱在 152 到 177 之间，在上半部分。",
- "SR-09.C3": "窗的前端贴着船舱前侧斜边，左上角伸出不到 1 像素，按条件可以。",
+ "SR-09.C3": "窗的前端贴着船舱前侧斜边，左上角稍微伸出约 2 像素，按条件可以。",
  "SR-09.C4": "横向细长条，长 18 像素，高 6 像素，3 倍。",
  "SR-09.C5": "高 6 像素，舱高 25 像素，约四分之一。",
  "SR-09.C6": "两端都是斜的，上端偏向船尾，与船舱前侧斜边同向。",
@@ -115,8 +118,13 @@ ROOT = HERE.parents[5]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts/case_tools/evaluation_common"), str(HERE), str(HERE.parent / "preparation")]
 import judge_notes  # noqa: E402
 from build_light_plan import policy_notes  # noqa: E402
-from gt_measure import measure  # noqa: E402
-measured = measure()     # asserts the ranges input.json states
+from gt_measure import measure_view  # noqa: E402
+measured = measure_view()     # asserts the ranges input.json states
+actions = json.loads((HERE / "gt_measurements_actions.json").read_text(encoding="utf-8"))["measured"]
+for a, b in [*zip(measured["arc_width"].values(), actions["arc_width"].values()), *zip(measured["window"], actions["window"]),
+             (measured["ship_length_share"], actions["ship_length_share"]), (measured["stripe_height"]["bow"], actions["stripe_height"]["bow"])]:
+    assert abs(a - b) < .5, (a, b)
+machine = json.loads((HERE.parent / "preparation/evaluation_policy_cloud.json").read_text(encoding="utf-8"))
 # The text really sent to the Judge: the case notes are in, every other condition is unchanged.
 rules = json.loads((HERE.parents[1] / "rules_drafts/manual_v1/eval_rules.json").read_text(encoding="utf-8"))
 notes = {k: v for k, v in policy_notes(rules).items() if k in PASS}      # the others were decided by the program
@@ -125,11 +133,13 @@ assert (requests, with_note, wrong) == (len(PASS), len(notes), []), (requests, w
 verdicts = [{"evidence_id": r["evidence_id"], "verdict": "PASS" if r["evidence_id"] in PASS else r["verdict"],
              "decided_by": "claude_agent" if r["evidence_id"] in PASS else "program",
              "reason": PASS.get(r["evidence_id"], r["reason"])} for r in rows]
-out = {"case_id": "case-269", "subject": "GT", "date": "2026-12-28",
-       "user_words": ["GT自检不需要调用接口，而是直接由你来评分即可", "冻结，做到 GT 自检停"],
+out = {"case_id": "case-269", "subject": "GT", "date": "2026-12-30", "replaces": "2026-12-28 (local browser captures)",
+       "user_words": ["GT自检不需要调用接口，而是直接由你来评分即可", "冻结，做到 GT 自检停", "都是模型自己评"],
+       "captures": {"by": "GitHub Actions, workflow case-shots", "run_id": machine["cloud_environment_record"]["actions_run"]["run_id"],
+                    "browser": machine["environment"]["browser_version"]},
        "run": "paid_runs/GT (release_candidate_01), 0 API requests, 0 CNY",
        "judge_text_check": {"requests": requests, "with_note": with_note, "differ_from_rules": wrong},
-       "measured": measured,
+       "measured_4x_view": measured, "measured_10x_actions": actions,
        "gates": {g["gate_id"]: g["verdict"] for g in gates},
        "counts": {f"{who} {verdict}": n for (who, verdict), n in Counter((v["decided_by"], v["verdict"]) for v in verdicts).items()},
        "verdicts": verdicts}

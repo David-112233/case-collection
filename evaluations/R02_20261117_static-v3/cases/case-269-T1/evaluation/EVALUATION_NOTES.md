@@ -1,8 +1,10 @@
 # case-269 R02 评测记录
 
-执行：Claude（云端容器，无 GPU）。规则 `rules_drafts/manual_v1/eval_rules.json`，101 条，全部静态；模块上限 1 / 3 / 6。用户 2026-12-28 03:42Z：“冻结，做到 GT 自检停”。
+执行：Claude；截图由 GitHub Actions 的共用工作流 `case-shots` 截取（ubuntu-24.04，Chromium 151.0.7922.34）。规则 `rules_drafts/manual_v1/eval_rules.json`，101 条，全部静态；模块上限 1 / 3 / 6。用户 2026-12-28 03:42Z：“冻结，做到 GT 自检停”。
 
 **现状：准备、发布包和 GT 自检已完成，停在生成模型输出之前，等用户说有生成额度。**
+
+2026-12-30 用 GitHub Actions 的截图整套重做了 GT 自检（用户：“现在你让现有任务中受限于截图方法而没有做的工作全部补做一下”）。2026-12-28 的那次是在云端容器的命令行里启动浏览器截的图，不算正式结果，已被这次的记录替换。
 
 ## 准备（preparation/）
 
@@ -18,10 +20,11 @@
 
 ## GT 自检（不调接口）
 
+- 截图：Actions 运行 52714483371（2026-12-30），29 种测试页面、发布包和 GT 采集都在同一台机器上一次跑完。整页截图三种视口与旧办法截的逐像素相同。
 - 运行：`paid_runs/GT`，发布包 `runtime/release_candidate_01.json`，发出的 API 请求 0 次，花费 0 元。
 - 门禁 G1–G5 全部通过。
-- 101 条全部通过：程序判 12 条，Claude 对着整页截图、4 倍放大图和 10 倍渲染的测量（`agent_judge_gt/gt_measure.py`）逐条判 89 条，依据见 `agent_judge_gt/gt_self_check.json`。
-- 离线核对真正发给 Judge 的文本：89 条里 15 条带上面的说明，其余 74 条与规则一字不差。
+- 101 条全部通过：程序判 12 条，Claude 对着新的整页截图、4 倍放大图和测量逐条重判 89 条。测量由 `agent_judge_gt/gt_measure.py` 直接读保存下来的 4 倍图，再与 Actions 机器上 10 倍渲染的测量（`gt_measurements_actions.json`）核对，依据见 `agent_judge_gt/gt_self_check.json`。重判时更正了一处说明：驾驶室窗左上角伸出船舱斜边约 2 像素（原写不到 1 像素），条件本来就允许稍微伸出，结论不变。
+- 离线核对真正发给 Judge 的文本：89 条里 15 条带上面的说明，其余 74 条与规则一字不差。共用工作流日志里的 “Judge text” 一步列出 15 条不同，就是这 15 条带说明的，不是错误（那条命令不认识本案例的说明）。
 - **规则没有发现错误，没有修改。** 规则、input、GT 与 `cases/case-269-T1/` 冻结时一致。
 - 流水线自己的 `score_result.json` 显示 PARTIAL，是因为 89 条没有交给接口，不代表没通过；`release_ready_01` 因此不写（发布包只作运行记录）。
 
