@@ -17,7 +17,9 @@ GT = Path(__file__).resolve().parent.parent / "ground_truth.html"
 SKY, WALL = (161, 214, 230), (0, 150, 182)
 # at 942px wide: left, top, right, bottom, colours that must not show there
 PARTS = [(390, 182, 620, 360, (SKY, WALL)), (436, 360, 620, 716, (SKY, WALL)), (620, 420, 640, 716, (SKY, WALL)),
-         (216, 130, 350, 716, (SKY,)), (658, 370, 684, 716, (SKY,))]
+         (216, 130, 350, 716, (SKY,)), (658, 370, 684, 716, (SKY,)),
+         # right-hand edge strip, across each joint
+         (727, 128, 735, 139, (SKY,)), (678, 180, 690, 369, (SKY,)), (722, 402, 732, 510, (SKY,)), (698, 524, 710, 600, (SKY,))]
 
 
 def leaks(img: Image.Image, u: float) -> int:
