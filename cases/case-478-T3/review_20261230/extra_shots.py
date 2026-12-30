@@ -36,17 +36,21 @@ def run(browser, result):
                 on_top: document.elementsFromPoint(x, y).map(e => e === d ? 'THIS DOOR' : name(e))};
     }).filter(Boolean)"""
     for w, h in ((1280, 900), (1920, 1080), (375, 667)):
-        for name, url in (("gt", gt), ("source", source_page())):
+        for name, url in (("gt", gt), ("gt_container_lets_clicks_through", gt), ("source", source_page())):
             page = browser.new_page(viewport={"width": w, "height": h})
             page.goto(url, wait_until="load")
             page.wait_for_timeout(1000)
+            if "container" in name:            # only here, to see whether this change alone would open every door
+                page.add_style_tag(content="#container{pointer-events:none!important}.door{pointer-events:auto}")
             if name == "source":               # stop its random opening so that only clicks count
                 page.evaluate("() => { for (let i = 1; i < 99; i++) clearInterval(i); document.querySelectorAll('.door').forEach(d => d.classList.remove('openDoor')); }")
                 page.wait_for_timeout(1500)
             doors = page.evaluate(look)
+            page.evaluate("window.hits = []; document.addEventListener('click', e => hits.push(e.target.id || e.target.tagName), true)")
             for d in doors:
                 before = page.evaluate("document.querySelectorAll('.openDoor').length")
                 page.mouse.click(d["x"], d["y"])
+                d["click_hit"] = page.evaluate("hits.at(-1) || null")
                 d["opened"] = page.evaluate("document.querySelectorAll('.openDoor').length") - before
             result[f"{name}_{w}x{h}"] = doors
             page.add_style_tag(content=".door{background:#a52!important;transition:none!important}")   # only to make the doors visible here
