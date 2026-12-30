@@ -6,8 +6,8 @@ Order: variant tests, build ab/c/d, light plan, release candidate, GT run (Judge
 the enlarged view, then a comparison with the run that was there before. Stops at the first failure. Installs nothing: Playwright 1.62.0
 and its Chromium must already be there. Environment: Windows uses the round policy unchanged (the round's own machine); any other system
 writes its real platform and Chromium version into evaluation_policy_cloud.json, the only two fields that change.
-The run before this one (2026-12-28, main 6e6ba31d) used a Chromium that the agent had installed and started from a shell, which the app does not
-allow; this command exists so that the same steps can be repeated in an allowed place.
+It runs on GitHub Actions (workflow case-shots, mode selfcheck; first full run 52716787849 on 2026-12-30). The run of 2026-12-28 (main 6e6ba31d)
+used a Chromium started from a shell in the cloud container, which the app does not allow, and does not count.
 It does not judge: afterwards look at the new screenshots for the 30 open conditions, then run agent_judge_gt/gt_self_check.py.
 --plan prints the steps and checks the files, without a browser and without changing anything.
 """
