@@ -371,7 +371,7 @@ def sandwich_point(facts, m, share=.5):
 
 # ---- tomato, lettuce, cheese ------------------------------------------------------------------------------------
 def covered(layer, food, s):
-    """How much of the layer's upper outline lies right under other food: [left end, right end, whole width]."""
+    """How much of the layer's upper outline lies right under the layers that belong above it (`food`): [left end, right end, whole width]."""
     b = box_of(layer); W = b[2] - b[0]; under = []
     for x in range(int(b[0]), int(b[2])):
         ys = np.flatnonzero(layer[:, x])
@@ -388,7 +388,7 @@ def tomato_facts(a, m, s):
     if not found:
         return None
     red = found[0][1] & m["red"]; b = box_of(red); W = b[2] - b[0]
-    facts = {"tilt": tilt(red), "width": round(W / s, 1), "covered": covered(red, m["sandwich"], s)}
+    facts = {"tilt": tilt(red), "width": round(W / s, 1), "covered": covered(red, m["yellow"], s)}
 
     def patch(x, y):
         x, y = int(x), int(y); q = np.s_[y - s:y + s + 1, x - s:x + s + 1]
@@ -424,7 +424,7 @@ def lettuce_facts(a, m, s):
         return None
     green = found[0][1] & m["green"]; b = box_of(green); W = b[2] - b[0]
     end = lambda x0, x1: np.nonzero(green[:, int(x0):int(x1)])[0].mean()
-    return {"colour": colour(a, green), "tilt": tilt(green), "covered": covered(green, m["sandwich"], s), "rise": round(float(end(b[0], b[0] + .06 * W) - end(b[2] - .06 * W, b[2])) / W, 3)}
+    return {"colour": colour(a, green), "tilt": tilt(green), "covered": covered(green, m["yellow"] | m["red"], s), "rise": round(float(end(b[0], b[0] + .06 * W) - end(b[2] - .06 * W, b[2])) / W, 3)}
 
 
 def cheese_tones(a, m):
